@@ -11,18 +11,18 @@
 <link rel="stylesheet" href="css/site.css">
 <script>
 /* Oude links naar de vroegere ene pagina (zoals /#geld) sturen we door. */
-{const d={"basis":"basis.html","wonen":"basis.html#wonen","externaliteiten":"basis.html#externaliteiten","geld":"geld.html","welvaart":"welvaart.html","ongelijkheid":"welvaart.html#ongelijkheid","handel":"welvaart.html#handel","overheid":"overheid.html","vermogen":"overheid.html#vermogen","beleid":"beleid.html","belgie":"belgie.html","schuld":"belgie.html#schuld","lonen":"belgie.html#lonen","migratie":"belgie.html#migratie","energie":"belgie.html#energie","fn1":"belgie.html#fn1","fn2":"belgie.html#fn2","fn3":"belgie.html#fn3","fn4":"belgie.html#fn4","fn5":"belgie.html#fn5","cirkel":"belgie.html#cirkel","systemen":"systemen.html","woorden":"woordenlijst.html"}[location.hash.slice(1)];if(d)location.replace(d)}
+{const d={"basis":"basis.html","wonen":"basis.html#wonen","externaliteiten":"basis.html#externaliteiten","geld":"geld.html","welvaart":"welvaart.html","ongelijkheid":"welvaart.html#ongelijkheid","handel":"welvaart.html#handel","overheid":"overheid.html","vermogen":"overheid.html#vermogen","beleid":"beleid.html","belgie":"belgie.html","schuld":"belgie.html#schuld","lonen":"belgie.html#lonen","migratie":"belgie.html#migratie","energie":"belgie.html#energie","fn1":"belgie.html#fn1","fn2":"belgie.html#fn2","fn3":"belgie.html#fn3","fn4":"belgie.html#fn4","fn5":"belgie.html#fn5","cirkel":"belgie.html#cirkel","groei":"groei.html","systemen":"systemen.html","woorden":"woordenlijst.html"}[location.hash.slice(1)];if(d)location.replace(d)}
 </script>
 <script src="js/site.js" defer></script>
 </head>
 <body>
 <header class="donker">
-  <div class="wrap balk"><strong>Hoe economie werkt</strong><nav aria-label="Hoofdmenu"><a href="#delen">De zeven delen</a><a href="#inflatie">Reken zelf</a><a href="#mythes">Mythes</a><a href="woordenlijst.html">Woordenlijst</a></nav></div>
+  <div class="wrap balk"><strong>Hoe economie werkt</strong><nav aria-label="Hoofdmenu"><a href="#delen">Onderwerpen</a><a href="#inflatie">Reken zelf</a><a href="#mythes">Mythes</a><a href="woordenlijst.html">Woordenlijst</a></nav></div>
   <div class="wrap hero">
     <h1>Hoe economie werkt</h1>
     <div class="twee">
       <div>
-        <p class="lead">Over economie heeft iedereen een mening, maar niet iedereen kreeg ooit de basis uitgelegd. Op deze site staat die basis, in zeven delen en in gewone taal. Je kunt bij elk deel beginnen.</p>
+        <p class="lead">Over economie heeft iedereen een mening, maar niet iedereen kreeg ooit de basis uitgelegd. Op deze site staat die basis, in acht delen en in gewone taal. Je kunt bij elk deel beginnen.</p>
         <a class="knop" href="basis.html">Begin bij de basis</a>
       </div>
       <div>
@@ -34,6 +34,7 @@
         <g class="stroom" data-van="k" data-naar="b"><path d="M445 415 Q640 410 650 358"/><path d="M0 -8 L13 0 L0 8 Z" transform="translate(650 358) rotate(-80)"/></g>
         <g class="stroom" data-van="b" data-naar="o"><path d="M640 200 Q630 75 456 70"/><path d="M0 -8 L13 0 L0 8 Z" transform="translate(456 70) rotate(182)"/></g>
         <g class="stroom" data-van="o" data-naar="g"><path d="M310 70 Q130 75 110 190"/><path d="M0 -8 L13 0 L0 8 Z" transform="translate(110 190) rotate(100)"/></g>
+        <g class="stroom" data-van="g" data-naar="o"><path d="M150 200 Q190 112 304 106"/><path d="M0 -8 L13 0 L0 8 Z" transform="translate(304 106) rotate(-3)"/></g>
         <g transform="translate(110 255) scale(1.2)">
         <rect x="-32" y="-6" width="64" height="46" rx="3" fill="#f3e8f5"/><rect x="2" y="-6" width="30" height="46" fill="#d9c7de"/>
         <path d="M-40 -2 L0 -36 L40 -2 Z" fill="#ff8fa3"/><path d="M0 -36 L40 -2 L28 -2 Z" fill="#e06d84"/>
@@ -66,10 +67,12 @@
         <span style="left:30%;top:79%">sparen</span>
         <span style="left:70%;top:79%">leningen</span>
         <span style="left:88%;top:17%">belastingen</span>
+        <span style="left:36.5%;top:32.5%">belastingen</span>
         <span style="left:11%;top:17%">diensten,<br>uitkeringen</span>
         </div>
         <div class="keuze" role="group" aria-label="Volg het geld van één groep"><button type="button" data-wie="g" aria-pressed="false">Gezinnen</button><button type="button" data-wie="b" aria-pressed="false">Bedrijven</button><button type="button" data-wie="o" aria-pressed="false">Overheid</button><button type="button" data-wie="k" aria-pressed="false">Banken</button></div>
         <p id="kringuit" aria-live="polite">Kies een groep en volg het geld.</p>
+        <p class="kringnoot">Vereenvoudigde tekening: niet elke geldstroom staat erop.</p>
       </div>
     </div>
   </div>
@@ -77,15 +80,16 @@
 
 <main style="display:block">
 <section class="delen donker" id="delen"><div class="wrap">
-  <h2>De zeven delen</h2>
+  <h2>Onderwerpen</h2>
   <ul>
-    <li><a href="basis.html"><strong>De basis</strong><span>schaarste, ruilen, prijzen en externaliteiten</span><span class="feit"><b>7 → 8</b><span>miljoen flessen wijn, met evenveel werkers en uren</span></span></a></li>
+    <li><a href="basis.html"><strong>Basis</strong><span>schaarste, ruilen, prijzen en externaliteiten</span><span class="feit"><b>7 → 8</b><span>miljoen flessen wijn, met evenveel werkers en uren</span></span></a></li>
     <li><a href="geld.html"><strong>Geld</strong><span>wat het is, wie het maakt, inflatie en rente</span><span class="feit"><b>± 80%</b><span>van al het geld is elektronisch bankgeld</span></span></a></li>
     <li><a href="welvaart.html"><strong>Welvaart</strong><span>bedrijven, productiviteit, lonen, ongelijkheid en handel</span><span class="feit"><b>8,5%</b><span>van de wereld leefde in 2024 in extreme armoede, in 1990 was dat 38%</span></span></a></li>
-    <li><a href="overheid.html"><strong>De overheid</strong><span>rollen, belastingen en vermogensbelasting</span><span class="feit"><b>52,5%</b><span>van de loonkost gaat naar belastingen en sociale bijdragen, bij een alleenstaande met een gemiddeld loon</span></span></a></li>
-    <li><a href="beleid.html"><strong>Goed beleid maken</strong><span>wat je niet ziet, overheidsfalen, investeren en regels</span><span class="feit"><b>1850</b><span>Bastiat schrijft over een jongen die een winkelruit inslaat</span></span></a></li>
+    <li><a href="groei.html"><strong>Groei</strong><span>bbp, waarom groei telt, en groei zonder de planeet op te gebruiken</span><span class="feit"><b>−38%</b><span>CO2-uitstoot in de EU sinds 1990, terwijl de economie 73% groter werd</span></span></a></li>
+    <li><a href="overheid.html"><strong>Overheid</strong><span>rollen, belastingen en vermogensbelasting</span><span class="feit"><b>52,5%</b><span>van de loonkost gaat naar belastingen en sociale bijdragen, bij een alleenstaande met een gemiddeld loon</span></span></a></li>
+    <li><a href="beleid.html"><strong>Beleid</strong><span>wat je niet ziet, overheidsfalen, investeren en regels</span><span class="feit"><b>1850</b><span>Bastiat schrijft over een jongen die een winkelruit inslaat</span></span></a></li>
     <li><a href="belgie.html"><strong>België</strong><span>schuld, werk, lonen, vergrijzing, migratie en energie</span><span class="feit"><b>108%</b><span>van het bbp: de Belgische staatsschuld in 2025</span></span></a></li>
-    <li><a href="systemen.html"><strong>Kapitalisme of communisme?</strong><span>markt, plan of mengvorm</span><span class="feit"><b>1978</b><span>sindsdien schuift China op naar de markt</span></span></a></li>
+    <li><a href="systemen.html"><strong>Vrije markt</strong><span>kapitalisme, monopolies, communisme en alles daartussen</span><span class="feit"><b>1978</b><span>sindsdien schuift China op naar de markt</span></span></a></li>
   </ul>
 </div></section>
 
@@ -107,19 +111,19 @@
   <div><h2>Vijf hardnekkige mythes</h2><p>Uitspraken die je vaak hoort, en wat er wel en niet van klopt.</p></div>
   <div class="lijst">
     <details open><summary>"De economie is een taart van vaste grootte."</summary><div>
-      <p><small>Waarom het niet klopt</small>Als de ene rijker wordt, moet de andere armer worden? Nee. Ruil, uitvindingen en hogere productiviteit maken de taart groter. De wereld is vandaag veel rijker dan in 1990, met miljarden mensen meer. En verschillen in beloning zijn juist een deel van wat de taart doet groeien (zie <a href="welvaart.html#ongelijkheid">Ongelijkheid</a>).</p>
+      <p><small>Waarom het niet klopt</small>Als de ene rijker wordt, moet de andere armer worden? Nee: ruil, uitvindingen en een hogere productiviteit maken de taart groter. De wereld is vandaag veel rijker dan in 1990, met miljarden mensen meer. Verschillen in beloning zijn trouwens een deel van de reden waarom de taart groeit (zie <a href="welvaart.html#ongelijkheid">Ongelijkheid</a>).</p>
       <p class="ok"><small>Wat er wel van klopt</small>Hoe de extra taart verdeeld wordt, is een echte vraag. Niet iedereen wint evenveel, en sommige groepen gaan er een tijd op achteruit.</p></div></details>
     <details><summary>"De overheid kan gewoon geld bijdrukken."</summary><div>
-      <p><small>Waarom het niet klopt</small>Meer geld zonder meer spullen betekent hogere prijzen. Zimbabwe en Venezuela drukten massaal geld bij en kregen hyperinflatie: prijzen die per maand verdubbelden.</p>
-      <p class="ok"><small>Wat er wel van klopt</small>In een diepe crisis maakten centrale banken wel veel geld bij zonder dat het misliep, omdat er toen veel onbenutte capaciteit was. Er is ruimte, maar ze is beperkt.</p></div></details>
+      <p><small>Waarom het niet klopt</small>Als er meer geld komt zonder dat er meer gemaakt wordt, dan stijgen de prijzen. Zimbabwe en Venezuela drukten massaal geld bij en kregen hyperinflatie: prijzen die per maand verdubbelden.</p>
+      <p class="ok"><small>Wat er wel van klopt</small>In een diepe crisis maakten centrale banken wel veel geld bij zonder dat het misliep, omdat er toen veel onbenutte capaciteit was. Er is dus wel wat ruimte, maar die is beperkt.</p></div></details>
     <details><summary>"Een prijsplafond maakt dingen betaalbaar."</summary><div>
-      <p><small>Waarom het niet klopt</small>Een maximumprijs onder het evenwicht maakt dingen goedkoop op papier en onvindbaar in de winkel. Huurplafonds leiden op lange termijn vaak tot minder en slechter onderhouden woningen.</p>
+      <p><small>Waarom het niet klopt</small>Een maximumprijs onder het evenwicht maakt een product op papier goedkoop, maar in de praktijk is er dan te weinig van: producenten maken minder, terwijl kopers er net meer van willen. Huurplafonds leiden op lange termijn vaak tot minder en slechter onderhouden woningen.</p>
       <p class="ok"><small>Wat er wel van klopt</small>In een plotse noodsituatie kan een tijdelijke grens prijsuitbuiting afremmen. Gerichte steun aan wie het nodig heeft, werkt meestal beter dan de prijs vastzetten.</p></div></details>
     <details><summary>"Winst gaat altijd ten koste van iemand."</summary><div>
       <p><small>Waarom het niet klopt</small>Winst is de beloning voor wie risico neemt en iets maakt waarvoor mensen vrijwillig betalen. Bedrijven zonder winst verdwijnen, en hun mensen en middelen gaan naar iets nuttigers.</p>
-      <p class="ok"><small>Wat er wel van klopt</small>Een bedrijf zonder concurrenten kan te hoge prijzen vragen. Daarom bestaan er mededingingsregels en toezichthouders.</p></div></details>
+      <p class="ok"><small>Wat er wel van klopt</small>Een bedrijf zonder concurrenten kan te hoge prijzen vragen. Daarom bestaan er mededingingsregels en toezichthouders. Ook een bedrijf dat vervuilt zonder daarvoor te betalen, maakt eigenlijk winst op kosten van anderen (zie <a href="basis.html#externaliteiten">Externaliteiten</a>).</p></div></details>
     <details><summary>"Staatsschuld is net als de schuld van een gezin."</summary><div>
-      <p><small>Waarom het niet klopt</small>Niet helemaal. Een staat gaat niet met pensioen, kan schulden doorrollen en de economie groeit mee. Een schuld van 100% van het bbp is dus niet hetzelfde als een gezin dat een jaarloon schuldig is.</p>
+      <p><small>Waarom het niet klopt</small>De vergelijking gaat niet helemaal op: een staat gaat niet met pensioen en kan oude leningen vervangen door nieuwe, en intussen groeit de economie mee. Een schuld van 100% van het bbp is dus niet hetzelfde als een gezin dat een jaarloon schuldig is.</p>
       <p class="ok"><small>Wat er wel van klopt</small>Rente op de schuld eet wel een deel van het budget op, en als beleggers het vertrouwen verliezen, schiet de rente omhoog.</p></div></details>
   </div>
 </div></section>

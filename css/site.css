@@ -39,7 +39,6 @@ label b{float:right;font-weight:600;color:var(--ink)}
 .balk nav a:hover{color:var(--rose)}
 .balk nav a[aria-current]{color:var(--rose);font-weight:600}
 .deelkop h1{margin:clamp(40px,6vw,72px) 0 20px;font-weight:300;font-size:clamp(52px,11vw,144px);line-height:.95;letter-spacing:-.04em}
-.deelkop h1.lang{font-size:clamp(44px,8vw,104px)}
 .deelkop p{max-width:32em;margin:0;padding-bottom:56px;font-size:22px;line-height:1.5;color:var(--soft)}
 
 /* Hoofdstuk: inhoudsopgave naast de tekst */
@@ -80,7 +79,12 @@ p+.grid,p+.demo{margin-top:32px}
 .ycmp .hb{grid-template-columns:8em minmax(0,1fr) 5.6em}.ycmp .hb b{font-size:18px}
 .reg .goal .t i{background:none;border-radius:0;border-right:3px dashed var(--dusk)}
 .ruil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;padding:clamp(20px,3.4vw,32px);margin:32px 0;border-radius:8px;background:var(--bg2)}
-.ruil .hb{grid-template-columns:9.5em minmax(0,1fr) 2em}
+.ruil .hb{grid-template-columns:minmax(0,1fr) 2em;row-gap:4px;margin:14px 0}.ruil .hb span{grid-column:1/-1}
+.ruil h3 small{font:400 15px Inter,sans-serif;color:var(--dusk)}.ruil div>p{margin:0}
+.ruil .hb .t{display:flex;gap:2px}.ruil .hb .t i{color:#1a0f1f;font:600 15px/32px Inter,sans-serif;text-align:center}
+.pt{--k:var(--staaf)}.en{--k:var(--staaf2)}.ruil .hb .t i{background:var(--k)}
+.sleutel{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;font-weight:600}
+.sleutel span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border-radius:3px;background:var(--k);vertical-align:-1px}
 .ruil .small{grid-column:1/-1;margin:0;max-width:none}
 
 /* Onderdelen van de rekentools */
@@ -120,6 +124,7 @@ p+.grid,p+.demo{margin-top:32px}
 .pov i{display:block;border-radius:3px 3px 0 0;background:var(--staaf)}.pov div+div i{background:var(--staaf2)}
 .pov b{margin-bottom:6px;font:300 38px/1 var(--kop)}.pov span{margin-top:8px;font-size:15px}
 .laf{display:block;width:100%;height:auto;margin:8px 0 12px}
+.lijn,.leg{max-width:640px}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 44px;margin-bottom:24px}
 .calc input[type=number]{width:100%;min-height:44px;margin:6px 0 14px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--ink);font:17px Inter,sans-serif}
 .out{display:grid;gap:14px}.out div{border-top:1px solid var(--line);padding-top:10px}
@@ -185,7 +190,8 @@ ol.fn{margin:28px 0 0;padding-left:1.4em;font-size:15px;line-height:1.5;color:va
 .stroom{--s:#a48fbd}.stroom path:first-child{fill:none;stroke:var(--s);stroke-width:3;stroke-linecap:round}.stroom path:last-child{fill:var(--s)}
 .stroom.aan{--s:#ff8fa3}.stroom.uit{--s:#4a3553}
 .hero .keuze{justify-content:center;margin:24px 0 14px}
-#kringuit{min-height:3.2em;margin:0 auto;text-align:center;font-size:16px;color:var(--soft)}
+.kringnoot{margin:8px auto 0;text-align:center;font-size:14px;color:var(--soft)}
+#kringuit{min-height:4.8em;margin:0 auto;text-align:center;font-size:16px;color:var(--soft)}
 .delen{padding-block:80px;background:var(--bg2)}
 .delen ul{margin:12px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
 .delen a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,4fr);gap:8px 40px;align-items:center;padding:22px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
@@ -235,13 +241,12 @@ dt{font:500 21px/1.25 var(--kop);color:var(--rose)}dd{margin:4px 0 0}
 #sdt,#mtxt{min-height:0}
 }
 @media(max-width:480px){
-.hb,.ruil .hb,.exp .hb{grid-template-columns:7em minmax(0,1fr) 3.6em}
+.hb,.exp .hb{grid-template-columns:7em minmax(0,1fr) 3.6em}
 .ycmp .hb{grid-template-columns:7em minmax(0,1fr) 5.6em}
-.ruil .hb{grid-template-columns:8.2em minmax(0,1fr) 2em}
 .hb b{font-size:18px}
 .fab{grid-template-columns:6em minmax(0,1fr) 4.8em}.fab b{font-size:16px}
 .feit{grid-template-columns:125px minmax(0,1fr)}.feit b{font-size:36px}
-.spec{padding:0 20px}.dots div{width:5em;font-size:12px}.spec .marks{height:76px;font-size:13px}
+.spec{padding:0 20px}.dots div{width:5em;font-size:12px}.dots div.hi{width:6em}.spec .marks{height:76px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{.inhoud,.volgend,.balk nav{display:none}.hoofdstuk{display:block}}

@@ -4,13 +4,42 @@ De basis van economie in gewone taal, toegepast op België. Statische pagina's m
 
 | Bestand | Inhoud |
 |---|---|
-| `index.html` | Startpagina: kringloop, overzicht van de zeven delen, inflatie en mythes |
-| `basis.html`, `geld.html`, `welvaart.html`, `overheid.html`, `beleid.html`, `belgie.html`, `systemen.html` | De zeven delen |
+| `index.html` | Startpagina: kringloop, overzicht van de acht delen, inflatie en mythes |
+| `basis.html`, `geld.html`, `welvaart.html`, `groei.html`, `overheid.html`, `beleid.html`, `belgie.html`, `systemen.html` | De acht delen |
 | `woordenlijst.html` | Woordenlijst en bronnen |
 | `css/site.css` | Alle vormgeving; de kleuren staan bovenaan |
 | `js/site.js` | De rekentools en grafieken |
+| `tools/` | De lokale editor; de site zelf gebruikt die niet |
 
 De kop, het menu en de voettekst staan in elke pagina apart. Pas je ze aan, doe dat dan in alle bestanden. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina.
+
+## Teksten bewerken en opmerkingen plaatsen
+
+```powershell
+node tools/bewerk.mjs
+```
+
+Open daarna http://localhost:4321. Je ziet de echte pagina's, met onderaan een balk. Nodig: Node.js, verder niets. De editor draait alleen op je eigen computer; de gepubliceerde site blijft gewone HTML.
+
+- **Bewerken:** klik in een tekst en typ. Ctrl+S slaat op in het HTML-bestand. Enter maakt een nieuwe alinea of een nieuw punt, Shift+Enter een nieuwe regel.
+- **Blokken:** kies in de balk het blok rond de cursor en verplaats, dupliceer of verwijder het. Dat wordt meteen opgeslagen. *Terugdraaien* maakt de laatste keer opslaan ongedaan, zolang de editor draait.
+- **Titels:** pas je een titel aan, dan volgen het menu, de inhoudsopgave en 'Volgend deel' vanzelf.
+- **Bekijken:** schakelt het bewerken uit, zodat links en rekentools gewoon werken.
+- **Opmerking:** selecteer tekst, of klik op *Opmerking* en wijs iets aan. Handig voor wat je niet zelf wilt aanpassen.
+
+Teksten die `js/site.js` maakt, zoals de uitkomsten van de rekentools, pas je in dat bestand aan. Een opmerking erbij plaatsen kan wel.
+
+De opmerkingen staan in `tools/opmerkingen.json`. Dat bestand staat in `.gitignore` en komt dus niet op de site.
+
+### Opmerkingen verwerken (voor Claude)
+
+```powershell
+node tools/opmerkingen.mjs
+node tools/opmerkingen.mjs antwoord <id> "Vraag of uitleg"
+node tools/opmerkingen.mjs klaar <id> "Wat er veranderd is"
+```
+
+De eerste regel toont de open opmerkingen met bestand en regelnummer. Pas de bestanden aan en sluit elke opmerking af met `klaar`. Is iets onduidelijk, stel dan een vraag met `antwoord`; de opmerking blijft dan open. Een open pagina in de editor ververst vanzelf.
 
 ## Publiceren met GitHub Pages
 

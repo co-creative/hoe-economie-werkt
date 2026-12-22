@@ -8,10 +8,10 @@ const pct=n=>n.toLocaleString('nl-BE',{maximumFractionDigits:1})+'%';
 /* kringloop op de startpagina */
 if($('kringuit')){
 const uitleg={
- g:'Gezinnen: werkenden, gepensioneerden, zieken, werklozen, kinderen. Ze krijgen lonen, diensten en uitkeringen. Ze kopen en sparen.',
- b:'Bedrijven krijgen geld uit aankopen en leningen. Ze betalen lonen en belastingen.',
- o:'De overheid krijgt belastingen. Ze betaalt diensten en uitkeringen.',
- k:'Banken krijgen spaargeld binnen en geven leningen.'};
+ g:'Gezinnen: werkenden, gepensioneerden, zieken, werklozen, kinderen. Ze krijgen lonen, diensten en uitkeringen. Ze kopen, sparen en betalen belastingen. Sommige lenen ook, bijvoorbeeld voor een huis.',
+ b:'Bedrijven krijgen geld uit aankopen en leningen. Ze betalen lonen en belastingen, en kopen ook bij elkaar.',
+ o:'De overheid krijgt belastingen van gezinnen en bedrijven. Ze betaalt diensten en uitkeringen. Ze is ook werkgever en klant: ze betaalt lonen en koopt bij bedrijven. Komt ze geld tekort, dan leent ze.',
+ k:'Banken krijgen spaargeld binnen en geven leningen, aan bedrijven maar ook aan gezinnen en de overheid.'};
 const leeg=$('kringuit').textContent,knoppen=document.querySelectorAll('[data-wie]');
 let wie=null;
 const toon=()=>{
@@ -23,32 +23,35 @@ knoppen.forEach(b=>b.addEventListener('click',()=>{wie=wie===b.dataset.wie?null:
 
 /* vraag en aanbod */
 if($('sd')){
-const sd=$('sd');
+const sd=$('sd');let minimum=false;
 const drawSD=()=>{
   const W=sd.clientWidth||500,H=320,L=40,R=12,T=12,B=30;
   const a=+$('dq').value,c=+$('pc').value,pe=a/2;
   const X=q=>L+q/120*(W-L-R),Y=p=>H-B-p/115*(H-T-B);
   const d0=[Math.max(0,a-100),Math.min(a,100)],d1=[Math.min(a,120),a-Math.min(a,120)];
-  const cap=c<pe;
+  const cap=!minimum&&c<pe,vloer=minimum&&c>pe,soort=minimum?'minimumprijs':'maximumprijs';
   let s=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="var(--dusk)"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="var(--dusk)"/>
   <text x="${W-R}" y="${H-8}" text-anchor="end">hoeveelheid</text><text x="${L+6}" y="${T+12}">prijs</text>
   <line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(100)}" stroke="var(--soft)" stroke-width="3"/>
   <text x="${X(96)-6}" y="${Y(96)+4}" text-anchor="end">aanbod</text>
   <line x1="${X(d0[0])}" y1="${Y(d0[1])}" x2="${X(d1[0])}" y2="${Y(d1[1])}" stroke="var(--dusk)" stroke-width="3"/>
   <text x="${X(d1[0]-14)+10}" y="${Y(d1[1]+14)}">vraag</text>`;
-  if(cap){const qs=c,qd=Math.min(a-c,120);
+  if(cap||vloer){const qs=c,qd=Math.max(0,Math.min(a-c,120));
     s+=`<line x1="${L}" y1="${Y(c)}" x2="${W-R}" y2="${Y(c)}" stroke="var(--rose)" stroke-dasharray="5 4"/>
-    <text x="${W-R}" y="${Y(c)-6}" text-anchor="end" style="fill:var(--rose)">maximumprijs</text>
+    <text x="${W-R}" y="${Y(c)-6}" text-anchor="end" style="fill:var(--rose)">${soort}</text>
     <line x1="${X(qs)}" y1="${Y(c)}" x2="${X(qd)}" y2="${Y(c)}" stroke="var(--rose)" stroke-width="8" stroke-linecap="round"/>
-    <text x="${(X(qs)+X(qd))/2}" y="${Y(c)+22}" text-anchor="middle" style="fill:var(--rose)">tekort</text>`;}
+    <text x="${(X(qs)+X(qd))/2}" y="${Y(c)+(cap?22:-12)}" text-anchor="middle" style="fill:var(--rose)">${cap?'tekort':'overschot'}</text>`;}
   else s+=`<circle cx="${X(pe)}" cy="${Y(pe)}" r="7" fill="var(--rose)"/><text x="${X(pe)+12}" y="${Y(pe)+18}">evenwicht</text>`;
   sd.innerHTML=s;
   $('dqv').textContent=a<90?'weinig':a>110?'heel graag':'gemiddeld';
-  $('pcv').textContent=c>=100?'geen':'€ '+c;
-  $('sdt').innerHTML=cap?`<div class="big">Tekort: ${a-2*c} stuks</div>Aan € ${c} willen mensen <b>${a-c}</b> stuks kopen, maar bedrijven maken er maar <b>${c}</b>. Wie niet vroeg in de rij staat, vangt bot.`:`<div class="big">Prijs € ${nl(pe)}</div>Er worden <b>${nl(pe)}</b> stuks gemaakt en verkocht.${c<100?' De maximumprijs ligt boven het evenwicht en heeft geen effect.':''}`;
+  $('pcn').textContent=minimum?'Minimumprijs':'Maximumprijs';$('pcv').textContent=(minimum?c<=10:c>=100)?'geen':'€ '+c;
+  $('pm1').setAttribute('aria-pressed',!minimum);$('pm2').setAttribute('aria-pressed',minimum);
+  $('sdt').innerHTML=cap?`<div class="big">Tekort: ${a-2*c} stuks</div>Aan € ${c} willen mensen <b>${a-c}</b> stuks kopen, maar bedrijven maken er maar <b>${c}</b>. Wie niet vroeg in de rij staat, vangt bot.`:vloer?`<div class="big">Overschot: ${c-Math.max(0,a-c)} stuks</div>Aan € ${c} willen bedrijven <b>${c}</b> stuks verkopen, maar mensen kopen er maar <b>${Math.max(0,a-c)}</b>. De rest blijft liggen.`:`<div class="big">Prijs € ${nl(pe)}</div>Er worden <b>${nl(pe)}</b> stuks gemaakt en verkocht.${(minimum?c>10:c<100)?` De ${soort} ligt ${c===pe?'op':minimum?'onder':'boven'} het evenwicht en heeft geen effect.`:''}`;
 };
 const roSD=new ResizeObserver(drawSD);roSD.observe(sd);
 ['dq','pc'].forEach(i=>$(i).addEventListener('input',drawSD));
+$('pm1').addEventListener('click',()=>{minimum=false;$('pc').value=30;drawSD()});
+$('pm2').addEventListener('click',()=>{minimum=true;$('pc').value=70;drawSD()});
 }
 
 /* lening */
@@ -126,19 +129,19 @@ $('wr').addEventListener('input',age);age();
 
 /* wie moet besparen */
 if($('yfab')){
-const fb=[['A',15000,1],['B',30000,2],['C',45000,3]];
-const yr={yk1:['Iedereen max. 15.000',e=>Math.max(0,e-15000)],yk2:['Iedereen de helft',e=>e/2],yk3:['Iedereen 15.000 minder',e=>Math.min(e,15000)],yk4:['Overheid kiest A en B',(e,c)=>c<3?e:0]};
+const fb=[['Stroom',15000,50],['Cement',30000,130],['Luchtvaart',45000,400]],mln=x=>'\u20ac '+(x/1e6).toLocaleString('nl-BE',{maximumFractionDigits:1})+(x?' mln':'');
+const yr={yk1:['Iedereen max. 15.000 ton',e=>Math.max(0,e-15000)],yk2:['Iedereen de helft',e=>e/2],yk3:['Iedereen 15.000 ton minder',e=>Math.min(e,15000)],yk4:['Overheid kiest stroom en cement',(e,c)=>c<400?e:0]};
 let ym='ykp';
 const yrun=(k,p)=>{const f=k==='ykp'?((e,c)=>c<p?e:0):yr[k][1];const cuts=fb.map(([n,e,c])=>f(e,c));
   const cost=fb.reduce((t,[n,e,c],i)=>t+cuts[i]*c,0),left=fb.reduce((t,[n,e],i)=>t+e-cuts[i],0),rev=k==='ykp'?left*p:0;return{cuts,cost,left,rev};};
 const ydraw=()=>{const p=+$('yp').value,r=yrun(ym,p);
-  $('ypv').textContent='\u20ac '+nl(p,2);
-  $('yfab').innerHTML=fb.map(([n,e,c],i)=>`<div class="fab"><span>Fabriek ${n}<small>\u20ac ${c} per eenheid</small></span><div class="t"><i class="k" style="width:${100*(e-r.cuts[i])/45000}%"></i><i class="c" style="width:${100*r.cuts[i]/45000}%"></i></div><b>${r.cuts[i]?'\u2212'+nl(r.cuts[i]):'0'}</b></div>`).join('');
+  $('ypv').textContent='\u20ac '+nl(p);
+  $('yfab').innerHTML=fb.map(([n,e,c],i)=>`<div class="fab"><span>${n}<small>\u20ac ${c} per ton</small></span><div class="t"><i class="k" style="width:${100*(e-r.cuts[i])/45000}%"></i><i class="c" style="width:${100*r.cuts[i]/45000}%"></i></div><b>${r.cuts[i]?'\u2212'+nl(r.cuts[i]):'0'}</b></div>`).join('');
   $('yo1').textContent=nl(r.left);$('yo1').style.color=r.left<=45000?'var(--ink)':'var(--rose)';
-  $('yo2').textContent=eur(r.cost);$('yo3').textContent=eur(r.rev);
-  $('yot').textContent=ym!=='ykp'?'Paars is wat elke fabriek nog uitstoot, gestreept wat ze bespaart.':r.left>45000?`Bij \u20ac ${nl(p,2)} is de prijs te laag: het doel van 45.000 wordt niet gehaald.`:r.left<45000?`Bij \u20ac ${nl(p,2)} besparen alle fabrieken, ook C, waar het duur is. Dat is meer dan nodig.`:'A en B besparen vanzelf, C betaalt. De opbrengst is geen verlies: de overheid kan ze teruggeven of andere belastingen verlagen.';
-  const rows=[...Object.entries(yr).map(([k,[t]])=>[t,yrun(k,0).cost,k]),['Een prijs van \u20ac 2,50',yrun('ykp',2.5).cost,'ykp']];
-  $('ycmp').innerHTML=rows.map(([t,c,k])=>`<div class="hb${k===ym?' be':''}"><span>${t}</span><div class="t"><i style="width:${100*c/120000}%"></i></div><b>${eur(c)}</b></div>`).join('');
+  $('yo2').textContent=mln(r.cost);$('yo3').textContent=mln(r.rev);
+  $('yot').textContent=ym!=='ykp'?'Paars is wat elke sector nog uitstoot, gestreept wat eraf gaat.':r.left>45000?`Bij \u20ac ${nl(p)} is de prijs te laag: het doel van 45.000 ton wordt niet gehaald.`:r.left<45000?`Bij \u20ac ${nl(p)} schakelt ook de luchtvaart om, waar het erg duur is. Dat is meer dan nodig voor dit doel.`:'Stroom en cement schakelen vanzelf om, de luchtvaart betaalt. De opbrengst is geen verlies: de overheid kan ze teruggeven of andere belastingen verlagen.';
+  const rows=[...Object.entries(yr).map(([k,[t]])=>[t,yrun(k,0).cost,k]),['Een prijs van \u20ac 200',yrun('ykp',200).cost,'ykp']];
+  $('ycmp').innerHTML=rows.map(([t,c,k])=>`<div class="hb${k===ym?' be':''}"><span>${t}</span><div class="t"><i style="width:${100*c/14e6}%"></i></div><b>${mln(c)}</b></div>`).join('');
   ['yk1','yk2','yk3','yk4','ykp'].forEach(k=>$(k).setAttribute('aria-pressed',k===ym));};
 ['yk1','yk2','yk3','yk4','ykp'].forEach(k=>$(k).addEventListener('click',()=>{ym=k;ydraw()}));
 $('yp').addEventListener('input',()=>{ym='ykp';ydraw()});ydraw();
@@ -161,5 +164,32 @@ const sdraw=()=>{const p=+$('sp').value,r=+$('sr2').value,g=+$('sg').value;
   const up=last>108,to=`${nl(last)}% in 2040`;$('sot').textContent=r>g?(up?`De rente ligt hoger dan de groei, dus de schuld groeit zelfs zonder primair tekort. Ze loopt op tot ${to}.`:`De rente ligt hoger dan de groei, maar het overschot is groot genoeg: de schuld daalt tot ${to}.`):(up?`De groei ligt hoger dan de rente, maar het primair tekort is te groot. De schuld stijgt toch, tot ${to}.`:`De groei ligt hoger dan de rente en het primair tekort is beperkt. De schuld daalt tot ${to}.`);};
 const roSch=new ResizeObserver(sdraw);roSch.observe(sch);
 ['sp','sr2','sg'].forEach(i=>$(i).addEventListener('input',sdraw));
+}
+
+/* vrije markt: hoeveel bakkers telt het dorp? (Cournot: 100 broden minder per euro, niemand koopt boven € 8, kost € 2) */
+if($('mprijs')){
+let samen=false;
+const prijs=(n,af)=>af?5:(8+2*n)/(n+1);
+const teken=()=>{const n=+$('mn').value,p=prijs(n,samen),q=100*(8-p),e=x=>'€ '+nl(x,2);
+  $('mnv').textContent=n;$('mprijs').textContent=e(p);$('mq').textContent=nl(Math.round(q));$('mw').textContent=eur(q*(p-2));
+  $('mt').textContent=n===1?'Eén bakker heeft een monopolie. Hij bakt minder en vraagt meer, want klanten kunnen nergens anders heen.'
+    :samen?`${n} bakkers, maar toch de prijs van een monopolie. De klant heeft op papier keuze, in de praktijk niet. Dat is een kartel.`
+    :n<4?'Met een paar concurrenten daalt de prijs al flink.':'Wie te veel vraagt, verliest klanten aan de buren. De prijs zakt richting de kost van € 2.';
+  const rij=[1,2,3,5,10];if(!rij.includes(n))rij.push(n);rij.sort((a,b)=>a-b);
+  $('mcmp').innerHTML=rij.map(x=>{const y=prijs(x,samen);return `<div class="hb${x===n?' be':''}"><span>${x} bakker${x>1?'s':''}</span><div class="t"><i style="width:${20*y}%"></i></div><b>${e(y)}</b></div>`}).join('');
+  $('mk1').setAttribute('aria-pressed',!samen);$('mk2').setAttribute('aria-pressed',samen);};
+$('mk1').addEventListener('click',()=>{samen=false;teken()});
+$('mk2').addEventListener('click',()=>{samen=true;if($('mn').value==='1')$('mn').value=3;teken()});
+$('mn').addEventListener('input',teken);teken();
+}
+
+/* groei: klein verschil, groot gevolg */
+if($('guit')){
+const teken=()=>{const g=+$('gg').value,j=+$('gj').value,na=x=>100*(1+x/100)**j,teller=x=>x===0?'Zonder groei':pct(x)+' per jaar';
+  $('ggv').textContent=pct(g);$('gjv').textContent=j+' jaar';$('guit').textContent=eur(na(g));
+  $('gt').textContent=g>0?`Bij ${pct(g)} groei verdubbelt het inkomen in ongeveer ${nl(Math.round(Math.log(2)/Math.log(1+g/100)))} jaar.`:g<0?'De economie krimpt elk jaar een beetje. Er valt steeds minder te verdelen.':'Alles blijft gelijk. Wie meer wil, moet het van een ander krijgen.';
+  const rij=[0,1,2,3];if(!rij.includes(g))rij.push(g);rij.sort((a,b)=>a-b);const top=Math.max(...rij.map(na));
+  $('gcmp').innerHTML=rij.map(x=>`<div class="hb${x===g?' be':''}"><span>${teller(x)}</span><div class="t"><i style="width:${100*na(x)/top}%"></i></div><b>${eur(na(x))}</b></div>`).join('');};
+['gg','gj'].forEach(i=>$(i).addEventListener('input',teken));teken();
 }
 }
