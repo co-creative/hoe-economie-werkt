@@ -1,6 +1,16 @@
 # Hoe economie werkt
 
-De basis van economie in gewone taal, toegepast op België. Eén statische pagina (`index.html`) met lokaal gehoste lettertypes (Inter en Inter Tight, SIL Open Font License), zonder externe scripts of trackers.
+De basis van economie in gewone taal, toegepast op België. Statische pagina's met lokaal gehoste lettertypes (Inter en Inter Tight, SIL Open Font License), zonder externe scripts, trackers of buildstap.
+
+| Bestand | Inhoud |
+|---|---|
+| `index.html` | Startpagina: kringloop, overzicht van de zeven delen, inflatie en mythes |
+| `basis.html`, `geld.html`, `welvaart.html`, `overheid.html`, `beleid.html`, `belgie.html`, `systemen.html` | De zeven delen |
+| `woordenlijst.html` | Woordenlijst en bronnen |
+| `css/site.css` | Alle vormgeving; de kleuren staan bovenaan |
+| `js/site.js` | De rekentools en grafieken |
+
+De kop, het menu en de voettekst staan in elke pagina apart. Pas je ze aan, doe dat dan in alle bestanden. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina.
 
 ## Publiceren met GitHub Pages
 

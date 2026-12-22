@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geld – Hoe economie werkt</title>
+<meta name="description" content="Wat geld eigenlijk is, wie het maakt, waarom het elk jaar wat minder waard wordt en hoe rente voor je kan werken.">
+<meta property="og:title" content="Geld – Hoe economie werkt">
+<meta property="og:description" content="Wat geld eigenlijk is, wie het maakt, waarom het elk jaar wat minder waard wordt en hoe rente voor je kan werken.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<header class="deelkop donker"><div class="wrap">
+  <div class="balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="De zeven delen"><a href="basis.html">De basis</a><a href="geld.html" aria-current="page">Geld</a><a href="welvaart.html">Welvaart</a><a href="overheid.html">Overheid</a><a href="beleid.html">Beleid</a><a href="belgie.html">België</a><a href="systemen.html">Kapitalisme of communisme?</a></nav></div>
+  <h1>Geld</h1>
+  <p>Wat geld eigenlijk is, wie het maakt, waarom het elk jaar wat minder waard wordt en hoe rente voor je kan werken.</p>
+</div></header>
+
+<div class="hoofdstuk wrap">
+<nav class="inhoud" aria-label="In dit deel"><b>In dit deel</b>
+<a href="#wat-is-geld">Wat is geld?</a>
+<a href="#hoe-banken-geld-maken">Hoe banken geld maken</a>
+<a href="#inflatie">Inflatie</a>
+<a href="#rente">Rente</a>
+</nav>
+<main>
+<section id="wat-is-geld">
+  <h2>Wat is geld?</h2>
+  <p class="lead">Een briefje van 20 euro is gewoon bedrukt papier. Het heeft waarde omdat je erop rekent dat de bakker, je werkgever en de fiscus het morgen ook nog aanvaarden.</p>
+  <div class="grid rijen">
+    <div class="box"><h3>Ruilmiddel</h3><p>Zonder geld zou een kapper brood moeten ruilen tegen knipbeurten. Geld maakt van elke ruil een eenvoudige verkoop en aankoop.</p></div>
+    <div class="box"><h3>Rekeneenheid</h3><p>Iedereen drukt prijzen uit in dezelfde maat. Zo kun je een fiets, een uur werk en een huur meteen vergelijken.</p></div>
+    <div class="box"><h3>Spaarpot</h3><p>Je kunt vandaag werken en volgend jaar uitgeven. Dat lukt alleen zolang het geld zijn waarde houdt, en daar zit het gevaar van inflatie.</p></div>
+  </div>
+</section>
+
+<section id="hoe-banken-geld-maken">
+  <h2>Hoe banken geld maken</h2>
+  <div class="demo stapel">
+    <div>
+      <p>Veel mensen denken dat een bank het spaargeld van de ene klant uitleent aan de andere. Zo werkt het meestal niet. Het meeste geld ontstaat op het moment dat een bank een lening toestaat. Volgens de Bank of England is ongeveer 80% van al het geld zulk elektronisch bankgeld. Munten en biljetten zijn maar een paar procent.</p>
+      <p>Stap voor stap gaat dat zo:</p>
+      <ol class="steps">
+        <li>Je leent 10.000 euro. De bank haalt dat bedrag nergens vandaan. Ze schrijft twee regels in haar boeken: 10.000 euro op jouw rekening, en een schuld van 10.000 euro die jij haar moet terugbetalen. Dat geld bestond daarvoor niet.</li>
+        <li>Je betaalt er een aannemer mee. Het geld gaat naar zijn rekening en blijft in omloop. Wat op een rekening staat, is eigenlijk een belofte van de bank om je te betalen. Omdat iedereen die belofte aanvaardt, werkt ze als geld.</li>
+        <li>Je lost de lening af. De bank schrapt dan beide regels weer, en het geld dat ze bij de lening maakte, verdwijnt.</li>
+        <li>De rente betaal je met geld dat al bestond, bijvoorbeeld van je loon. Die verdwijnt niet. Ze wordt inkomen van de bank, die er lonen, kosten en dividenden mee betaalt, en zo komt ze terug in de economie.</li>
+      </ol>
+      <p>Er komt dus alleen geld bij als er samen meer nieuw geleend wordt dan afgelost. In een groeiende economie is dat bijna altijd zo. Zou iedereen alles terugbetalen, dan bleef alleen het geld van de centrale bank over. Rijker word je van een lening ook niet. Je hebt meer op je rekening staan en een even grote schuld.</p>
+      <p>Toch kunnen banken niet eindeloos geld bijmaken. Ze moeten erop vertrouwen dat je terugbetaalt, ze hebben genoeg eigen kapitaal nodig, en de centrale bank (voor ons de ECB in Frankfurt) bepaalt met haar rente hoe duur lenen is. Bij een hoge rente lenen mensen minder, en komt er dus minder nieuw geld bij.</p>
+    </div>
+    <div class="donker paneel duo"><div>
+      <h3>Leen zelf bij de bank</h3>
+      <div class="sheet" aria-live="polite">
+        <div><span>Jouw rekening</span><b id="acc">€ 0</b></div>
+        <div><span>Rekeningen van anderen (aannemer, bank, werkgever)</span><b id="oth">€ 0</b></div>
+        <div><span>Jouw schuld aan de bank</span><b id="debt">€ 0</b></div>
+        <div><span>Al het geld samen</span><b id="tot">€ 0</b></div>
+        
+      </div>
+      </div><div>
+      <p class="small" id="stp" style="margin:0 0 8px">Begin</p>
+      <div class="row"><button id="next">Leen € 10.000</button><button class="ghost" id="reset">Opnieuw</button></div>
+      <p class="small" style="margin-top:14px">Extra geld door jouw lening</p>
+      <div class="meter"><i id="mm"></i></div>
+      <p id="mtxt" aria-live="polite" style="margin-top:10px"></p>
+      
+    </div>
+  </div></div>
+</section>
+
+<section id="inflatie">
+  <h2>Inflatie</h2>
+  <div class="demo stapel">
+    <div>
+      <p>Prijzen stijgen als er meer geld rondgaat dan er extra goederen en diensten worden gemaakt. Komt er 8% meer geld bij en maakt de economie maar 2% meer spullen, dan stijgen de prijzen ongeveer 6% tot alles weer in evenwicht is.</p>
+      <p>De ECB mikt op ongeveer 2% inflatie per jaar. Dat houdt de economie soepel draaiend zonder dat spaargeld wegsmelt. Wie veel cash spaart, verliest door inflatie. Wie schulden heeft, wint erbij, want die schuld wordt vanzelf kleiner.</p>
+    </div>
+    <div class="donker paneel duo"><div>
+      <label for="mg">Groei van de geldhoeveelheid <b id="mgv"></b></label><input type="range" id="mg" min="0" max="20" step="1" value="8">
+      <label for="pg">Groei van de productie <b id="pgv"></b></label><input type="range" id="pg" min="0" max="6" step="0.5" value="2">
+      </div><div>
+      <p style="margin-top:18px">Een winkelkar van <b>€ 100</b> kost na een jaar ongeveer</p>
+      <div class="big" id="kar"></div>
+      <p class="small" id="kart" style="margin-top:8px"></p>
+      <p class="small">Vereenvoudiging: we nemen aan dat mensen hun geld even snel blijven uitgeven. In de praktijk spelen ook verwachtingen, energieprijzen en lonen mee.</p>
+    </div>
+  </div></div>
+</section>
+
+<section id="rente">
+  <h2>Rente</h2>
+  <div class="demo stapel">
+    <div>
+      <p>Rente is wat je betaalt om geld nu te gebruiken in plaats van later, of wat je krijgt omdat je wacht. Wie leent, betaalt rente. Wie spaart of belegt, ontvangt rendement.</p>
+      <p>Wat veel mensen onderschatten, is de samengestelde interest. Je krijgt ook rente op de rente die je eerder kreeg. In het begin merk je weinig, na twintig of dertig jaar groeit het bedrag vooral door eerder verdiende opbrengst. Daarom maakt vroeg beginnen zoveel uit, en daarom kost een schuld die je laat oplopen zoveel.</p>
+      <p>Een hoger rendement gaat wel bijna altijd samen met meer risico. En inflatie knaagt eraan. Bij 2% inflatie is 1.000 euro over 30 jaar nog maar ongeveer 550 euro van vandaag waard.</p>
+    </div>
+    <div class="donker paneel duo"><div>
+      <label for="sm">Elke maand opzij <b id="smv"></b></label><input type="range" id="sm" min="25" max="1000" step="25" value="100">
+      <label for="sj">Aantal jaren <b id="sjv"></b></label><input type="range" id="sj" min="1" max="45" step="1" value="30">
+      <label for="sr">Rendement per jaar <b id="srv"></b></label><input type="range" id="sr" min="0" max="10" step="0.5" value="5">
+      </div><div>
+      <p style="margin-top:16px">Na afloop heb je</p>
+      <div class="big" id="fv"></div>
+      <div class="stackbar"><i id="fv1" style="background:var(--dusk)"></i><i id="fv2" style="background:var(--rose)"></i></div>
+      <div class="lg"><span style="--c:var(--dusk)" id="fvl1"></span><span style="--c:var(--rose)" id="fvl2"></span></div>
+    </div>
+  </div></div>
+</section>
+</main>
+</div>
+
+<a class="volgend" href="welvaart.html"><span class="wrap"><strong>Welvaart</strong><span><b>Volgend deel</b>Onze rijkdom komt van mensen en bedrijven die per gewerkt uur steeds meer waarde maken, en van handel met de rest van de wereld.</span></span></a>
+<footer class="voet donker"><div class="wrap"><span>De basis van economie in gewone taal, toegepast op België.</span><nav aria-label="Onderaan"><a href="index.html#mythes">Mythes</a><a href="woordenlijst.html">Woordenlijst</a><a href="woordenlijst.html#bronnen">Bronnen</a></nav></div></footer>
+</body>
+</html>
