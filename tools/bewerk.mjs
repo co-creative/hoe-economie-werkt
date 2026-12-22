@@ -108,7 +108,7 @@ export function schoon(html, oud) {
     let a = '';
     let mag = INLINE.has(tag);
     const k = attr(n, 'class');
-    if (tag === 'a') { const u = attr(n, 'href') || ''; mag = magLink(u); a = ` href="${u}"`; }
+    if (tag === 'a') { const u = attr(n, 'href') || ''; mag = magLink(u); const t = attr(n, 'title'); a = ` href="${u}"` + (t ? ` title="${t}"` : ''); }
     if (tag === 'span' && !k) mag = false;
     if (mag && k && /^[\w -]+$/.test(k)) a = ` class="${k}"` + a;
     uit += mag ? `<${tag}${a}>` : ['div', 'p'].includes(tag) ? ' ' : '';

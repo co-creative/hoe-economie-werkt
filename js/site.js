@@ -75,24 +75,17 @@ $('reset').addEventListener('click',()=>{ls=0;drawLoan()});
 drawLoan();
 }
 
-/* inflatie */
-if($('kar')){
-const infl=()=>{const m=+$('mg').value,g=+$('pg').value,p=m-g;
-  $('mgv').textContent=pct(m);$('pgv').textContent=pct(g);
-  $('kar').textContent='€ '+nl(100*(1+p/100),2);
-  $('kart').textContent=p>0?`Prijzen stijgen met ongeveer ${pct(p)}. Je spaargeld koopt ${pct(100-100/(1+p/100))} minder.`:p<0?`Deflatie: prijzen dalen met ongeveer ${pct(-p)}. Klinkt goed, maar mensen stellen dan aankopen uit en schulden wegen zwaarder.`:'Prijzen blijven ongeveer gelijk.';};
-['mg','pg'].forEach(i=>$(i).addEventListener('input',infl));infl();
-}
-
-/* samengestelde interest */
+/* sparen: rente op rente, en wat inflatie ervan overlaat */
 if($('fv')){
-const comp=()=>{const m=+$('sm').value,y=+$('sj').value,r=+$('sr').value,i=r/1200,k=12*y;
+const comp=()=>{const m=+$('sm').value,y=+$('sj').value,r=+$('sr').value,p=+$('si').value,i=r/1200,k=12*y;
   const fv=i?m*((1+i)**k-1)/i:m*k,inl=m*k,gain=fv-inl;
-  $('smv').textContent=eur(m);$('sjv').textContent=y+' jaar';$('srv').textContent=pct(r);
+  $('smv').textContent=eur(m);$('sjv').textContent=y+' jaar';$('srv').textContent=pct(r);$('siv').textContent=pct(p);
   $('fv').textContent=eur(fv);
   $('fv1').style.width=(100*inl/fv)+'%';$('fv2').style.width=(100*gain/fv)+'%';
-  $('fvl1').textContent='Zelf ingelegd: '+eur(inl);$('fvl2').textContent='Opbrengst: '+eur(gain);};
-['sm','sj','sr'].forEach(i=>$(i).addEventListener('input',comp));comp();
+  $('fvl1').textContent='Zelf ingelegd: '+eur(inl);$('fvl2').textContent='Opbrengst: '+eur(gain);
+  $('fvr').textContent=(p?`Daarmee koop je dan evenveel als met ${eur(fv/(1+p/100)**y)} vandaag.`:'Zonder inflatie koop je daar dan evenveel mee als vandaag.')
+    +(r<p?' Je rendement ligt lager dan de inflatie, dus je spaargeld verliest koopkracht.':'');};
+['sm','sj','sr','si'].forEach(i=>$(i).addEventListener('input',comp));comp();
 }
 
 /* bakkerij */
@@ -102,15 +95,17 @@ $('bakebar').innerHTML=bake.map(([t,v,c])=>`<div style="width:${v}%;background:$
 $('bakekeys').innerHTML=bake.map(([t,v,c])=>`<span style="--c:${c}">${t}: € ${v}</span>`).join('');
 }
 
-/* vermogensbelasting */
-if($('vw')){
-const calc=()=>{const w=Math.max(0,+$('vw').value||0),r=+$('rd').value,i=+$('if').value,t=+$('vt').value;
+/* vermogensbelasting, per € 100 belast vermogen */
+if($('rd')){
+const calc=()=>{const r=+$('rd').value,i=+$('if').value,t=+$('vt').value,echt=r-i,over=Math.round(10*(echt-t))/10;
+  const e=x=>(x<0?'\u2212':'')+'€ '+nl(Math.abs(x),2);
   $('rdv').textContent=pct(r);$('ifv').textContent=pct(i);$('vtv').textContent=pct(t);
-  const tax=w*t/100,ret=w*r/100,real=w*(r-i)/100;
-  $('o1').textContent=eur(tax);$('o2').textContent=eur(ret);
-  $('o3').textContent=ret>0?pct(100*tax/ret):(tax>0?'alles, en meer':'0%');
-  $('o4').textContent=real>0?pct(100*tax/real):(tax>0?'meer dan alles':'0%');};
-['vw','rd','if','vt'].forEach(i=>$(i).addEventListener('input',calc));calc();
+  $('o1').textContent=e(r);$('o2').textContent=e(-i);$('o3').textContent=e(-t);$('o4').textContent=e(over);
+  $('ot').textContent=!t?'Zonder vermogensbelasting hou je je hele echte opbrengst.'
+    :echt<=0?'Ook zonder belasting word je niet rijker, want de inflatie is minstens even hoog als je opbrengst. De belasting komt daar nog bij.'
+    :over<0?'De belasting is hoger dan je echte opbrengst, dus je vermogen verliest koopkracht.'
+    :`De belasting neemt ${nl(100*t/echt)}% van je echte opbrengst.`;};
+['rd','if','vt'].forEach(i=>$(i).addEventListener('input',calc));calc();
 }
 
 /* vergrijzing */
@@ -161,7 +156,7 @@ const sdraw=()=>{const p=+$('sp').value,r=+$('sr2').value,g=+$('sg').value;
   g2+=`<polyline fill="none" stroke="var(--rose)" stroke-width="3" points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><circle cx="${X(15)}" cy="${Y(a[15])}" r="5" fill="var(--rose)"/>`;
   sch.innerHTML=g2;
   const last=a[15];$('so1').textContent=nl(last)+'%';$('so2').textContent=nl(r*last/100,1)+'% bbp';
-  const up=last>108,to=`${nl(last)}% in 2040`;$('sot').textContent=r>g?(up?`De rente ligt hoger dan de groei, dus de schuld groeit zelfs zonder primair tekort. Ze loopt op tot ${to}.`:`De rente ligt hoger dan de groei, maar het overschot is groot genoeg: de schuld daalt tot ${to}.`):(up?`De groei ligt hoger dan de rente, maar het primair tekort is te groot. De schuld stijgt toch, tot ${to}.`:`De groei ligt hoger dan de rente en het primair tekort is beperkt. De schuld daalt tot ${to}.`);};
+  const up=last>108,to=`${nl(last)}% in 2040`;$('sot').textContent=r===g?(up?`De rente en de groei zijn even hoog, dus elk primair tekort komt er gewoon bij. De schuld stijgt tot ${to}.`:last<108?`De rente en de groei zijn even hoog, en het overschot doet de schuld dalen tot ${to}.`:'De rente en de groei zijn even hoog en er is geen primair tekort. De schuld blijft dus gelijk.'):r>g?(up?`De rente ligt hoger dan de groei, dus de schuld groeit zelfs zonder primair tekort. Ze loopt op tot ${to}.`:`De rente ligt hoger dan de groei, maar het overschot is groot genoeg: de schuld daalt tot ${to}.`):(up?`De groei ligt hoger dan de rente, maar het primair tekort is te groot. De schuld stijgt toch, tot ${to}.`:`De groei ligt hoger dan de rente en het primair tekort is beperkt. De schuld daalt tot ${to}.`);};
 const roSch=new ResizeObserver(sdraw);roSch.observe(sch);
 ['sp','sr2','sg'].forEach(i=>$(i).addEventListener('input',sdraw));
 }
@@ -185,11 +180,10 @@ $('mn').addEventListener('input',teken);teken();
 
 /* groei: klein verschil, groot gevolg */
 if($('guit')){
-const teken=()=>{const g=+$('gg').value,j=+$('gj').value,na=x=>100*(1+x/100)**j,teller=x=>x===0?'Zonder groei':pct(x)+' per jaar';
-  $('ggv').textContent=pct(g);$('gjv').textContent=j+' jaar';$('guit').textContent=eur(na(g));
-  $('gt').textContent=g>0?`Bij ${pct(g)} groei verdubbelt het inkomen in ongeveer ${nl(Math.round(Math.log(2)/Math.log(1+g/100)))} jaar.`:g<0?'De economie krimpt elk jaar een beetje. Er valt steeds minder te verdelen.':'Alles blijft gelijk. Wie meer wil, moet het van een ander krijgen.';
-  const rij=[0,1,2,3];if(!rij.includes(g))rij.push(g);rij.sort((a,b)=>a-b);const top=Math.max(...rij.map(na));
-  $('gcmp').innerHTML=rij.map(x=>`<div class="hb${x===g?' be':''}"><span>${teller(x)}</span><div class="t"><i style="width:${100*na(x)/top}%"></i></div><b>${eur(na(x))}</b></div>`).join('');};
-['gg','gj'].forEach(i=>$(i).addEventListener('input',teken));teken();
+const teken=()=>{const j=+$('gj').value,na=x=>100*(1+x/100)**j,voor=100*(na(2)/na(1)-1);
+  $('gjv').textContent=j+' jaar';$('guit').textContent='+'+nl(voor)+'%';
+  $('gt').textContent=`Na ${j} jaar is een land dat 2% per jaar groeit ${nl(voor)}% rijker dan een land dat 1% groeit, ook al begonnen ze gelijk.`;
+  $('gcmp').innerHTML=[0,1,2,3].map(x=>`<div class="hb${x===2?' be':''}"><span>${x?x+'% per jaar':'Zonder groei'}</span><div class="t"><i style="width:${100*na(x)/na(3)}%"></i></div><b>${eur(na(x))}</b></div>`).join('');};
+$('gj').addEventListener('input',teken);teken();
 }
 }

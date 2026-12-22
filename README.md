@@ -4,14 +4,16 @@ De basis van economie in gewone taal, toegepast op België. Statische pagina's m
 
 | Bestand | Inhoud |
 |---|---|
-| `index.html` | Startpagina: kringloop, overzicht van de acht delen, inflatie en mythes |
-| `basis.html`, `geld.html`, `welvaart.html`, `groei.html`, `overheid.html`, `beleid.html`, `belgie.html`, `systemen.html` | De acht delen |
+| `index.html` | Startpagina: kringloop, overzicht van de acht delen, rekentools en mythes |
+| `basis.html`, `geld.html`, `welvaart.html`, `groei.html`, `systemen.html` (Markt of plan), `overheid.html`, `beleid.html`, `belgie.html` | De acht delen, in leesvolgorde |
 | `woordenlijst.html` | Woordenlijst en bronnen |
 | `css/site.css` | Alle vormgeving; de kleuren staan bovenaan |
 | `js/site.js` | De rekentools en grafieken |
 | `tools/` | De lokale editor; de site zelf gebruikt die niet |
 
 De kop, het menu en de voettekst staan in elke pagina apart. Pas je ze aan, doe dat dan in alle bestanden. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina.
+
+Een bron citeer je in de tekst met `<a class="bron" href="https://..." title="Naam van de bron">[bron]</a>`. Zet ze ook in de lijst in `woordenlijst.html`.
 
 ## Teksten bewerken en opmerkingen plaatsen
 

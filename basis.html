@@ -13,7 +13,7 @@
 </head>
 <body>
 <header class="deelkop donker"><div class="wrap">
-  <div class="balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Onderwerpen"><a href="basis.html" aria-current="page">Basis</a><a href="geld.html">Geld</a><a href="welvaart.html">Welvaart</a><a href="groei.html">Groei</a><a href="overheid.html">Overheid</a><a href="beleid.html">Beleid</a><a href="belgie.html">België</a><a href="systemen.html">Vrije markt</a></nav></div>
+  <div class="balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Onderwerpen"><a href="basis.html" aria-current="page">Basis</a><a href="geld.html">Geld</a><a href="welvaart.html">Welvaart</a><a href="groei.html">Groei</a><a href="systemen.html">Markt of plan</a><a href="overheid.html">Overheid</a><a href="beleid.html">Beleid</a><a href="belgie.html">België</a><a href="woordenlijst.html">Woordenlijst</a></nav></div>
   <h1>Basis</h1>
   <p>De basisprincipes van economie zijn eigenlijk eenvoudig. Zo goed als alles volgt uit drie principes: niets is gratis, ruilen maakt beide partijen rijker, en een prijs drukt uit wat schaars is.</p>
 </div></header>
@@ -23,14 +23,13 @@
 <a href="#schaarste-en-keuzes">Schaarste en keuzes</a>
 <a href="#ruilen-en-specialiseren">Ruilen en specialiseren</a>
 <a href="#vraag-aanbod-en-prijzen">Vraag, aanbod en prijzen</a>
-<a href="#wonen">Sociale woningbouw</a>
 <a href="#externaliteiten">Externaliteiten</a>
 </nav>
 <main>
 <section id="schaarste-en-keuzes">
   <h2>Schaarste en keuzes</h2>
   <p class="lead">Economie begint bij schaarste: mensen willen altijd meer dan er tijd, geld en grondstoffen zijn. Elke keuze die je maakt, betekent ook dat je iets anders niet doet of koopt.</p>
-  <p>Economie is dus geen pleidooi voor een markt zonder regels. Ze onderzoekt hoe mensen kiezen als niet alles kan, in een bedrijf, een gezin, een ziekenhuis of een <a href="systemen.html">planeconomie</a>. Ook waar markten falen, is een vraag voor economen.</p>
+  <p>Economie is dus geen pleidooi voor een markt zonder regels. Ze onderzoekt hoe mensen kiezen als niet alles kan, in een bedrijf, een gezin, een ziekenhuis of een <a href="systemen.html#bijna-overal-een-markteconomie">planeconomie</a>. Ook waar markten falen, is een vraag voor economen.</p>
   <div class="grid rijen">
     <div class="box"><h3>Opportuniteitskost</h3><p>Een avond Netflix kost je geen geld, maar je had die avond ook kunnen sporten, studeren of bijverdienen. Voor een econoom is die gemiste kans de echte prijs: de opportuniteitskost.</p></div>
     <div class="box"><h3>"Gratis" betaalt iemand anders</h3><p>Gratis openbaar vervoer of gratis onderwijs kan een goede maatschappelijke keuze zijn. Alleen betekent 'gratis voor de gebruiker' niet dat het niets kost. Bussen en schoolgebouwen moeten gekocht en onderhouden worden, en chauffeurs en leerkrachten betaald. Dat geld komt uit belastingen, en gaat niet meer naar zorg, wegen of pensioenen. Het kost dus altijd iets. De vraag is wie betaalt en wat we ervoor laten liggen.</p></div>
@@ -64,10 +63,10 @@
       <p>Als koffie duurder wordt, dan gaan kopers er zuiniger mee om en planten boeren meer koffie. Niemand hoeft dat te organiseren: miljoenen mensen reageren gewoon op hetzelfde prijssignaal.</p>
       <p>Waar vraag en aanbod elkaar kruisen, ligt de evenwichtsprijs. Bij die prijs wordt er ongeveer evenveel geproduceerd als mensen willen kopen. Als de vraag stijgt, bijvoorbeeld naar ventilatoren tijdens een hittegolf, dan stijgt ook de prijs, en dat trekt meer aanbod aan.</p>
       <p>Een maximumprijs onder het evenwicht lijkt sociaal. In de praktijk maken producenten dan minder, terwijl kopers net meer willen. Dat creëert een onevenwicht, in de vorm van lege rekken, wachtlijsten of een zwarte markt. </p>
-      <p>Een minimumprijs werkt omgekeerd: als hij boven het evenwicht ligt, dan willen bedrijven meer verkopen dan mensen willen kopen, en blijft er een overschot over. Zo garandeerde Europa zijn boeren vanaf de jaren zestig een minimumprijs voor boter, en in de jaren zeventig ontstond er een boterberg in de koelhuizen. Ook een minimumloon is eigenlijk een vorm van minimumprijs, namelijk voor arbeid. Het overschot heet dan werkloosheid, al zijn economen het niet eens over hoe groot dat effect is (zie <a href="welvaart.html#werk-en-lonen">Werk en lonen</a>).</p>
+      <p>Een minimumprijs werkt omgekeerd: als hij boven het evenwicht ligt, dan willen bedrijven meer verkopen dan mensen willen kopen, en blijft er een overschot over. Zo garandeerde Europa zijn boeren vanaf de jaren zestig een minimumprijs voor boter, en in de jaren zeventig ontstond er een boterberg in de koelhuizen.&nbsp;<a class="bron" href="https://en.wikipedia.org/wiki/Butter_mountain" title="Wikipedia: de boterberg">[bron]</a> Ook een minimumloon is eigenlijk een vorm van minimumprijs, namelijk voor arbeid. Het overschot heet dan werkloosheid, al zijn economen het niet eens over hoe groot dat effect is (zie <a href="welvaart.html#werk-en-lonen">Werk en lonen</a>).</p>
       <p>In de grafiek kun je beide zelf uitproberen.</p>
     </div>
-    <div class="donker paneel duo"><div class="keuze" role="group" aria-label="Kies een soort prijsregel">
+    <div class="donker paneel duo" id="reken-prijs"><div class="keuze" role="group" aria-label="Kies een soort prijsregel">
         <button type="button" id="pm1" aria-pressed="true">Maximumprijs</button><button type="button" id="pm2" aria-pressed="false">Minimumprijs</button>
       </div><div>
       <svg id="sd" role="img" aria-label="Grafiek van vraag en aanbod met een instelbare maximum- of minimumprijs"></svg>
@@ -77,30 +76,7 @@
       <div id="sdt" aria-live="polite"></div>
     </div>
   </div></div>
-</section>
-
-<section id="wonen">
-  <h2>Sociale woningbouw</h2>
-  <p class="lead">Als woningen duur zijn, lijkt sociale woningbouw het logische antwoord: de overheid verhuurt woningen onder de marktprijs aan wie weinig verdient. Klinkt goed, maar als je de prijs als signaal bekijkt, wordt het ingewikkelder.</p>
-  <div class="grid">
-    <div class="box"><h3>Een huurprijs onder de marktprijs werkt als een maximumprijs</h3><p>Sociale huur ligt bewust lager dan wat de woning op de markt zou opbrengen. Net als in de grafiek hierboven willen dan veel meer mensen zo'n woning dan er zijn. Het tekort blijft bestaan, alleen heet het nu een wachtlijst, en die kan vele jaren lang zijn.</p></div>
-    <div class="box"><h3>Wie binnen is, blijft binnen</h3><p>Wie verhuist, verliest het voordeel van een lage huurprijs. Mensen blijven er dus wonen, ook als de kinderen het huis uit zijn of als ze elders een betere job kunnen krijgen. Er komen weinig woningen vrij, en de arbeidsmarkt wordt minder soepel.</p></div>
-    <div class="box"><h3>Meer verdienen loont minder</h3><p>De huur stijgt mee met het inkomen. Wie meer gaat werken of promotie maakt, betaalt meer huur en verliest op termijn misschien zijn woning. Dat is een extra rem op werken, bovenop de hoge lasten op arbeid.</p></div>
-    <div class="box"><h3>Publieke bouw verdringt private bouw</h3><p>Als de overheid goedkoper verhuurt, worden private huurwoningen minder aantrekkelijk om te bouwen. Sommige studies concluderen dat een deel van de nieuwe sociale woningen er komt in plaats van private woningen, zodat het totale aanbod minder stijgt dan het lijkt.</p></div>
-    <div class="box"><h3>Het tekort wordt alleen anders verdeeld</h3><p>Woningen zijn vooral duur omdat er te weinig bijkomen: trage vergunningen, strenge bestemmingsregels, hoge bouwkosten en belastingen bij aankoop. Stel dat er 100 gezinnen een woning zoeken en er 90 woningen zijn. Verhuur je 20 van die woningen als sociale woning, dan kiest de overheid mee wie er een krijgt, maar er blijven 10 gezinnen zonder. Pas als er woningen bijkomen, wordt het tekort kleiner.</p></div>
-    <div class="box"><h3>Voorrang voor de ene is wachten voor de andere</h3><p>In Vlaanderen telt niet alleen wie eerst ingeschreven is. Wie al lang in de gemeente woont, krijgt voorrang, en een vijfde van de toewijzingen is voorbehouden voor dringende gevallen, zoals daklozen. Dat is eerlijker dan een gewone wachtrij, maar er komen geen extra woningen door bij. Wie in 2024 een sociale woning kreeg, had daar gemiddeld bijna vijf jaar op gewacht.</p></div>
-    <div class="box"><h3>Minder geld voor onderhoud</h3><p>Een lagere huurprijs betekent ook minder inkomsten voor de verhuurder, terwijl een dak of een ketel evenveel kost. En aangezien er toch een wachtlijst is, raakt ook een slecht onderhouden woning verhuurd.</p></div>
-  </div>
-  <div class="note"><b>Waarom het averechts kan werken</b> Samen kunnen die effecten de woningnood op lange termijn net groter maken. Er wordt minder privaat gebouwd, mensen verhuizen weinig en het tekort zit verstopt in de wachtlijst. Veel economen geven daarom liever steun aan de persoon, bijvoorbeeld via een huurtoelage, dan een goedkope woning. Maar bovenal pleiten ze voor meer en sneller bouwen, want als het aanbod niet vergroot, kan een huurtoelage de huurprijzen opdrijven.</div>
-  <div class="pro">
-    <h3>Wat zeggen voorstanders?</h3>
-    <div class="grid rijen">
-      <div class="box"><h3>De markt bouwt niet voor iedereen</h3><p>Voor de laagste inkomens is bouwen zelden rendabel. Zonder sociale woningen belanden zij in slechte, overbetaalde huurwoningen of op straat.</p><p>Anderzijds: bouwen is duur omdat bouwgrond schaars is en vergunningen traag gaan. Neem je die remmen weg, dan bouwt de markt meer, en komen er ook oudere, goedkopere woningen vrij. De stad Auckland in Nieuw-Zeeland liet vanaf 2016 op driekwart van haar woongrond dichter bouwen. Volgens onderzoekers lagen de huurprijzen er zes jaar later ruim een vijfde lager dan zonder die hervorming. Wie dan nog te weinig heeft, kun je helpen met een huurtoelage.</p></div>
-      <div class="box"><h3>Een vaste woning is een basis</h3><p>Wie zeker is van zijn woning, kan zich richten op werk, opleiding en de school van de kinderen. Dat levert ook de samenleving iets op.</p><p>Maar zekerheid kan ook op de private markt, met lange huurcontracten en een toelage die meeverhuist. Zo zit je als huurder ook niet vast als je elders werk vindt.</p></div>
-      <div class="box"><h3>Wenen toont dat het kan</h3><p>In Wenen woont ongeveer de helft van de inwoners in een sociale of gesubsidieerde woning, ook veel middeninkomens. De stad bouwt al een eeuw door, en de huurprijzen bleven er relatief betaalbaar.</p><p>Wel is het zo dat Wenen die voorraad opbouwde in honderd jaar tijd, met veel eigen grond en belastinggeld. Dat doe je dus elders niet snel na. Ook in Wenen kan overigens niet iedereen er meteen terecht: wie nieuw is in de stad, komt pas na twee jaar in aanmerking.</p></div>
-    </div>
-    <p style="margin-top:12px">Veel hangt af van de uitwerking. De basisboodschap is: vooral genoeg bouwen, de huurprijs pas herbekijken als het inkomen sterk stijgt, en verhuizen niet afstraffen.</p>
-  </div>
+  <p id="wonen" style="margin-top:32px">Ook sociale huur ligt bewust onder de marktprijs. Wat dat doet met wachtlijsten en met het aantal woningen, lees je bij <a href="beleid.html#wonen">Sociale woningbouw</a>.</p>
 </section>
 
 <section id="externaliteiten">
@@ -113,22 +89,22 @@
   </div>
   <h3>Wat je eraan kunt doen</h3>
   <div class="grid">
-    <div class="box"><h3>Een prijs op de schade</h3><p>De Britse econoom Arthur Pigou stelde in 1920 voor om schade te belasten. Wie vervuilt, betaalt dan zelf de rekening en gaat vanzelf zuiniger om met wat schade doet. Zo'n heffing heet nog altijd een Pigou-belasting.</p><p>In België betalen vrachtwagens sinds 2016 per kilometer, en vervuilende vrachtwagens betalen meer. Ierland voerde in 2002 een heffing in op plastic zakjes in de winkel. Het gebruik zakte in minder dan een jaar van zo'n 328 naar 21 zakjes per persoon per jaar.</p></div>
-    <div class="box"><h3>Uitstootrechten</h3><p>Sinds 2005 heeft de EU een markt voor emissierechten. De overheid legt vast hoeveel CO2 bedrijven samen mogen uitstoten, en bedrijven kopen en verkopen rechten. Wie zijn uitstoot goedkoop kan verlagen, doet dat en verkoopt zijn rechten aan een bedrijf waarvoor dat duurder is.</p></div>
+    <div class="box"><h3>Een prijs op de schade</h3><p>De Britse econoom Arthur Pigou stelde in 1920 voor om schade te belasten. Wie vervuilt, betaalt dan zelf de rekening en gaat vanzelf zuiniger om met wat schade doet. Zo'n heffing heet nog altijd een Pigou-belasting.</p><p>In België betalen vrachtwagens sinds 2016 per kilometer, en vervuilende vrachtwagens betalen meer.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2018/01/22/kilometerheffing-voor-vrachtwagens-in-ons-land-brengt-676-miljoe/" title="VRT NWS: kilometerheffing voor vrachtwagens (2018)">[bron]</a> Ierland voerde in 2002 een heffing in op plastic zakjes in de winkel. Het gebruik zakte in minder dan een jaar van zo'n 328 naar 21 zakjes per persoon per jaar.&nbsp;<a class="bron" href="https://www.oireachtas.ie/en/debates/question/2017-05-23/593/" title="Iers parlement: de heffing op plastic zakjes">[bron]</a></p></div>
+    <div class="box"><h3>Uitstootrechten</h3><p>Sinds 2005 heeft de EU een markt voor emissierechten.&nbsp;<a class="bron" href="https://climate.ec.europa.eu/eu-action/carbon-markets/about-eu-ets_en" title="Europese Commissie: emissiehandel (EU ETS)">[bron]</a> De overheid legt vast hoeveel CO2 bedrijven samen mogen uitstoten, en bedrijven kopen en verkopen rechten. Wie zijn uitstoot goedkoop kan verlagen, doet dat en verkoopt zijn rechten aan een bedrijf waarvoor dat duurder is.</p></div>
     <div class="box"><h3>Regels en normen</h3><p>Een verbod of een norm, zoals een maximum voor fijn stof, werkt eenvoudig en duidelijk. Het nadeel is dat iedereen hetzelfde moet doen, ook al kost dezelfde vermindering het ene bedrijf veel meer dan het andere. Samen betalen ze dan meer dan nodig, zoals je in het rekenvoorbeeld hieronder ziet.</p></div>
-    <div class="box"><h3>Zelfregulering</h3><p>Soms belooft een sector om zichzelf regels op te leggen. Dat werkt zelden zonder stok achter de deur. In 1998 beloofden de Europese autobouwers dat nieuwe wagens tegen 2008 gemiddeld nog 140 gram CO2 per kilometer zouden uitstoten. Dat doel haalden ze niet, en in 2009 maakte de EU er een verplichting van.</p></div>
+    <div class="box"><h3>Zelfregulering</h3><p>Soms belooft een sector om zichzelf regels op te leggen. Dat werkt zelden zonder stok achter de deur. In 1998 beloofden de Europese autobouwers dat nieuwe wagens tegen 2008 gemiddeld nog 140 gram CO2 per kilometer zouden uitstoten. Dat doel haalden ze niet, en in 2009 maakte de EU er een verplichting van.&nbsp;<a class="bron" href="https://dieselnet.com/standards/eu/ghg_acea.php" title="DieselNet: de vrijwillige CO2-afspraak van de autobouwers">[bron]</a></p></div>
   </div>
   <h3>Wie moet eerst minder CO2 uitstoten? Een rekenvoorbeeld</h3>
   <div class="demo stapel">
     <div>
       <p>Niet elke sector kan even makkelijk zonder CO2. Voor stroom bestaan er al goedkope alternatieven, zoals zon en wind. Cement is moeilijker, omdat er ook CO2 vrijkomt uit de kalksteen zelf. Het lastigst is de luchtvaart: batterijen zijn te zwaar voor lange vluchten, en schone brandstof is nog schaars en erg duur.</p>
       <p>Stel dat een stroomproducent, een cementfabriek en een luchtvaartmaatschappij samen 90.000 ton CO2 uitstoten, en dat de overheid dat wil halveren tot 45.000 ton. Een ton minder uitstoten kost € 50 bij stroom, € 130 bij cement en € 400 in de luchtvaart.</p>
-      <p>Probeer de vier regels die politici vaak voorstellen. Ze halen allemaal het doel, maar wat dat kost, verschilt sterk. Voor het klimaat maakt het niet uit waar een ton CO2 vandaan komt. Het goedkoopst is dus om te beginnen met stroom en cement. Alleen weet de overheid in werkelijkheid niet precies wat het elk bedrijf kost, en elk bedrijf heeft er belang bij om te overdrijven. Het is hetzelfde kennisprobleem als bij de <a href="systemen.html">planeconomie</a>.</p>
+      <p>Probeer de vier regels die politici vaak voorstellen. Ze halen allemaal het doel, maar wat dat kost, verschilt sterk. Voor het klimaat maakt het niet uit waar een ton CO2 vandaan komt. Het goedkoopst is dus om te beginnen met stroom en cement. Alleen weet de overheid in werkelijkheid niet precies wat het elk bedrijf kost, en elk bedrijf heeft er belang bij om te overdrijven. Het is hetzelfde kennisprobleem als bij de <a href="systemen.html#waarom-planeconomiee-n-vastliepen">planeconomie</a>.</p>
       <p>Met een prijs per ton CO2 is die kennis niet nodig. Als uitstoten duurder is dan de uitstoot verlagen, dan verlaagt een bedrijf zijn uitstoot. In het andere geval betaalt het gewoon de prijs. Bij elke prijs tussen € 130 en € 400 schakelen stroom en cement vanzelf om, en betaalt de luchtvaart. Bij een markt voor emissierechten werkt het omgekeerd: de overheid geeft 45.000 rechten uit, en de handel bepaalt de prijs.</p>
-      <p>In het echt zie je hetzelfde patroon. In de Europese markt voor emissierechten halveerde de uitstoot van centrales en fabrieken sinds 2005, vooral bij stroom. Die van de luchtvaart lag in 2025 ruim 30% hoger dan in 2013.</p>
-      <p>Moet de luchtvaart dan niets doen? Toch wel: ze betaalt mee, al geldt de Europese CO2-prijs vooral voor vluchten binnen Europa. En om op nul uit te komen, moet ook vliegen ooit schoon worden. Nieuwe techniek heeft tijd nodig, dus wachten tot de rest klaar is, is te laat. Daarom moet in de EU sinds 2025 minstens 2% van de vliegtuigbrandstof duurzaam zijn, en 70% tegen 2050.</p>
+      <p>In het echt zie je hetzelfde patroon. In de Europese markt voor emissierechten halveerde de uitstoot van centrales en fabrieken sinds 2005, vooral bij stroom. Die van de luchtvaart lag in 2025 ruim 30% hoger dan in 2013.&nbsp;<a class="bron" href="https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emissions-under-the.1" title="Europees Milieuagentschap: uitstoot in de Europese markt voor emissierechten">[bron]</a></p>
+      <p>Moet de luchtvaart dan niets doen? Toch wel: ze betaalt mee, al geldt de Europese CO2-prijs vooral voor vluchten binnen Europa. En om op nul uit te komen, moet ook vliegen ooit schoon worden. Nieuwe techniek heeft tijd nodig, dus wachten tot de rest klaar is, is te laat. Daarom moet in de EU sinds 2025 minstens 2% van de vliegtuigbrandstof duurzaam zijn, en 70% tegen 2050.&nbsp;<a class="bron" href="https://transport.ec.europa.eu/transport-modes/air/environment/refueleu-aviation_en" title="Europese Commissie: duurzame vliegtuigbrandstof (ReFuelEU)">[bron]</a></p>
     </div>
-    <div class="donker paneel duo"><div class="yk keuze" role="group" aria-label="Kies een regel">
+    <div class="donker paneel duo" id="reken-co2"><div class="yk keuze" role="group" aria-label="Kies een regel">
         <button id="yk1" aria-pressed="false">Iedereen max. 15.000 ton</button><button id="yk2" aria-pressed="false">Iedereen de helft</button><button id="yk3" aria-pressed="false">Iedereen 15.000 ton minder</button><button id="yk4" aria-pressed="false">Overheid kiest stroom en cement</button><button id="ykp" aria-pressed="true">Een prijs per ton</button>
       </div><div>
       <label for="yp">Prijs per ton CO2 <b id="ypv"></b></label><input type="range" id="yp" min="0" max="500" step="10" value="200">
@@ -141,10 +117,10 @@
       <p class="small" id="yot"></p>
       </div><div>
       <div class="ycmp"><p class="small" style="margin:14px 0 4px">Kost van elke aanpak, bij hetzelfde doel</p><div id="ycmp"></div></div>
-      <p class="small">Vereenvoudigd voorbeeld met verzonnen cijfers, vrij naar een uitleg van econoom Lode Cossaer. Alleen de volgorde van de sectoren komt uit de werkelijkheid. In het echt wordt elke extra ton duurder, maar het principe blijft hetzelfde.</p>
+      <p class="small">Vereenvoudigd voorbeeld met verzonnen cijfers, vrij naar een uitleg van econoom Lode Cossaer.&nbsp;<a class="bron" href="https://x.com/LodeCossaer/status/1585927015504367616" title="Lode Cossaer: draad over een prijs op vervuiling (X, 2022)">[bron]</a> Alleen de volgorde van de sectoren komt uit de werkelijkheid. In het echt wordt elke extra ton duurder, maar het principe blijft hetzelfde.</p>
     </div>
   </div></div>
-  <div class="note"><b>Waar de discussie over gaat</b> Veel economen, van links tot rechts, verkiezen een prijs op CO2 boven honderden aparte regels en subsidies, omdat de uitstoot dan daalt waar dat het goedkoopst is. Critici wijzen erop dat zo'n prijs zwaar weegt op lage inkomens en dat vervuilende productie naar landen zonder heffing kan verhuizen. Daarom geeft de EU de opbrengst deels terug en heft ze sinds 2026 ook een CO2-prijs aan de grens op onder meer staal en cement. Ook de overheid kan het trouwens mis hebben: de schade is moeilijk te meten en lobbygroepen proberen heffingen en subsidies in hun richting te duwen.</div>
+  <div class="note"><b>Waar de discussie over gaat</b> Veel economen, van links tot rechts, verkiezen een prijs op CO2 boven honderden aparte regels en subsidies, omdat de uitstoot dan daalt waar dat het goedkoopst is. Critici wijzen erop dat zo'n prijs zwaar weegt op lage inkomens en dat vervuilende productie naar landen zonder heffing kan verhuizen. Daarom geeft de EU de opbrengst deels terug en heft ze sinds 2026 ook een CO2-prijs aan de grens op onder meer staal en cement.&nbsp;<a class="bron" href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" title="Europese Commissie: CO2-heffing aan de grens (CBAM)">[bron]</a> Ook de overheid kan het trouwens mis hebben: de schade is moeilijk te meten en lobbygroepen proberen heffingen en subsidies in hun richting te duwen.</div>
 </section>
 </main>
 </div>

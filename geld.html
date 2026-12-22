@@ -13,7 +13,7 @@
 </head>
 <body>
 <header class="deelkop donker"><div class="wrap">
-  <div class="balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Onderwerpen"><a href="basis.html">Basis</a><a href="geld.html" aria-current="page">Geld</a><a href="welvaart.html">Welvaart</a><a href="groei.html">Groei</a><a href="overheid.html">Overheid</a><a href="beleid.html">Beleid</a><a href="belgie.html">België</a><a href="systemen.html">Vrije markt</a></nav></div>
+  <div class="balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Onderwerpen"><a href="basis.html">Basis</a><a href="geld.html" aria-current="page">Geld</a><a href="welvaart.html">Welvaart</a><a href="groei.html">Groei</a><a href="systemen.html">Markt of plan</a><a href="overheid.html">Overheid</a><a href="beleid.html">Beleid</a><a href="belgie.html">België</a><a href="woordenlijst.html">Woordenlijst</a></nav></div>
   <h1>Geld</h1>
   <p>Wat geld eigenlijk is, wie het maakt, waarom het elk jaar wat minder waard wordt en hoe rente voor je kan werken.</p>
 </div></header>
@@ -40,7 +40,7 @@
   <h2>Hoe banken geld "bijmaken"</h2>
   <div class="demo stapel">
     <div>
-      <p>Veel mensen denken dat een bank het spaargeld van de ene klant uitleent aan de andere. Zo werkt het meestal niet: het meeste geld ontstaat op het moment dat een bank een lening toestaat. Volgens de Bank of England is ongeveer 80% van al het geld zulk elektronisch bankgeld. Munten en biljetten zijn maar een paar procent.</p>
+      <p>Veel mensen denken dat een bank het spaargeld van de ene klant uitleent aan de andere. Zo werkt het meestal niet: het meeste geld ontstaat op het moment dat een bank een lening toestaat. Volgens de Bank of England is ongeveer 80% van al het geld zulk elektronisch bankgeld. Munten en biljetten zijn maar een paar procent.&nbsp;<a class="bron" href="https://www.bankofengland.co.uk/explainers/how-is-money-created" title="Bank of England: How is money created?">[bron]</a></p>
       <p>Stap voor stap gaat dat zo:</p>
       <ol class="steps">
         <li>Je leent bijvoorbeeld 10.000 euro van de bank. De bank haalt dat bedrag nergens vandaan. Ze schrijft gewoon twee regels in haar boeken: 10.000 euro op jouw rekening, en een schuld van 10.000 euro die jij haar moet terugbetalen. Dat geld bestond daarvoor niet.</li>
@@ -51,7 +51,7 @@
       <p>Er komt dus alleen geld bij als er samen meer nieuw geleend wordt dan afgelost. In een groeiende economie is dat bijna altijd zo. Als iedereen al zijn leningen zou terugbetalen, dan bleef alleen het geld van de centrale bank over. Van een lening word je trouwens niet rijker. Je hebt meer op je rekening staan, maar je hebt tegelijk een even grote schuld.</p>
       <p>Toch kunnen banken niet eindeloos geld bijmaken. Ze moeten erop vertrouwen dat je terugbetaalt, ze hebben genoeg eigen kapitaal nodig, en de centrale bank (voor ons de ECB in Frankfurt) bepaalt met haar rente hoe duur lenen is. Bij een hoge rente lenen mensen minder, en komt er dus minder nieuw geld bij.</p>
     </div>
-    <div class="donker paneel duo"><div>
+    <div class="donker paneel duo" id="reken-lening"><div>
       <h3>Leen zelf bij de bank</h3>
       <div class="sheet" aria-live="polite">
         <div><span>Jouw rekening</span><b id="acc">€ 0</b></div>
@@ -73,21 +73,10 @@
 
 <section id="inflatie">
   <h2>Inflatie</h2>
-  <div class="demo stapel">
-    <div>
-      <p>Prijzen stijgen als er meer geld rondgaat dan er extra goederen en diensten worden gemaakt. Als er bijvoorbeeld 8% meer geld bijkomt en de economie maar 2% meer produceert, dan stijgen de prijzen met ongeveer 6%, tot alles weer in evenwicht is.</p>
-      <p>De ECB mikt op ongeveer 2% inflatie per jaar. Zo blijft de economie soepel draaien, zonder dat spaargeld al te snel zijn waarde verliest. Wie veel cash spaart, verliest door inflatie. Wie schulden heeft, wint er eigenlijk bij, want die schuld is in verhouding steeds minder waard.</p>
-    </div>
-    <div class="donker paneel duo"><div>
-      <label for="mg">Groei van de geldhoeveelheid <b id="mgv"></b></label><input type="range" id="mg" min="0" max="20" step="1" value="8">
-      <label for="pg">Groei van de productie <b id="pgv"></b></label><input type="range" id="pg" min="0" max="6" step="0.5" value="2">
-      </div><div>
-      <p style="margin-top:18px">Een winkelkar van <b>€ 100</b> kost na een jaar ongeveer</p>
-      <div class="big" id="kar"></div>
-      <p class="small" id="kart" style="margin-top:8px"></p>
-      <p class="small">Vereenvoudiging: we nemen aan dat mensen hun geld even snel blijven uitgeven. In de praktijk spelen ook verwachtingen, energieprijzen en lonen mee.</p>
-    </div>
-  </div></div>
+  <p>Prijzen stijgen als er meer geld rondgaat dan er extra goederen en diensten worden gemaakt. Als er bijvoorbeeld 8% meer geld bijkomt en de economie maar 2% meer produceert, dan stijgen de prijzen met ongeveer 6%, tot alles weer in evenwicht is.</p>
+  <p>Dat is een vuistregel en geen voorspelling. Ze klopt alleen als mensen hun geld even snel blijven uitgeven, en dat doen ze niet altijd. In de praktijk spelen ook verwachtingen, energieprijzen en lonen mee.</p>
+  <p>De ECB mikt op ongeveer 2% inflatie per jaar.&nbsp;<a class="bron" href="https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.en.html" title="ECB: de doelstelling van 2% inflatie">[bron]</a> Zo blijft de economie soepel draaien, zonder dat spaargeld al te snel zijn waarde verliest. Wie veel cash spaart, verliest door inflatie. Wie schulden heeft, wint er eigenlijk bij, want die schuld is in verhouding steeds minder waard.</p>
+  <p>Wat inflatie met je spaargeld doet, zie je in de rekentool bij <a href="#reken-sparen">Rente</a>.</p>
 </section>
 
 <section id="rente">
@@ -98,15 +87,17 @@
       <p>Wat veel mensen onderschatten, is de samengestelde interest: je krijgt ook rente op de rente die je eerder kreeg. In het begin merk je daar weinig van, maar na twintig of dertig jaar groeit het bedrag vooral door eerder verdiende opbrengst. Daarom maakt vroeg beginnen zoveel uit, en daarom kost een schuld die je laat oplopen zoveel.</p>
       <p>Een hoger rendement gaat wel bijna altijd samen met meer risico. Bovendien wordt je geld door inflatie minder waard: bij 2% inflatie is 1.000 euro over 30 jaar nog maar ongeveer 550 euro van vandaag waard.</p>
     </div>
-    <div class="donker paneel duo"><div>
+    <div class="donker paneel duo" id="reken-sparen"><div>
       <label for="sm">Elke maand opzij <b id="smv"></b></label><input type="range" id="sm" min="25" max="1000" step="25" value="100">
       <label for="sj">Aantal jaren <b id="sjv"></b></label><input type="range" id="sj" min="1" max="45" step="1" value="30">
       <label for="sr">Rendement per jaar <b id="srv"></b></label><input type="range" id="sr" min="0" max="10" step="0.5" value="5">
+      <label for="si">Inflatie per jaar <b id="siv"></b></label><input type="range" id="si" min="0" max="6" step="0.5" value="2">
       </div><div>
       <p style="margin-top:16px">Na afloop heb je</p>
       <div class="big" id="fv"></div>
       <div class="stackbar"><i id="fv1" style="background:var(--dusk)"></i><i id="fv2" style="background:var(--rose)"></i></div>
       <div class="lg"><span style="--c:var(--dusk)" id="fvl1"></span><span style="--c:var(--rose)" id="fvl2"></span></div>
+      <p id="fvr" aria-live="polite" style="margin-top:18px"></p>
     </div>
   </div></div>
 </section>

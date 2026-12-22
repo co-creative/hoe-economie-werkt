@@ -13,7 +13,7 @@
 </head>
 <body>
 <header class="deelkop donker"><div class="wrap">
-  <div class="balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Onderwerpen"><a href="basis.html">Basis</a><a href="geld.html">Geld</a><a href="welvaart.html">Welvaart</a><a href="groei.html" aria-current="page">Groei</a><a href="overheid.html">Overheid</a><a href="beleid.html">Beleid</a><a href="belgie.html">België</a><a href="systemen.html">Vrije markt</a></nav></div>
+  <div class="balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Onderwerpen"><a href="basis.html">Basis</a><a href="geld.html">Geld</a><a href="welvaart.html">Welvaart</a><a href="groei.html" aria-current="page">Groei</a><a href="systemen.html">Markt of plan</a><a href="overheid.html">Overheid</a><a href="beleid.html">Beleid</a><a href="belgie.html">België</a><a href="woordenlijst.html">Woordenlijst</a></nav></div>
   <h1>Groei</h1>
   <p>Wat het bbp meet, waarom een klein beetje groei zo veel uitmaakt, en hoe een economie kan groeien zonder de planeet op te gebruiken.</p>
 </div></header>
@@ -50,20 +50,20 @@
 <section id="klein-verschil-groot-gevolg">
   <h2>Klein verschil, groot gevolg</h2>
   <p class="lead">Of een economie 1% of 2% per jaar groeit, merk je van jaar op jaar nauwelijks. Maar groei stapelt zich op, net zoals rente op rente. Over een heel mensenleven maakt dat een enorm verschil.</p>
-  <div class="donker paneel duo"><div>
-      <label for="gg">Groei per jaar <b id="ggv"></b></label><input type="range" id="gg" min="-1" max="5" step="0.5" value="2">
+  <div class="donker paneel duo" id="reken-groei"><div>
       <label for="gj">Aantal jaren <b id="gjv"></b></label><input type="range" id="gj" min="10" max="100" step="5" value="50">
+      <p style="margin:18px 0 4px">Voorsprong van 2% op 1% groei</p>
+      <div class="big" id="guit"></div>
       <p id="gt" aria-live="polite"></p>
     </div><div>
       <p style="margin-bottom:4px">Een inkomen van € 100 wordt</p>
-      <div class="big" id="guit"></div>
-      <div class="ycmp" style="margin-top:18px"><div id="gcmp"></div></div>
+      <div class="ycmp"><div id="gcmp"></div></div>
       <p class="small">Inkomen na inflatie, dus in koopkracht.</p>
     </div>
   </div>
   <div class="grid" style="margin-top:40px">
-    <div class="box"><h3>België: bijna vijf keer rijker</h3><p>Het bbp per inwoner is in België vandaag bijna vijf keer zo hoog als in 1950. Dat is gemiddeld 2,2% per jaar.</p></div>
-    <div class="box"><h3>Zuid-Korea: van arm naar rijk</h3><p>In 1960 had een Zuid-Koreaan gemiddeld maar een zevende van het inkomen van een Belg. Vandaag is het verschil vrijwel weg.</p></div>
+    <div class="box"><h3>België: bijna vijf keer rijker</h3><p>Het bbp per inwoner is in België vandaag bijna vijf keer zo hoog als in 1950. Dat is gemiddeld 2,2% per jaar.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database" title="Maddison Project via Our World in Data: bbp per inwoner op lange termijn">[bron]</a></p></div>
+    <div class="box"><h3>Zuid-Korea: van arm naar rijk</h3><p>In 1960 had een Zuid-Koreaan gemiddeld maar een zevende van het inkomen van een Belg. Vandaag is het verschil vrijwel weg.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database" title="Maddison Project via Our World in Data: bbp per inwoner op lange termijn">[bron]</a></p></div>
   </div>
 </section>
 
@@ -81,7 +81,7 @@
 
 <section id="groei-en-de-planeet">
   <h2>Groei en de planeet</h2>
-  <p class="lead">Lang gingen groei en vervuiling samen op. Daaruit besluiten velen dat we de planeet alleen redden door te stoppen met groeien. Dat klopt niet met de cijfers: groei kan samengaan met minder vervuiling, en welvaart helpt om dat te betalen.</p>
+  <p class="lead">Lang gingen groei en vervuiling samen op. Daaruit besluiten velen dat we de planeet alleen redden door te stoppen met groeien. Dat klopt niet met de cijfers: groei kan samengaan met minder vervuiling, en welvaart helpt om dat te betalen. Economen noemen dat ontkoppeling.&nbsp;<a class="bron" href="https://www.eea.europa.eu/en/analysis/publications/key-trends-and-drivers-in-ghg-emissions-in-the-eu" title="Europees Milieuagentschap: broeikasgassen en bbp in de EU">[bron]</a></p>
   <h3>Europese Unie, 1990 = 100</h3>
   <svg class="laf lijn" viewBox="0 0 460 305" role="img" aria-label="Lijngrafiek voor de Europese Unie, 1990 is 100. In 2024 staat de economie op 173, de CO2-uitstoot met invoer erbij op 75 en de eigen CO2-uitstoot op 62.">
         <path d="M50 252.1 H450" style="stroke:var(--line)"/><text x="42" y="257.1" text-anchor="end">50</text><path d="M50 162.9 H450" style="stroke:var(--line)"/><text x="42" y="167.9" text-anchor="end">100</text><path d="M50 73.6 H450" style="stroke:var(--line)"/><text x="42" y="78.6" text-anchor="end">150</text>
@@ -95,12 +95,12 @@
     <div style="border-top:4px dashed var(--staaf)"><span>CO2, met invoer erbij</span><b>−25%</b></div>
     <div style="border-top:4px solid var(--dusk)"><span>CO2 op eigen bodem</span><b>−38%</b></div>
   </div>
-  <p class="small">"Met invoer" telt ook de CO2 mee die vrijkomt bij het maken van wat we invoeren, en trekt die van onze uitvoer af. Bronnen: Wereldbank (reëel bbp), Global Carbon Project via Our World in Data (CO2 uit fossiele brandstoffen en cement). Voor België en Luxemburg ontbreken de cijfers met invoer in de eerste jaren, en daar is de eigen uitstoot gebruikt. Op het EU-totaal maakt dat weinig uit.</p>
+  <p class="small">"Met invoer" telt ook de CO2 mee die vrijkomt bij het maken van wat we invoeren, en trekt die van onze uitvoer af. Bronnen: Wereldbank (reëel bbp)&nbsp;<a class="bron" href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD?locations=EU-BE" title="Wereldbank: reëel bbp, EU en België">[bron]</a>, Global Carbon Project via Our World in Data (CO2 uit fossiele brandstoffen en cement)&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a>. Voor België en Luxemburg ontbreken de cijfers met invoer in de eerste jaren, en daar is de eigen uitstoot gebruikt. Op het EU-totaal maakt dat weinig uit.</p>
   <div class="grid" style="margin-top:40px">
     <div class="box"><h3>Groeien is niet hetzelfde als meer spullen</h3><p>Een smartphone vervangt een camera, een gps, een radio en een stapel kaarten. Een geïsoleerd huis geeft evenveel warmte met minder gas. Voor meer waarde heb je dus niet altijd meer materiaal nodig.</p></div>
-    <div class="box"><h3>Wie het zich kan permitteren, ruimt op</h3><p>De uitstoot van zwaveldioxide, de stof achter zure regen, daalde in Europa tussen 1990 en 2022 met ongeveer 80%, terwijl de economie groeide. Filters, zuivere brandstof en strenge regels kosten immers geld, en een rijk land kan dat makkelijker betalen.</p></div>
-    <div class="box"><h3>Bossen komen terug</h3><p>In rijke landen groeide het bos sinds 1990 met bijna 3%, terwijl er in de armste landen 16% verdween. Wie arm is, kapt vaker bos voor brandhout en landbouwgrond.</p></div>
-    <div class="box"><h3>Krimpen lost het niet op</h3><p>In 2020 legde corona de wereld stil. De economie kromp, miljoenen mensen verloren hun inkomen, en de CO2-uitstoot daalde met amper 5%. Om naar nul te gaan heb je andere energie nodig, niet alleen minder activiteit.</p></div>
+    <div class="box"><h3>Wie het zich kan permitteren, ruimt op</h3><p>De uitstoot van zwaveldioxide, de stof achter zure regen, daalde in Europa tussen 1990 en 2022 met ongeveer 80%, terwijl de economie groeide.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/so-emissions-by-world-region-in-million-tonnes" title="Our World in Data: uitstoot van zwaveldioxide">[bron]</a> Filters, zuivere brandstof en strenge regels kosten immers geld, en een rijk land kan dat makkelijker betalen.</p></div>
+    <div class="box"><h3>Bossen komen terug</h3><p>In rijke landen groeide het bos sinds 1990 met bijna 3%, terwijl er in de armste landen 16% verdween.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/forest-area-km" title="FAO via Our World in Data: bosoppervlakte">[bron]</a> Wie arm is, kapt vaker bos voor brandhout en landbouwgrond.</p></div>
+    <div class="box"><h3>Krimpen lost het niet op</h3><p>In 2020 legde corona de wereld stil. De economie kromp, miljoenen mensen verloren hun inkomen, en de CO2-uitstoot daalde met amper 5%.&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a> Om naar nul te gaan heb je andere energie nodig, niet alleen minder activiteit.</p></div>
   </div>
   <div class="note"><b>Het gaat niet vanzelf</b> Vervuiling daalt niet omdat een land rijk wordt, maar omdat een rijk land schonere techniek kan betalen én er regels voor maakt. De belangrijkste regel is dat vervuilen geld moet kosten. Dan zoeken bedrijven zelf naar de goedkoopste manier om het minder te doen. Zie <a href="basis.html#externaliteiten">externaliteiten</a>.</div>
 </section>
@@ -109,21 +109,21 @@
   <h2>Waar het nog niet lukt</h2>
   <p class="lead">Groei en milieu kunnen dus samengaan, maar dat betekent niet dat het overal al gebeurt, of dat het snel genoeg gaat.</p>
   <div class="grid rijen">
-    <div class="box"><h3>De wereld als geheel</h3><p>Wereldwijd steeg de CO2-uitstoot tussen 1990 en 2024 met 70%. De economie groeide wel een stuk sneller dan de uitstoot, maar voor het klimaat telt het totaal.</p></div>
-    <div class="box"><h3>België</h3><p>Op eigen bodem daalde de CO2-uitstoot sinds 1990 met 29%. Als je de invoer meetelt, dan steeg ze nog tot 2008 en daalde ze daarna met zo'n 15%. Ze staat nu weer op het niveau van 2000, terwijl de economie sindsdien 45% groter werd. Dat is dus de goede richting, maar het gaat traag.</p></div>
-    <div class="box"><h3>Het tempo</h3><p>Onderzoekers Jefim Vogel en Jason Hickel bekeken elf rijke landen waar de uitstoot daalde terwijl de economie groeide, België inbegrepen. Volgens hen moet het vele malen sneller om een eerlijk deel van de klimaatdoelen te halen. Dat het sneller moet, klopt, maar die cijfers zeggen niet hoe je dat doet. Hun eigen antwoord is "ontgroei": rijke landen moeten bewust minder produceren.</p></div>
-    <div class="box"><h3>Grondstoffen en natuur</h3><p>De wereld haalt drie keer zo veel grondstoffen uit de grond als vijftig jaar geleden. Voor landbouwgrond en soorten die verdwijnen, bestaat er nog geen prijs zoals voor CO2.</p></div>
+    <div class="box"><h3>De wereld als geheel</h3><p>Wereldwijd steeg de CO2-uitstoot tussen 1990 en 2024 met 70%.&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a> De economie groeide wel een stuk sneller dan de uitstoot, maar voor het klimaat telt het totaal.</p></div>
+    <div class="box"><h3>België</h3><p>Op eigen bodem daalde de CO2-uitstoot sinds 1990 met 29%. Als je de invoer meetelt, dan steeg ze nog tot 2008 en daalde ze daarna met zo'n 15%. Ze staat nu weer op het niveau van 2000, terwijl de economie sindsdien 45% groter werd.&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a> <a class="bron" href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD?locations=EU-BE" title="Wereldbank: reëel bbp, EU en België">[bron]</a> Dat is dus de goede richting, maar het gaat traag.</p></div>
+    <div class="box"><h3>Het tempo</h3><p>Onderzoekers Jefim Vogel en Jason Hickel bekeken elf rijke landen waar de uitstoot daalde terwijl de economie groeide, België inbegrepen. Volgens hen moet het vele malen sneller om een eerlijk deel van de klimaatdoelen te halen.&nbsp;<a class="bron" href="https://www.leeds.ac.uk/news/article/5393/" title="Vogel en Hickel: Is green growth happening? (2023)">[bron]</a> Dat het sneller moet, klopt, maar die cijfers zeggen niet hoe je dat doet. Hun eigen antwoord is "ontgroei": rijke landen moeten bewust minder produceren.</p></div>
+    <div class="box"><h3>Grondstoffen en natuur</h3><p>De wereld haalt drie keer zo veel grondstoffen uit de grond als vijftig jaar geleden.&nbsp;<a class="bron" href="https://www.unep.org/news-and-stories/press-release/rich-countries-use-six-times-more-resources-generate-10-times" title="UNEP: Global Resources Outlook 2024">[bron]</a> Voor landbouwgrond en soorten die verdwijnen, bestaat er nog geen prijs zoals voor CO2.</p></div>
   </div>
   <div class="note"><b>Is krimpen dan de oplossing?</b>
-    <p>Hickel en zijn medestanders willen sectoren afbouwen die ze minder nodig vinden, zoals vlees en zuivel, auto's, luchtvaart, mode en reclame. De koopkracht van de rijken moet omlaag, en de overheid garandeert iedereen een job. Maar wie beslist dan wat nodig is? Als de overheid dat doet, dan kom je al snel uit bij de problemen van de <a href="systemen.html#waarom-planeconomiee-n-vastliepen">planeconomie</a>.</p>
+    <p>Hickel en zijn medestanders willen sectoren afbouwen die ze minder nodig vinden, zoals vlees en zuivel, auto's, luchtvaart, mode en reclame. De koopkracht van de rijken moet omlaag, en de overheid garandeert iedereen een job.&nbsp;<a class="bron" href="https://jasonhickel.org/s/Hickel-et-al-Degrowth-can-work-heres-how-science-can-help.pdf" title="Hickel e.a.: Degrowth can work (2022)">[bron]</a> Maar wie beslist dan wat nodig is? Als de overheid dat doet, dan kom je al snel uit bij de problemen van de <a href="systemen.html#waarom-planeconomiee-n-vastliepen">planeconomie</a>.</p>
     <p>Ook als je het verder doordenkt, werkt krimp eigenlijk tegen zichzelf. Als de economie krimpt, dan dalen de inkomens en de belastingontvangsten, terwijl schulden en pensioenen blijven. Er is dan minder geld voor schone techniek, en kiezers haken af. Als alleen de rijke landen krimpen, dan verhuist een deel van de productie bovendien naar landen met minder strenge regels.</p>
-    <p>Het wetenschappelijke bewijs is ook dun. Twee milieueconomen bekeken 561 studies over ontgroei, en bijna 90% daarvan bleek eerder een mening dan een analyse. De meeste onderzoeken naar het draagvlak besloten dat het politiek niet haalbaar is.</p>
+    <p>Het wetenschappelijke bewijs is ook dun. Twee milieueconomen bekeken 561 studies over ontgroei, en bijna 90% daarvan bleek eerder een mening dan een analyse.&nbsp;<a class="bron" href="https://cepr.org/voxeu/columns/no-solid-scientific-basis-degrowth" title="Savin en van den Bergh: No solid scientific basis for degrowth (2024)">[bron]</a> De meeste onderzoeken naar het draagvlak besloten dat het politiek niet haalbaar is.</p>
     <p>Sommige sectoren moeten natuurlijk wel krimpen, zoals steenkool. Maar dat gebeurt vanzelf als vervuilen geld kost, en het geld en de mensen gaan dan naar iets schoners. De meeste economen kiezen daarom voor een hogere prijs op vervuiling en meer onderzoek naar schone techniek.</p></div>
 </section>
 </main>
 </div>
 
-<a class="volgend" href="overheid.html"><span class="wrap"><strong>Overheid</strong><span><b>Volgend deel</b>De overheid is scheidsrechter, verzekeraar en grote klant tegelijk. Wat doet ze, hoe betaalt ze dat, en waar wringt het?</span></span></a>
+<a class="volgend" href="systemen.html"><span class="wrap"><strong>Markt of plan</strong><span><b>Volgend deel</b>Waarom bijna elk land op de vrije markt steunt, wat er misgaat als niemand haar grenzen stelt, en waarom het communisme geen uitweg was.</span></span></a>
 <footer class="voet donker"><div class="wrap"><span>De basis van economie in gewone taal, toegepast op België.</span><nav aria-label="Onderaan"><a href="index.html#mythes">Mythes</a><a href="woordenlijst.html">Woordenlijst</a><a href="woordenlijst.html#bronnen">Bronnen</a></nav></div></footer>
 </body>
 </html>
