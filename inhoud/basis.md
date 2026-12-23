@@ -11,6 +11,67 @@ volgend-tekst: Wat geld eigenlijk is, wie het maakt, waarom het elk jaar wat min
 sjabloon: deel
 ---
 
+## Wie betaalt wie? {#kringloop}
+{.lead}
+Elke dag kopen, werken, sparen en lenen miljoenen mensen en bedrijven. Om daar zicht op te krijgen, delen we ze in vier groepen in: gezinnen, bedrijven, de overheid en banken. De tekening toont hoe het geld tussen die groepen rondgaat.
+
+Wat de ene uitgeeft, is altijd het inkomen van iemand anders. Als jij een brood koopt, dan betaalt de bakker met dat geld onder meer het loon van zijn personeel. Dat personeel koopt er op zijn beurt weer iets mee. Daarom spreken economen van een "kringloop".
+
+:::div .donker .kringvak
+:::html bestand=html/basis-1.html
+
+:::html
+<div class="keuze" role="group" aria-label="Volg het geld van één groep"><button type="button" data-wie="g" aria-pressed="false">Gezinnen</button><button type="button" data-wie="b" aria-pressed="false">Bedrijven</button><button type="button" data-wie="o" aria-pressed="false">Overheid</button><button type="button" data-wie="k" aria-pressed="false">Banken</button></div>
+:::
+
+:::if site
+{#kringuit aria-live=polite}
+Kies een groep en volg het geld.
+:::
+:::
+
+:::raster .rijen
+:::vak
+### Gezinnen
+Iedereen hoort bij een gezin, ook wie alleen woont. Gezinnen krijgen loon voor hun werk, en uitkeringen zoals een pensioen. Met dat geld doen ze aankopen en betalen ze belastingen. Wat er overblijft, kunnen ze sparen.
+:::
+
+:::vak
+### Bedrijven
+Dat gaat van de bakker om de hoek tot een multinational. Bedrijven krijgen geld van hun klanten, en betalen daarmee lonen en belastingen. Als ze willen investeren, bijvoorbeeld in een nieuwe machine, dan lenen ze vaak bij een bank.
+:::
+
+:::vak
+### Overheid
+Daarmee bedoelen we alle overheden samen, van de gemeente tot de federale staat, en ook de sociale zekerheid. De overheid krijgt belastingen en sociale bijdragen van gezinnen en bedrijven. Ze betaalt daarmee uitkeringen, maar ook diensten zoals onderwijs en zorg. Bij die diensten krijg je zelf geen geld: de overheid betaalt de rekening, of een deel ervan.
+:::
+
+:::vak
+### Banken
+Banken bewaren spaargeld en geven leningen. Op de tekening lijkt het alsof ze het spaargeld gewoon doorgeven, maar eigenlijk maken ze bij elke lening nieuw geld. Hoe dat werkt, lees je bij [Hoe banken geld "bijmaken"](geld.html#hoe-banken-geld-maken).
+:::
+:::
+
+### Waarom niet alles op de tekening staat
+Als we elke geldstroom zouden tekenen, dan zag je door de pijlen de kringloop niet meer. We tonen dus alleen enkele grote stromen, genoeg om het idee te begrijpen. De andere bestaan natuurlijk ook, en sommige zijn even belangrijk. Dit staat er bijvoorbeeld niet op:
+
+- De overheid betaalt ook lonen, onder meer aan leerkrachten en politieagenten, en ze koopt bij bedrijven. Als ze meer uitgeeft dan ze binnenkrijgt, dan leent ze het verschil.
+- Ook gezinnen lenen, vooral om een woning te kopen. Wie leent, betaalt de lening later terug, met rente.
+- Bedrijven kopen ook bij elkaar: de bakker koopt bloem bij de molen.
+- Een deel van de winst gaat naar de eigenaars van het bedrijf. Bij een vennootschap met aandelen heet dat "dividend".
+- Er gaat geld van en naar het buitenland, omdat we er producten kopen en verkopen (zie [Handel](welvaart.html#handel)).
+
+Zo'n vereenvoudiging is nuttig zolang je weet wat er ontbreekt. Als een vraag net over een weggelaten stroom gaat, dan moet je die er weer bij nemen. De [Belgische staatsschuld](belgie-begroting.html#schuld) begrijp je bijvoorbeeld niet zonder de leningen van de overheid.
+
+### Waarom alle gezinnen één groep vormen
+In de groep 'gezinnen' zitten werkenden, gepensioneerden, werklozen, zieken en kinderen, met een hoog of een laag inkomen. We tellen ze allemaal samen. Economen noemen zo'n optelsom een "aggregaat".
+
+We doen dat omdat dezelfde persoon verschillende rollen heeft. Je kunt tegelijk werknemer, klant, spaarder en belastingbetaler zijn, en ook nog kinderbijslag krijgen. Als we van elke rol een aparte groep zouden maken, dan stond je er dus meerdere keren op. Die rollen veranderen ook: wie vandaag werkt en bijdragen betaalt, krijgt later een pensioen.
+
+Het nadeel is dat een totaal niets zegt over de verschillen binnen de groep. Als de gezinnen samen meer sparen, dan kunnen er nog altijd veel gezinnen zijn die niets opzij kunnen leggen. Ook geld dat van het ene gezin naar het andere gaat, zoals de huur aan een particuliere verhuurder, zie je niet. Als het over verdeling gaat, dan splitsen we de groep daarom wel op, zoals bij [Ongelijkheid](welvaart.html#ongelijkheid) en bij [wie netto bijdraagt en wie netto ontvangt](belgie-begroting.html#netto-bijdrage).
+
+Voor de andere groepen geldt hetzelfde. Een kapper en een chemiereus zijn allebei een bedrijf, maar ze lijken verder weinig op elkaar.
+
 ## Schaarste en keuzes {#schaarste-en-keuzes}
 {.lead}
 Economie begint bij schaarste: mensen willen altijd meer dan er tijd, geld en grondstoffen zijn. Elke keuze die je maakt, betekent ook dat je iets anders niet doet of koopt.

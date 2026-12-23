@@ -14,7 +14,7 @@ De basis van economie in gewone taal, toegepast op België. Statische pagina's m
 | `js/site.js` | De rekentools en grafieken |
 | `tools/` | `bouw.mjs` (de pagina's maken), `boek.mjs` (het boek), de lokale editor en `netto-bijdrage.mjs`, dat de cijfers voor de tool "Wie draagt netto bij?" bij de OESO ophaalt (`node tools/netto-bijdrage.mjs`); de site zelf gebruikt die niet |
 
-De HTML-pagina's worden gemaakt: elke pagina begint met een regel die zegt uit welk `.md`-bestand ze komt. Pas je een `.md` aan, draai dan `node tools/bouw.mjs` en zet de `.md` en de HTML samen in Git. `node tools/bouw.mjs --controle` meldt een pagina die niet meer bij haar `.md` past. De kop, het menu en de voettekst staan één keer, in `tools/bouw.mjs`. Ook het nummer achter `?v=` zet `bouw.mjs` zelf. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina (`inhoud/html/index-kop.html`).
+De HTML-pagina's worden gemaakt: elke pagina begint met een regel die zegt uit welk `.md`-bestand ze komt. Pas je een `.md` aan, draai dan `node tools/bouw.mjs` en zet de `.md` en de HTML samen in Git. `node tools/bouw.mjs --controle` meldt een pagina die niet meer bij haar `.md` past. De kop, het menu en de voettekst staan één keer, in `tools/bouw.mjs`. Ook het nummer achter `?v=` zet `bouw.mjs` zelf. De tekening van de kringloop staat in `inhoud/html/index-1.html` en, met de uitleg erbij, in `inhoud/html/basis-1.html`: pas ze op beide plaatsen aan. In het boek staat ze alleen in het hoofdstuk Basis. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina (`inhoud/html/index-kop.html`).
 
 ## Teksten schrijven
 

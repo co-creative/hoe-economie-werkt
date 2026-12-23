@@ -237,7 +237,7 @@ export const inhoud = boom => {
   loop(boom); return uit;
 };
 
-/* ---- terug van HTML naar Markdown (voor tools/omzetten.mjs en de editor) ---- */
+/* ---- terug van HTML naar Markdown (voor de editor) ---- */
 export const escMd = t => t.replace(/[ \t\n\r]+/g, ' ').replace(/[\\*[\]]/g, '\\$&').replace(/\{\{/g, '\\{\\{').replace(/\|/g, '\\|');
 export const attrsObj = n => {
   const a = { klassen: [] };

@@ -258,7 +258,8 @@ p+.grid,p+.demo{margin-top:32px}
 .kring span.wie{font-size:clamp(13px,1.4vw,17px);font-weight:600;color:var(--ink)}
 .stroom{--s:#a48fbd}.stroom path:first-child{fill:none;stroke:var(--s);stroke-width:3;stroke-linecap:round}.stroom path:last-child{fill:var(--s)}
 .stroom.aan{--s:#ff8fa3}.stroom.uit{--s:#4a3553}
-.hero .keuze{justify-content:center;margin:24px 0 14px}
+.kringvak{margin:32px 0;padding:clamp(16px,3vw,32px);border-radius:8px}
+.hero .keuze,.kringvak .keuze{justify-content:center;margin:24px 0 14px}
 .kringnoot{margin:8px auto 0;text-align:center;font-size:14px;color:var(--soft)}
 #kringuit{min-height:4.8em;margin:0 auto;text-align:center;font-size:16px;color:var(--soft)}
 .principes{padding-block:80px}.principes ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 40px;margin:32px 0;padding:0;list-style:none}

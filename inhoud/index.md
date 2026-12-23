@@ -38,7 +38,7 @@ Over economie heeft iedereen een mening, maar niet iedereen kreeg ooit de basis 
 Kies een groep en volg het geld.
 
 {.kringnoot}
-Vereenvoudigde tekening: niet elke geldstroom staat erop.
+Vereenvoudigde tekening: niet elke geldstroom staat erop. [Lees waarom](basis.html#kringloop)
 :::
 :::
 :::

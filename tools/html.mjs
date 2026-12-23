@@ -1,5 +1,5 @@
 // HTML lezen tot een boom met tekst en elementen, met de plaats van alles in de bron.
-// Voor tools/omzetten.mjs en tools/vergelijk.mjs.
+// Voor tools/vergelijk.mjs en de Markdown-omzetting in tools/md.mjs.
 export const LEEG = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 export const INLINE = new Set(['a', 'b', 'strong', 'i', 'em', 'sup', 'sub', 'br', 'small', 'span', 'abbr', 'code']);
 
