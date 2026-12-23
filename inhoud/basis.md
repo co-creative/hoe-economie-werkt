@@ -34,19 +34,19 @@ Als iets goedkoper wordt, dan kopen mensen er meer van. Als het zwaarder belast 
 :::
 :::
 
-## Ruilen en specialiseren {#ruilen-en-specialiseren}
+## Handel en specialisatie {#ruilen-en-specialiseren}
 {.lead}
-Handel is geen nulsomspel, een "zero-sum game" waarin de ene wint wat de andere verliest. Als landen, bedrijven of mensen zich toeleggen op wat ze relatief het best kunnen, en daarna ruilen, dan maken ze met hetzelfde werk samen meer, en kunnen ze er allebei op vooruitgaan. Dat geldt zelfs voor wie overal beter in is. Economen noemen dat het "comparatief voordeel".
+Handel is geen nulsomspel, een "zero-sum game" waarin de ene wint wat de andere verliest. Als landen, bedrijven of mensen zich toeleggen op wat ze relatief het best kunnen, en daarna handel drijven, dan maken ze met hetzelfde werk samen meer, en kunnen ze er allebei op vooruitgaan. Dat geldt zelfs voor wie overal beter in is. Economen noemen dat het "comparatief voordeel".
 
-De Britse econoom David Ricardo legde het in 1817 uit met Portugal en Engeland, wijn en stof. Stel dat Portugal beide beter kan. Toch loont het om te ruilen, want het gaat om wat je opgeeft. Voor een meter stof geeft Engeland één fles wijn op, en Portugal twee. Stof maken kost Engeland dus minder.
+De Britse econoom David Ricardo legde het in 1817 uit met Portugal en Engeland, wijn en stof. Stel dat Portugal beide beter kan. Toch loont handel, want het gaat om wat je opgeeft. Voor een meter stof geeft Engeland één fles wijn op, en Portugal twee. Stof maken kost Engeland dus minder.
 
 In het begin maakt elk land alles zelf. {{ site: Verschuif het werk, en zoek een verdeling waarbij er samen meer wijn én meer stof is. | boek: De figuur toont wat er gebeurt als elk land zich toelegt op wat het relatief het best kan. }}
 
 :::rekentool id=reken-ruil titel="Waarom drijven landen handel?" kort="Verdeel het werk tussen Portugal en Engeland, en laat het schip uitvaren."
-Zonder handel maakt elk land alles zelf en besteedt het de helft van zijn werk aan wijn en de helft aan stof. Samen hebben ze dan 7 miljoen flessen wijn en 4,5 miljoen meter stof. Als Portugal zich vooral op wijn toelegt en Engeland helemaal op stof, en ze daarna ruilen, dan hebben ze met hetzelfde werk 8 miljoen flessen en 5 miljoen meter.
+Zonder handel maakt elk land alles zelf en besteedt het de helft van zijn werk aan wijn en de helft aan stof. Samen hebben ze dan 7 miljoen flessen wijn en 4,5 miljoen meter stof. Als Portugal zich vooral op wijn toelegt en Engeland helemaal op stof, en ze daarna handel drijven, dan hebben ze met hetzelfde werk 8 miljoen flessen en 5 miljoen meter.
 :::
 
-Dat lukt bijvoorbeeld als Portugal 80% van zijn werk op wijn zet, en Engeland alleen nog stof maakt. Met evenveel werkers en evenveel uren stijgt de productie van 7 naar 8 miljoen flessen wijn, en van 4,5 naar 5 miljoen meter stof. Bij ruilen hoeft de ene dus niet te verliezen wat de andere wint: er komt gewoon waarde bij.
+Dat lukt bijvoorbeeld als Portugal 80% van zijn werk op wijn zet, en Engeland alleen nog stof maakt. Met evenveel werkers en evenveel uren stijgt de productie van 7 naar 8 miljoen flessen wijn, en van 4,5 naar 5 miljoen meter stof. Bij handel hoeft de ene dus niet te verliezen wat de andere wint: er komt gewoon waarde bij.
 
 ## Vraag, aanbod en prijzen {#vraag-aanbod-en-prijzen}
 :::naast .stapel
