@@ -61,6 +61,21 @@ const erf = verdeel(ontvangst('T_4300'), vermogensinkomen);                     
 const overdracht = verdeel(ontvangst('T_4400'), woning.map((w, i) => w + vermogensinkomen[i])); // registratierechten en beurstaks
 const vermogen = Q.map((_, i) => onroerend[i] + erf[i] + overdracht[i]);
 
+// 4. vennootschapsbelasting: betalen bedrijven, maar uiteindelijk dragen mensen ze. We volgen de gangbare aanname
+//    (onder meer van het Congressional Budget Office in de VS): 75% komt terecht bij wie aandelen bezit, 25% bij werknemers via lagere lonen.
+//    Het deel van de aandeelhouders dat in het buitenland woont, telt niet mee: dat aandeel schatten we uit de dividenden
+//    en de herbelegde winsten die Belgische bedrijven naar het buitenland uitkeren (Eurostat, nationale rekeningen).
+const nr = await (await fetch(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nasa_10_nf_tr?geo=BE&time=${JAAR}&unit=CP_MEUR&na_item=D42&na_item=D43&lang=en`)).json();
+const nrw = (dir, item, sector) => { const c = nr.dimension, st = k => nr.size.slice(nr.id.indexOf(k) + 1).reduce((a, b) => a * b, 1);
+  return nr.value[c.direct.category.index[dir] * st('direct') + c.na_item.category.index[item] * st('na_item') + c.sector.category.index[sector] * st('sector')] || 0; };
+const uitgekeerd = ['D42', 'D43'].reduce((s, x) => s + nrw('PAID', x, 'S11') + nrw('PAID', x, 'S12'), 0);
+const buitenland = ['D42', 'D43'].reduce((s, x) => s + nrw('RECV', x, 'S2'), 0) / uitgekeerd;
+const venbTotaal = ontvangst('T_1200');
+const lonen = post('D1', 'C');
+const venb = Q.map((_, i) => .25 * venbTotaal * lonen[i] / lonen.reduce((a, b) => a + b)
+  + .75 * (1 - buitenland) * venbTotaal * vermogensinkomen[i] / vermogensinkomen.reduce((a, b) => a + b));
+console.error('  vennootschapsbelasting', Math.round(venbTotaal), 'miljoen, deel in het buitenland', (100 * buitenland).toFixed(1) + '%, deel bij Belgische gezinnen', Math.round(venb.reduce((a, b) => a + b)));
+
 // naar euro per gezin
 const pg = a => a.map((x, i) => Math.round(x * 1e6 / gezinnen[i]));
 const werk = post('D1', 'C').map((x, i) => x + post('B3G', 'B')[i]); // lonen (met werkgeversbijdragen) en inkomen van zelfstandigen
@@ -74,7 +89,7 @@ const tijden = Object.keys(d.time.category.index), laatste = tijden.at(-1);
 const grens = ['QU1', 'QU2', 'QU3', 'QU4'].map(q => silc.value[d.quant_inc.category.index[q] * stap('quant_inc') + d.statinfo.category.index.TC * stap('statinfo') + d.time.category.index[laatste] * stap('time')]);
 console.error('  grenzen uit EU-SILC', laatste, '(inkomen van het jaar ervoor):', grens.join(', '));
 
-const uit = { werk: pg(werk), bezit: pg(bezit), grens, grensJaar: +laatste - 1, inkomensbelasting: pg(inkomensbelasting), bijdragen: pg(bijdragen), btw: pg(btw), vermogen: pg(vermogen),
+const uit = { werk: pg(werk), bezit: pg(bezit), grens, grensJaar: +laatste - 1, inkomensbelasting: pg(inkomensbelasting), bijdragen: pg(bijdragen), btw: pg(btw), vermogen: pg(vermogen), venb: pg(venb), venbBuitenland: Math.round(100 * buitenland), venbTotaal: Math.round(venbTotaal),
   uitkeringen: pg(uitkeringen), zorg: pg(zorg), onderwijs: pg(onderwijs), anderNatura: pg(anderNatura) };
 
 console.error('Controle (miljoen euro, som van de vijfden):');

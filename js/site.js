@@ -284,25 +284,25 @@ $('bv').addEventListener('click',()=>kies(false));$('bm').addEventListener('clic
 
 /* netto bijdrage per vijfde van de gezinnen; cijfers uit tools/netto-bijdrage.mjs */
 if($('tnetto')){
-const netto={"werk":[12940,30891,48040,81464,136669],"bezit":[2590,6351,9710,13461,42420],"grens":[21798,28445,34836,42927],"grensJaar":2024,"inkomensbelasting":[1026,4402,8723,16356,37290],"bijdragen":[4569,10560,15995,26401,41374],"btw":[6713,8540,10292,12550,13556],"vermogen":[491,1221,1858,2540,7453],"uitkeringen":[15580,20749,22585,21085,24231],"zorg":[6147,7880,7817,7070,6899],"onderwijs":[8528,6640,5911,6023,4757],"anderNatura":[4586,5146,4555,3721,2753]}; // euro per gezin, 2022
-const posten=[['inkomensbelasting','Belastingen op inkomen','#ff8fa3','b'],['bijdragen','Sociale bijdragen','#e0607a','b'],['btw','Btw en accijnzen (geschat)','#ffc2cd','b'],['vermogen','Op bezit en erfenis (geschat)','#b8465e','b'],
-  ['uitkeringen','Uitkeringen en pensioenen','#c9a3d6','o'],['zorg','Zorg','#8f7aa8','o'],['onderwijs','Onderwijs','#e6d6ec','o'],['anderNatura','Andere diensten','#6f5a87','o']];
+const netto={"werk":[12940,30891,48040,81464,136669],"bezit":[2590,6351,9710,13461,42420],"grens":[21798,28445,34836,42927],"grensJaar":2024,"inkomensbelasting":[1026,4402,8723,16356,37290],"bijdragen":[4569,10560,15995,26401,41374],"btw":[6713,8540,10292,12550,13556],"vermogen":[491,1221,1858,2540,7453],"venb":[427,952,1525,2607,9300],"venbBuitenland":41,"venbTotaal":21682,"uitkeringen":[15580,20749,22585,21085,24231],"zorg":[6147,7880,7817,7070,6899],"onderwijs":[8528,6640,5911,6023,4757],"anderNatura":[4586,5146,4555,3721,2753]};; // euro per gezin, 2022
+const posten=[['inkomensbelasting','Inkomensbelasting','#ff8fa3','b'],['bijdragen','Sociale bijdragen','#e0607a','b'],['btw','Btw en accijnzen°','#ffc2cd','b'],['vermogen','Op bezit en erfenis°','#b8465e','b'],['venb','Vennootschapsbelasting°','#f7a072','b'],
+  ['uitkeringen','Uitkeringen en pensioen','#c9a3d6','o'],['zorg','Zorg','#8f7aa8','o'],['onderwijs','Onderwijs','#e6d6ec','o'],['anderNatura','Andere diensten','#6f5a87','o']];
 const namen=['laagste vijfde','tweede vijfde','middelste vijfde','vierde vijfde','hoogste vijfde'],kort=['Laagste','Tweede','Middelste','Vierde','Hoogste'];
 const aan=Object.fromEntries(posten.map(p=>[p[0],true]));let kies=2,nw=840;
-const sv=$('tnetto'),y0=120,k=.0014,som=(i,kant)=>posten.reduce((s,[n,,,z])=>s+(z===kant&&aan[n]?netto[n][i]:0),0);
+const sv=$('tnetto'),y0=118,k=.00125,som=(i,kant)=>posten.reduce((s,[n,,,z])=>s+(z===kant&&aan[n]?netto[n][i]:0),0);
 posten.forEach(([n,t,c,z])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','true');b.innerHTML=`<i style="--c:${c}"></i>${t} <b id="np${n}"></b>`;
   b.addEventListener('click',()=>{aan[n]=!aan[n];b.setAttribute('aria-pressed',aan[n]);tekenNetto()});$(z==='b'?'nbetaalt':'nontvangt').append(b)});
 const bouwNetto=smal=>{nw=smal?440:840;const H=smal?300:290,L=smal?0:76,b=smal?56:96,kol=(nw-L)/5,mid=i=>L+kol*(i+.5);sv.setAttribute('viewBox',`0 0 ${nw} ${H}`);
   sv.innerHTML=`<rect width="${nw}" height="${H}" fill="#33203b"/>`+reeks(5,i=>`<g class="kolom" data-vijfde="${i}" style="cursor:pointer"><rect x="${mid(i)-kol/2}" width="${kol}" height="${H}" fill="#fff" opacity="0" id="nk${i}"/>`+
     posten.map(([n])=>`<rect id="nr${i}${n}" x="${mid(i)-b/2}" width="${b}" fill="${posten.find(p=>p[0]===n)[2]}"/>`).join('')+
-    tekst(mid(i),20,'nl'+i,'klein')+tekst(mid(i),smal?44:48,'nv'+i,smal?'kop':'groot')+tekst(mid(i),H-14,'nn'+i)+`</g>`)+
+    tekst(mid(i),20,'nl'+i,'klein')+tekst(mid(i),smal?42:44,'nv'+i,'kop')+tekst(mid(i),H-14,'nn'+i)+`</g>`)+
     `<line x1="0" x2="${nw}" y1="${y0}" y2="${y0}" stroke="#f3e8f5" stroke-width="2" opacity=".6"/>${smal?'':`<text x="10" y="${y0-10}" class="klein" text-anchor="start">ontvangt</text><text x="10" y="${y0+24}" class="klein" text-anchor="start">betaalt</text>`}`;
   sv.querySelectorAll('.kolom').forEach(g=>g.addEventListener('click',()=>{kies=+g.dataset.vijfde;tekenNetto()}));tekenNetto();};
 const tekenNetto=()=>{
   document.querySelectorAll('[data-vijfde]').forEach(x=>{if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',+x.dataset.vijfde===kies)});
   if($('nk0'))for(let i=0;i<5;i++){let op=0,neer=0;
     posten.forEach(([n,,,z])=>{const r=$('nr'+i+n),h=aan[n]?netto[n][i]*k:0;if(z==='o'){op+=h;r.setAttribute('y',y0-op)}else{r.setAttribute('y',y0+neer);neer+=h}r.setAttribute('height',h)});
-    const s=som(i,'b')-som(i,'o');$('nl'+i).textContent=s>=0?'draagt bij':'ontvangt';$('nv'+i).textContent=(nw<500?'':'€\u00a0')+nl(Math.abs(s));$('nv'+i).setAttribute('class',(nw<500?'kop':'groot')+(s>=0?' goud':' rood'));
+    const s=som(i,'b')-som(i,'o');$('nl'+i).textContent=s>=0?'draagt bij':'ontvangt';$('nv'+i).textContent=(nw<500?'':'€\u00a0')+nl(Math.abs(s));$('nv'+i).setAttribute('class','kop'+(s>=0?' goud':' rood'));
     $('nn'+i).textContent=kort[i];$('nk'+i).setAttribute('opacity',i===kies?.08:0);}
   const b=som(kies,'b'),o=som(kies,'o'),s=b-o;
   const g=netto.grens.map(x=>x/12);$('nw').textContent=eur(netto.werk[kies]);$('nz').textContent=eur(netto.bezit[kies]);
