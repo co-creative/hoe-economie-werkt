@@ -12,7 +12,7 @@ De basis van economie in gewone taal, toegepast op België. Statische pagina's m
 | `js/site.js` | De rekentools en grafieken |
 | `tools/` | De lokale editor en `netto-bijdrage.mjs`, dat de cijfers voor de tool "Wie draagt netto bij?" bij de OESO ophaalt (`node tools/netto-bijdrage.mjs`); de site zelf gebruikt die niet |
 
-De kop, het menu en de voettekst staan in elke pagina apart. Pas je ze aan, doe dat dan in alle bestanden. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina.
+De kop, het menu en de voettekst staan in elke pagina apart. Pas je ze aan, doe dat dan in alle bestanden. De tekening van de kringloop staat op `index.html` en, met de uitleg erbij, op `basis.html`: pas ze op beide plaatsen aan. In het boek staat ze alleen in het hoofdstuk Basis. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina.
 
 Een bron citeer je in de tekst met `<a class="bron" href="https://..." title="Naam van de bron">[bron]</a>`. Zet ze ook in de lijst in `woordenlijst.html`.
 
