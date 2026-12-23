@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { lijst, doe, zetBestand } from './opmerkingen.mjs';
 import { isMd, mdBestand, eenheden, pasToeMd, deelMd } from './bewerk-md.mjs';
-import { bouwPagina } from './bouw.mjs';
+import { bouwSite } from './bouw.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const INLINE = new Set(['b', 'strong', 'i', 'em', 'a', 'sup', 'sub', 'br', 'small', 'span']);
@@ -214,12 +214,12 @@ export function start({ map, poort }) {
     const mds = Object.fromEntries(paginas().filter(f => isMd(map, f) && f !== pagina).map(f => [relPad(mdBestand(map, f)), lees(relPad(mdBestand(map, f)))]));
     const nieuw = { ...deelMd(mds, paren) };
     if (uit !== src) nieuw[mdf] = uit;
-    const naHtml = Object.keys(nieuw).map(f => path.basename(f, '.md') + '.html');
-    // eerst de .md schrijven, dan de pagina's opnieuw bouwen; alles samen terug te draaien
+    let naHtml = [];
+    // eerst de .md schrijven, dan de site opnieuw bouwen (een hoofdstuk staat ook op de startpagina en bij de rekentools); alles samen terug te draaien
     const allesNieuw = { ...nieuw };
     if (Object.keys(nieuw).length) {
       const voor = schrijf(nieuw);
-      try { for (const f of naHtml) allesNieuw[f] = bouwPagina(f.replace('.html', ''), { map }); Object.assign(voor, schrijf(Object.fromEntries(naHtml.map(f => [f, allesNieuw[f]])))); }
+      try { const site = Object.fromEntries(Object.entries(bouwSite(map)).filter(([f, h]) => !fs.existsSync(path.join(map, f)) || lees(f).replace(/\r\n/g, '\n') !== h)); naHtml = Object.keys(site); Object.assign(allesNieuw, site); Object.assign(voor, schrijf(site)); }
       catch (e) { schrijf(voor); throw e; }
       terug.push({ voor, na: allesNieuw }); if (terug.length > 100) terug.shift();
     }

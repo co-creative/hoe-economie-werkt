@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/site/rekentools.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekentools – Hoe economie werkt</title>
+<meta name="description" content="Elf rekentools uit het boek Hoe economie werkt: kleine simulaties waarin je zelf de cijfers verandert en ziet wat er dan gebeurt.">
+<meta property="og:title" content="Rekentools – Hoe economie werkt">
+<meta property="og:description" content="Elf rekentools uit het boek Hoe economie werkt: kleine simulaties waarin je zelf de cijfers verandert en ziet wat er dan gebeurt.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=96620599">
+<script src="js/site.js?v=49e5c364" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<section class="rekenkop donker">
+<div class="wrap">
+<h1>Rekentools</h1>
+<p class="lead">Elf rekentools uit het boek. Het zijn vereenvoudigingen: ze tonen hoe iets werkt, en voorspellen niet wat er zal gebeuren. Bij elke tool staat het hoofdstuk waar de uitleg staat.</p>
+</div>
+</section>
+<main class="rekenlijst wrap">
+<section class="rekenblok" aria-labelledby="t-reken-ruil">
+<h2 id="t-reken-ruil">Waarom drijven landen handel?</h2>
+<p class="lead">Verdeel het werk tussen Portugal en Engeland, en laat het schip uitvaren.</p>
+<div class="donker toneel" id="reken-ruil">
+    <svg id="ruilscene" class="tafereel" role="img" aria-label="Portugal en Engeland als twee eilanden, elk met een voorraad wijn en stof, en een schip ertussen"></svg>
+    <div class="paneel duo">
+      <div>
+        <label for="rp">Werk in Portugal <b id="rpv"></b></label><input type="range" id="rp" min="0" max="100" step="10" value="50">
+        <label for="re">Werk in Engeland <b id="rev"></b></label><input type="range" id="re" min="0" max="100" step="25" value="50">
+        <button type="button" id="rknop">Laat ze specialiseren</button>
+      </div>
+      <div>
+        <div class="samen">
+          <div><span>Wijn, samen</span><b id="rw"></b><small id="rwd"></small></div>
+          <div><span>Stof, samen</span><b id="rs"></b><small id="rsd"></small></div>
+        </div>
+        <p id="rt" aria-live="polite"></p>
+      </div>
+      <p class="small">Elke fles staat voor een half miljoen flessen, elke rol voor een half miljoen meter stof. De onderste rij is wat een land zonder handel heeft. Ronde cijfers ter illustratie; Ricardo rekende met andere getallen.</p>
+    </div>
+  </div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Basis</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-prijs">
+<h2 id="t-reken-prijs">Wat doet een maximumprijs?</h2>
+<p class="lead">Leg zelf een prijs vast en zie het tekort of het overschot.</p>
+<div class="donker toneel" id="reken-prijs">
+      <svg id="twinkel" class="tafereel" role="img" aria-label="Een winkel met ventilatoren op het rek en klanten die er een willen kopen"></svg>
+      <div class="paneel duo"><div class="keuze" role="group" aria-label="Kies een soort prijsregel">
+        <button type="button" id="pm1" aria-pressed="true">Maximumprijs</button><button type="button" id="pm2" aria-pressed="false">Minimumprijs</button>
+      </div><div>
+      <svg id="sd" role="img" aria-label="Grafiek van vraag en aanbod met een instelbare maximum- of minimumprijs"></svg>
+      </div><div>
+      <label for="dq">Hoe graag willen mensen het? <b id="dqv"></b></label><input type="range" id="dq" min="60" max="140" step="5" value="100">
+      <label for="pc"><span id="pcn">Maximumprijs</span> van de overheid <b id="pcv"></b></label><input type="range" id="pc" min="10" max="100" step="5" value="30">
+      <div id="sdt" aria-live="polite"></div>
+    </div>
+      <p class="small">Een winkel met ventilatoren. Elk toestel en elk poppetje staat voor vijf stuks. Grijze klanten gaan met lege handen naar huis, grijze toestellen raken niet verkocht.</p>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Basis</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-co2">
+<h2 id="t-reken-co2">Wie moet eerst minder CO2 uitstoten?</h2>
+<p class="lead">Vijf regels halen hetzelfde doel, maar de kost verschilt sterk.</p>
+<div class="donker toneel" id="reken-co2">
+      <svg id="tlucht" class="tafereel" role="img" aria-label="Een elektriciteitscentrale, een cementfabriek en een vliegtuig, met rook volgens hun uitstoot"></svg>
+      <div class="paneel duo"><div class="yk keuze" role="group" aria-label="Kies een regel">
+        <button id="yk1" aria-pressed="false">Iedereen max. 15.000 ton</button><button id="yk2" aria-pressed="true">Iedereen de helft</button><button id="yk3" aria-pressed="false">Iedereen 15.000 ton minder</button><button id="yk4" aria-pressed="false">Overheid kiest stroom en cement</button><button id="ykp" aria-pressed="false">Een prijs per ton</button>
+      </div><div>
+      <label for="yp">Prijs per ton CO2 <b id="ypv"></b></label><input type="range" id="yp" min="0" max="500" step="10" value="200">
+      <div class="yout" aria-live="polite">
+        <div><span>Uitstoot na de maatregel, in ton</span><b id="yo1"></b></div>
+        <div><span>Kost om de uitstoot te verlagen</span><b id="yo2"></b></div>
+        <div><span>Opbrengst voor de overheid</span><b id="yo3"></b></div>
+      </div>
+      <p class="small" id="yot"></p>
+      </div><div>
+      <div class="ycmp"><p class="small" style="margin:14px 0 4px">Kost van elke aanpak, bij hetzelfde doel</p><div id="ycmp"></div></div>
+      <p class="small">Vereenvoudigd voorbeeld met verzonnen cijfers, vrij naar een uitleg van econoom Lode Cossaer.&nbsp;<a class="bron" href="https://x.com/LodeCossaer/status/1585927015504367616" title="Lode Cossaer: draad over een prijs op vervuiling (X, 2022)">[bron]</a> Alleen de volgorde van de sectoren komt uit de werkelijkheid. In het echt wordt elke extra ton duurder, maar het principe blijft hetzelfde.</p>
+    </div>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Basis</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-lening">
+<h2 id="t-reken-lening">Hoe maakt een bank geld?</h2>
+<p class="lead">Leen € 10.000 en volg het geld tot de lening afgelost is.</p>
+<div class="donker toneel" id="reken-lening">
+    <svg id="tstraat" class="tafereel" role="img" aria-label="Een straat met jouw huis, de bank en anderen, met stapels briefgeld en schuldbriefjes"></svg>
+    <div class="paneel duo"><div>
+      <h3>Leen zelf bij de bank</h3>
+      <div class="sheet" aria-live="polite">
+        <div><span>Jouw rekening</span><b id="acc">€ 0</b></div>
+        <div><span>Rekeningen van anderen (aannemer, bank, werkgever)</span><b id="oth">€ 0</b></div>
+        <div><span>Jouw schuld aan de bank</span><b id="debt">€ 0</b></div>
+        <div><span>Al het geld samen</span><b id="tot">€ 0</b></div>
+        
+      </div>
+      </div><div>
+      <p class="small" id="stp" style="margin:0 0 8px">Begin</p>
+      <div class="row"><button id="next">Leen € 10.000</button><button class="ghost" id="reset">Opnieuw</button></div>
+      <p class="small" style="margin-top:14px">Extra geld door jouw lening</p>
+      <div class="meter"><i id="mm"></i></div>
+      <p id="mtxt" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+      <p class="small">Elk briefje is € 400. Goud is geld dat de bank met de lening maakte, wit met een rode rand is jouw schuld.</p>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Geld</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-sparen">
+<h2 id="t-reken-sparen">Wat is je spaargeld later waard?</h2>
+<p class="lead">Met rente op rente, en met inflatie erbij.</p>
+<div class="donker toneel" id="reken-sparen">
+    <svg id="tpot" class="tafereel" role="img" aria-label="Een spaarpot die zich vult met eigen munten en rentemunten"></svg>
+    <div class="paneel duo"><div>
+      <label for="sm">Elke maand opzij <b id="smv"></b></label><input type="range" id="sm" min="25" max="1000" step="25" value="100">
+      <label for="sj">Aantal jaren <b id="sjv"></b></label><input type="range" id="sj" min="1" max="45" step="1" value="30">
+      <label for="sr">Rendement per jaar <b id="srv"></b></label><input type="range" id="sr" min="0" max="10" step="0.5" value="5">
+      <label for="si">Inflatie per jaar <b id="siv"></b></label><input type="range" id="si" min="0" max="6" step="0.5" value="2">
+      <button type="button" id="jspeel">Vul de pot jaar per jaar</button>
+      </div><div>
+      <p style="margin-top:16px">Na afloop heb je</p>
+      <div class="big" id="fv"></div>
+      <div class="stackbar"><i id="fv1" style="background:var(--rose)"></i><i id="fv2" style="background:#ffd98a"></i></div>
+      <div class="lg"><span style="--c:var(--rose)" id="fvl1"></span><span style="--c:#ffd98a" id="fvl2"></span></div>
+      <p id="fvr" aria-live="polite" style="margin-top:18px"></p>
+    </div>
+      <p class="small">Roze munten legde je zelf in, gouden munten zijn rente. Door inflatie worden de munten kleiner: je kunt er minder mee kopen.</p>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Geld</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-groei">
+<h2 id="t-reken-groei">1% of 2% groei, maakt dat uit?</h2>
+<p class="lead">Over een paar jaar niet, over een mensenleven wel.</p>
+<div class="donker toneel" id="reken-groei">
+    <svg id="tstad" class="tafereel" role="img" aria-label="Twee steden: een met 1% en een met 2% groei per jaar"></svg>
+    <div class="paneel duo"><div>
+      <label for="gj">Aantal jaren <b id="gjv"></b></label><input type="range" id="gj" min="10" max="100" step="5" value="50">
+      <button type="button" id="gspeel">Speel 100 jaar af</button>
+      <p style="margin:18px 0 4px">Voorsprong van 2% op 1% groei</p>
+      <div class="big" id="guit"></div>
+      <p id="gt" aria-live="polite"></p>
+    </div><div>
+      <p style="margin-bottom:4px">Een inkomen van € 100 wordt</p>
+      <div class="ycmp"><div id="gcmp"></div></div>
+      <p class="small">Inkomen na inflatie, dus in koopkracht. Elke verdieping staat voor € 10.</p>
+    </div>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Groei</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-bakkers">
+<h2 id="t-reken-bakkers">Hoeveel bakkers telt het dorp?</h2>
+<p class="lead">Wat concurrentie en geheime afspraken met de prijs doen.</p>
+<div class="donker toneel" id="reken-bakkers">
+    <svg id="tplein" class="tafereel" role="img" aria-label="Een dorpsplein met bakkerijen, een prijsbord en klanten"></svg>
+    <div class="paneel duo"><div class="keuze" role="group" aria-label="Hoe gedragen de bakkers zich?">
+        <button type="button" id="mk1" aria-pressed="true">Ze concurreren</button><button type="button" id="mk2" aria-pressed="false">Ze maken afspraken</button>
+      </div><div>
+      <label for="mn">Aantal bakkers <b id="mnv"></b></label><input type="range" id="mn" min="1" max="10" step="1" value="1">
+      <p style="margin:18px 0 4px">Een brood kost</p>
+      <div class="big" id="mprijs"></div>
+      </div><div>
+      <div class="yout" aria-live="polite">
+        <div><span>Broden verkocht per dag</span><b id="mq"></b></div>
+        <div><span>Extra winst, alle bakkers samen</span><b id="mw"></b></div>
+      </div>
+      <p id="mt"></p>
+      <p class="small">Elk poppetje staat voor 50 broden. Grijze klanten vinden het brood te duur. Vereenvoudigd model met verzonnen cijfers. In het echt speelt ook kwaliteit, ligging en de kost van een winkel mee.</p>
+    </div>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Vrije markt</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-vermogen">
+<h2 id="t-reken-vermogen">Vermogensbelasting of meerwaardebelasting?</h2>
+<p class="lead">Wat er overblijft van elke € 100, na inflatie en belasting.</p>
+<div class="donker toneel" id="reken-vermogen">
+    <svg id="tglas" class="tafereel" role="img" aria-label="Drie glazen: je opbrengst, wat er overblijft na inflatie, en wat er overblijft na belasting"></svg>
+  <div class="calc paneel">
+    <div>
+      <div class="keuze" role="group" aria-label="Kies een soort belasting"><button type="button" id="bv" aria-pressed="true">Vermogensbelasting</button><button type="button" id="bm" aria-pressed="false">Meerwaardebelasting</button></div>
+      <label for="rd">Rendement per jaar <b id="rdv"></b></label><input type="range" id="rd" min="-6" max="10" step="0.5" value="4">
+      <label for="if">Inflatie <b id="ifv"></b></label><input type="range" id="if" min="0" max="6" step="0.5" value="2">
+      <label for="vt"><span id="vtn">Vermogensbelasting, op je hele vermogen</span> <b id="vtv"></b></label><input type="range" id="vt" min="0" max="3" step="0.1" value="1">
+      <p class="small" id="vtu">Dit geldt alleen voor het deel van het vermogen dat belast wordt. In veel voorstellen ligt er een hoge drempel, en daaronder betaal je niets. Andere belastingen op de opbrengst zijn niet meegeteld. Rood is wat er van je vermogen zelf af gaat.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><span>Opbrengst van € 100 vermogen</span><b id="o1"></b></div>
+      <div><span>Verlies aan koopkracht door inflatie</span><b id="o2"></b></div>
+      <div><span id="o3n">Vermogensbelasting</span><b id="o3"></b></div>
+      <div class="hot"><span>Zo veel rijker ben je echt na een jaar</span><b id="o4"></b></div>
+      <p id="ot"></p>
+    </div>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Overheid</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-netto">
+<h2 id="t-reken-netto">Wie draagt netto bij?</h2>
+<p class="lead">Wat een gezin betaalt en terugkrijgt, per vijfde van de gezinnen.</p>
+<div class="donker toneel" id="reken-netto">
+    <svg id="tnetto" class="tafereel" role="img" aria-label="Per vijfde van de gezinnen: wat een gezin gemiddeld ontvangt, naar boven, en wat het betaalt, naar onder, met het saldo erboven"></svg>
+    <div class="legende"><span class="small">Betaalt</span><div class="keuze posten" role="group" aria-label="Wat een gezin betaalt" id="nbetaalt"></div>
+      <span class="small">Ontvangt</span><div class="keuze posten" role="group" aria-label="Wat een gezin ontvangt" id="nontvangt"></div></div>
+    <div class="paneel duo nettopaneel"><div>
+      <div class="keuze" role="group" aria-label="Kies een groep gezinnen"><button type="button" data-vijfde="0" aria-pressed="false">Laagste</button><button type="button" data-vijfde="1" aria-pressed="false">Tweede</button><button type="button" data-vijfde="2" aria-pressed="true">Middelste</button><button type="button" data-vijfde="3" aria-pressed="false">Vierde</button><button type="button" data-vijfde="4" aria-pressed="false">Hoogste</button></div>
+      <p class="small">In welke groep zit jij?</p>
+      <div class="waar"><label for="ni">Netto per maand</label><input type="number" id="ni" min="0" step="100" inputmode="numeric" placeholder="bijvoorbeeld 3.500">
+        <label for="nvolw">Vanaf 14 jaar</label><select id="nvolw"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        <label for="nkind">Onder 14 jaar</label><select id="nkind"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <p class="small" id="nwaar">Tel alles mee wat je gezin netto per maand binnenkrijgt, ook uitkeringen, kinderbijslag en inkomen uit vermogen.</p>
+      </div><div aria-live="polite">
+      <div class="out nettouit">
+        <div><span>Inkomen uit werk</span><b id="nw"></b></div>
+        <div><span>Uit vermogen en woning</span><b id="nz"></b></div>
+        <div><span>Netto per maand<sup>*</sup></span><b id="ng"></b></div>
+        <div><span>Betaalt per jaar</span><b id="nb"></b></div>
+        <div><span>Ontvangt per jaar</span><b id="no"></b></div>
+        <div class="hot"><span id="nsn">Saldo</span><b id="ns"></b></div>
+      </div>
+      <p class="small"><sup>*</sup> De grenzen van de groep voor een alleenstaande, volgens de inkomens van 2024. ° Zelf geschat, zie de uitleg onder de tool.</p>
+    </div>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Belastingen en begroting</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-vergrijzing">
+<h2 id="t-reken-vergrijzing">Hoeveel werkenden per gepensioneerde?</h2>
+<p class="lead">Nu, in 2040 en in 2070.</p>
+<div class="donker toneel" id="reken-vergrijzing">
+    <svg id="tplank" class="tafereel" role="img" aria-label="Werkenden dragen samen een plank met tien gepensioneerden"></svg>
+    <div class="paneel duo"><div>
+      <div class="yr keuze" role="group" aria-label="Kies een jaar"><button id="y25" aria-pressed="true">2025</button><button id="y40" aria-pressed="false">2040</button><button id="y70" aria-pressed="false">2070</button></div>
+      <label for="wr">Werkzaamheidsgraad <b id="wrv"></b></label><input type="range" id="wr" min="60" max="85" step="1" value="73">
+      </div><div>
+      <p style="margin-top:14px">Werkenden per 67-plusser</p>
+      <div class="big" id="wpo"></div>
+      <p class="small" id="wpt"></p>
+      <p class="small">Ruwe benadering: aantal 18- tot 66-jarigen maal de werkzaamheidsgraad, gedeeld door het aantal 67-plussers. Bron bevolking: Federaal Planbureau.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/02/11/vergrijzing-van-de-belgische-bevolking-versnelt-nog-in-de-komend/" title="Federaal Planbureau via VRT NWS: vergrijzing">[bron]</a></p>
+    </div>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Belastingen en begroting</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+<section class="rekenblok" aria-labelledby="t-reken-schuld">
+<h2 id="t-reken-schuld">Waar staat de Belgische schuld in 2040?</h2>
+<p class="lead">Kies zelf het tekort, de rente en de groei.</p>
+<div class="donker toneel" id="reken-schuld">
+    <svg id="tsneeuw" class="tafereel" role="img" aria-label="Een sneeuwbal die van 2025 tot 2040 een helling af rolt en even groot wordt als de schuld"></svg>
+    <div class="paneel duo"><div>
+      <h3>Reken zelf: de schuld tot 2040</h3>
+      <div class="keuze" role="group" aria-label="Kies een situatie"><button type="button" data-schuld="3,2.1,3" aria-pressed="true">Vandaag</button><button type="button" data-schuld="3,4.5,3" aria-pressed="false">De rente stijgt boven de groei</button><button type="button" data-schuld="0,4.5,3" aria-pressed="false">Zelfde rente, zonder primair tekort</button></div>
+      <label for="sp">Primair tekort, in % van het bbp <b id="spv"></b></label><input type="range" id="sp" min="-2" max="6" step="0.1" value="3">
+      <label for="sr2">Gemiddelde rente op de schuld <b id="sr2v"></b></label><input type="range" id="sr2" min="0" max="6" step="0.1" value="2.1">
+      <label for="sg">Groei van de economie, inflatie inbegrepen <b id="sgv"></b></label><input type="range" id="sg" min="0" max="6" step="0.1" value="3">
+      <button type="button" id="sroll">Laat de sneeuwbal rollen</button>
+      </div><div>
+      <svg id="sch" role="img" aria-label="Verloop van de Belgische schuld tot 2040"></svg>
+      <div class="yout" aria-live="polite">
+        <div><span>Schuld in 2040</span><b id="so1"></b></div>
+        <div><span>Rentelasten in 2040</span><b id="so2"></b></div>
+      </div>
+      <p class="small" id="sot"></p>
+      <p class="small">Vertrekpunt: een schuld van 108% van het bbp in 2025. De standaardwaarden zijn een ruwe schatting voor 2025: een tekort van 5,2%, waarvan ongeveer 2,2% rentelasten. Een negatief primair tekort is een overschot. Vereenvoudigd: in werkelijkheid past de rente zich maar geleidelijk aan.</p>
+    </div>
+  </div></div>
+<p class="meer">Meer hierover in het hoofdstuk <b>Belastingen en begroting</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>

@@ -153,7 +153,7 @@ Dat is iets anders dan een belasting op wat je vermogen opbrengt, zoals een meer
 ### Wat blijft er over van je opbrengst?
 Vergelijk de twee. Een vermogensbelasting neemt elk jaar een stukje van wat je bezit, ook als het niets opbracht. Een meerwaardebelasting, of vermogenswinstbelasting, neemt een deel van de winst, en als er geen winst is, betaal je niets. België heeft sinds 2026 een meerwaardebelasting van 10%, maar geen algemene vermogensbelasting.
 
-:::rekentool id=reken-vermogen titel="Vermogensbelasting of meerwaardebelasting?"
+:::rekentool id=reken-vermogen titel="Vermogensbelasting of meerwaardebelasting?" kort="Wat er overblijft van elke € 100, na inflatie en belasting."
 Een vermogen van € 100 brengt 4% op, maar 2% inflatie neemt de helft van die opbrengst weg. Een vermogensbelasting van 1% neemt € 1, de helft van de echte opbrengst. Een meerwaardebelasting van 10% neemt € 0,40, wat 20% van de echte opbrengst is, omdat ook de winst die alleen de inflatie goedmaakt belast wordt.
 :::
 

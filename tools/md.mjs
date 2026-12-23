@@ -16,7 +16,7 @@ import path from 'node:path';
 import { dom, attrLijst } from './html.mjs';
 
 // blokken die niet gesloten worden, en blokken waarvan de inhoud letterlijk blijft staan
-export const BLAD = new Set(['toc', 'pageBreak', 'spacer']);
+export const BLAD = new Set(['toc', 'pageBreak', 'spacer', 'hoofdstukken', 'rekentools']);
 export const RUW = new Set(['html', 'staven']);
 // korte namen voor wat vaak voorkomt
 export const ALIAS = { vak: ['div', 'box'], raster: ['div', 'grid'], kader: ['div', 'note'], naast: ['div', 'demo'], dl: ['dl', ''] };
@@ -208,6 +208,7 @@ export function html(boom, opties) {
           if (!opties.data?.[veld]) return '';
           inIf++; const h = blokken(n.kids, false); inIf--; return h;
         }
+        if (opties.eigen?.[n.naam]) return opties.eigen[n.naam](n, inl); // blokken die de site zelf invult, zoals :::hoofdstukken
         if (BLAD.has(n.naam)) return '';
         if (n.naam === 'rekentool') {
           const h = fs.readFileSync(path.join(opties.map, n.a.bestand || `html/${n.a.id}.html`), 'utf8').replace(/\r\n/g, '\n').replace(/\n$/, '');

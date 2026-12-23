@@ -1,35 +1,43 @@
 <!DOCTYPE html>
-<!-- Gemaakt uit inhoud/index.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<!-- Gemaakt uit inhoud/site/index.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hoe economie werkt</title>
-<meta name="description" content="Wat is geld, waarom zijn bedrijven de motor van de economie, wat doet de overheid, en hoe staat België ervoor? De basis van economie in gewone taal.">
-<meta property="og:title" content="Hoe economie werkt">
-<meta property="og:description" content="De basis van economie in gewone taal, toegepast op België.">
+<title>Hoe economie werkt – een boek van Jeroen Haegebaert</title>
+<meta name="description" content="De basis van economie in gewone taal, toegepast op België. Wat geld is, waarom bedrijven de motor van de economie zijn, wat de overheid doet en hoe België ervoor staat.">
+<meta property="og:title" content="Hoe economie werkt – een boek van Jeroen Haegebaert">
+<meta property="og:description" content="Een boek over de basis van economie in gewone taal, toegepast op België.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/site.css?v=b5b099e6">
-<script>
-/* Oude links naar de vroegere ene pagina (zoals /#geld) sturen we door. */
-{const d={"basis":"basis.html","wonen":"beleid.html#wonen","inflatie":"geld.html#inflatie","externaliteiten":"basis.html#externaliteiten","geld":"geld.html","welvaart":"welvaart.html","ongelijkheid":"welvaart.html#ongelijkheid","handel":"welvaart.html#handel","overheid":"overheid.html","vermogen":"overheid.html#vermogen","beleid":"beleid.html","belgie":"belgie.html","schuld":"belgie-begroting.html#schuld","lonen":"belgie.html#lonen","migratie":"belgie.html#migratie","energie":"belgie.html#energie","fn1":"belgie.html#energie","fn2":"belgie.html#energie","fn3":"belgie.html#energie","fn4":"belgie.html#energie","fn5":"belgie.html#energie","cirkel":"belgie.html#cirkel","groei":"groei.html","systemen":"systemen.html","woorden":"woordenlijst.html"}[location.hash.slice(1)];if(d)location.replace(d)}
-</script>
+<link rel="stylesheet" href="css/site.css?v=96620599">
 <script src="js/site.js?v=49e5c364" defer></script>
 </head>
 <body>
-<header class="donker">
-<div class="wrap balk">
-<strong>Hoe economie werkt</strong>
-<nav aria-label="Hoofdmenu"><a href="#delen">Onderwerpen</a><a href="#rekenen">Reken zelf</a><a href="#mythes">Mythes</a><a href="woordenlijst.html">Woordenlijst</a></nav>
-</div>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<section class="donker boekhero">
 <div class="wrap hero">
-<h1>Hoe economie werkt</h1>
 <div class="twee">
 <div>
-<p class="lead">Over economie heeft iedereen een mening, maar niet iedereen kreeg ooit de basis uitgelegd. Op deze site staat die basis, in acht delen en in gewone taal. Je kunt bij elk deel beginnen.</p>
-<a class="knop" href="basis.html">Begin bij de basis</a>
+<h1>Hoe economie werkt</h1>
+<p class="lead">De basis van economie in gewone taal, toegepast op België. Wat geld is, waarom bedrijven de motor van de economie zijn, wat de overheid doet, en waarom een rijk land met hoge belastingen toch elk jaar een tekort heeft.</p>
+<p class="auteur">Een boek van Jeroen Haegebaert</p>
+<a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek op Leanpub</a>
+<p class="klein">Als pdf en als e-boek. Op Leanpub kun je eerst een gratis voorbeeld lezen.</p>
 </div>
+<div class="boekcover">
+<a href="https://leanpub.com/hoe-economie-werkt"><img src="img/cover.png" alt="Cover van het boek Hoe economie werkt" width="400" height="640"></a>
+</div>
+</div>
+</div>
+</section>
+<section class="waarom" id="waarom">
+<div class="wrap twee">
 <div>
+<h2>Waarom dit boek</h2>
+<p>Wie de krant leest, het nieuws volgt of op sociale media meepraat, krijgt elke dag uitspraken over de economie te verwerken. Of zo'n uitspraak klopt, kun je pas beoordelen als je weet hoe een economie werkt: wie betaalt, wie krijgt, en wat mensen anders doen als een regel verandert.</p>
+<p>Dit boek legt die basis uit, in gewone taal en met voorbeelden uit België. Als je het gelezen hebt, dan kun je een voorstel, van links of van rechts, zelf toetsen.</p>
+</div>
+<div class="kringvak donker">
 <div class="kring">
         <svg viewBox="0 0 760 480" role="img" aria-label="Kringloop van geld tussen gezinnen, bedrijven, overheid en banken">
         <g class="stroom" data-van="g" data-naar="b"><path d="M190 235 Q380 195 570 235"/><path d="M0 -8 L13 0 L0 8 Z" transform="translate(570 235) rotate(12)"/></g>
@@ -76,111 +84,48 @@
         </div>
 <div class="keuze" role="group" aria-label="Volg het geld van één groep"><button type="button" data-wie="g" aria-pressed="false">Gezinnen</button><button type="button" data-wie="b" aria-pressed="false">Bedrijven</button><button type="button" data-wie="o" aria-pressed="false">Overheid</button><button type="button" data-wie="k" aria-pressed="false">Banken</button></div>
 <p id="kringuit" aria-live="polite">Kies een groep en volg het geld.</p>
-<p class="kringnoot">Vereenvoudigde tekening: niet elke geldstroom staat erop. <a href="basis.html#kringloop">Lees waarom</a></p>
+<p class="kringnoot">Een vereenvoudigde tekening uit het hoofdstuk Basis.</p>
 </div>
-</div>
-</div>
-</header>
-<main style="display:block">
-<section class="principes" id="principes">
-<div class="wrap">
-<h2>Waar we van vertrekken</h2>
-<p class="lead">Acht principes vormen de basis van deze site. Bij elk voorstel, van links of van rechts, stellen we dezelfde vraag: botst het met een van deze principes?</p>
-<ul>
-<li><a href="basis.html#schaarste-en-keuzes"><strong>Alles is schaars</strong><span>Tijd, geld en grondstoffen zijn beperkt. Kiezen voor het ene is het andere laten.</span></a></li>
-<li><a href="beleid.html#wat-je-ziet-en-wat-je-niet-ziet"><strong>Niets is gratis</strong><span>Er is altijd iemand die betaalt, ook als je de rekening niet ziet.</span></a></li>
-<li><a href="geld.html"><strong>Geld is een afspraak</strong><span>Het is de beste manier die we hebben om uit te drukken hoeveel iets ons waard is.</span></a></li>
-<li><a href="basis.html#externaliteiten"><strong>Schade krijgt een prijs</strong><span>Wie anderen schade doet, zoals met vervuiling, hoort daarvoor te betalen.</span></a></li>
-<li><a href="systemen.html"><strong>Vrijheid</strong><span>Mensen kiezen zelf wat ze kopen, maken en worden, zolang ze anderen niet schaden.</span></a></li>
-<li><a href="welvaart.html#ongelijkheid"><strong>Werken en risico nemen moet lonen</strong><span>Wie iets maakt waar anderen iets aan hebben, mag daar beter van worden.</span></a></li>
-<li><a href="welvaart.html#ongelijkheid"><strong>Gelijke kansen</strong><span>Waar je wieg stond, mag niet bepalen hoe ver je raakt. De uitkomst mag wel verschillen.</span></a></li>
-<li><a href="overheid.html#vermogen"><strong>Macht is niet te koop</strong><span>Vermogen mag groeien, maar de regels maken we samen. Eén stem per persoon, niet per euro.</span></a></li>
-</ul>
-<p class="wij"><b>Wie is "wij"?</b> De auteurs van deze site. We vinden dat iedereen de basis van economie moet kunnen begrijpen. Trekken we zelf een conclusie, dan staat dat erbij. Je mag het er vanzelfsprekend altijd mee oneens zijn.</p>
 </div>
 </section>
-<section class="delen donker" id="delen">
+<section class="delen" id="inhoud">
 <div class="wrap">
-<h2>Onderwerpen</h2>
+<h2>Wat staat erin</h2>
 <ul>
-<li><a href="basis.html"><strong>Basis</strong><span class="vraag">Waarom worden we allebei beter van ruilen?</span><span class="over">Omdat ieder doet waar hij het best in is. Zo is er meer voor allebei.</span></a></li>
-<li><a href="geld.html"><strong>Geld</strong><span class="vraag">Waar komt geld vandaan, en waarom wordt het minder waard?</span><span class="over">Banken maken het meeste geld als ze lenen. Komt er te veel bij, dan stijgen de prijzen.</span></a></li>
-<li><a href="welvaart.html"><strong>Welvaart</strong><span class="vraag">Waarom verdienen we zoveel meer dan onze grootouders?</span><span class="over">Omdat we per uur veel meer waarde maken, dankzij machines, kennis en handel.</span></a></li>
-<li><a href="groei.html"><strong>Groei</strong><span class="vraag">Kan de economie groeien zonder de planeet op te gebruiken?</span><span class="over">Ja, als vervuilen overal geld kost. In een aantal landen gebeurt het al.</span></a></li>
-<li><a href="systemen.html"><strong>Vrije markt</strong><span class="vraag">Waarom werkt een markt beter dan een plan, en waarom heeft ze toch regels nodig?</span><span class="over">Prijzen verzamelen kennis die geen planner heeft. Regels houden de strijd eerlijk.</span></a></li>
-<li><a href="overheid.html"><strong>Overheid</strong><span class="vraag">Wat moet de overheid doen, en wie betaalt dat?</span><span class="over">Doen wat de markt niet goed kan. We betalen dat samen, met belastingen.</span></a></li>
-<li><a href="beleid.html"><strong>Beleid</strong><span class="vraag">Waarom pakt een goedbedoelde maatregel soms verkeerd uit?</span><span class="over">Omdat mensen hun gedrag aanpassen, en je dat effect niet meteen ziet.</span></a></li>
-<li><a href="belgie.html"><strong>België</strong><span class="vraag">Waarom heeft een rijk land met hoge belastingen toch elk jaar een tekort?</span><span class="over">Vooral omdat er te weinig mensen werken om de hoge uitgaven te betalen.</span></a></li>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Inleiding</strong><span class="vraag">Over economie heeft iedereen een mening, maar niet iedereen kreeg ooit de basis uitgelegd. Waar we van vertrekken, en vijf hardnekkige mythes.</span><span class="over"></span></a></li>
 </ul>
+<h3 class="deelnaam">Hoe economie werkt</h3>
+<ul>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Basis</strong><span class="vraag">De basisprincipes van economie zijn eigenlijk eenvoudig. Zo goed als alles volgt uit drie principes: niets is gratis, ruilen maakt beide partijen rijker, en een prijs drukt uit wat schaars is.</span><span class="over">Schaarste en keuzes · Ruilen en specialiseren · Vraag, aanbod en prijzen · Externaliteiten · Wie betaalt wie?</span></a></li>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Geld</strong><span class="vraag">Wat geld eigenlijk is, wie het maakt, waarom het elk jaar wat minder waard wordt en hoe rente voor je kan werken.</span><span class="over">Wat is geld? · Hoe banken geld "bijmaken" · Inflatie · Rente</span></a></li>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Welvaart</strong><span class="vraag">Onze rijkdom komt van mensen en bedrijven die per gewerkt uur steeds meer waarde maken, en van handel met de rest van de wereld.</span><span class="over">Bedrijven zijn de motor van de economie · Productiviteit · Werk en lonen · Handel en invoerheffingen · Ongelijkheid</span></a></li>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Groei</strong><span class="vraag">Wat het bbp meet, waarom een klein beetje groei zo veel uitmaakt, en hoe een economie kan groeien zonder de planeet op te gebruiken.</span><span class="over">Wat is het bbp? · Klein verschil, groot gevolg · Waarom groei nodig is · Groei en de planeet · Waar het nog niet lukt · Is krimpen de oplossing? · Eén prijs voor CO2</span></a></li>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Vrije markt</strong><span class="vraag">Waarom bijna elk land op de vrije markt steunt, wat er misgaat als niemand haar grenzen stelt, en waarom het communisme geen uitweg was.</span><span class="over">Wat is een vrije markt? · Ongeremd kapitalisme · Wat het communisme beloofde · Waarom planeconomieën vastliepen · Drie experimenten uit de geschiedenis · De scheidsrechter</span></a></li>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Overheid</strong><span class="vraag">De overheid is scheidsrechter, verzekeraar en grote klant tegelijk. Wat doet ze, hoe betaalt ze dat, en waar wringt het?</span><span class="over">Vier taken van de overheid · Overheidsbedrijven · Belastingen · Vermogensbelasting · Tekort en schuld · Goede en slechte tijden</span></a></li>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Beleid</strong><span class="vraag">Hoe een maatregel er op papier uitziet, is vaak iets anders dan wat hij in de praktijk doet. Een paar denkregels voor wie beslist.</span><span class="over">Wat je ziet en wat je niet ziet · Sociale woningbouw · Kosten en baten · Investeren of consumeren · Regels, vergunningen en papierwerk · Overheidsfalen</span></a></li>
+</ul>
+<h3 class="deelnaam">België</h3>
+<ul>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Werk en welvaart</strong><span class="vraag">België is een rijk land met een sterke sociale bescherming. Alleen werken er te weinig mensen om die op lange termijn te blijven betalen, en de vergrijzing moet nog volop beginnen.</span><span class="over">België in één cirkel · Rijk en vrij gelijk · Te weinig mensen aan het werk · Migratie en werk · Publieke en private jobs · Indexering en loonnorm · Handel · Energie en uitstoot · Overheidsbedrijven · Concurrentie en toezicht</span></a></li>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Belastingen en begroting</strong><span class="vraag">België heft hoge belastingen en herverdeelt veel. Toch heeft het elk jaar een tekort, en de vergrijzing maakt de rekening nog zwaarder.</span><span class="over">Hoge belastingen · Wie betaalt de belastingen? · Belasting op vermogen · Herverdeling · Wie draagt netto bij? · Vergrijzing · Pensioenen en zorg · Omslag of kapitalisatie · Overheidsuitgaven · Tekort en schuld · Het sneeuwbaleffect · Overheidsinvesteringen</span></a></li>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Beleid en keuzes</strong><span class="vraag">Zeven Belgische maatregelen met een goede bedoeling en een neveneffect, en de keuzes die België nog moet maken.</span><span class="over">Zeven voorbeelden · Sociale woningen · Waar de meningen uiteenlopen</span></a></li>
+</ul>
+<h3 class="deelnaam">Bijlage</h3>
+<ul>
+<li><a href="https://leanpub.com/hoe-economie-werkt"><strong>Woordenlijst</strong><span class="vraag">Economische begrippen in gewone taal, en de bronnen van dit boek.</span><span class="over">Bronnen</span></a></li>
+</ul>
+<p class="naknop"><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek op Leanpub</a></p>
 </div>
 </section>
 <section class="reken" id="rekenen">
 <div class="wrap">
 <div>
 <h2>Reken zelf</h2>
-<p>Tien rekentools om mee te spelen. Het zijn vereenvoudigingen: ze tonen hoe iets werkt, en voorspellen niet wat er zal gebeuren.</p>
-</div>
-<ul>
-<li><a href="basis.html#reken-ruil"><strong>Waarom drijven landen handel?</strong><span>Verdeel het werk tussen Portugal en Engeland, en laat het schip uitvaren.</span></a></li>
-<li><a href="basis.html#reken-prijs"><strong>Wat doet een maximumprijs?</strong><span>Leg zelf een prijs vast en zie het tekort of het overschot.</span></a></li>
-<li><a href="basis.html#reken-co2"><strong>Wie moet eerst minder CO2 uitstoten?</strong><span>Vijf regels halen hetzelfde doel, maar de kost verschilt sterk.</span></a></li>
-<li><a href="geld.html#reken-lening"><strong>Hoe maakt een bank geld?</strong><span>Leen € 10.000 en volg het geld tot de lening afgelost is.</span></a></li>
-<li><a href="geld.html#reken-sparen"><strong>Wat is je spaargeld later waard?</strong><span>Met rente op rente, en met inflatie erbij.</span></a></li>
-<li><a href="groei.html#reken-groei"><strong>1% of 2% groei, maakt dat uit?</strong><span>Over een paar jaar niet, over een mensenleven wel.</span></a></li>
-<li><a href="systemen.html#reken-bakkers"><strong>Hoeveel bakkers telt het dorp?</strong><span>Wat concurrentie en geheime afspraken met de prijs doen.</span></a></li>
-<li><a href="overheid.html#reken-vermogen"><strong>Vermogensbelasting of meerwaardebelasting?</strong><span>Wat er overblijft van elke € 100, na inflatie en belasting.</span></a></li>
-<li><a href="belgie-begroting.html#reken-vergrijzing"><strong>Hoeveel werkenden per gepensioneerde?</strong><span>Nu, in 2040 en in 2070.</span></a></li>
-<li><a href="belgie-begroting.html#reken-netto"><strong>Wie draagt netto bij?</strong><span>Wat een gezin betaalt en terugkrijgt, per vijfde van de gezinnen.</span></a></li>
-<li><a href="belgie-begroting.html#reken-schuld"><strong>Waar staat de Belgische schuld in 2040?</strong><span>Kies zelf het tekort, de rente en de groei.</span></a></li>
-</ul>
-</div>
-</section>
-<section class="mythes" id="mythes">
-<div class="wrap">
-<div>
-<h2>Vijf hardnekkige mythes</h2>
-<p>Uitspraken die je vaak hoort, en wat er wel en niet van klopt.</p>
-</div>
-<div class="lijst">
-<details open>
-<summary>"De economie is een taart van vaste grootte."</summary>
-<div>
-<p><small>Waarom het niet klopt</small>Als de ene rijker wordt, moet de andere armer worden? Nee: ruil, uitvindingen en een hogere productiviteit maken de taart groter. De wereld is vandaag veel rijker dan in 1990, met miljarden mensen meer. Verschillen in beloning zijn trouwens een deel van de reden waarom de taart groeit (zie <a href="welvaart.html#ongelijkheid">Ongelijkheid</a>).</p>
-<p class="ok"><small>Wat er wel van klopt</small>Hoe de extra taart verdeeld wordt, is een echte vraag. Niet iedereen wint evenveel, en sommige groepen gaan er een tijd op achteruit.</p>
-</div>
-</details>
-<details>
-<summary>"De overheid kan gewoon geld bijdrukken."</summary>
-<div>
-<p><small>Waarom het niet klopt</small>Als er meer geld komt zonder dat er meer gemaakt wordt, dan stijgen de prijzen. Zimbabwe en Venezuela drukten massaal geld bij en kregen hyperinflatie: prijzen die per maand verdubbelden.</p>
-<p class="ok"><small>Wat er wel van klopt</small>In een diepe crisis maakten centrale banken wel veel geld bij zonder dat het misliep, omdat er toen veel onbenutte capaciteit was. Er is dus wel wat ruimte, maar die is beperkt.</p>
-</div>
-</details>
-<details>
-<summary>"Een prijsplafond maakt dingen betaalbaar."</summary>
-<div>
-<p><small>Waarom het niet klopt</small>Een maximumprijs onder het evenwicht maakt een product op papier goedkoop, maar in de praktijk is er dan te weinig van: producenten maken minder, terwijl kopers er net meer van willen. Huurplafonds leiden op lange termijn vaak tot minder en slechter onderhouden woningen.</p>
-<p class="ok"><small>Wat er wel van klopt</small>In een plotse noodsituatie kan een tijdelijke grens prijsuitbuiting afremmen. Gerichte steun aan wie het nodig heeft, werkt meestal beter dan de prijs vastzetten.</p>
-</div>
-</details>
-<details>
-<summary>"Winst gaat altijd ten koste van iemand."</summary>
-<div>
-<p><small>Waarom het niet klopt</small>Winst is de beloning voor wie risico neemt en iets maakt waarvoor mensen vrijwillig betalen. Bedrijven zonder winst verdwijnen, en hun mensen en middelen gaan naar iets nuttigers.</p>
-<p class="ok"><small>Wat er wel van klopt</small>Een bedrijf zonder concurrenten kan te hoge prijzen vragen. Daarom bestaan er mededingingsregels en toezichthouders. Ook een bedrijf dat vervuilt zonder daarvoor te betalen, maakt eigenlijk winst op kosten van anderen (zie <a href="basis.html#externaliteiten">Externaliteiten</a>).</p>
-</div>
-</details>
-<details>
-<summary>"Staatsschuld is net als de schuld van een gezin."</summary>
-<div>
-<p><small>Waarom het niet klopt</small>De vergelijking gaat niet helemaal op: een staat gaat niet met pensioen en kan oude leningen vervangen door nieuwe, en intussen groeit de economie mee. Een schuld van 100% van het bbp is dus niet hetzelfde als een gezin dat een jaarloon schuldig is.</p>
-<p class="ok"><small>Wat er wel van klopt</small>Rente op de schuld eet wel een deel van het budget op, en als beleggers het vertrouwen verliezen, schiet de rente omhoog.</p>
-</div>
-</details>
+<p>Bij het boek horen elf rekentools: kleine simulaties waarin je zelf de cijfers verandert en ziet wat er dan gebeurt.</p>
+<a class="knop" href="rekentools.html">Naar de rekentools</a>
 </div>
 </div>
 </section>
-</main>
-<footer class="voet donker"><div class="wrap"><span>De basis van economie in gewone taal, toegepast op België.</span><nav aria-label="Onderaan"><a href="index.html#principes">Waar we van vertrekken</a><a href="index.html#mythes">Mythes</a><a href="woordenlijst.html">Woordenlijst</a><a href="woordenlijst.html#bronnen">Bronnen</a></nav></div></footer>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
 </body>
 </html>

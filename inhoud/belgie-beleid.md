@@ -8,7 +8,7 @@ kop: België
 menu: belgie.html
 menu-stand: true
 tabs: ja
-volgend: index.html#mythes
+volgend: inleiding.html#mythes
 volgend-titel: Vijf hardnekkige mythes
 volgend-label: Tot slot
 volgend-tekst: Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
@@ -17,7 +17,7 @@ sjabloon: deel
 
 ## Zeven voorbeelden van beleid {#voorbeelden kort="Zeven voorbeelden"}
 {.lead}
-Elk van deze maatregelen had een goede bedoeling, maar ook een neveneffect. Telkens zie je met welk [basisprincipe](index.html#principes) ze botst, en wat volgens ons een beter alternatief is. Ook dat heeft nadelen.
+Elk van deze maatregelen had een goede bedoeling, maar ook een neveneffect. Telkens zie je met welk [basisprincipe](inleiding.html#principes) ze botst, en wat volgens ons een beter alternatief is. Ook dat heeft nadelen.
 
 :::div .kolommen
 :::vak
@@ -137,7 +137,7 @@ Waarom sociale woningbouw het tekort niet vanzelf oplost, lees je bij [Sociale w
 ## Waar de meningen uiteenlopen {#meningen}
 Over het doel zijn de meeste partijen het eens: er moeten meer mensen aan het werk, en de sociale zekerheid moet betaalbaar blijven. Over de weg ernaartoe verschillen ze van mening.
 
-{{ site: Hieronder staan bij elk thema twee gangbare standpunten. | boek: Bij elk thema staan eerst twee gangbare standpunten. }} Daarna lees je onze mening: wat er volgens ons uit volgt als je van de [basisprincipes](index.html#principes) vertrekt. Je mag er gerust anders over denken.
+{{ site: Hieronder staan bij elk thema twee gangbare standpunten. | boek: Bij elk thema staan eerst twee gangbare standpunten. }} Daarna lees je onze mening: wat er volgens ons uit volgt als je van de [basisprincipes](inleiding.html#principes) vertrekt. Je mag er gerust anders over denken.
 
 :::div .opts
 :::div .opt

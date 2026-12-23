@@ -1,6 +1,6 @@
 ---
 titel: Woordenlijst – Hoe economie werkt
-beschrijving: Economische begrippen in gewone taal, en de bronnen van deze site.
+beschrijving: Economische begrippen in gewone taal, en de bronnen van dit boek.
 intro: Economische begrippen in gewone taal, en {{ site: de bronnen van deze site | boek: de bronnen van dit boek }}.
 js: nee
 kop: Woordenlijst

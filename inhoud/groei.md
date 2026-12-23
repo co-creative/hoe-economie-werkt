@@ -50,7 +50,7 @@ Het bbp is een totaal: het zegt dus niet hoe de welvaart verdeeld is.
 {.lead}
 Of een economie 1% of 2% per jaar groeit, merk je van jaar op jaar nauwelijks. Maar groei stapelt zich op, net zoals rente op rente. Over een heel mensenleven maakt dat een enorm verschil.
 
-:::rekentool id=reken-groei titel="1% of 2% groei, maakt dat uit?"
+:::rekentool id=reken-groei titel="1% of 2% groei, maakt dat uit?" kort="Over een paar jaar niet, over een mensenleven wel."
 Twee landen beginnen met hetzelfde inkomen van € 100, na inflatie. Na 50 jaar is het inkomen bij 1% groei per jaar € 164 en bij 2% groei € 269: het land dat 2% groeit, is dan 64% rijker. Na 100 jaar is het verschil € 270 tegen € 724.
 :::
 
@@ -187,7 +187,7 @@ De wereld haalt drie keer zo veel grondstoffen uit de grond als vijftig jaar gel
 
 ## Is krimpen de oplossing? {#krimpen}
 {.lead}
-Sommigen vinden dat rijke landen bewust minder moeten produceren. Dat heet ontgroei. Het botst met verschillende [basisprincipes](index.html#principes): vrijheid, en werken dat moet lonen.
+Sommigen vinden dat rijke landen bewust minder moeten produceren. Dat heet ontgroei. Het botst met verschillende [basisprincipes](inleiding.html#principes): vrijheid, en werken dat moet lonen.
 
 Hickel en zijn medestanders willen sectoren afbouwen die ze minder nodig vinden, zoals vlees en zuivel, auto's, luchtvaart, mode en reclame. De koopkracht van de rijken moet omlaag, en de overheid garandeert iedereen een job.[^hickel-e-degrowth] Maar wie beslist dan wat nodig is? Als de overheid dat doet, dan kom je al snel uit bij de problemen van de [planeconomie](systemen.html#waarom-planeconomiee-n-vastliepen).
 

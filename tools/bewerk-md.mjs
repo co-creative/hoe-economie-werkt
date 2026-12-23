@@ -5,7 +5,9 @@ import path from 'node:path';
 import { lees, htmlNaarMd } from './md.mjs';
 import { bouwPagina } from './bouw.mjs';
 
-export const mdBestand = (map, pagina) => path.join(map, 'inhoud', pagina.replace(/\.html$/, '.md'));
+// een pagina van de site staat in inhoud/site/, een hoofdstuk van het boek in inhoud/
+export const isSite = (map, pagina) => fs.existsSync(path.join(map, 'inhoud', 'site', pagina.replace(/\.html$/, '.md')));
+export const mdBestand = (map, pagina) => path.join(map, 'inhoud', ...(isSite(map, pagina) ? ['site'] : []), pagina.replace(/\.html$/, '.md'));
 export const isMd = (map, pagina) => fs.existsSync(mdBestand(map, pagina));
 
 // bouwt de pagina met data-e (tekst) en data-b (blok), en geeft bij elk nummer de plaats in de .md
@@ -41,7 +43,9 @@ export function eenheden(map, pagina, src, dynamisch) {
     else blokken.push({ van: n.attrRegel ?? n.van, tot: n.tot, n, ouder: ouder.get(n), soort: n.type === 'alinea' ? 'p' : n.type });
     return ` data-b="${blokken.length - 1}"`;
   };
-  const html = bouwPagina(pagina.replace(/\.html$/, ''), { merk, map });
+  // een hoofdstuk staat alleen nog in het boek: de editor toont het zoals in het boek
+  const site = isSite(map, pagina);
+  const html = bouwPagina(pagina.replace(/\.html$/, ''), { merk, map, site, data: site ? undefined : { medium: 'boek', site: false, boek: true } });
   return { html, teksten, blokken, regels, begin };
 }
 

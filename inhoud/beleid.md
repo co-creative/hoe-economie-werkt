@@ -41,7 +41,7 @@ Beleid kan ook goed uitpakken. De uitstoot die zure regen veroorzaakt, daalde in
 
 ## Sociale woningbouw {#wonen}
 {.lead}
-Als woningen duur zijn, lijkt sociale woningbouw het logische antwoord: de overheid verhuurt woningen onder de marktprijs aan wie weinig verdient. Leg je dat naast de [basisprincipes](index.html#principes), dan zie je waar het wringt, en ook waar de markt zelf tekortschiet.
+Als woningen duur zijn, lijkt sociale woningbouw het logische antwoord: de overheid verhuurt woningen onder de marktprijs aan wie weinig verdient. Leg je dat naast de [basisprincipes](inleiding.html#principes), dan zie je waar het wringt, en ook waar de markt zelf tekortschiet.
 
 ### Waar botst het met de basisprincipes?
 :::raster .rijen

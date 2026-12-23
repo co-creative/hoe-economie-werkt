@@ -260,7 +260,7 @@ We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij 
 [^nationale-bank-distributional]: [Nationale Bank: Distributional national accounts (2025)](https://www.nbb.be/doc/dq/e/dq3/histo/neya22.pdf)
 [^nationale-bank-via-2]: [Nationale Bank via OESO: inkomen, belastingen en uitkeringen per vijfde van de gezinnen (2022)](https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EGDNA_INC_INC%40DF_INC_INC&amp;df%5Bag%5D=OECD.SDD.NAD)
 
-:::rekentool id=reken-netto titel="Wie draagt netto bij?"
+:::rekentool id=reken-netto titel="Wie draagt netto bij?" kort="Wat een gezin betaalt en terugkrijgt, per vijfde van de gezinnen."
 Alles wat een gezin aan de overheid betaalt, min alles wat het terugkrijgt in geld en in diensten, gemiddeld per jaar en per vijfde van de gezinnen, van het laagste inkomen links naar het hoogste rechts. De laagste drie groepen ontvangen netto, de hoogste twee dragen netto bij. Cijfers voor 2022.
 :::
 
@@ -337,7 +337,7 @@ Kies hieronder een jaar en kijk wat er verandert als meer mensen werken.
 :::
 :::
 
-:::rekentool id=reken-vergrijzing titel="Hoeveel werkenden per gepensioneerde?"
+:::rekentool id=reken-vergrijzing titel="Hoeveel werkenden per gepensioneerde?" kort="Nu, in 2040 en in 2070."
 Als 73% van de mensen tussen 20 en 64 jaar werkt, zoals vandaag, dan dragen in 2025 26 werkenden samen 10 gepensioneerden. In 2070 zijn dat er nog 17, omdat er meer ouderen zijn.
 :::
 :::
@@ -507,7 +507,7 @@ Jarenlang hielp de dalende rente België. De rentelasten zakten van ongeveer 11%
 Vroeger kon België zijn frank devalueren of zelf de rente bepalen. In de eurozone kan dat niet meer. De ECB zet de rente voor 21 landen tegelijk, en de financiële markten bepalen hoeveel extra rente België betaalt. Dat beschermt tegen hoge inflatie en muntcrisissen, maar maakt het land ook afhankelijk van het vertrouwen van beleggers. Griekenland ondervond in 2010 hoe snel dat kan omslaan.
 :::
 
-:::rekentool id=reken-schuld titel="Waar staat de Belgische schuld in 2040?"
+:::rekentool id=reken-schuld titel="Waar staat de Belgische schuld in 2040?" kort="Kies zelf het tekort, de rente en de groei."
 Als de overheid elk jaar een primair tekort van 3% van het bbp heeft (het tekort zonder de rente), de rente op de schuld gemiddeld 2,1% is en de economie met inflatie 3% per jaar groeit, dan stijgt de schuld van 108% van het bbp in 2025 tot 137% in 2040.
 :::
 :::

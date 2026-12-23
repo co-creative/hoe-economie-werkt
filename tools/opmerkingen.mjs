@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { mdBestand } from './bewerk-md.mjs';
 
 const bestand = map => path.join(map, 'tools', 'opmerkingen.json');
 export const lijst = map => (fs.existsSync(bestand(map)) ? JSON.parse(fs.readFileSync(bestand(map), 'utf8')) : []);
@@ -88,7 +89,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const l = lijst(map).filter(o => wat === 'alles' || o.open);
       if (!l.length) console.log('Geen opmerkingen.');
       for (const o of l) {
-        const md = path.join(map, 'inhoud', o.pagina.replace(/\.html$/, '.md')), f = path.join(map, o.pagina);
+        const md = mdBestand(map, o.pagina), f = path.join(map, o.pagina);
         const r = fs.existsSync(md) ? regelMd(fs.readFileSync(md, 'utf8'), o) : fs.existsSync(f) ? regel(fs.readFileSync(f, 'utf8'), o) : null;
         console.log(`[${o.id}] ${fs.existsSync(md) ? 'inhoud/' + path.basename(md) : o.pagina}${r ? ':' + r.regel : ''}${o.sectie ? ' #' + o.sectie : ''}${o.open ? '' : ' (afgehandeld)'}`);
         if (o.element) console.log(`  op: ${o.element}`);

@@ -1,21 +1,23 @@
 # Hoe economie werkt
 
-De basis van economie in gewone taal, toegepast op België. Statische pagina's met lokaal gehoste lettertypes (Inter en Inter Tight, SIL Open Font License), zonder externe scripts of trackers. De tekst staat in `inhoud/*.md`; `node tools/bouw.mjs` maakt daar de HTML-pagina's van, en `node tools/boek.mjs` het boek.
+De basis van economie in gewone taal, toegepast op België. Het boek is de hoofdzaak: het staat op [Leanpub](https://leanpub.com/hoe-economie-werkt). De site is kort: een startpagina die het boek voorstelt, een pagina met de elf rekentools, en onder de oude adressen van de hoofdstukken een doorverwijzing naar de startpagina. De pagina's gebruiken lokaal gehoste lettertypes (Inter en Inter Tight, SIL Open Font License), zonder externe scripts of trackers.
 
 | Bestand | Inhoud |
 |---|---|
-| `inhoud/*.md` | De tekst van elke pagina, in Markdown. Pas de tekst hier aan, niet in de HTML |
+| `inhoud/*.md` | De hoofdstukken van het boek, in Markdown. De volgorde en de delen staan in `BOEK` in `tools/bouw.mjs` |
 | `inhoud/boek/` | Wat alleen in het boek staat: het woord vooraf en "Over dit boek" |
+| `inhoud/site/index.md`, `inhoud/site/rekentools.md` | De twee pagina's van de site. Het adres van het boek op Leanpub staat één keer, als `leanpub:` bovenaan `inhoud/site/index.md` |
 | `inhoud/html/` | Stukken HTML die geen Markdown kunnen zijn: de rekentools, tekeningen en extra scripts in de kop |
-| `index.html` | Startpagina: kringloop, overzicht van de acht delen, rekentools en mythes |
-| `basis.html`, `geld.html`, `welvaart.html`, `groei.html`, `systemen.html` (Vrije markt), `overheid.html`, `beleid.html`, `belgie.html` | De acht delen, in leesvolgorde |
-| `belgie-begroting.html`, `belgie-beleid.html` | Vervolg van het deel België. Wat specifiek over België gaat, hoort op een van de drie Belgische pagina's |
-| `woordenlijst.html` | Woordenlijst en bronnen |
+| `index.html`, `rekentools.html` | De site, gemaakt uit `inhoud/site/` |
+| `basis.html`, `geld.html`, …, `woordenlijst.html`, `inleiding.html` | Doorverwijzingen naar de startpagina, voor oude links |
+| `img/cover.png` | De cover, voor de startpagina. `tools/boek.mjs` schrijft hem opnieuw |
 | `css/site.css` | Alle vormgeving; de kleuren staan bovenaan |
 | `js/site.js` | De rekentools en grafieken |
-| `tools/` | `bouw.mjs` (de pagina's maken), `boek.mjs` (het boek), de lokale editor en `netto-bijdrage.mjs`, dat de cijfers voor de tool "Wie draagt netto bij?" bij de OESO ophaalt (`node tools/netto-bijdrage.mjs`); de site zelf gebruikt die niet |
+| `tools/` | `bouw.mjs` (de site), `boek.mjs` (het boek), de lokale editor en `netto-bijdrage.mjs`, dat de cijfers voor de tool "Wie draagt netto bij?" bij de OESO ophaalt (`node tools/netto-bijdrage.mjs`) |
 
-De HTML-pagina's worden gemaakt: elke pagina begint met een regel die zegt uit welk `.md`-bestand ze komt. Pas je een `.md` aan, draai dan `node tools/bouw.mjs` en zet de `.md` en de HTML samen in Git. `node tools/bouw.mjs --controle` meldt een pagina die niet meer bij haar `.md` past. De kop, het menu en de voettekst staan één keer, in `tools/bouw.mjs`. Ook het nummer achter `?v=` zet `bouw.mjs` zelf. De tekening van de kringloop staat in `inhoud/html/index-1.html` en, met de uitleg erbij, in `inhoud/html/basis-1.html`: pas ze op beide plaatsen aan. In het boek staat ze alleen in het hoofdstuk Basis. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina (`inhoud/html/index-kop.html`).
+`node tools/bouw.mjs` maakt de site: `index.html`, `rekentools.html` en de doorverwijzingen. Elk bestand begint met een regel die zegt waar het vandaan komt. Pas je een `.md` aan, draai dan `node tools/bouw.mjs` en zet de `.md` en de HTML samen in Git, want ook een hoofdstuk staat op de site: zijn titel, zijn `beschrijving` en de titels van zijn secties staan op de startpagina (het blok `:::hoofdstukken`), en zijn rekentools op `rekentools.html` (het blok `:::rekentools`, met de zin uit `kort=` op `:::rekentool`). `node tools/bouw.mjs --controle` meldt een bestand dat niet meer bij de bron past. Ook het nummer achter `?v=` zet `bouw.mjs` zelf. De tekening van de kringloop staat in `inhoud/html/index-1.html` (de startpagina) en, met de uitleg erbij, in `inhoud/html/basis-1.html` (het boek): pas ze op beide plaatsen aan.
+
+De `{{ site: … | boek: … }}`-varianten en de `:::if site`-stukken in de hoofdstukken zijn alleen nog in de editor te zien; ze mogen later weg.
 
 ## Teksten schrijven
 
@@ -45,7 +47,15 @@ Blokken sluit je met `:::` op een eigen regel; ze mogen in elkaar staan. Laat ee
 node tools/boek.mjs
 ```
 
-Dat maakt uit `inhoud/*.md` een e-boek, `boek/hoe-economie-werkt.epub`, een pdf op 6 bij 9 inch, `boek/hoe-economie-werkt.pdf`, en een cover in `boek/cover.png`. Nodig: Node.js 22 of nieuwer en Microsoft Edge (voor Chrome: zet `BROWSER` op het pad naar `chrome.exe`). Het script bouwt elke pagina met de tekst voor het boek (`:::if boek`, `{{ site: … | boek: … }}` en de bijschriften van de rekentools), opent ze in een onzichtbaar browservenster, haalt de tekst eruit en maakt een afbeelding van elke grafiek. Elke rekentool en elke staafgrafiek krijgt een eigen tekening als SVG (`tools/boek-figuren.mjs`), die in de epub rechtstreeks in de tekst staat, met Inter als lettertype. In de pdf komt dezelfde SVG, als vectortekening met echte tekst; daarvoor is `netpdf` 0.1.0-preview.10 of nieuwer nodig (`dotnet tool update -g Net.Code.Pdf.Cli --prerelease`). Met een oudere versie, of voor een tekening met een teken dat niet in Inter staat (zoals ≈), maakt de browser er een PNG van. `node tools/boek.mjs geld` maakt alleen dat hoofdstuk, om snel na te kijken; `node tools/boek.mjs --pdf` maakt alleen de pdf opnieuw, uit `boek/werk/boek.md` van de vorige build. De bronnen worden genummerde noten aan het einde van elk hoofdstuk. De map `boek/` staat in `.gitignore`, zodat het boek niet op de site komt. Voor de pdf zet het script de hoofdstukken om naar één Markdown-sjabloon (`boek/werk/boek.md`) en maakt `netpdf` (netdocs) er de pdf van. Installeer het één keer met `dotnet tool install --global Net.Code.Pdf.Cli --prerelease`.
+Dat maakt uit `inhoud/*.md` een e-boek, `boek/hoe-economie-werkt.epub`, een pdf op 6 bij 9 inch, `boek/hoe-economie-werkt.pdf`, het gratis voorbeeld `boek/voorbeeld.pdf` (het woord vooraf, Over dit boek, de inleiding en Basis) en een cover in `boek/cover.png` en `img/cover.png`. Nodig: Node.js 22 of nieuwer en Microsoft Edge (voor Chrome: zet `BROWSER` op het pad naar `chrome.exe`). Het script bouwt elke pagina met de tekst voor het boek (`:::if boek`, `{{ site: … | boek: … }}` en de bijschriften van de rekentools), opent ze in een onzichtbaar browservenster, haalt de tekst eruit en maakt een afbeelding van elke grafiek. Elke rekentool en elke staafgrafiek krijgt een eigen tekening als SVG (`tools/boek-figuren.mjs`), die in de epub rechtstreeks in de tekst staat, met Inter als lettertype. In de pdf komt dezelfde SVG, als vectortekening met echte tekst; daarvoor is `netpdf` 0.1.0-preview.10 of nieuwer nodig (`dotnet tool update -g Net.Code.Pdf.Cli --prerelease`). Met een oudere versie, of voor een tekening met een teken dat niet in Inter staat (zoals ≈), maakt de browser er een PNG van. `node tools/boek.mjs geld` maakt alleen dat hoofdstuk, om snel na te kijken; `node tools/boek.mjs --pdf` maakt alleen de pdf opnieuw, uit `boek/werk/boek.md` van de vorige build. De bronnen worden genummerde noten aan het einde van elk hoofdstuk. De map `boek/` staat in `.gitignore`, zodat het boek niet op de site komt. Voor de pdf zet het script de hoofdstukken om naar één Markdown-sjabloon (`boek/werk/boek.md`) en maakt `netpdf` (netdocs) er de pdf van. Installeer het één keer met `dotnet tool install --global Net.Code.Pdf.Cli --prerelease`.
+
+### Een nieuwe versie op Leanpub
+
+Leanpub krijgt de bestanden die wij maken ("Bring Your Own Book"); dat gebeurt met de hand.
+
+1. `node tools/boek.mjs`.
+2. Op Leanpub, bij het boek: upload `boek/hoe-economie-werkt.pdf` en `boek/hoe-economie-werkt.epub` als het boek, `boek/voorbeeld.pdf` als het gratis voorbeeld en `boek/cover.png` als de cover.
+3. Publiceer de nieuwe versie op Leanpub. Is de cover veranderd, zet dan ook `img/cover.png` in Git.
 
 ## Teksten bewerken en opmerkingen plaatsen
 
@@ -53,9 +63,9 @@ Dat maakt uit `inhoud/*.md` een e-boek, `boek/hoe-economie-werkt.epub`, een pdf 
 node tools/bewerk.mjs
 ```
 
-Open daarna http://localhost:4321. Je ziet de echte pagina's, met onderaan een balk. Nodig: Node.js, verder niets. De editor draait alleen op je eigen computer; de gepubliceerde site blijft gewone HTML.
+Open daarna http://localhost:4321. Je ziet de twee pagina's van de site, en onder de oude adressen (zoals `/geld.html`) elk hoofdstuk zoals het in het boek staat, met onderaan een balk. Nodig: Node.js, verder niets. De editor draait alleen op je eigen computer; de gepubliceerde site blijft gewone HTML.
 
-- **Bewerken:** klik in een tekst en typ. Ctrl+S slaat op in het `.md`-bestand en bouwt de pagina opnieuw. Enter maakt een nieuwe alinea of een nieuw punt, Shift+Enter een nieuwe regel.
+- **Bewerken:** klik in een tekst en typ. Ctrl+S slaat op in het `.md`-bestand en bouwt de site opnieuw. Enter maakt een nieuwe alinea of een nieuw punt, Shift+Enter een nieuwe regel.
 - **Blokken:** kies in de balk het blok rond de cursor en verplaats, dupliceer of verwijder het. Dat wordt meteen opgeslagen. *Terugdraaien* maakt de laatste keer opslaan ongedaan, zolang de editor draait.
 - **Titels:** pas je een titel aan, dan volgen het menu, de inhoudsopgave en 'Volgend deel' vanzelf.
 - **Bekijken:** schakelt het bewerken uit, zodat links en rekentools gewoon werken.

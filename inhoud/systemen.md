@@ -122,7 +122,7 @@ Grote bedrijven kunnen lobbyen voor subsidies of voor regels die nieuwkomers bui
 ### Hoeveel bakkers telt het dorp? {style=margin-top:48px}
 Een brood bakken kost € 2, het loon van de bakker inbegrepen. Hoe lager de prijs, hoe meer brood het dorp koopt. {{ site: Kijk wat er gebeurt als er concurrenten bijkomen, en wat er gebeurt als ze samen de prijs afspreken. | boek: De figuur toont wat er gebeurt als er concurrenten bijkomen, en wat er gebeurt als ze samen de prijs afspreken. }}
 
-:::rekentool id=reken-bakkers titel="Hoeveel bakkers telt het dorp?"
+:::rekentool id=reken-bakkers titel="Hoeveel bakkers telt het dorp?" kort="Wat concurrentie en geheime afspraken met de prijs doen."
 Een brood bakken kost € 2. Eén bakker met een monopolie vraagt € 5 en verkoopt 300 broden per dag. Met vijf bakkers die concurreren, zakt de prijs naar € 3 en worden er 500 broden verkocht. Spreken die vijf bakkers de prijs af, dan zijn we terug bij € 5 en 300 broden, alsof er maar één bakker was. Dat is een kartel.
 :::
 

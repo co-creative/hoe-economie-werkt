@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { deflateRawSync, crc32 } from 'node:zlib';
 import { TEKENINGEN, staven, verdeling } from './boek-figuren.mjs';
-import { bouwPagina } from './bouw.mjs';
+import { bouwPagina, BOEK as HOOFDSTUKKEN } from './bouw.mjs';
 import { lees, html } from './md.mjs';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 
@@ -43,9 +43,9 @@ const LETTERS = `fonts:
     regular: ${join(ROOT, 'fonts', 'inter-tight-latin-500-normal.woff2').replace(/\\/g, '/')}
     bold: ${join(ROOT, 'fonts', 'inter-tight-latin-700-normal.woff2').replace(/\\/g, '/')}
 `;
-function maakPdf() {
-  const pdf = join(BOEK, 'hoe-economie-werkt.pdf');
-  const netpdf = spawnSync('netpdf', ['template', 'render', '--template', join(WERK, 'boek.md'), '--data', join(WERK, 'data.json'), '--output', pdf, '--force'], { encoding: 'utf8', shell: true });
+function maakPdf(bron = 'boek.md', uit = 'hoe-economie-werkt.pdf') {
+  const pdf = join(BOEK, uit);
+  const netpdf = spawnSync('netpdf', ['template', 'render', '--template', join(WERK, bron), '--data', join(WERK, 'data.json'), '--output', pdf, '--force'], { encoding: 'utf8', shell: true });
   if (netpdf.status === 0) console.error(`Klaar: ${pdf}`);
   else console.error(`De pdf is niet gelukt:\n${netpdf.stderr || netpdf.stdout || netpdf.error}`);
 }
@@ -65,8 +65,7 @@ console.error(SVG_PDF ? 'netpdf tekent tekst in SVG: de eigen tekeningen gaan al
 const BROWSER = process.env.BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 
 // leesvolgorde: [pagina, deel waarmee ze begint]
-const PAGINAS = [['index'], ['basis', 'Hoe economie werkt'], ['geld'], ['welvaart'], ['groei'], ['systemen'], ['overheid'], ['beleid'],
-  ['belgie', 'België'], ['belgie-begroting'], ['belgie-beleid'], ['woordenlijst', 'Bijlage']];
+const PAGINAS = HOOFDSTUKKEN.map(h => [h.naam, h.deel].filter(Boolean));
 
 // 1. de site lokaal serveren
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -353,6 +352,7 @@ await open(BASIS + 'boek/werk/cover.html');
 await evalueer('Promise.race([document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : i.decode().catch(() => {})))), new Promise(r => setTimeout(r, 5000))]).then(() => 1)');
 const cover = Buffer.from((await pagina('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 800, height: 1280, scale: 1 } })).data, 'base64');
 await writeFile(join(BOEK, 'cover.png'), cover);
+await writeFile(join(ROOT, 'img', 'cover.png'), cover); // de site toont de cover ook
 
 // 7. de epub (EPUB 3, met een toc.ncx voor oudere lezers)
 const xhtml = (titel, body) => `<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="nl" xml:lang="nl"><head><meta charset="utf-8"/><title>${titel}</title><link rel="stylesheet" href="stijl.css"/></head><body>\n${body}\n</body></html>`;
@@ -437,9 +437,16 @@ const md = naarMarkdown();
 await writeFile(join(WERK, 'boek.md'), md);
 await writeFile(join(WERK, 'data.json'), '[{}]'); // netpdf vraagt records; een boek heeft er één, leeg
 maakPdf();
+// het gratis voorbeeld voor Leanpub: het begin van het boek, tot en met Basis
+if (!ALLEEN) {
+  const leanpub = lees(readFileSync(join(ROOT, 'inhoud', 'site', 'index.md'), 'utf8')).meta.leanpub;
+  await writeFile(join(WERK, 'voorbeeld.md'), naarMarkdown(['woord-vooraf', 'over', 'inleiding', 'basis'],
+    ['### Verder lezen', '', `Dit was het begin van het boek. Het volledige boek, met de hoofdstukken over geld, welvaart, groei, de vrije markt, de overheid, beleid en België, staat op [Leanpub](${leanpub}).`, '']));
+  maakPdf('voorbeeld.md', 'voorbeeld.pdf');
+}
 
 // eenvoudige omzetting van de XHTML van een hoofdstuk naar Markdown voor netdocs
-function naarMarkdown() {
+function naarMarkdown(alleen, slot = []) { // alleen: de namen van de delen die erin komen; slot: regels aan het einde
   const ontleed = html => { // een kleine boom: { tag, attr, kids } of tekst
     const wortel = { tag: '', kids: [] }, stapel = [wortel];
     for (const m of html.matchAll(/<(\/?)([a-z0-9]+)([^>]*?)(\/?)>|([^<]+)/gi)) {
@@ -499,7 +506,7 @@ function naarMarkdown() {
     }
   };
   // eerst alle titels kennen, zodat links vooruit ook werken
-  const delen = [['woord-vooraf', VOORAF], ['over', OVER], ...hoofdstukken.map(h => [h.naam, h.xhtml])];
+  const delen = [['woord-vooraf', VOORAF], ['over', OVER], ...hoofdstukken.map(h => [h.naam, h.xhtml])].filter(([naam]) => !alleen || alleen.includes(naam));
   for (const [, x] of delen) for (const m of x.matchAll(/<h[1-4][^>]*id="([^"]+)"/g)) koppen.add(m[1]);
   const regels = [];
   for (const [naam, x] of delen) {
@@ -510,6 +517,7 @@ function naarMarkdown() {
     const boom = ontleed(x);
     for (const k of boom.kids) regels.push(...blok(k, false).map(l => l));
   }
+  regels.push(...slot);
   const kop = `---
 documentTitle: "${TITEL}"
 culture: nl-BE

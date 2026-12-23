@@ -42,7 +42,7 @@ De Britse econoom David Ricardo legde het in 1817 uit met Portugal en Engeland, 
 
 In het begin maakt elk land alles zelf. {{ site: Verschuif het werk, en zoek een verdeling waarbij er samen meer wijn én meer stof is. | boek: De figuur toont wat er gebeurt als elk land zich toelegt op wat het relatief het best kan. }}
 
-:::rekentool id=reken-ruil titel="Waarom drijven landen handel?"
+:::rekentool id=reken-ruil titel="Waarom drijven landen handel?" kort="Verdeel het werk tussen Portugal en Engeland, en laat het schip uitvaren."
 Zonder handel maakt elk land alles zelf en besteedt het de helft van zijn werk aan wijn en de helft aan stof. Samen hebben ze dan 7 miljoen flessen wijn en 4,5 miljoen meter stof. Als Portugal zich vooral op wijn toelegt en Engeland helemaal op stof, en ze daarna ruilen, dan hebben ze met hetzelfde werk 8 miljoen flessen en 5 miljoen meter.
 :::
 
@@ -70,7 +70,7 @@ De winkel in de figuur toont beide.
 :::
 :::
 
-:::rekentool id=reken-prijs titel="Wat doet een maximumprijs?"
+:::rekentool id=reken-prijs titel="Wat doet een maximumprijs?" kort="Leg zelf een prijs vast en zie het tekort of het overschot."
 Zonder ingreep ligt de prijs op € 50, waar evenveel ventilatoren gemaakt als gevraagd worden. Bij een maximumprijs van € 30 willen mensen er 70 kopen, maar maken bedrijven er maar 30: een tekort van 40. Bij een minimumprijs van € 80 willen bedrijven er 80 verkopen, maar kopen mensen er maar 20: een overschot van 60.
 :::
 :::
@@ -140,7 +140,7 @@ Stel dat een stroomproducent, een cementfabriek en een luchtvaartmaatschappij sa
 {{ site: Hieronder staan vier regels die politici vaak voorstellen, en een prijs per ton. Ze kunnen allemaal het doel halen. Welke is het goedkoopst? | boek: Politici stellen vaak regels voor, zoals iedereen de helft minder laten uitstoten. Een andere manier is een prijs per ton. Ze kunnen allemaal het doel halen, maar de kost verschilt sterk. }}
 :::
 
-:::rekentool id=reken-co2 titel="Wie moet eerst minder CO2 uitstoten?"
+:::rekentool id=reken-co2 titel="Wie moet eerst minder CO2 uitstoten?" kort="Vijf regels halen hetzelfde doel, maar de kost verschilt sterk."
 Wat het kost om de uitstoot van een elektriciteitscentrale, een cementfabriek en een luchtvaartmaatschappij samen tot 45.000 ton te verlagen. Elke aanpak haalt dat doel. Met een prijs van € 200 per ton schakelen stroom en cement vanzelf om, omdat dat voor hen goedkoper is dan betalen, en betaalt de luchtvaart. Dat kost even weinig als een overheid die precies weet waar het goedkoopst is, en de overheid krijgt er € 9 miljoen bij.
 :::
 :::
