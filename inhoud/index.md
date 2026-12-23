@@ -61,7 +61,7 @@ Acht principes vormen de basis van {{ site: deze site. | boek: dit boek. }} Bij 
 - [<strong>Macht is niet te koop</strong><span>Vermogen mag groeien, maar de regels maken we samen. Eén stem per persoon, niet per euro.</span>](overheid.html#vermogen)
 
 {.wij}
-**Wie is "wij"?** De auteurs van {{ site:  deze site: | boek: dit boek: }}. We vinden dat iedereen de basis van economie moet kunnen begrijpen. Trekken we zelf een conclusie, dan staat dat erbij. Je mag het er vanzelfsprekend altijd mee oneens zijn.
+**Wie is "wij"?** De auteurs van {{ site: deze site | boek: dit boek }}. We vinden dat iedereen de basis van economie moet kunnen begrijpen. Trekken we zelf een conclusie, dan staat dat erbij. Je mag het er vanzelfsprekend altijd mee oneens zijn.
 :::
 :::
 
