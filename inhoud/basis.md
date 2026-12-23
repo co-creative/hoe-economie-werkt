@@ -135,7 +135,7 @@ Soms belooft een sector om zichzelf regels op te leggen. Dat werkt zelden zonder
 :::div
 Niet elke sector kan even makkelijk zonder CO2. Voor stroom bestaan er al goedkope alternatieven, zoals zon en wind. Cement is moeilijker, omdat er ook CO2 vrijkomt uit de kalksteen zelf. Het lastigst is de luchtvaart: batterijen zijn te zwaar voor lange vluchten, en schone brandstof is nog schaars en erg duur.
 
-Stel dat een stroomproducent, een cementfabriek en een luchtvaartmaatschappij samen 90.000 ton CO2 uitstoten, en dat de overheid dat wil halveren tot 45.000 ton. Een ton minder uitstoten kost € 50 bij stroom, € 130 bij cement en € 400 in de luchtvaart.
+Stel dat een stroomproducent 15.000 ton CO2 uitstoot, een cementfabriek 30.000 ton en een luchtvaartmaatschappij 45.000 ton. Samen is dat 90.000 ton, en de overheid wil dat halveren tot 45.000 ton. Een ton minder uitstoten kost € 50 bij stroom, € 130 bij cement en € 400 in de luchtvaart.
 
 {{ site: Hieronder staan vier regels die politici vaak voorstellen, en een prijs per ton. Ze kunnen allemaal het doel halen. Welke is het goedkoopst? | boek: Politici stellen vaak regels voor, zoals iedereen de helft minder laten uitstoten. Een andere manier is een prijs per ton. Ze kunnen allemaal het doel halen, maar de kost verschilt sterk. }}
 :::
