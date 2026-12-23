@@ -345,7 +345,7 @@ $('wr').addEventListener('input',age);toneel(pk,bouwPlank);
 /* wie moet besparen */
 if($('tlucht')){
 const fb=[['Stroom',15000,50],['Cement',30000,130],['Luchtvaart',45000,400]],mln=x=>'\u20ac '+(x/1e6).toLocaleString('nl-BE',{maximumFractionDigits:1})+(x?' mln':'');
-const yr={yk1:['Iedereen max. 15.000 ton',e=>Math.max(0,e-15000)],yk2:['Iedereen de helft',e=>e/2],yk3:['Iedereen 15.000 ton minder',e=>Math.min(e,15000)],yk4:['Overheid kiest stroom en cement',(e,c)=>c<400?e:0]};
+const yr={yk1:['Iedereen max. 15.000 ton',e=>Math.max(0,e-15000)],yk2:['Iedereen de helft',e=>e/2],yk3:['Iedereen 15.000 ton minder',e=>Math.min(e,15000)],yk4:['Overheid kiest stroom en luchtvaart',(e,c)=>c===50?e:c===400?30000:0]};
 let ym='yk2';
 const lu=$('tlucht');
 const pluim=(n,dx,dy,r)=>reeks(n,i=>`<g class="stuk pluim"><circle class="puf" cx="${i*dx}" cy="${i*dy}" r="${r+i*3}" style="animation-delay:${-i*.8}s"/></g>`);
@@ -369,9 +369,9 @@ const ydraw=()=>{const p=+$('yp').value,r=yrun(ym,p);
   toonLucht(r.cuts,r.left);
   $('yo1').textContent=nl(r.left);$('yo1').style.color=r.left<=45000?'var(--ink)':'var(--rose)';
   $('yo2').textContent=mln(r.cost);$('yo3').textContent=mln(r.rev);
-  $('yot').textContent=ym==='yk4'?'Even goedkoop als met een prijs. Maar dat lukt alleen omdat je hier de kost van elk bedrijf kent. In het echt weet de overheid die niet, en kan ze dus makkelijk de verkeerde kiezen.':ym!=='ykp'?`Het doel is gehaald, maar dat kost ${mln(r.cost)}. Vergelijk dat met de andere manieren.`:r.left>45000?`Bij \u20ac ${nl(p)} is de prijs te laag: het doel van 45.000 ton wordt niet gehaald.`:r.left<45000?`Bij \u20ac ${nl(p)} schakelt ook de luchtvaart om, waar het erg duur is. Dat is meer dan nodig voor dit doel.`:'Stroom en cement schakelen vanzelf om, de luchtvaart betaalt. De opbrengst is geen verlies: de overheid kan ze teruggeven of andere belastingen verlagen.';
+  $('yot').textContent=ym==='yk4'?`Het doel is gehaald, maar de overheid koos de verkeerde sector: de luchtvaart, waar minder uitstoten het duurst is, in plaats van cement. Dat kost ${mln(r.cost)}. De overheid kent de kost van elk bedrijf niet, en zo'n verkeerde keuze is snel gemaakt.`:ym!=='ykp'?`Het doel is gehaald, maar dat kost ${mln(r.cost)}. Vergelijk dat met de andere manieren.`:r.left>45000?`Bij \u20ac ${nl(p)} is de prijs te laag: het doel van 45.000 ton wordt niet gehaald.`:r.left<45000?`Bij \u20ac ${nl(p)} schakelt ook de luchtvaart om, waar het erg duur is. Dat is meer dan nodig voor dit doel.`:'Stroom en cement schakelen vanzelf om, de luchtvaart betaalt. De opbrengst is geen verlies: de overheid kan ze teruggeven of andere belastingen verlagen.';
   const rows=[...Object.entries(yr).map(([k,[t]])=>[t,yrun(k,0).cost,k]),['Een prijs van \u20ac 200',yrun('ykp',200).cost,'ykp']];
-  $('ycmp').innerHTML=rows.map(([t,c,k])=>`<div class="hb${k===ym?' be':''}"><span>${t}</span><div class="t"><i style="width:${100*c/14e6}%"></i></div><b>${mln(c)}</b></div>`).join('');
+  $('ycmp').innerHTML=rows.map(([t,c,k])=>`<div class="hb${k===ym?' be':''}"><span>${t}</span><div class="t"><i style="width:${100*c/Math.max(...rows.map(x=>x[1]))}%"></i></div><b>${mln(c)}</b></div>`).join('');
   ['yk1','yk2','yk3','yk4','ykp'].forEach(k=>$(k).setAttribute('aria-pressed',k===ym));};
 ['yk1','yk2','yk3','yk4','ykp'].forEach(k=>$(k).addEventListener('click',()=>{ym=k;ydraw()}));
 $('yp').addEventListener('input',()=>{ym='ykp';ydraw()});toneel(lu,bouwLucht);

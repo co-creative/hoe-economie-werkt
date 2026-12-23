@@ -141,7 +141,7 @@ Stel dat een stroomproducent, een cementfabriek en een luchtvaartmaatschappij sa
 :::
 
 :::figuur id=reken-co2 titel="Wie moet eerst minder CO2 uitstoten?"
-Wat het kost om de uitstoot van een elektriciteitscentrale, een cementfabriek en een luchtvaartmaatschappij samen tot 45.000 ton te verlagen. Elke aanpak haalt dat doel. Met een prijs van € 200 per ton schakelen stroom en cement vanzelf om, omdat dat voor hen goedkoper is dan betalen, en betaalt de luchtvaart. Dat kost even weinig als een overheid die precies weet waar het goedkoopst is, en de overheid krijgt er € 9 miljoen bij.
+Wat het kost om de uitstoot van een elektriciteitscentrale, een cementfabriek en een luchtvaartmaatschappij samen tot 45.000 ton te verlagen. Elke aanpak haalt dat doel. Met een prijs van € 200 per ton schakelen stroom en cement vanzelf om, omdat dat voor hen goedkoper is dan betalen, en betaalt de luchtvaart. Dat is de goedkoopste aanpak, en de overheid krijgt er € 9 miljoen bij. Een overheid die zelf aanwijst wie moet verminderen, kiest makkelijk de verkeerde sector, zoals hier de luchtvaart in plaats van cement.
 :::
 :::
 

@@ -110,7 +110,7 @@ export const TEKENINGEN = {
     { label: 'Iedereen max. 15.000 ton', waarde: 14, tekst: '€ 14 mln' },
     { label: 'Iedereen de helft', waarde: 11.3, tekst: '€ 11,3 mln' },
     { label: 'Iedereen 15.000 ton minder', waarde: 8.7, tekst: '€ 8,7 mln' },
-    { label: 'Overheid kiest stroom en cement', waarde: 4.7, tekst: '€ 4,7 mln' },
+    { label: 'Overheid kiest stroom en luchtvaart', waarde: 12.8, tekst: '€ 12,8 mln' },
     { label: 'Een prijs van € 200 per ton', waarde: 4.7, tekst: '€ 4,7 mln', nadruk: true },
   ].map(r => ({ ...r, label: breek(r.label, 380) })), { labelBreedte: 400, prefix: '€ ', suffix: ' mln', max: 15 }),
   'reken-lening': () => {

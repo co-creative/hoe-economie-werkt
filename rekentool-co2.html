@@ -10,7 +10,7 @@
 <meta property="og:description" content="Vijf regels halen hetzelfde doel, maar de kost verschilt sterk.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="css/site.css?v=17748669">
-<script src="js/site.js?v=f0fa45f5" defer></script>
+<script src="js/site.js?v=2de67436" defer></script>
 </head>
 <body>
 <header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
@@ -26,14 +26,21 @@
 <section>
 <div class="demo stapel">
 <div>
-<p>Niet elke sector kan even makkelijk zonder CO2. Voor stroom bestaan er al goedkope alternatieven, zoals zon en wind. Cement is moeilijker, omdat er ook CO2 vrijkomt uit de kalksteen zelf. Het lastigst is de luchtvaart: batterijen zijn te zwaar voor lange vluchten, en schone brandstof is nog schaars en erg duur.</p>
-<p>Stel dat een stroomproducent, een cementfabriek en een luchtvaartmaatschappij samen 90.000 ton CO2 uitstoten, en dat de overheid dat wil halveren tot 45.000 ton. Een ton minder uitstoten kost € 50 bij stroom, € 130 bij cement en € 400 in de luchtvaart.</p>
-<p>Hieronder staan vier regels die politici vaak voorstellen, en een prijs per ton. Ze kunnen allemaal het doel halen. Welke is het goedkoopst?</p>
+<p>Niet elke sector kan even makkelijk zonder CO2. Voor elektriciteit bestaan er al goedkope alternatieven, zoals zon en wind. Cement is moeilijker, omdat er ook CO2 vrijkomt uit de kalksteen zelf. Het lastigst is de luchtvaart: batterijen zijn te zwaar voor lange vluchten, en schone brandstof is nog schaars en erg duur.</p>
+<p>Stel dat een stroomproducent, een cementfabriek en een luchtvaartmaatschappij samen 90.000 ton CO2 uitstoten, en dat de overheid dat wil halveren tot 45.000 ton. Een ton minder uitstoten kost € 50 voor de stroomproducent, € 130 voor de cementfabriek en € 400 voor de luchtvaartmaatschappij.</p>
+<p>De wetgever kan verschillende maatregelen voorstellen om dit doel te halen. Hieronder staan vier regels die politici vaak voorstellen, en een prijs per ton. Ze kunnen allemaal het doel halen. Welke is het goedkoopst?</p>
+<ul>
+<li><b>Iedereen maximaal 15.000 ton:</b> elk bedrijf mag nog hoogstens 15.000 ton uitstoten. Wie meer uitstoot, moet het verschil wegwerken.</li>
+<li><b>Iedereen de helft:</b> elk bedrijf halveert zijn uitstoot.</li>
+<li><b>Iedereen 15.000 ton minder:</b> elk bedrijf stoot 15.000 ton minder uit, hoe groot of klein het ook is.</li>
+<li><b>De overheid kiest:</b> de overheid wijst zelf aan wie moet verminderen. Hier kiest ze de stroomproducent, die helemaal stopt met uitstoten, en de luchtvaart, die 30.000 ton minder uitstoot.</li>
+<li><b>Een prijs per ton:</b> wie uitstoot, betaalt per ton. Elk bedrijf kiest dan zelf of het minder uitstoot of de prijs betaalt.</li>
+</ul>
 </div>
 <div class="donker toneel" id="reken-co2">
       <svg id="tlucht" class="tafereel" role="img" aria-label="Een elektriciteitscentrale, een cementfabriek en een vliegtuig, met rook volgens hun uitstoot"></svg>
       <div class="paneel duo"><div class="yk keuze" role="group" aria-label="Kies een regel">
-        <button id="yk1" aria-pressed="false">Iedereen max. 15.000 ton</button><button id="yk2" aria-pressed="true">Iedereen de helft</button><button id="yk3" aria-pressed="false">Iedereen 15.000 ton minder</button><button id="yk4" aria-pressed="false">Overheid kiest stroom en cement</button><button id="ykp" aria-pressed="false">Een prijs per ton</button>
+        <button id="yk1" aria-pressed="false">Iedereen max. 15.000 ton</button><button id="yk2" aria-pressed="true">Iedereen de helft</button><button id="yk3" aria-pressed="false">Iedereen 15.000 ton minder</button><button id="yk4" aria-pressed="false">Overheid kiest stroom en luchtvaart</button><button id="ykp" aria-pressed="false">Een prijs per ton</button>
       </div><div>
       <label for="yp">Prijs per ton CO2 <b id="ypv"></b></label><input type="range" id="yp" min="0" max="500" step="10" value="200">
       <div class="yout" aria-live="polite">
