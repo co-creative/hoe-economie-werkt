@@ -286,7 +286,7 @@ Bron: Eurostat, uitgaven voor sociale bescherming.[^eurostat-uitgaven-sociale]
 :::div
 Twee derde van alle uitkeringen in geld zijn pensioenen. Werkloosheidsuitkeringen en het leefloon zijn samen nog geen 8%. Ziekte en invaliditeit wegen meer dan dubbel zo zwaar als werkloosheid: in België zijn meer mensen langdurig ziek dan werkloos. Meer over de pensioenen bij [Pensioenen en zorg](#pensioenen-en-zorg).
 
-Hoe die soorten over de vijf groepen verdeeld zijn, staat niet in de cijfers van de Nationale Bank, die alleen het totaal per groep geeft. Daarom kan de rekentool werkloosheid en leefloon niet apart tonen.
+Hoe die soorten over de vijf groepen verdeeld zijn, staat niet in de cijfers van de Nationale Bank, die alleen het totaal per groep geeft. Daarom kunnen we werkloosheid en leefloon niet apart tonen.
 :::
 :::
 

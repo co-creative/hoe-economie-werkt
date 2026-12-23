@@ -66,7 +66,7 @@ De ECB mikt op ongeveer 2% inflatie per jaar.[^ecb-doelstelling-2] Zo blijft de 
 
 [^ecb-doelstelling-2]: [ECB: de doelstelling van 2% inflatie](https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.en.html)
 
-Wat inflatie met je spaargeld doet, zie je in de rekentool bij [Rente](#reken-sparen).
+Wat inflatie met je spaargeld doet, bespreken we bij [Rente](#reken-sparen).
 
 ## Rente {#rente}
 :::naast .stapel

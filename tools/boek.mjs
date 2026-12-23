@@ -1,9 +1,11 @@
 // Maakt het boek uit inhoud/*.md: boek/hoe-economie-werkt.epub, boek/hoe-economie-werkt.pdf en boek/cover.png.
 // Gebruik: node tools/boek.mjs [pagina]
+//          node tools/boek.mjs --pdf: alleen de pdf opnieuw, uit boek/werk/boek.md van de vorige keer
 // Nodig: Node.js 22 of nieuwer, Microsoft Edge (of Chrome: zet dan BROWSER=pad/naar/chrome.exe) en netpdf voor de pdf.
 // Het script bouwt elke pagina zoals voor de site, maar met de tekst voor het boek ({{ site: … | boek: … }}, :::if boek
 // en de bijschriften van de rekentools). Het opent die pagina's in een onzichtbaar browservenster, haalt de tekst eruit,
-// maakt een afbeelding van elke grafiek en een eigen tekening van elke rekentool, en zet alles samen. De site verandert niet.
+// maakt een afbeelding van elke grafiek en een eigen tekening (SVG) van elke rekentool, en zet alles samen. De site verandert niet.
+// De epub neemt die SVG's op in de tekst. De pdf ook, zodra netpdf tekst in SVG tekent; tot dan fotografeert de browser ze.
 
 import { createServer } from 'node:http';
 import { readFile, readdir, mkdir, rm, writeFile } from 'node:fs/promises';
@@ -14,6 +16,8 @@ import { tmpdir } from 'node:os';
 import { deflateRawSync, crc32 } from 'node:zlib';
 import { TEKENINGEN, staven, verdeling } from './boek-figuren.mjs';
 import { bouwPagina } from './bouw.mjs';
+import { lees, html } from './md.mjs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 
 const BOEKDATA = { medium: 'boek', site: false, boek: true };
 
@@ -24,6 +28,40 @@ const BEELD = join(WERK, 'images');
 const SITE = 'https://www.hoe-economie-werkt.be/';
 const TITEL = 'Hoe economie werkt';
 const ONDERTITEL = 'De basis van economie in gewone taal, toegepast op België';
+const AUTEUR = 'Jeroen Haegebaert';
+// de lettertypes van de pdf, ook voor de test of netpdf tekst in SVG tekent
+const LETTERS = `fonts:
+  Source Serif:
+    regular: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-400-normal.woff2').replace(/\\/g, '/')}
+    bold: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-600-normal.woff2').replace(/\\/g, '/')}
+    italic: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-400-italic.woff2').replace(/\\/g, '/')}
+    boldItalic: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-600-italic.woff2').replace(/\\/g, '/')}
+  Inter:
+    regular: ${join(ROOT, 'fonts', 'inter-latin-400-normal.woff2').replace(/\\/g, '/')}
+    bold: ${join(ROOT, 'fonts', 'inter-latin-600-normal.woff2').replace(/\\/g, '/')}
+  Inter Tight:
+    regular: ${join(ROOT, 'fonts', 'inter-tight-latin-500-normal.woff2').replace(/\\/g, '/')}
+    bold: ${join(ROOT, 'fonts', 'inter-tight-latin-700-normal.woff2').replace(/\\/g, '/')}
+`;
+function maakPdf() {
+  const pdf = join(BOEK, 'hoe-economie-werkt.pdf');
+  const netpdf = spawnSync('netpdf', ['template', 'render', '--template', join(WERK, 'boek.md'), '--data', join(WERK, 'data.json'), '--output', pdf, '--force'], { encoding: 'utf8', shell: true });
+  if (netpdf.status === 0) console.error(`Klaar: ${pdf}`);
+  else console.error(`De pdf is niet gelukt:\n${netpdf.stderr || netpdf.stdout || netpdf.error}`);
+}
+if (process.argv[2] === '--pdf') { maakPdf(); process.exit(0); }
+// Tekent netpdf tekst in een SVG (netdocs #4, punt 11)? Dan gaan de eigen tekeningen als SVG in de pdf, zonder browser.
+// Zo niet, dan fotografeert de browser ze, zoals de grafieken van de site.
+function svgTekstInPdf() {
+  const map = join(tmpdir(), 'boek-svgtest-' + process.pid); mkdirSync(map, { recursive: true });
+  try {
+    writeFileSync(join(map, 't.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" font-family="Inter, sans-serif"><text x="100" y="25" font-size="16" font-weight="600" fill="#24152b" text-anchor="middle">Test</text></svg>');
+    writeFileSync(join(map, 't.md'), `---\n${LETTERS}markdown:\n---\n![t](t.svg)\n`); writeFileSync(join(map, 'd.json'), '[{}]');
+    return spawnSync('netpdf', ['template', 'render', '--template', join(map, 't.md'), '--data', join(map, 'd.json'), '--output', join(map, 't.pdf'), '--force'], { encoding: 'utf8', shell: true }).status === 0;
+  } catch { return false; } finally { rmSync(map, { recursive: true, force: true }); }
+}
+const SVG_PDF = svgTekstInPdf();
+console.error(SVG_PDF ? 'netpdf tekent tekst in SVG: de eigen tekeningen gaan als SVG in de pdf' : 'netpdf tekent nog geen tekst in SVG: de eigen tekeningen worden voor de pdf gefotografeerd');
 const BROWSER = process.env.BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 
 // leesvolgorde: [pagina, deel waarmee ze begint]
@@ -43,7 +81,8 @@ const BASIS = `http://127.0.0.1:${server.address().port}/`;
 
 // 2. een onzichtbare browser starten en besturen via het DevTools-protocol
 const profiel = join(tmpdir(), 'boek-browser-' + process.pid);
-const browser = spawn(BROWSER, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profiel}`, '--hide-scrollbars', '--mute-audio', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const browser = spawn(BROWSER, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profiel}`, '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', // anders vertraagt Edge de timers van een pagina die het als verborgen ziet
+   'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const wsAdres = await new Promise((ok, nok) => {
   let buf = '';
   browser.stderr.on('data', d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) ok(m[1]); });
@@ -57,14 +96,16 @@ ws.addEventListener('message', e => {
   if (m.id && wacht.has(m.id)) { const [ok, nok] = wacht.get(m.id); wacht.delete(m.id); m.error ? nok(new Error(m.error.message)) : ok(m.result); }
   else luister.forEach(f => f(m));
 });
-const cdp = (method, params = {}, sessionId) => new Promise((ok, nok) => { const id = ++volg; wacht.set(id, [ok, nok]); ws.send(JSON.stringify({ id, method, params, sessionId })); });
+// een stap die na 60 seconden niet klaar is, stopt het script met een melding, in plaats van te blijven wachten
+const opTijd = (belofte, wat) => { let t; return Promise.race([belofte, new Promise((_, nok) => { t = setTimeout(() => nok(new Error(`${wat} duurt langer dan 60 seconden`)), 60000); })]).finally(() => clearTimeout(t)); };
+const cdp = (method, params = {}, sessionId) => opTijd(new Promise((ok, nok) => { const id = ++volg; wacht.set(id, [ok, nok]); ws.send(JSON.stringify({ id, method, params, sessionId })); }), method);
 const { targetId } = await cdp('Target.createTarget', { url: 'about:blank' });
 const { sessionId } = await cdp('Target.attachToTarget', { targetId, flatten: true });
 const pagina = (m, p) => cdp(m, p, sessionId);
 await pagina('Page.enable');
 const venster = (width, height) => pagina('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: false });
 const geladen = () => new Promise(ok => { const f = m => { if (m.method === 'Page.loadEventFired' && m.sessionId === sessionId) { luister.splice(luister.indexOf(f), 1); ok(); } }; luister.push(f); });
-const open = async url => { const klaar = geladen(); await pagina('Page.navigate', { url }); await klaar; };
+const open = async url => { const klaar = geladen(); await pagina('Page.navigate', { url }); await opTijd(klaar, 'Laden van ' + url); };
 const evalueer = async expr => { const r = await pagina('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
 
 
@@ -135,16 +176,16 @@ const OMZET = String.raw`(async () => {
       if (k.matches(FIGUUR)) {
         const nr = figuren.length + 1; k.setAttribute('data-boekfig', nr);
         const tool = k.matches('.toneel');
-        const fig = { nr, tool: tool ? k.id : '' };
+        const fig = { nr, tool: tool ? k.id : '', kring: k.matches('.kring') };
         if (k.matches('.pov')) fig.staven = [...k.children].map(d => ({ label: d.querySelector('span').textContent.trim(), tekst: d.querySelector('b').textContent.trim() }));
         if (k.matches('.bake')) fig.delen = [...k.querySelectorAll('.keys span')].map(e => e.textContent.trim());
         if (k.nextElementSibling?.matches('.yout.leg')) { kids[i + 1].setAttribute('data-boekfig', nr); i++; } // de legende hoort bij de grafiek
         figuren.push(fig);
         const id = k.id || (tool ? k.closest('section')?.id : '');
         if (k.id) ids.push(k.id);
-        const titel = tool ? 'Rekentool: ' + (k.dataset.boekTitel || kop(k)) : (k.getAttribute('aria-label') || k.querySelector('[aria-label]')?.getAttribute('aria-label') || kop(k)).trim();
+        const titel = tool ? (k.dataset.boekTitel || kop(k)) : (k.getAttribute('aria-label') || k.querySelector('[aria-label]')?.getAttribute('aria-label') || kop(k)).trim();
         uit.push('<figure' + (k.id ? ' id="' + k.id + '"' : '') + (tool ? ' class="tool"' : '') + '>⟦IMG|' + nr + '|' + attr(titel) + '⟧' +
-          (tool ? '' : onderschrift(uit)) + (tool ? '<figcaption><b>' + esc(titel) + (/[.?!]$/.test(titel) ? '' : '.') + '</b> ' + (k.dataset.boekBijschrift || '').replace(/&(?!(amp|lt|gt|quot|#\d+);)/g, '&amp;') + ' ⟦CAP|' + k.id + '|' + (id || '') + '⟧' + [...k.querySelectorAll('a.bron')].map(inl).join('') + '</figcaption>' : '') + '</figure>');
+          (tool ? '' : onderschrift(uit)) + (tool ? '<figcaption><b>' + esc(titel) + (/[.?!]$/.test(titel) ? '' : '.') + '</b> ' + (k.dataset.boekBijschrift || '').replace(/&(?!(amp|lt|gt|quot|#\d+);)/g, '&amp;') + '' + [...k.querySelectorAll('a.bron')].map(inl).join('') + '</figcaption>' : '') + '</figure>');
         continue;
       }
       if (k.matches(STAAF)) { // een reeks staafjes wordt één afbeelding; de cijfers staan in de alt-tekst
@@ -218,6 +259,9 @@ await rm(WERK, { recursive: true, force: true });
 await rm(join(BOEK, 'manuscript'), { recursive: true, force: true }); // van een vroegere versie van dit script
 await mkdir(BEELD, { recursive: true });
 await venster(1280, 900);
+let kringBeeld = '';
+const pngInPdf = new Set(); // eigen tekeningen die toch als foto in de pdf gaan
+const INTER = /^[\x20-\x7e\xa0-\xff\u2009\u200b\u2013\u2014\u2018-\u201a\u201c-\u201e\u2022\u2026\u20ac\u2191\u2193\u2212\s]*$/u; // de tekens van inter-latin
 const hoofdstukken = [], doelen = new Map(), beelden = new Map(); // doelen: id -> naam van het hoofdstuk; beelden: figuur -> afbeeldingen
 const ALLEEN = process.argv[2]; // node tools/boek.mjs basis: alleen die pagina, om snel na te kijken
 for (const [naam, deel] of PAGINAS) {
@@ -228,11 +272,18 @@ for (const [naam, deel] of PAGINAS) {
   r.ids.forEach(i => doelen.has(i) || doelen.set(i, naam));
   r.gemist.forEach(g => console.error(`  let op: ${naam}: grafiek die geen afbeelding werd: ${g}`));
   for (const fig of r.figuren) {
-    const { nr, tool } = fig, bestand = `${naam}-${nr}.png`;
+    const { nr, tool } = fig;
     let teken = tool ? TEKENINGEN[tool] && TEKENINGEN[tool]() : '';
     if (tool && !teken) console.error(`  let op: geen tekening voor ${tool}`);
     if (fig.staven) teken = tekenStaven(fig.staven);
     if (fig.delen) teken = verdeling(fig.delen.map(d => { const m = d.match(/^(.*):\s*€\s*([\d,.]+)/); return [m[1], getal(m[2])]; }));
+    if (teken) await writeFile(join(BEELD, `${naam}-${nr}.svg`), teken);
+    const bestand = `${naam}-${nr}.` + (teken ? 'svg' : 'png'); // de epub neemt een SVG op in de tekst; de pdf neemt de SVG of de foto
+    beelden.set(`${naam}-${nr}`, [{ bestand, label: '' }]);
+    if (fig.kring) kringBeeld ||= bestand; // de kringloop komt ook op de cover
+    // Inter (latin) heeft niet elk teken, zoals ≈: zo'n tekening gaat als foto in de pdf, tot er een terugvallettertype is
+    if (teken && SVG_PDF && INTER.test(teken.replace(/<[^>]+>/g, ''))) continue;
+    if (teken) pngInPdf.add(`${naam}-${nr}.svg`);
     let b;
     if (teken) // een eigen tekening: bovenaan de pagina zetten en fotograferen
       b = await evalueer(`(async () => { document.getElementById('boekteken')?.remove(); const d = document.createElement('div'); d.id = 'boekteken';
@@ -246,9 +297,8 @@ for (const [naam, deel] of PAGINAS) {
           // een grafiek op een donkere achtergrond houdt die achtergrond, met wat ruimte rond de tekening
           for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const bg = getComputedStyle(a).backgroundColor; if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { if (!/255, 255, 255|247|248|249|250/.test(bg)) { e.style.background = bg; e.style.outline = '18px solid ' + bg; } break; } } }); // alleen de grafiek, op wit
         return { x: x + scrollX, y: y + scrollY, w: Math.max(...rs.map(r => r.right)) + m - x, h: Math.max(...rs.map(r => r.bottom)) + m - y }; })()`);
-    const { data } = await pagina('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: Math.floor(b.x), y: Math.floor(b.y), width: Math.ceil(b.w), height: Math.ceil(b.h), scale: teken ? 1.5 : 1 } });
-    await writeFile(join(BEELD, bestand), Buffer.from(data, 'base64'));
-    beelden.set(`${naam}-${nr}`, [{ bestand, label: '' }]);
+    const { data } = await pagina('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!teken, clip: { x: Math.floor(b.x), y: Math.floor(b.y), width: Math.ceil(b.w), height: Math.ceil(b.h), scale: teken ? 1.5 : 1 } });
+    await writeFile(join(BEELD, `${naam}-${nr}.png`), Buffer.from(data, 'base64'));
   }
   hoofdstukken.push({ naam, deel, html: r.html, titel: r.html.match(/<h1[^>]*>(.*?)<\/h1>/)[1] });
   console.error(`${naam}: ${r.html.replace(/<[^>]+>/g, ' ').split(/\s+/).length} woorden, ${r.figuren.length} afbeeldingen`);
@@ -273,17 +323,20 @@ const invullen = h => {
     })
     .replace(/⟦IMG\|(\d+)\|([^⟧]*)⟧/g, (_, nr, t) => beelden.get(`${h.naam}-${nr}`).map(({ bestand, label }) =>
       `<img src="images/${bestand}" alt="${t}${label ? ': ' + label : ''}"/>` + (label ? `<p class="stand">${label}</p>` : '')).join(''))
-    .replace(/⟦CAP\|([^|]*)\|([^⟧]*)⟧/g, (_, tool, id) => `Op <a href="${SITE}${h.naam}.html${id ? '#' + id : ''}">hoe-economie-werkt.be</a> kun je er zelf mee rekenen.`);
+;
   html = html.replace(/<\/sup><sup class="noot">/g, ',</sup><sup class="noot">'); // twee noten na elkaar: 19,20 en niet 1920
   html = html.replace(/((?:<h[1-4][^>]*>[^<]*(?:<(?!\/h[1-4])[^<]*)*<\/h[1-4]>\s*)+)(<(p|ul|ol)\b[^>]*>[^<]*(?:<(?!\/\3>)[^<]*)*<\/\3>)/g, '<div class="samen">$1$2</div>');
   if (noten.length) html += `\n<section class="noten" epub:type="endnotes"><h2>Noten</h2><ol>${noten.join('')}</ol></section>`;
   return html;
 };
 const vandaag = new Date().toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
-const OVER = `<h1 id="over">Over dit boek</h1>
-<p>Dit boek is de tekst van de website <a href="${SITE}">hoe-economie-werkt.be</a>. Het legt de basis van economie uit in gewone taal en past die toe op België.</p>
-<p>Op de website staan rekentools: kleine simulaties waarin je zelf iets verandert en ziet wat er dan gebeurt. In dit boek staat elke rekentool als figuur, in een of meer standen, met een bijschrift dat uitlegt wat je ziet. Onder elke figuur staat een link naar de tool, zodat je er zelf mee kunt rekenen.</p>
-<p>De cijfers en bronnen zijn die van de website op ${vandaag}. De bronnen staan als genummerde noten aan het einde van elk hoofdstuk.</p>`;
+// het woord vooraf en "Over dit boek" staan alleen in het boek: inhoud/boek/*.md
+const voorwerk = naam => {
+  const { meta, boom, noten } = lees(readFileSync(join(ROOT, 'inhoud', 'boek', naam + '.md'), 'utf8'), `inhoud/boek/${naam}.md`);
+  return `<h1 id="${naam}">${meta.titel}</h1>
+` + html(boom, { data: { ...BOEKDATA, datum: vandaag }, noten, top: false });
+};
+const VOORAF = voorwerk('woord-vooraf'), OVER = voorwerk('over');
 
 // 6. de cover, als afbeelding van 1600 bij 2560 pixels
 const fonts = (await readFile(join(ROOT, 'css', 'site.css'), 'utf8')).match(/@font-face\{[^}]*\}/g).join('\n').replace(/\.\.\/fonts\//g, '/fonts/');
@@ -292,15 +345,22 @@ await writeFile(join(WERK, 'cover.html'), `<!DOCTYPE html><html><head><meta char
 body{margin:0;width:800px;height:1280px;background:#1a0f1f;color:#fff;font-family:"Inter Tight",Inter,sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:110px 80px;box-sizing:border-box}
 h1{font-weight:300;font-size:104px;line-height:1;margin:0;letter-spacing:-.02em}p{font:400 30px/1.4 Inter,sans-serif;color:#d9cfe0;margin:40px 0 0;max-width:600px}
 img{width:100%}.site{font:600 24px Inter,sans-serif;color:#ff8fa3}</style></head><body>
-<div><h1>${TITEL}</h1><p>${ONDERTITEL}</p></div><img src="images/index-1.png" alt=""/><div class="site">hoe-economie-werkt.be</div></body></html>`);
+<div><h1>${TITEL}</h1><p>${ONDERTITEL}</p></div>${kringBeeld ? `<img src="images/${kringBeeld}" alt=""/>` : ''}<div class="site">${AUTEUR}</div></body></html>`);
 await open(BASIS + 'boek/werk/cover.html');
-await evalueer('document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))).then(() => 1)');
+// wachten op de lettertypes en de tekening, maar nooit langer dan 5 seconden: een decode() die niet afloopt, hield het boek tegen
+await evalueer('Promise.race([document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : i.decode().catch(() => {})))), new Promise(r => setTimeout(r, 5000))]).then(() => 1)');
 const cover = Buffer.from((await pagina('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 800, height: 1280, scale: 1 } })).data, 'base64');
 await writeFile(join(BOEK, 'cover.png'), cover);
 
 // 7. de epub (EPUB 3, met een toc.ncx voor oudere lezers)
 const xhtml = (titel, body) => `<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="nl" xml:lang="nl"><head><meta charset="utf-8"/><title>${titel}</title><link rel="stylesheet" href="stijl.css"/></head><body>\n${body}\n</body></html>`;
-const STIJL = `body{line-height:1.5;font-family:serif}p,li,figcaption{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+// een eigen tekening staat als SVG in de tekst, zodat ze de lettertypes van de epub gebruikt (een <img> kan dat niet)
+const metSvg = x => x.replace(/<img src="images\/([\w-]+\.svg)" alt="([^"]*)"\/>/g, (_, f, alt) =>
+  readFileSync(join(BEELD, f), 'utf8').replace(/^<svg ([^>]*?) width="[\d.]+" height="[\d.]+"/, `<svg class="tekening" role="img" aria-label="${alt}" $1`));
+const LETTERS_EPUB = [['inter-400.woff2', join(ROOT, 'fonts', 'inter-latin-400-normal.woff2')], ['inter-600.woff2', join(ROOT, 'fonts', 'inter-latin-600-normal.woff2')]];
+const STIJL = `@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600 700;src:url(fonts/inter-600.woff2)}
+svg.tekening{display:block;width:100%;height:auto;margin:0 auto}
+body{line-height:1.5;font-family:serif}p,li,figcaption{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 h1,h2,h3,h4{font-family:sans-serif;line-height:1.2;page-break-after:avoid;break-after:avoid;-webkit-column-break-after:avoid;page-break-inside:avoid;break-inside:avoid;-webkit-column-break-inside:avoid}
 .samen,figure,.vak,.kader,.term{page-break-inside:avoid;break-inside:avoid;-webkit-column-break-inside:avoid}figure img{display:block;max-height:92vh;margin:0 auto}.stand{font:600 .85em sans-serif;margin:.3em 0 1em;text-align:center;page-break-before:avoid;break-before:avoid}figcaption{page-break-before:avoid;break-before:avoid}.klein{font-size:.85em}
 .vak{border:1px solid #cdb9d4;border-radius:6px;padding:.5em .9em;margin:1.2em 0}.vak h4:first-child{margin-top:.2em}.vak p:last-child,.kader p:last-child{margin-bottom:.2em}h1{font-size:1.8em;margin:0 0 1em}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.1em;margin-top:1.3em}h4{font-size:1em;margin:1em 0 .2em}
@@ -313,6 +373,7 @@ const voeg = (pad, data, type, extra = {}) => bestanden.push({ pad, data: Buffer
 voeg('OEBPS/stijl.css', STIJL, 'text/css', { id: 'stijl' });
 voeg('OEBPS/cover.xhtml', xhtml(TITEL, `<section epub:type="cover"><img src="images/cover.png" alt="${TITEL}" style="width:100%"/></section>`), 'application/xhtml+xml', { id: 'coverpagina', spine: true });
 voeg('OEBPS/images/cover.png', cover, 'image/png', { id: 'cover', props: 'cover-image' });
+voeg('OEBPS/woord-vooraf.xhtml', xhtml('Woord vooraf', VOORAF), 'application/xhtml+xml', { id: 'woord-vooraf', spine: true });
 voeg('OEBPS/over.xhtml', xhtml('Over dit boek', OVER), 'application/xhtml+xml', { id: 'over', spine: true });
 const nav = [];
 for (const h of hoofdstukken) {
@@ -320,19 +381,23 @@ for (const h of hoofdstukken) {
     voeg(`OEBPS/deel-${h.naam}.xhtml`, xhtml(h.deel, `<section class="deel" epub:type="part"><p>Deel</p><h1>${h.deel}</h1></section>`), 'application/xhtml+xml', { id: 'deel-' + h.naam, spine: true });
     nav.push({ titel: h.deel, href: `deel-${h.naam}.xhtml`, kids: [] });
   }
-  voeg('OEBPS/' + bestandVan(h.naam), xhtml(h.titel, h.xhtml = invullen(h)), 'application/xhtml+xml', { id: 'h-' + h.naam, spine: true });
+  const inhoud = metSvg(h.xhtml = invullen(h)); // h.xhtml houdt <img>, voor de pdf
+  voeg('OEBPS/' + bestandVan(h.naam), xhtml(h.titel, inhoud), 'application/xhtml+xml', { id: 'h-' + h.naam, spine: true, props: inhoud.includes('<svg') ? 'svg' : '' });
   const item = { titel: h.titel, href: bestandVan(h.naam) };
   if (nav.at(-1)?.kids) nav.at(-1).kids.push(item); else nav.push(item);
 }
-for (const f of (await readdir(BEELD)).sort()) voeg('OEBPS/images/' + f, await readFile(join(BEELD, f)), 'image/png', { id: 'img-' + f.replace(/\W/g, '-') });
+// alleen de afbeeldingen die een hoofdstuk gebruikt: een SVG staat al in de tekst
+const gebruikt = bestanden.map(b => b.pad.endsWith('.xhtml') ? b.data.toString() : '').join('');
+for (const f of (await readdir(BEELD)).sort()) if (gebruikt.includes(`images/${f}"`)) voeg('OEBPS/images/' + f, await readFile(join(BEELD, f)), f.endsWith('.svg') ? 'image/svg+xml' : 'image/png', { id: 'img-' + f.replace(/\W/g, '-') });
+for (const [f, bron] of LETTERS_EPUB) voeg('OEBPS/fonts/' + f, readFileSync(bron), 'font/woff2', { id: 'font-' + f.replace(/\W/g, '-') });
 const navLijst = nav.map(n => `<li><a href="${n.href}">${n.titel}</a>${n.kids ? `<ol>${n.kids.map(k => `<li><a href="${k.href}">${k.titel}</a></li>`).join('')}</ol>` : ''}</li>`).join('');
-voeg('OEBPS/nav.xhtml', xhtml('Inhoud', `<nav epub:type="toc" id="toc"><h1>Inhoud</h1><ol><li><a href="over.xhtml">Over dit boek</a></li>${navLijst}</ol></nav>`), 'application/xhtml+xml', { id: 'nav', props: 'nav' });
+voeg('OEBPS/nav.xhtml', xhtml('Inhoud', `<nav epub:type="toc" id="toc"><h1>Inhoud</h1><ol><li><a href="woord-vooraf.xhtml">Woord vooraf</a></li><li><a href="over.xhtml">Over dit boek</a></li>${navLijst}</ol></nav>`), 'application/xhtml+xml', { id: 'nav', props: 'nav' });
 let p = 0;
 const np = (n) => `<navPoint id="p${++p}" playOrder="${p}"><navLabel><text>${n.titel}</text></navLabel><content src="${n.href}"/>${(n.kids || []).map(np).join('')}</navPoint>`;
-voeg('OEBPS/toc.ncx', `<?xml version="1.0" encoding="utf-8"?><ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="${'urn:uuid:5b1d6c2e-8f0a-4c43-9a57-2f3e1d7c9b10'}"/></head><docTitle><text>${TITEL}</text></docTitle><navMap>${np({ titel: 'Over dit boek', href: 'over.xhtml' })}${nav.map(np).join('')}</navMap></ncx>`, 'application/x-dtbncx+xml', { id: 'ncx' });
+voeg('OEBPS/toc.ncx', `<?xml version="1.0" encoding="utf-8"?><ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="${'urn:uuid:5b1d6c2e-8f0a-4c43-9a57-2f3e1d7c9b10'}"/></head><docTitle><text>${TITEL}</text></docTitle><navMap>${np({ titel: 'Woord vooraf', href: 'woord-vooraf.xhtml' }, { titel: 'Over dit boek', href: 'over.xhtml' })}${nav.map(np).join('')}</navMap></ncx>`, 'application/x-dtbncx+xml', { id: 'ncx' });
 const opf = `<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="nl">
-<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">urn:uuid:5b1d6c2e-8f0a-4c43-9a57-2f3e1d7c9b10</dc:identifier><dc:title>${TITEL}</dc:title><dc:language>nl</dc:language><dc:description>${ONDERTITEL}</dc:description><dc:source>${SITE}</dc:source><meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</meta><meta name="cover" content="cover"/></metadata>
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">urn:uuid:5b1d6c2e-8f0a-4c43-9a57-2f3e1d7c9b10</dc:identifier><dc:creator>${AUTEUR}</dc:creator><dc:title>${TITEL}</dc:title><dc:language>nl</dc:language><dc:description>${ONDERTITEL}</dc:description><dc:source>${SITE}</dc:source><meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</meta><meta name="cover" content="cover"/></metadata>
 <manifest>${bestanden.filter(b => b.id).map(b => `<item id="${b.id}" href="${b.pad.replace('OEBPS/', '')}" media-type="${b.type}"${b.props ? ` properties="${b.props}"` : ''}/>`).join('')}</manifest>
 <spine toc="ncx">${bestanden.filter(b => b.spine).map(b => `<itemref idref="${b.id}"/>`).join('')}</spine>
 </package>`;
@@ -369,10 +434,7 @@ console.error(`Klaar: ${join(BOEK, 'hoe-economie-werkt.epub')}`);
 const md = naarMarkdown();
 await writeFile(join(WERK, 'boek.md'), md);
 await writeFile(join(WERK, 'data.json'), '[{}]'); // netpdf vraagt records; een boek heeft er één, leeg
-const pdf = join(BOEK, 'hoe-economie-werkt.pdf');
-const netpdf = spawnSync('netpdf', ['template', 'render', '--template', join(WERK, 'boek.md'), '--data', join(WERK, 'data.json'), '--output', pdf, '--force'], { encoding: 'utf8', shell: true });
-if (netpdf.status === 0) console.error(`Klaar: ${pdf}`);
-else console.error(`De pdf is niet gelukt:\n${netpdf.stderr || netpdf.stdout || netpdf.error}`);
+maakPdf();
 
 // eenvoudige omzetting van de XHTML van een hoofdstuk naar Markdown voor netdocs
 function naarMarkdown() {
@@ -419,7 +481,7 @@ function naarMarkdown() {
       case 'h4': return vak ? [`**${alinea(k)}**`, ''] : kop(5);
       case 'p': { const x = alinea(k); return x ? [k.attr.class === 'stand' || k.attr.class === 'klein' ? `*${x}*` : x, ''] : []; }
       case 'ul': case 'ol': return [...k.kids.filter(l => l.tag === 'li').map((l, i) => (k.tag === 'ul' ? '- ' : `${i + 1}. `) + alinea(l)), ''];
-      case 'img': return [`![${ontsnap(k.attr.alt || '')}](${k.attr.src})`, ''];
+      case 'img': return [`![${ontsnap(k.attr.alt || '')}](${SVG_PDF && !pngInPdf.has(k.attr.src.replace('images/', '')) ? k.attr.src : k.attr.src.replace(/\.svg$/, '.png')})`, ''];
       case 'figcaption': { const x = alinea(k), m = x.match(/^(\*\*[^*]+\*\*)\s*(.*)$/s); return [m ? `${m[1]} *${m[2]}*` : `*${x}*`, '']; }
       case 'aside': case 'div':
         if (/kader|vak/.test(k.attr.class || '')) { const r = k.kids.flatMap(c => blok(c, true)); while (r.at(-1) === '') r.pop(); return [...r.map(l => l ? '> ' + l : '>'), '']; }
@@ -432,14 +494,14 @@ function naarMarkdown() {
     }
   };
   // eerst alle titels kennen, zodat links vooruit ook werken
-  const delen = [['over', OVER], ...hoofdstukken.map(h => [h.naam, h.xhtml])];
+  const delen = [['woord-vooraf', VOORAF], ['over', OVER], ...hoofdstukken.map(h => [h.naam, h.xhtml])];
   for (const [, x] of delen) for (const m of x.matchAll(/<h[1-4][^>]*id="([^"]+)"/g)) koppen.add(m[1]);
   const regels = [];
   for (const [naam, x] of delen) {
     hoofdstuk = naam;
     const h = hoofdstukken.find(c => c.naam === naam);
     if (h?.deel) regels.push(':::pageBreak', ':::', '', `# ${h.deel}`, '');
-    if (naam === 'over') regels.push(':::pageBreak', ':::', '', '# Inhoud', '', ':::toc levels=2', ':::', '');
+    if (naam === 'woord-vooraf') regels.push(':::pageBreak', ':::', '', '# Inhoud', '', ':::toc levels=2', ':::', '');
     const boom = ontleed(x);
     for (const k of boom.kids) regels.push(...blok(k, false).map(l => l));
   }
@@ -451,19 +513,7 @@ page:
   widthCm: 15.24
   heightCm: 22.86
   marginsCm: [2.0, 2.0, 2.3, 2.0]
-fonts:
-  Source Serif:
-    regular: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-400-normal.woff2').replace(/\\/g, '/')}
-    bold: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-600-normal.woff2').replace(/\\/g, '/')}
-    italic: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-400-italic.woff2').replace(/\\/g, '/')}
-    boldItalic: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-600-italic.woff2').replace(/\\/g, '/')}
-  Inter:
-    regular: ${join(ROOT, 'fonts', 'inter-latin-400-normal.woff2').replace(/\\/g, '/')}
-    bold: ${join(ROOT, 'fonts', 'inter-latin-600-normal.woff2').replace(/\\/g, '/')}
-  Inter Tight:
-    regular: ${join(ROOT, 'fonts', 'inter-tight-latin-500-normal.woff2').replace(/\\/g, '/')}
-    bold: ${join(ROOT, 'fonts', 'inter-tight-latin-700-normal.woff2').replace(/\\/g, '/')}
-theme:
+${LETTERS}theme:
   fontName: "Source Serif"
   fontSize: 10
   accentColor: "#b3264a"
@@ -498,9 +548,10 @@ ${TITEL}
 ${ONDERTITEL}
 :::
 
-:::paragraph left=2 top=19.5 width=11.2 fontSize=10 alignment=left
-hoe-economie-werkt.be
+:::paragraph left=2 top=19.5 width=11.2 fontSize=11 alignment=left
+${AUTEUR}
 :::
+
 
 `;
   return kop + regels.join('\n').replace(/\n{3,}/g, '\n\n').replace(/\](?=\[\^)/g, '],') + '\n'; // twee noten na elkaar: 19,20

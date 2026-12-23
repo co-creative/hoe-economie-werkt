@@ -49,7 +49,7 @@ Vereenvoudigde tekening: niet elke geldstroom staat erop. [Lees waarom](basis.ht
 :::div .wrap
 ## Waar we van vertrekken
 {.lead}
-{{ site: Acht principes vormen de basis van deze site. | boek: Acht principes vormen de basis van dit boek. }} Bij elk voorstel, van links of van rechts, stellen we dezelfde vraag: botst het met een van deze principes?
+Acht principes vormen de basis van {{ site: deze site. | boek: dit boek. }} Bij elk voorstel, van links of van rechts, stellen we dezelfde vraag: botst het met een van deze principes?
 
 - [<strong>Alles is schaars</strong><span>Tijd, geld en grondstoffen zijn beperkt. Kiezen voor het ene is het andere laten.</span>](basis.html#schaarste-en-keuzes)
 - [<strong>Niets is gratis</strong><span>Er is altijd iemand die betaalt, ook als je de rekening niet ziet.</span>](beleid.html#wat-je-ziet-en-wat-je-niet-ziet)
@@ -61,7 +61,7 @@ Vereenvoudigde tekening: niet elke geldstroom staat erop. [Lees waarom](basis.ht
 - [<strong>Macht is niet te koop</strong><span>Vermogen mag groeien, maar de regels maken we samen. Eén stem per persoon, niet per euro.</span>](overheid.html#vermogen)
 
 {.wij}
-**Wie is "wij"?** {{ site: De makers van deze site: | boek: De makers van dit boek: }} mensen die vinden dat iedereen de basis van economie moet kunnen begrijpen. Trekken we zelf een conclusie, dan staat dat erbij. Je mag het er altijd mee oneens zijn.
+**Wie is "wij"?** De auteurs van {{ site:  deze site: | boek: dit boek: }}. We vinden dat iedereen de basis van economie moet kunnen begrijpen. Trekken we zelf een conclusie, dan staat dat erbij. Je mag het er vanzelfsprekend altijd mee oneens zijn.
 :::
 :::
 

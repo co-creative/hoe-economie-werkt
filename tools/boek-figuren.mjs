@@ -1,5 +1,5 @@
 // Figuren voor het boek: SVG op een witte achtergrond, gemaakt om te drukken.
-// boek.mjs zet ze in een browservenster en maakt er een PNG van (netdocs tekent geen tekst in SVG).
+// boek.mjs zet ze als SVG in de epub en in de pdf (netpdf tekent tekst in SVG sinds 0.1.0-preview.10).
 // Elke rekentool van de site krijgt hier één tekening die het idee uitlegt, met de cijfers uit de tool.
 
 const INKT = '#24152b', GRIJS = '#6f6178', LIJN = '#d9cfe0', ROOS = '#c2365a', PAARS = '#8f7aa8', LICHT = '#e6dcef', GOUD = '#d9a441';
@@ -9,7 +9,8 @@ const eur = (x, d = 0) => '€\u00a0' + nl(x, d);
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // tekst; de maten zijn 1,25 keer groter dan genoteerd, zodat ze op de bladzijde minstens 8 punt zijn. Een \n maakt een tweede regel.
 const tekst = (x, y, t, o = {}) => { const s = (o.s || 22) * 1.25, r = String(t).split('\n');
-  return `<text x="${x}" y="${y - (r.length - 1) * s * .55}" font-size="${s}" font-weight="${o.w || 400}" fill="${o.c || INKT}" text-anchor="${o.a || 'start'}">${r.map((l, i) => `<tspan x="${x}" dy="${i ? s * 1.1 : 0}">${esc(l)}</tspan>`).join('')}</text>`; };
+  const y0 = y - (r.length - 1) * s * .55; // elke regel is een eigen <text>, zonder <tspan>
+  return r.map((l, i) => `<text x="${x}" y="${+(y0 + i * s * 1.1).toFixed(2)}" font-size="${s}" font-weight="${o.w || 400}" fill="${o.c || INKT}" text-anchor="${o.a || 'start'}">${esc(l)}</text>`).join(''); };
 // een label in twee regels als het te lang is voor de breedte
 const breek = (t, breedte) => { if (t.length * 13 <= breedte || !t.includes(' ')) return t; const m = Math.round(t.length / 2); let i = t.lastIndexOf(' ', m); if (i < 0) i = t.indexOf(' '); return t.slice(0, i) + '\n' + t.slice(i + 1); };
 const svg = (h, inhoud) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" font-family="Inter, sans-serif"><rect width="${W}" height="${h}" fill="#fff"/>${inhoud}</svg>`;
