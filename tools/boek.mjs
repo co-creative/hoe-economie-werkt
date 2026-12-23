@@ -136,7 +136,20 @@ const OMZET = String.raw`(async () => {
   };
   const alinea = el => inl(el).replace(/\s+⟦F/g, '⟦F').replace(/ +/g, ' ').trim();
 
+  const INLINE = /^(A|B|STRONG|EM|I|SUP|SUB|SPAN|SMALL|BR|CODE|ABBR)$/;
   const blokken = (el, vak) => {
+    // een kader met losse tekst, zoals <div class="note"><b>Titel</b> tekst <a>…</a></div>: titel en alinea's apart
+    if (el.childNodes && [...el.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) {
+      const uit = []; let run = [];
+      const flush = () => { const x = run.map(inl).join('').replace(/\s+⟦F/g, '⟦F').replace(/ +/g, ' ').trim(); if (x) uit.push('<p>' + x + '</p>'); run = []; };
+      for (const c of el.childNodes) {
+        if (c.nodeType === 1 && !zichtbaar(c)) continue;
+        if (c.nodeType === 1 && !INLINE.test(c.tagName)) { flush(); uit.push(...blokken({ children: [c] }, vak)); }
+        else if (c.nodeType === 1 && /^(B|STRONG)$/.test(c.tagName) && !uit.length && !run.some(r => r.textContent.trim())) { run = []; uit.push('<h4>' + esc(c.textContent.trim()) + '</h4>'); }
+        else run.push(c);
+      }
+      flush(); return uit;
+    }
     const uit = [], kids = [...el.children];
     for (let i = 0; i < kids.length; i++) {
       const k = kids[i], t = k.tagName;
@@ -195,7 +208,7 @@ const OMZET = String.raw`(async () => {
       if (k.matches('.note')) { const b = blokken(k, true).join(''); if (b) uit.push('<aside class="kader">' + b + '</aside>'); continue; }
       if (k.matches('.box, .opt')) { const b = blokken(k, true).join(''); if (b) uit.push('<div class="vak">' + b + '</div>'); continue; }
       if (k.matches('.samen')) continue;
-      if (/^(B|STRONG)$/.test(t)) { uit.push('<h4>' + alinea(k) + '</h4>'); continue; }
+      if (/^(B|STRONG)$/.test(t)) { uit.push('<h4>' + esc(k.textContent.trim()) + '</h4>'); continue; }
       if (k.children.length === 0 && k.textContent.trim() && /^(DIV|SPAN|SMALL)$/.test(t)) { uit.push('<p>' + alinea(k) + '</p>'); continue; }
       uit.push(...blokken(k, vak));
     }
