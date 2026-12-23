@@ -63,7 +63,18 @@ const vermogen = Q.map((_, i) => onroerend[i] + erf[i] + overdracht[i]);
 
 // naar euro per gezin
 const pg = a => a.map((x, i) => Math.round(x * 1e6 / gezinnen[i]));
-const uit = { inkomensbelasting: pg(inkomensbelasting), bijdragen: pg(bijdragen), btw: pg(btw), vermogen: pg(vermogen),
+const werk = post('D1', 'C').map((x, i) => x + post('B3G', 'B')[i]); // lonen (met werkgeversbijdragen) en inkomen van zelfstandigen
+const bezit = vermogensinkomen.map((x, i) => x + woning[i]);            // intresten, dividenden, huur en de eigen woning
+
+// grenzen tussen de vijfden: netto beschikbaar inkomen per volwassene-equivalent, uit de meest recente EU-SILC-enquête
+// (de verdeling verschuift weinig, en zo kan je met een inkomen van vandaag vergelijken)
+const silc = await (await fetch(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di01?geo=BE&sinceTimePeriod=${JAAR}&unit=EUR&lang=en`)).json();
+const d = silc.dimension, stap = k => silc.size.slice(silc.id.indexOf(k) + 1).reduce((a, b) => a * b, 1);
+const tijden = Object.keys(d.time.category.index), laatste = tijden.at(-1);
+const grens = ['QU1', 'QU2', 'QU3', 'QU4'].map(q => silc.value[d.quant_inc.category.index[q] * stap('quant_inc') + d.statinfo.category.index.TC * stap('statinfo') + d.time.category.index[laatste] * stap('time')]);
+console.error('  grenzen uit EU-SILC', laatste, '(inkomen van het jaar ervoor):', grens.join(', '));
+
+const uit = { werk: pg(werk), bezit: pg(bezit), grens, grensJaar: +laatste - 1, inkomensbelasting: pg(inkomensbelasting), bijdragen: pg(bijdragen), btw: pg(btw), vermogen: pg(vermogen),
   uitkeringen: pg(uitkeringen), zorg: pg(zorg), onderwijs: pg(onderwijs), anderNatura: pg(anderNatura) };
 
 console.error('Controle (miljoen euro, som van de vijfden):');

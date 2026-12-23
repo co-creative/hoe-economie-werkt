@@ -8,8 +8,8 @@
 <meta property="og:title" content="België: belastingen en begroting – Hoe economie werkt">
 <meta property="og:description" content="België heft hoge belastingen en herverdeelt veel. Toch heeft het elk jaar een tekort, en de vergrijzing maakt de rekening nog zwaarder.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/site.css?v=2f5619a5">
-<script src="js/site.js?v=a213a1f0" defer></script>
+<link rel="stylesheet" href="css/site.css?v=1f0ed47d">
+<script src="js/site.js?v=65a55e77" defer></script>
 </head>
 <body>
 <header class="deelkop donker"><div class="wrap">
@@ -172,23 +172,28 @@
   <p>We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.&nbsp;<a class="bron" href="https://www.nbb.be/doc/dq/e/dq3/histo/neya22.pdf" title="Nationale Bank: Distributional national accounts (2025)">[bron]</a>&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EGDNA_INC_INC%40DF_INC_INC&amp;df%5Bag%5D=OECD.SDD.NAD" title="Nationale Bank via OESO: inkomen, belastingen en uitkeringen per vijfde van de gezinnen (2022)">[bron]</a> Btw en accijnzen en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat. Zet hieronder zelf aan of uit wat je wilt meetellen.</p>
   <div class="donker toneel" id="reken-netto">
     <svg id="tnetto" class="tafereel" role="img" aria-label="Per vijfde van de gezinnen: wat een gezin gemiddeld ontvangt, naar boven, en wat het betaalt, naar onder, met het saldo erboven"></svg>
-    <div class="paneel duo"><div>
-      <p class="small">Kies een groep</p>
+    <div class="legende"><span class="small">Betaalt</span><div class="keuze posten" role="group" aria-label="Wat een gezin betaalt" id="nbetaalt"></div>
+      <span class="small">Ontvangt</span><div class="keuze posten" role="group" aria-label="Wat een gezin ontvangt" id="nontvangt"></div></div>
+    <div class="paneel duo nettopaneel"><div>
       <div class="keuze" role="group" aria-label="Kies een groep gezinnen"><button type="button" data-vijfde="0" aria-pressed="false">Laagste</button><button type="button" data-vijfde="1" aria-pressed="false">Tweede</button><button type="button" data-vijfde="2" aria-pressed="true">Middelste</button><button type="button" data-vijfde="3" aria-pressed="false">Vierde</button><button type="button" data-vijfde="4" aria-pressed="false">Hoogste</button></div>
-      <p class="small">Wat een gezin betaalt</p>
-      <div class="keuze posten" role="group" aria-label="Wat een gezin betaalt" id="nbetaalt"></div>
-      <p class="small">Wat een gezin ontvangt</p>
-      <div class="keuze posten" role="group" aria-label="Wat een gezin ontvangt" id="nontvangt"></div>
-      </div><div>
-      <div class="out" aria-live="polite">
+      <p class="small">In welke groep zit jij?</p>
+      <div class="waar"><label for="ni">Netto per maand</label><input type="number" id="ni" min="0" step="100" inputmode="numeric" placeholder="bijvoorbeeld 3.500">
+        <label for="nvolw">Vanaf 14 jaar</label><select id="nvolw"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        <label for="nkind">Onder 14 jaar</label><select id="nkind"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <p class="small" id="nwaar">Tel alles mee wat je gezin netto per maand binnenkrijgt, ook uitkeringen, kinderbijslag en inkomen uit vermogen.</p>
+      </div><div aria-live="polite">
+      <div class="out nettouit">
+        <div><span>Inkomen uit werk</span><b id="nw"></b></div>
+        <div><span>Uit vermogen en woning</span><b id="nz"></b></div>
+        <div><span>Netto per maand<sup>*</sup></span><b id="ng"></b></div>
         <div><span>Betaalt per jaar</span><b id="nb"></b></div>
         <div><span>Ontvangt per jaar</span><b id="no"></b></div>
         <div class="hot"><span id="nsn">Saldo</span><b id="ns"></b></div>
-        <p id="nt"></p>
       </div>
+      <p class="small"><sup>*</sup> De grenzen van de groep voor een alleenstaande, volgens de inkomens van 2024.</p>
     </div>
-    <p class="small">Gemiddelden in euro per gezin per jaar, 2022. Sociale bijdragen zijn die van werknemer, werkgever en zelfstandige, ook voor aanvullende pensioenen via het werk. Uitkeringen zijn onder meer pensioenen, kinderbijslag, werkloosheids- en ziekte-uitkeringen en het leefloon. Zorg is wat de ziekteverzekering terugbetaalt, ook de verhoogde tegemoetkoming. Andere diensten zijn onder meer cultuur, jeugdwerk en steun voor mensen met een handicap. Het sociaal tarief voor energie zit er niet apart in. Geschat: btw en accijnzen, verdeeld volgens wat elke groep uitgeeft aan voeding, energie, tabak, brandstof en andere zaken, en de onroerende voorheffing, registratierechten en erf- en schenkbelasting, verdeeld volgens het inkomen uit woningen en uit vermogen.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
   </div></div>
+  <p class="small">Gemiddelden in euro per gezin per jaar, 2022. Inkomen uit werk is voor belastingen en bijdragen: het loon met de werkgeversbijdragen erbij, en het inkomen van zelfstandigen. Inkomen uit vermogen en woning bestaat uit intresten, dividenden, huur en de waarde van zelf in je eigen huis wonen. De grenzen tussen de groepen gaan over het netto beschikbare inkomen per volwassene-equivalent volgens de enquête van Statbel (EU-SILC 2025, inkomen van 2024)&nbsp;<a class="bron" href="https://ec.europa.eu/eurostat/databrowser/view/ilc_di01/default/table?lang=en" title="Statbel via Eurostat: verdeling van het inkomen per vijfde, EU-SILC">[bron]</a>: een tweede volwassene telt voor de helft, een kind onder 14 jaar voor 0,3. Sociale bijdragen zijn die van werknemer, werkgever en zelfstandige, ook voor aanvullende pensioenen via het werk. Uitkeringen zijn onder meer pensioenen, kinderbijslag, werkloosheids- en ziekte-uitkeringen en het leefloon. Zorg is wat de ziekteverzekering terugbetaalt, ook de verhoogde tegemoetkoming. Andere diensten zijn onder meer cultuur, jeugdwerk en steun voor mensen met een handicap. Het sociaal tarief voor energie zit er niet apart in. Geschat: btw en accijnzen, verdeeld volgens wat elke groep uitgeeft aan voeding, energie, tabak, brandstof en andere zaken, en de onroerende voorheffing, registratierechten en erf- en schenkbelasting, verdeeld volgens het inkomen uit woningen en uit vermogen.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
   <h3>Hoe je de cijfers leest</h3>
   <div class="grid rijen">
     <div class="box"><h3>Pensioenen tellen als uitkering</h3><p>Gepensioneerden hebben vaak een lager inkomen en staan dus vooral in de lagere groepen. Hun pensioen telt hier als uitkering, ook al betaalden ze er vroeger zelf bijdragen voor. Wie over een heel leven rekent, ziet dus kleinere verschillen. Ook een gezin in het hoogste vijfde ontvangt gemiddeld ongeveer 24.000 euro aan uitkeringen, onder meer wettelijke en aanvullende pensioenen.</p></div>
