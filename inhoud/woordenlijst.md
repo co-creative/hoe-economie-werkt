@@ -359,3 +359,7 @@ Zelfregulering
 - [Eurostat: uitgaven voor sociale bescherming per soort, België (2022)](https://ec.europa.eu/eurostat/databrowser/view/spr_exp_ftm/default/table?lang=en)
 - [Federale Pensioendienst: jaarlijkse statistiek van de uitkeringsgerechtigden (2025)](https://www.sfpd.fgov.be/media/Stat/Jaarlijks/nl_statistiek_2025.pdf)
 - [Federale Pensioendienst: kerncijfers uit het jaarverslag (2025)](https://www.sfpd.fgov.be/media/Jaarverslagen/2025-JVRA-NL-Numbers.pdf)
+- [Nature Communications: kosten om de uitstoot te verlagen in sectoren die moeilijk elektrisch kunnen (2025)](https://www.nature.com/articles/s41467-025-59277-1)
+- [Clean Air Task Force: wat CO2-opslag kost in Europa (2023)](https://www.catf.us/2023/02/mapping-cost-carbon-capture-storage-europe/)
+- [CCarbon: kosten om de uitstoot te verlagen in de Europese markt voor emissierechten](https://www.ccarbon.info/article/abatement-costs-for-the-eu-ets-pathways-to-deep-decarbonization/)
+- [ESMA: rapport over de koolstofmarkten (2026)](https://www.esma.europa.eu/sites/default/files/2026-07/ESMA50-481369926-34622_Carbon_markets_report_2026.pdf)

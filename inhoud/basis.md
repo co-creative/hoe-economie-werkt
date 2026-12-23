@@ -150,6 +150,13 @@ Voor het klimaat maakt het niet uit waar een ton CO2 vandaan komt. Het goedkoops
 
 Met een prijs per ton CO2 is die kennis niet nodig. Als uitstoten duurder is dan de uitstoot verlagen, dan verlaagt een bedrijf zijn uitstoot. In het andere geval betaalt het gewoon de prijs. Bij elke prijs tussen € 130 en € 400 schakelen stroom en cement vanzelf om, en betaalt de luchtvaart. Bij een markt voor emissierechten werkt het omgekeerd: de overheid geeft 45.000 rechten uit, en de handel bepaalt de prijs.
 
+De bedragen in het voorbeeld zijn verzonnen, maar ze liggen in de buurt van wat studies schatten. Bij stroom lopen de schattingen het verst uiteen, omdat ze afhangen van wat je vervangt en hoe je rekent: van weinig tot een paar honderd euro per ton voor windparken op zee.[^ccarbon-kosten] Bij een cementfabriek kost het opvangen en opslaan van CO2 ongeveer € 50 tot € 200 per ton.[^catf-opslag] Duurzame vliegtuigbrandstof kost € 300 tot € 1.200 per ton CO2 die niet uitgestoten wordt.[^nature-kosten] Ter vergelijking: in de Europese markt voor emissierechten kostte een ton CO2 in 2025 gemiddeld ongeveer € 74.[^esma-koolstof] Bij die prijs is het voor de luchtvaart en voor veel cementfabrieken nog goedkoper om te betalen dan om minder uit te stoten.
+
+[^ccarbon-kosten]: [CCarbon: kosten om de uitstoot te verlagen in de Europese markt voor emissierechten](https://www.ccarbon.info/article/abatement-costs-for-the-eu-ets-pathways-to-deep-decarbonization/)
+[^catf-opslag]: [Clean Air Task Force: wat CO2-opslag kost in Europa (2023)](https://www.catf.us/2023/02/mapping-cost-carbon-capture-storage-europe/)
+[^nature-kosten]: [Nature Communications: kosten om de uitstoot te verlagen in sectoren die moeilijk elektrisch kunnen (2025)](https://www.nature.com/articles/s41467-025-59277-1)
+[^esma-koolstof]: [ESMA: rapport over de koolstofmarkten (2026)](https://www.esma.europa.eu/sites/default/files/2026-07/ESMA50-481369926-34622_Carbon_markets_report_2026.pdf)
+
 In het echt zie je hetzelfde patroon. In de Europese markt voor emissierechten halveerde de uitstoot van centrales en fabrieken sinds 2005, vooral bij stroom. Die van de luchtvaart lag in 2025 ruim 30% hoger dan in 2013.[^europees-milieuagentschap-uitstoot]
 
 [^europees-milieuagentschap-uitstoot]: [Europees Milieuagentschap: uitstoot in de Europese markt voor emissierechten](https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emissions-under-the.1)
