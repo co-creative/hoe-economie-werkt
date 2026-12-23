@@ -477,11 +477,14 @@ function naarMarkdown() {
     if (typeof k === 'string') return k.trim() ? [ontsnap(k).trim(), ''] : [];
     const kop = n => { const id = k.attr.id && !geplaatst.has(k.attr.id) ? k.attr.id : ''; if (id) geplaatst.add(id); return [`${'#'.repeat(n)} ${alinea(k)}${id ? ` {#${id}}` : ''}`, '']; };
     switch (k.tag) {
-      case 'h1': return [':::pageBreak', ':::', '', ':::spacer spacingCm=2.5', ':::', '', ...kop(2)];
+      case 'h1': return [':::pageBreak side=right', ':::', '', ':::page header=false', ':::', '', ':::spacer spacingCm=2.5', ':::', '', ...kop(2)]; // een hoofdstuk begint rechts, zonder kop
       case 'h2': return kop(3);
-      case 'h3': return vak ? [`**${alinea(k)}**`, ''] : kop(4);
-      case 'h4': return vak ? [`**${alinea(k)}**`, ''] : kop(5);
-      case 'p': { const x = alinea(k); return x ? [k.attr.class === 'stand' || k.attr.class === 'klein' ? `*${x}*` : x, ''] : []; }
+      // een tussenkop in een kader is ook een kop (niveau 5), zodat de alinea erna niet inspringt
+      case 'h3': return vak ? [`##### ${alinea(k)}`, ''] : kop(4);
+      case 'h4': return vak ? [`##### ${alinea(k)}`, ''] : kop(5);
+      case 'p': { const x = alinea(k); if (/^\*\*[^*]+\*\*$/.test(x)) return [`##### ${x.slice(2, -2)}`, '']; // een vette regel alleen is een tussenkop
+        const v = x.match(/^\*\*([^*]+)\*\*\\\n([\s\S]+)$/); if (v) return [`##### ${v[1]}`, '', v[2], '']; // een vette eerste regel ook
+        return x ? [k.attr.class === 'stand' || k.attr.class === 'klein' ? `*${x}*` : x, ''] : []; }
       case 'ul': case 'ol': return [...k.kids.filter(l => l.tag === 'li').map((l, i) => (k.tag === 'ul' ? '- ' : `${i + 1}. `) + alinea(l)), ''];
       case 'img': return [`![${ontsnap(k.attr.alt || '')}](${SVG_PDF && !pngInPdf.has(k.attr.src.replace('images/', '')) ? k.attr.src : k.attr.src.replace(/\.svg$/, '.png')})`, ''];
       case 'figcaption': { const x = alinea(k), m = x.match(/^(\*\*[^*]+\*\*)\s*(.*)$/s); return [m ? `${m[1]} *${m[2]}*` : `*${x}*`, '']; }
@@ -502,8 +505,8 @@ function naarMarkdown() {
   for (const [naam, x] of delen) {
     hoofdstuk = naam;
     const h = hoofdstukken.find(c => c.naam === naam);
-    if (h?.deel) regels.push(':::pageBreak', ':::', '', `# ${h.deel}`, '');
-    if (naam === 'woord-vooraf') regels.push(':::pageBreak', ':::', '', '# Inhoud', '', ':::toc levels=2', ':::', '');
+    if (h?.deel) regels.push(':::pageBreak side=right', ':::', '', ':::page header=false footer=false', ':::', '', ':::spacer spacingCm=6', ':::', '', `# ${h.deel}`, '');
+    if (naam === 'woord-vooraf') regels.push(':::pageBreak side=right', ':::', '', ':::page header=false', ':::', '', '# Inhoud', '', ':::toc levels=2', ':::', '');
     const boom = ontleed(x);
     for (const k of boom.kids) regels.push(...blok(k, false).map(l => l));
   }
@@ -514,13 +517,15 @@ outline: 3
 page:
   widthCm: 15.24
   heightCm: 22.86
-  marginsCm: [2.0, 2.0, 2.3, 2.0]
+  marginsCm: [2.0, 2.3, 2.3, 1.8]
+  facingPages: true
 ${LETTERS}theme:
   fontName: "Source Serif"
   fontSize: 10
   accentColor: "#b3264a"
   textColor: "#1f1a22"
-  headerText: ""
+  headerText: "{h2}"
+  lineHeight: 1.4
   footerText: ""
   pageNumberText: "{page}"
   firstPageFooterText: ""
@@ -531,13 +536,16 @@ styles:
   h3: { fontSize: 13, spaceBefore: 0.55, spaceAfter: 0.2 }
   h4: { fontSize: 10.5, spaceBefore: 0.4, spaceAfter: 0.12 }
   h5: { fontSize: 10, spaceBefore: 0.3, spaceAfter: 0.1 }
-  paragraph: { alignment: justify, spaceAfter: 0.16 }
+  paragraph: { alignment: justify, spaceAfter: 0, firstLineIndent: 0.5 }
   list: { alignment: left, spaceAfter: 0.08 }
   quote: { fontSize: 9.5, color: "#3a2843", alignment: justify }
 markdown:
   breaks: false
   blankLines: collapse
 ---
+
+:::page header=false footer=false
+:::
 
 :::spacer spacingCm=6
 :::
