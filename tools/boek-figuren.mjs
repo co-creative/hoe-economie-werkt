@@ -88,7 +88,7 @@ const groepen = (titel, gr, reeksen, o = {}) => {
 };
 
 export const TEKENINGEN = {
-  'reken-ruil': () => {
+  'reken-handel': () => {
     const gr = [['Zonder handel', [7, 4.5]], ['Met specialisatie en handel', [8, 5]]];
     return svg(480, groepen('Wat Portugal en Engeland samen hebben, in miljoen', gr, [['Wijn, flessen', ROOS], ['Stof, meter', PAARS]], { max: 10, b: 560 }) +
       legende(620, 150, [['Wijn, miljoen flessen', ROOS], ['Stof, miljoen meter', PAARS]]) +

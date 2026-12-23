@@ -42,7 +42,7 @@ De Britse econoom David Ricardo legde het in 1817 uit met Portugal en Engeland, 
 
 In het begin maakt elk land alles zelf. {{ site: Verschuif het werk, en zoek een verdeling waarbij er samen meer wijn én meer stof is. | boek: De figuur toont wat er gebeurt als elk land zich toelegt op wat het relatief het best kan. }}
 
-:::rekentool id=reken-ruil titel="Waarom drijven landen handel?" kort="Verdeel het werk tussen Portugal en Engeland, en laat het schip uitvaren."
+:::rekentool id=reken-handel titel="Waarom drijven landen handel?" kort="Verdeel het werk tussen Portugal en Engeland, en laat het schip uitvaren."
 Zonder handel maakt elk land alles zelf en besteedt het de helft van zijn werk aan wijn en de helft aan stof. Samen hebben ze dan 7 miljoen flessen wijn en 4,5 miljoen meter stof. Als Portugal zich vooral op wijn toelegt en Engeland helemaal op stof, en ze daarna handel drijven, dan hebben ze met hetzelfde werk 8 miljoen flessen en 5 miljoen meter.
 :::
 
