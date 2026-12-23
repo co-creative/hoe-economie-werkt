@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { lijst, doe, zetBestand } from './opmerkingen.mjs';
 import { isMd, mdBestand, eenheden, pasToeMd, deelMd } from './bewerk-md.mjs';
-import { bouwSite } from './bouw.mjs';
+import { bouwSite, alleRekentools } from './bouw.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const INLINE = new Set(['b', 'strong', 'i', 'em', 'a', 'sup', 'sub', 'br', 'small', 'span']);
@@ -284,6 +284,14 @@ export function start({ map, poort }) {
       const info = JSON.stringify({ pagina: rel, hash: hash(src), token, terug: terug.length, paginas: paginas() }).replace(/</g, '\\u003c');
       const kop = `<script>window.BEWERK=${info}</script><script src="/__bewerk/client.js" defer></script>`;
       try { return stuur(200, 'text/html', isMd(map, rel) ? eenheden(map, rel, src, dyn()).html.replace('</head>', kop + '</head>') : toon(src, dyn(), kop)); } catch (e) { return stuur(500, 'text/plain', `${rel} is niet bewerkbaar: ${e.message}`); }
+    }
+    // de pagina van een rekentool wordt gemaakt uit een hoofdstuk: een balk met een link naar die plek in het hoofdstuk
+    if (rel.startsWith('rekentool-')) {
+      const t = alleRekentools(map).find(x => x.pagina === rel);
+      if (t) return stuur(200, 'text/html', fs.readFileSync(vol, 'utf8').replace('</body>',
+        `<div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 16px;background:#fff;border-top:2px solid #b0244a;font:15px Inter,sans-serif;color:#1a0f1f">` +
+        `<span>Deze pagina wordt gemaakt uit het hoofdstuk <b>${t.hoofdstuk}</b>. Pas de tekst daar aan.</span>` +
+        `<a href="/${t.naam}.html${t.anker ? '#' + t.anker : ''}" style="padding:8px 16px;border-radius:999px;background:#b0244a;color:#fff;text-decoration:none;font-weight:600">Bewerk in ${t.hoofdstuk}</a></div></body>`));
     }
     stuur(200, SOORT[path.extname(vol)] || 'application/octet-stream', fs.readFileSync(vol));
   });

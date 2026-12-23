@@ -62,12 +62,13 @@ export function alleRekentools(root = ROOT) {
       let a = i, b = i;
       while (a > 0 && kids[a - 1].type !== 'kop') a--;
       while (b < kids.length - 1 && kids[b + 1].type !== 'kop') b++;
-      Object.assign(t, { meta, noten, naam: h.naam, stuk: kids.slice(a, b + 1), sectie: a > 0 ? kids[a - 1].tekst : '' });
+      let k = a - 1; while (k >= 0 && !(kids[k].type === 'kop' && kids[k].a?.id)) k--; // de dichtste titel met een id, voor de link in de editor
+      Object.assign(t, { meta, noten, naam: h.naam, stuk: kids.slice(a, b + 1), sectie: a > 0 ? kids[a - 1].tekst : '', anker: k >= 0 ? kids[k].a.id : '' });
     }
   }
-  return uit.map(({ k, meta, noten, naam, stuk, sectie }) => ({
+  return uit.map(({ k, meta, noten, naam, stuk, sectie, anker }) => ({
     id: k.a.id, titel: k.a.titel, kort: k.a.kort, pagina: `rekentool-${k.a.id.replace(/^reken-/, '')}.html`,
-    hoofdstuk: hoofdstukTitel(meta), naam, noten, stuk, sectie,
+    hoofdstuk: hoofdstukTitel(meta), naam, noten, stuk, sectie, anker,
   }));
 }
 

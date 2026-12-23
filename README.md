@@ -69,6 +69,7 @@ Open daarna http://localhost:4321. Je ziet de twee pagina's van de site, en onde
 - **Bewerken:** klik in een tekst en typ. Ctrl+S slaat op in het `.md`-bestand en bouwt de site opnieuw. Enter maakt een nieuwe alinea of een nieuw punt, Shift+Enter een nieuwe regel.
 - **Blokken:** kies in de balk het blok rond de cursor en verplaats, dupliceer of verwijder het. Dat wordt meteen opgeslagen. *Terugdraaien* maakt de laatste keer opslaan ongedaan, zolang de editor draait.
 - **Titels:** pas je een titel aan, dan volgen het menu, de inhoudsopgave en 'Volgend deel' vanzelf.
+- **Rekentools:** de pagina van een rekentool wordt gemaakt uit een hoofdstuk. Onderaan staat een knop die naar die plek in het hoofdstuk gaat, waar je de tekst aanpast.
 - **Bekijken:** schakelt het bewerken uit, zodat links en rekentools gewoon werken.
 - **Opmerking:** selecteer tekst, of klik op *Opmerking* en wijs iets aan. Handig voor wat je niet zelf wilt aanpassen.
 
