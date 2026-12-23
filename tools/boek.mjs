@@ -267,7 +267,9 @@ const ALLEEN = process.argv[2]; // node tools/boek.mjs basis: alleen die pagina,
 for (const [naam, deel] of PAGINAS) {
   if (ALLEEN && naam !== ALLEEN) continue;
   await open(BASIS + naam + '.html');
-  await evalueer('new Promise(r => setTimeout(r, 400))');
+  // geen animaties en overgangen: elke grafiek staat meteen in haar eindstand, zodat er niets te wachten valt
+  await evalueer(`(async () => { const st = document.createElement('style'); st.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}'; document.head.append(st);
+    await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
   const r = await evalueer(OMZET);
   r.ids.forEach(i => doelen.has(i) || doelen.set(i, naam));
   r.gemist.forEach(g => console.error(`  let op: ${naam}: grafiek die geen afbeelding werd: ${g}`));
@@ -291,7 +293,7 @@ for (const [naam, deel] of PAGINAS) {
         document.body.append(d); await document.fonts.ready; scrollTo(0, 0); await new Promise(r => setTimeout(r, 100)); const r = d.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; })()`);
     else // een grafiek van de site, met witte marge rondom
       b = await evalueer(`(async () => { document.getElementById('boekteken')?.remove();
-        const els = [...document.querySelectorAll('[data-boekfig="${nr}"]')]; els[0].scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => setTimeout(r, 2500));
+        const els = [...document.querySelectorAll('[data-boekfig="${nr}"]')]; els[0].scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         const rs = els.map(e => e.getBoundingClientRect()), m = 28, x = Math.min(...rs.map(r => r.left)) - m, y = Math.min(...rs.map(r => r.top)) - m;
         document.documentElement.style.background = document.body.style.background = '#fff'; document.body.style.visibility = 'hidden'; document.querySelectorAll('[data-boekfig]').forEach(e => e.style.visibility = ''); els.forEach(e => { e.style.visibility = 'visible';
           // een grafiek op een donkere achtergrond houdt die achtergrond, met wat ruimte rond de tekening
