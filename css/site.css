@@ -132,6 +132,7 @@ p+.grid,p+.demo{margin-top:32px}
 .kpi b{display:block;margin-bottom:6px;font:300 clamp(36px,4.5vw,50px)/1.05 var(--kop);color:var(--rose)}
 .kpi span{display:block;font-size:16px;line-height:1.45}
 .altm b{color:var(--rose)}
+.box .botst{margin-bottom:8px;font-size:15px;font-weight:600;color:var(--dusk)}.box .botst+p{margin-top:0}
 .egrid .wide{grid-column:1/-1}
 .lus{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:12px 32px;align-items:center;margin:32px 0 16px}
 .lus svg{grid-area:2/2;width:100%;fill:none;stroke:var(--rose);stroke-width:5}.lus .punt{fill:var(--rose);stroke:none}

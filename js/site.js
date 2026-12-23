@@ -295,7 +295,7 @@ $('wr').addEventListener('input',age);toneel(pk,bouwPlank);
 if($('tlucht')){
 const fb=[['Stroom',15000,50],['Cement',30000,130],['Luchtvaart',45000,400]],mln=x=>'\u20ac '+(x/1e6).toLocaleString('nl-BE',{maximumFractionDigits:1})+(x?' mln':'');
 const yr={yk1:['Iedereen max. 15.000 ton',e=>Math.max(0,e-15000)],yk2:['Iedereen de helft',e=>e/2],yk3:['Iedereen 15.000 ton minder',e=>Math.min(e,15000)],yk4:['Overheid kiest stroom en cement',(e,c)=>c<400?e:0]};
-let ym='ykp';
+let ym='yk2';
 const lu=$('tlucht');
 const pluim=(n,dx,dy,r)=>reeks(n,i=>`<g class="stuk pluim"><circle class="puf" cx="${i*dx}" cy="${i*dy}" r="${r+i*3}" style="animation-delay:${-i*.8}s"/></g>`);
 const bouwLucht=smal=>{const W=smal?440:840,H=smal?300:350,k=smal?.62:1,g=smal?215:262,cx=i=>W/6*(1+2*i);
@@ -318,7 +318,7 @@ const ydraw=()=>{const p=+$('yp').value,r=yrun(ym,p);
   toonLucht(r.cuts,r.left);
   $('yo1').textContent=nl(r.left);$('yo1').style.color=r.left<=45000?'var(--ink)':'var(--rose)';
   $('yo2').textContent=mln(r.cost);$('yo3').textContent=mln(r.rev);
-  $('yot').textContent=ym!=='ykp'?`Het doel is gehaald, maar dat kost ${mln(r.cost)}. Vergelijk dat met de andere manieren.`:r.left>45000?`Bij \u20ac ${nl(p)} is de prijs te laag: het doel van 45.000 ton wordt niet gehaald.`:r.left<45000?`Bij \u20ac ${nl(p)} schakelt ook de luchtvaart om, waar het erg duur is. Dat is meer dan nodig voor dit doel.`:'Stroom en cement schakelen vanzelf om, de luchtvaart betaalt. De opbrengst is geen verlies: de overheid kan ze teruggeven of andere belastingen verlagen.';
+  $('yot').textContent=ym==='yk4'?'Even goedkoop als met een prijs. Maar dat lukt alleen omdat je hier de kost van elk bedrijf kent. In het echt weet de overheid die niet, en kan ze dus makkelijk de verkeerde kiezen.':ym!=='ykp'?`Het doel is gehaald, maar dat kost ${mln(r.cost)}. Vergelijk dat met de andere manieren.`:r.left>45000?`Bij \u20ac ${nl(p)} is de prijs te laag: het doel van 45.000 ton wordt niet gehaald.`:r.left<45000?`Bij \u20ac ${nl(p)} schakelt ook de luchtvaart om, waar het erg duur is. Dat is meer dan nodig voor dit doel.`:'Stroom en cement schakelen vanzelf om, de luchtvaart betaalt. De opbrengst is geen verlies: de overheid kan ze teruggeven of andere belastingen verlagen.';
   const rows=[...Object.entries(yr).map(([k,[t]])=>[t,yrun(k,0).cost,k]),['Een prijs van \u20ac 200',yrun('ykp',200).cost,'ykp']];
   $('ycmp').innerHTML=rows.map(([t,c,k])=>`<div class="hb${k===ym?' be':''}"><span>${t}</span><div class="t"><i style="width:${100*c/14e6}%"></i></div><b>${mln(c)}</b></div>`).join('');
   ['yk1','yk2','yk3','yk4','ykp'].forEach(k=>$(k).setAttribute('aria-pressed',k===ym));};
@@ -345,6 +345,7 @@ const toonSneeuw=a=>{reeksSchuld=a;rolt++;if(!$('sbal'))return;[0,5,10,15].forEa
 $('sroll').addEventListener('click',()=>{const b=++rolt,t0=performance.now();const stap=t=>{if(b!==rolt)return;const u=Math.min(1,Math.max(0,(t-t0)/4200));zetBal(15*u*u*(1.6-.6*u));if(u<1)requestAnimationFrame(stap)};requestAnimationFrame(stap)});
 const sdraw=()=>{const p=+$('sp').value,r=+$('sr2').value,g=+$('sg').value;
   let d=108;const a=[108];for(let y=2026;y<=2040;y++){d=d*(1+r/100)/(1+g/100)+p;a.push(d)}
+  document.querySelectorAll('[data-schuld]').forEach(k=>k.setAttribute('aria-pressed',k.dataset.schuld===[p,r,g].join()));
   $('spv').textContent=pct(p);$('sr2v').textContent=pct(r);$('sgv').textContent=pct(g);
   const W=sch.clientWidth||500,H=280,L=46,R=12,T=12,B=26,top=Math.max(140,Math.ceil(Math.max(...a)/20)*20),bot=Math.min(0,Math.floor(Math.min(...a)/20)*20);
   const X=i=>L+i/15*(W-L-R),Y=v=>T+(top-v)/(top-bot)*(H-T-B);
@@ -354,9 +355,10 @@ const sdraw=()=>{const p=+$('sp').value,r=+$('sr2').value,g=+$('sg').value;
   g2+=`<polyline fill="none" stroke="var(--rose)" stroke-width="3" points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><circle cx="${X(15)}" cy="${Y(a[15])}" r="5" fill="var(--rose)"/>`;
   sch.innerHTML=g2;toonSneeuw(a);
   const last=a[15];$('so1').textContent=nl(last)+'%';$('so2').textContent=nl(r*last/100,1)+'% bbp';
-  const up=last>108,to=`${nl(last)}% in 2040`;$('sot').textContent=r===g?(up?`De rente en de groei zijn even hoog, dus elk primair tekort komt er gewoon bij. De schuld stijgt tot ${to}.`:last<108?`De rente en de groei zijn even hoog, en het overschot doet de schuld dalen tot ${to}.`:'De rente en de groei zijn even hoog en er is geen primair tekort. De schuld blijft dus gelijk.'):r>g?(up?`De rente ligt hoger dan de groei, dus de schuld groeit zelfs zonder primair tekort. Ze loopt op tot ${to}.`:`De rente ligt hoger dan de groei, maar het overschot is groot genoeg: de schuld daalt tot ${to}.`):(up?`De groei ligt hoger dan de rente, maar het primair tekort is te groot. De schuld stijgt toch, tot ${to}.`:`De groei ligt hoger dan de rente en het primair tekort is beperkt. De schuld daalt tot ${to}.`);};
+  const up=last>108,to=`${nl(last)}% in 2040`;$('sot').textContent=r===g?(up?`De rente en de groei zijn even hoog, dus elk primair tekort komt er gewoon bij. De schuld stijgt tot ${to}.`:last<108?`De rente en de groei zijn even hoog, en het overschot doet de schuld dalen tot ${to}.`:'De rente en de groei zijn even hoog en er is geen primair tekort. De schuld blijft dus gelijk.'):r>g?(up?`Dit is het sneeuwbaleffect: de rente ligt hoger dan de groei, dus de schuld groeit zelfs zonder primair tekort. Ze loopt op tot ${to}.`:`De rente ligt hoger dan de groei, maar het overschot is groot genoeg: de schuld daalt tot ${to}.`):(up?`Dit is nog geen sneeuwbaleffect, want de groei ligt hoger dan de rente. De schuld stijgt door het primair tekort, tot ${to}.`:`De groei ligt hoger dan de rente en het primair tekort is beperkt. De schuld daalt tot ${to}.`);};
 toneel(sb,bouwSneeuw);const roSch=new ResizeObserver(sdraw);roSch.observe(sch);
 ['sp','sr2','sg'].forEach(i=>$(i).addEventListener('input',sdraw));
+document.querySelectorAll('[data-schuld]').forEach(k=>k.addEventListener('click',()=>{k.dataset.schuld.split(',').forEach((w,i)=>$(['sp','sr2','sg'][i]).value=w);sdraw();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('sroll').click()}));
 }
 
 /* vrije markt: hoeveel bakkers telt het dorp? (Cournot: 100 broden minder per euro, niemand koopt boven € 8, kost € 2) */
