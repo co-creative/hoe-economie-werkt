@@ -62,12 +62,47 @@ const geladen = () => new Promise(ok => { const f = m => { if (m.method === 'Pag
 const open = async url => { const klaar = geladen(); await pagina('Page.navigate', { url }); await klaar; };
 const evalueer = async expr => { const r = await pagina('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
 
+// De rekentools staan in het boek als figuur: de tool in een of meer standen, zonder knoppen of schuifjes,
+// met een bijschrift dat zegt wat je ziet. 'standen': [label, code die de stand instelt]. In die code
+// bestaan klik(selector) en zet(id, waarde).
+const TOOLS = {
+  'reken-ruil': { titel: 'Waarom drijven landen handel?', standen: [['Ieder voor zich', ''], ['Elk land doet waar het relatief het best in is', "klik('#rknop')"], ['Na de handel', "klik('#rknop')"]], bijschrift: 'Als elk land de helft van zijn werk aan wijn en de helft aan stof besteedt, dan maken ze samen 7 miljoen flessen wijn en 4,5 miljoen meter stof. Legt Portugal zich vooral op wijn toe en Engeland helemaal op stof, dan maken ze met hetzelfde werk 8 miljoen flessen en 5 miljoen meter. Daarna ruilen ze: Portugal stuurt 3 miljoen flessen naar Engeland en krijgt er 2 miljoen meter stof voor terug, zodat elk land meer heeft dan zonder handel.' },
+  'reken-prijs': { titel: 'Wat doet een maximumprijs?', standen: [['Een maximumprijs onder het evenwicht', ''], ['Een minimumprijs boven het evenwicht', "klik('#pm2'); zet('pc', 80)"]], bijschrift: 'Bij een maximumprijs van € 30 willen mensen 70 ventilatoren kopen, maar bedrijven maken er maar 30: er is een tekort van 40. Bij een minimumprijs van € 80 willen bedrijven er 80 verkopen, maar kopen mensen er maar 20: er blijft een overschot van 60 liggen.' },
+  'reken-co2': { titel: 'Wie moet eerst minder CO2 uitstoten?', standen: [['Iedereen de helft minder', ''], ['Een prijs van € 200 per ton', "klik('#ykp')"]], bijschrift: 'Beide aanpakken halen hetzelfde doel: 45.000 ton uitstoot. Als iedereen de helft minder moet uitstoten, dan kost dat € 11,3 miljoen. Met een prijs van € 200 per ton schakelen stroom en cement vanzelf om, omdat dat voor hen goedkoper is dan betalen, en betaalt de luchtvaart. Dat kost maar € 4,7 miljoen, en de overheid krijgt er € 9 miljoen bij, die ze kan teruggeven of gebruiken om andere belastingen te verlagen.' },
+  'reken-lening': { titel: 'Hoe maakt een bank geld?', standen: [['Je leent € 10.000', "klik('#next')"], ['Je lost de lening af', "for (let i = 0; i < 4; i++) klik('#next')"]], bijschrift: 'Je hebt € 2.000 gespaard en leent € 10.000. De bank zet dat bedrag op je rekening en noteert een even grote schuld: er is nu € 10.000 meer geld, gemaakt met één boeking. Je betaalt er de aannemer mee, het geld gaat rond en komt via je loon bij je terug. Als je de lening aflost, dan schrapt de bank je schuld en het geld dat ze bij de lening maakte. Wat overblijft, is € 1.600 bij jou en de € 400 rente bij anderen: samen weer € 2.000, net als bij het begin.' },
+  'reken-sparen': { titel: 'Wat is je spaargeld later waard?', standen: [['', '']], bijschrift: 'Als je 30 jaar lang € 100 per maand opzijzet tegen 5% rendement per jaar, dan heb je op het einde € 83.226, terwijl je zelf € 36.000 inlegde. Het grootste deel is dus rente op rente. Door 2% inflatie per jaar koop je daarmee wel maar evenveel als met € 45.947 vandaag.' },
+  'reken-groei': { titel: '1% of 2% groei, maakt dat uit?', standen: [['', '']], bijschrift: 'Twee landen beginnen met hetzelfde inkomen van € 100. Na 50 jaar is het inkomen bij 1% groei per jaar € 164 en bij 2% groei € 269. Het land dat 2% groeit, is dan 64% rijker, ook al lijkt het verschil per jaar klein.' },
+  'reken-bakkers': { titel: 'Hoeveel bakkers telt het dorp?', standen: [['Eén bakker', ''], ['Vijf bakkers die concurreren', "zet('mn', 5)"], ['Vijf bakkers die de prijs afspreken', "klik('#mk2')"]], bijschrift: 'Een brood bakken kost € 2. Eén bakker met een monopolie vraagt € 5 en verkoopt 300 broden per dag, met € 900 extra winst. Met vijf bakkers die concurreren, zakt de prijs naar € 3: er worden 500 broden verkocht en de extra winst daalt tot € 500. Spreken diezelfde vijf bakkers de prijs af, dan zijn we terug bij € 5 en 300 broden, alsof er maar één bakker was. Dat is een kartel.' },
+  'reken-vermogen': { titel: 'Vermogensbelasting of meerwaardebelasting?', standen: [['Vermogensbelasting', ''], ['Meerwaardebelasting', "klik('#bm')"]], bijschrift: 'Een vermogen van € 100 brengt 4% op, maar door 2% inflatie is de echte opbrengst maar € 2. Een vermogensbelasting van 1% neemt € 1, dus de helft van die echte opbrengst. Een meerwaardebelasting van 10% neemt € 0,40, wat 20% van de echte opbrengst is, omdat ook de winst die alleen de inflatie goedmaakt belast wordt.' },
+  'reken-netto': { titel: 'Wie draagt netto bij?', standen: [['', '']], bijschrift: 'Per vijfde van de gezinnen, van het laagste inkomen links naar het hoogste rechts: boven de lijn wat een gezin gemiddeld ontvangt, onder de lijn wat het betaalt, en bovenaan het saldo per jaar. De laagste drie groepen ontvangen netto, de hoogste twee dragen netto bij: het rijkste vijfde gemiddeld € 70.333 per jaar. Het paneel onderaan toont de bedragen per post voor het middelste vijfde.' },
+  'reken-vergrijzing': { titel: 'Hoeveel werkenden per gepensioneerde?', standen: [['2025', ''], ['2070', "klik('#y70')"]], bijschrift: 'Als 73% van de mensen tussen 20 en 64 jaar werkt, zoals vandaag, dan dragen in 2025 26 werkenden samen 10 gepensioneerden. In 2070 zijn dat er nog 17, omdat er meer ouderen zijn. Meer mensen aan het werk is de belangrijkste manier om dat op te vangen.' },
+  'reken-schuld': { titel: 'Waar staat de Belgische schuld in 2040?', standen: [['', '']], bijschrift: 'Als de overheid elk jaar een tekort van 3% van het bbp heeft, de rente 2,1% is en de economie nominaal 3% per jaar groeit, dan loopt de schuld op tot 137% van het bbp in 2040.' },
+};
+// zinnen die over de site of over knoppen gaan: [pagina, wat er staat, wat er in het boek staat]
+const TEKST = [
+  ['index', 'Op deze site staat die basis, in acht delen en in gewone taal. Je kunt bij elk deel beginnen.', 'Dit boek legt die basis uit, in gewone taal. Je kunt bij elk hoofdstuk beginnen.'],
+  ['index', 'Acht principes vormen de basis van deze site.', 'Acht principes vormen de basis van dit boek.'],
+  ['index', 'De makers van deze site:', 'De makers van dit boek:'],
+  ['index', '<p>Kies een groep en volg het geld.</p>', ''],
+  ['woordenlijst', 'de bronnen van deze site', 'de bronnen van dit boek'],
+  ['basis', 'Verschuif het werk, en zoek een verdeling waarbij er samen meer wijn én meer stof is.', 'De figuur toont wat er gebeurt als elk land zich toelegt op wat het relatief het best kan.'],
+  ['basis', '<p>In de winkel hieronder kun je beide zelf uitproberen.</p>', '<p>De winkel in de figuur toont beide.</p>'],
+  ['basis', 'zoals je in het rekenvoorbeeld hieronder ziet.', 'zoals het rekenvoorbeeld verderop toont.'],
+  ['basis', 'Hieronder staan vier regels die politici vaak voorstellen, en een prijs per ton. Ze kunnen allemaal het doel halen. Welke is het goedkoopst?', 'Politici stellen vaak regels voor, zoals iedereen de helft minder laten uitstoten. Een andere manier is een prijs per ton. Ze kunnen allemaal het doel halen, maar de kost verschilt sterk.'],
+  ['systemen', 'Kijk wat er gebeurt als er concurrenten bijkomen, en wat er gebeurt als ze samen de prijs afspreken.', 'De figuur toont wat er gebeurt als er concurrenten bijkomen, en wat er gebeurt als ze samen de prijs afspreken.'],
+  ['belgie-begroting', ' Zet hieronder zelf aan of uit wat je wilt meetellen.', ''],
+  ['belgie-begroting', '<p>Kies hieronder een jaar en kijk wat er verandert als meer mensen werken.</p>', ''],
+  ['belgie-begroting', 'zoals hieronder uitgelegd', 'zoals verderop uitgelegd'],
+  ['belgie-beleid', 'Hieronder staan bij elk thema twee gangbare standpunten.', 'Bij elk thema staan eerst twee gangbare standpunten.'],
+];
+
 // 3. de omzetting naar eenvoudige XHTML, uitgevoerd in de pagina zelf.
 //    Bronnen, interne links en afbeeldingen worden merktekens die stap 5 invult.
 const OMZET = String.raw`(async () => {
   await document.fonts.ready;
   const PAGINA = location.pathname.split('/').pop().replace('.html', '') || 'index';
-  const FIGUUR = '.toneel, .lus, .spec, .kring, svg.laf, .taartblok, svg.schijven';
+  const FIGUUR = '.toneel, .lus, .spec, .kring, svg.laf, .taartblok, svg.schijven, .bake, .pov';
+  const STAAF = '.hb, .yout.leg > div';
   const SLA_OVER = 'nav, script, style, footer, button, input, select, label, form, .volgend, .tabs, .balk, .knop, #delen, #rekenen';
   const figuren = [], ids = [];
   const zichtbaar = el => { const s = getComputedStyle(el); return s.display !== 'none' && s.visibility !== 'hidden'; };
@@ -105,25 +140,26 @@ const OMZET = String.raw`(async () => {
       const k = kids[i], t = k.tagName;
       if (!zichtbaar(k) || k.matches(SLA_OVER)) continue;
       if (k.matches(FIGUUR)) {
-        const nr = figuren.length + 1; k.setAttribute('data-boekfig', nr); figuren.push(nr);
+        const nr = figuren.length + 1; k.setAttribute('data-boekfig', nr);
         const tool = k.matches('.toneel');
+        figuren.push({ nr, tool: tool ? k.id : '' });
         const id = k.id || (tool ? k.closest('section')?.id : '');
         if (k.id) ids.push(k.id);
         const titel = tool ? 'Rekentool: ' + kop(k) : (k.getAttribute('aria-label') || k.querySelector('[aria-label]')?.getAttribute('aria-label') || kop(k)).trim();
-        let onder = tool ? [...k.querySelectorAll(':scope > p.small, :scope > .paneel > p.small')].map(alinea).join(' ') : '';
-        if (tool) onder += (onder ? ' ' : '') + 'Probeer het zelf op <a href="' + '${SITE}' + PAGINA + '.html' + (id ? '#' + id : '') + '">hoe-economie-werkt.be</a>.';
         uit.push('<figure' + (k.id ? ' id="' + k.id + '"' : '') + (tool ? ' class="tool"' : '') + '>⟦IMG|' + nr + '|' + attr(titel) + '⟧' +
-          (tool ? '<figcaption><b>' + esc(titel) + (/[.?!]$/.test(titel) ? '' : '.') + '</b> ' + onder + '</figcaption>' : '') + '</figure>');
+          (tool ? '<figcaption><b>' + esc(titel) + (/[.?!]$/.test(titel) ? '' : '.') + '</b> ⟦CAP|' + k.id + '|' + (id || '') + '⟧' + [...k.querySelectorAll('a.bron')].map(inl).join('') + '</figcaption>' : '') + '</figure>');
         continue;
       }
-      if (k.matches('.hb, .yout.leg > div')) { // staafjes worden een lijst
-        const lijst = [];
-        while (i < kids.length && kids[i].matches('.hb, .yout.leg > div')) {
+      if (k.matches(STAAF)) { // een reeks staafjes wordt één afbeelding; de cijfers staan in de alt-tekst
+        const nr = figuren.length + 1, lijst = [];
+        figuren.push({ nr, tool: '' });
+        while (i < kids.length && kids[i].matches(STAAF)) {
           const h = kids[i++], sp = h.querySelector('span'), sub = sp?.querySelector('small');
+          h.setAttribute('data-boekfig', nr);
           const naam = sp ? [...sp.childNodes].filter(c => c !== sub).map(c => c.textContent).join('').trim() : '';
-          lijst.push('<li>' + esc(naam) + (sub ? ' (' + esc(sub.textContent.trim()) + ')' : '') + ': <b>' + esc(h.querySelector('b')?.textContent.trim() || '') + '</b></li>');
+          lijst.push(naam + (sub ? ' (' + sub.textContent.trim() + ')' : '') + ': ' + (h.querySelector('b')?.textContent.trim() || ''));
         }
-        i--; uit.push('<ul class="staven">' + lijst.join('') + '</ul>'); continue;
+        i--; uit.push('<figure class="staven">⟦IMG|' + nr + '|' + attr(lijst.join('; ')) + '⟧</figure>'); continue;
       }
       if (t === 'H1') { // de titel van het tabblad is preciezer: de drie Belgische pagina's heten allemaal 'België'
         const naam = PAGINA === 'index' ? 'Inleiding' : document.title.split(' – ')[0].replace(/^België: (.)/, (_, c) => c.toUpperCase());
@@ -132,7 +168,15 @@ const OMZET = String.raw`(async () => {
       if (t === 'H2') { uit.push('<h2' + idVan(k) + '>' + alinea(k) + '</h2>'); continue; }
       if (t === 'H3' || t === 'H4') { uit.push(vak ? '<h4>' + alinea(k) + '</h4>' : '<h3' + idVan(k) + '>' + alinea(k) + '</h3>'); continue; }
       if (t === 'P') { const x = alinea(k); if (x) uit.push('<p' + (k.matches('.botst') ? ' class="botst"' : k.matches('.lead') ? ' class="lead"' : '') + '>' + x + '</p>'); continue; }
-      if (t === 'UL' || t === 'OL') { const l = t.toLowerCase(); uit.push('<' + l + '>' + [...k.children].filter(zichtbaar).map(li => '<li>' + alinea(li) + '</li>').join('') + '</' + l + '>'); continue; }
+      if (t === 'UL' || t === 'OL') {
+        const l = t.toLowerCase(), item = li => {
+          const a = li.children.length === 1 && li.firstElementChild.matches('a') ? li.firstElementChild : null, kop = a?.querySelector('strong, b');
+          if (!kop) return alinea(li);
+          const rest = [...a.childNodes].filter(c => c !== kop).map(inl).join('').trim(), h = a.getAttribute('href');
+          return '<b>' + (h.startsWith('http') ? '<a href="' + attr(h) + '">' + esc(kop.textContent.trim()) + '</a>' : '⟦L|' + h + '|' + esc(kop.textContent.trim()) + '⟧') + '.</b> ' + rest;
+        };
+        uit.push('<' + l + '>' + [...k.children].filter(zichtbaar).map(li => '<li>' + item(li) + '</li>').join('') + '</' + l + '>'); continue;
+      }
       if (t === 'DL') {
         let term = '', tid = '';
         for (const d of k.querySelectorAll('dt, dd')) {
@@ -155,7 +199,11 @@ const OMZET = String.raw`(async () => {
     }
     return uit.filter(Boolean);
   };
-  return { html: blokken(document.body).join('\n'), figuren, ids };
+  const html = blokken(document.body).join('\n');
+  const gemist = [...document.querySelectorAll('main svg, main [style*="width:"], main [style*="height:"]')]
+    .filter(e => zichtbaar(e) && !e.closest('[data-boekfig], ' + SLA_OVER) && e.getBoundingClientRect().height > 8)
+    .map(e => e.tagName.toLowerCase() + '.' + [...e.classList].join('.') + ' in ' + (e.closest('[id]')?.id || '?'));
+  return { html, figuren, ids, gemist: [...new Set(gemist)] };
 })()`;
 
 // 4. elke pagina omzetten en afbeeldingen maken
@@ -163,18 +211,38 @@ await rm(WERK, { recursive: true, force: true });
 await rm(join(BOEK, 'manuscript'), { recursive: true, force: true }); // van een vroegere versie van dit script
 await mkdir(BEELD, { recursive: true });
 await venster(1280, 900);
-const hoofdstukken = [], doelen = new Map(); // id -> naam van het hoofdstuk
+const hoofdstukken = [], doelen = new Map(), beelden = new Map(); // doelen: id -> naam van het hoofdstuk; beelden: figuur -> afbeeldingen
+const ALLEEN = process.argv[2]; // node tools/boek.mjs basis: alleen die pagina, om snel na te kijken
 for (const [naam, deel] of PAGINAS) {
+  if (ALLEEN && naam !== ALLEEN) continue;
   await open(BASIS + naam + '.html');
   await evalueer('new Promise(r => setTimeout(r, 400))');
   const r = await evalueer(OMZET);
   r.ids.forEach(i => doelen.has(i) || doelen.set(i, naam));
-  for (const nr of r.figuren) {
-    // in beeld brengen, zodat bewegende tools spelen, en wachten tot ze stilstaan
-    const b = await evalueer(`(async () => { const el = document.querySelector('[data-boekfig="${nr}"]'); el.scrollIntoView({ block: 'center', behavior: 'instant' });
-      await new Promise(r => setTimeout(r, 2500)); const b = el.getBoundingClientRect(); return { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height }; })()`);
-    const { data } = await pagina('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: Math.floor(b.x), y: Math.floor(b.y), width: Math.ceil(b.w), height: Math.ceil(b.h), scale: 1 } });
-    await writeFile(join(BEELD, `${naam}-${nr}.png`), Buffer.from(data, 'base64'));
+  r.gemist.forEach(g => console.error(`  let op: ${naam}: grafiek die geen afbeelding werd: ${g}`));
+  await evalueer(`(() => { const s = document.createElement('style'); s.textContent = '.boekbeeld button:not([aria-pressed="true"]), .boekbeeld input, .boekbeeld select, .boekbeeld .waar, .boekbeeld #stp { display: none !important }'; document.head.append(s); })()`);
+  for (const { nr, tool } of r.figuren) {
+    const standen = tool ? (TOOLS[tool]?.standen || [['', '']]) : [['', '']];
+    if (tool && !TOOLS[tool]) console.error(`  let op: ${tool} staat niet in TOOLS`);
+    beelden.set(`${naam}-${nr}`, []);
+    for (const [s, [label, doe]] of standen.entries()) {
+      // in beeld brengen, zodat bewegende tools spelen, de stand instellen en wachten tot alles stilstaat
+      const b = await evalueer(`(async () => {
+        const els = [...document.querySelectorAll('[data-boekfig="${nr}"]')], wacht = ms => new Promise(r => setTimeout(r, ms));
+        const klik = sel => document.querySelector(sel).click();
+        const zet = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); };
+        els[0].classList.remove('boekbeeld'); els[0].scrollIntoView({ block: 'center', behavior: 'instant' }); await wacht(${s ? 300 : 1500});
+        ${doe || ''};
+        await wacht(${tool ? 4000 : 2500}); ${tool ? "els[0].classList.add('boekbeeld'); await wacht(300);" : ''}
+        const rs = els.map(e => e.getBoundingClientRect()), x = Math.min(...rs.map(r => r.left)), y = Math.min(...rs.map(r => r.top));
+        const uit = [...els[0].querySelectorAll('${process.env.TOOLTEKST === '2' ? 'p, .big, b' : '[aria-live], .kop, b'}')].map(e => e.textContent.trim()).filter(Boolean).join(' | ');
+        return { uit, x: x + scrollX, y: y + scrollY, w: Math.max(...rs.map(r => r.right)) - x, h: Math.max(...rs.map(r => r.bottom)) - y }; })()`);
+      if (tool && process.env.TOOLTEKST) console.error(`  ${tool} [${label}]: ${b.uit}`);
+      const { data } = await pagina('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: Math.floor(b.x), y: Math.floor(b.y), width: Math.ceil(b.w), height: Math.ceil(b.h), scale: 1 } });
+      const bestand = `${naam}-${nr}${standen.length > 1 ? '-' + (s + 1) : ''}.png`;
+      await writeFile(join(BEELD, bestand), Buffer.from(data, 'base64'));
+      beelden.get(`${naam}-${nr}`).push({ bestand, label });
+    }
   }
   hoofdstukken.push({ naam, deel, html: r.html, titel: r.html.match(/<h1[^>]*>(.*?)<\/h1>/)[1] });
   console.error(`${naam}: ${r.html.replace(/<[^>]+>/g, ' ').split(/\s+/).length} woorden, ${r.figuren.length} afbeeldingen`);
@@ -187,6 +255,10 @@ const host = url => { try { return new URL(url).hostname.replace(/^www\./, ''); 
 const ampersand = s => s.replace(/&(?!(amp|lt|gt|quot|#\d+);)/g, '&amp;');
 const invullen = h => {
   let n = 0; const noten = [];
+  for (const [p, oud, nieuw] of TEKST.filter(t => t[0] === h.naam)) {
+    if (h.html.split(oud).length !== 2) throw new Error(`${p}: deze tekst staat er niet precies één keer: ${oud}`);
+    h.html = h.html.replace(oud, nieuw);
+  }
   let html = h.html
     .replace(/⟦F\|([^|]*)\|([^⟧]*)⟧/g, (_, t, url) => {
       n++; noten.push(`<li id="n${n}"><a href="#r${n}">↑</a> ${t.trim()}. <a href="${ampersand(url)}">${host(url)}</a></li>`);
@@ -197,7 +269,10 @@ const invullen = h => {
       const doel = id && doelen.has(id) ? id : pagina && doelen.has(pagina) ? pagina : '';
       return doel ? `<a href="${bestandVan(doelen.get(doel))}#${doel}">${t}</a>` : t;
     })
-    .replace(/⟦IMG\|(\d+)\|([^⟧]*)⟧/g, (_, nr, t) => `<img src="images/${h.naam}-${nr}.png" alt="${t}"/>`);
+    .replace(/⟦IMG\|(\d+)\|([^⟧]*)⟧/g, (_, nr, t) => beelden.get(`${h.naam}-${nr}`).map(({ bestand, label }) =>
+      (label ? `<p class="stand">${label}</p>` : '') + `<img src="images/${bestand}" alt="${t}${label ? ': ' + label : ''}"/>`).join(''))
+    .replace(/<b>[^<]*<\/b> (⟦CAP\|([^|]*)\|)/g, (_, cap, tool) => `<b>Rekentool: ${TOOLS[tool]?.titel || ''}</b> ${cap}`)
+    .replace(/⟦CAP\|([^|]*)\|([^⟧]*)⟧/g, (_, tool, id) => `${TOOLS[tool]?.bijschrift || ''} Op <a href="${SITE}${h.naam}.html${id ? '#' + id : ''}">hoe-economie-werkt.be</a> kun je dit zelf veranderen.`.trim());
   html = html.replace(/<\/sup><sup class="noot">/g, ',</sup><sup class="noot">'); // twee noten na elkaar: 19,20 en niet 1920
   if (noten.length) html += `\n<section class="noten" epub:type="endnotes"><h2>Noten</h2><ol>${noten.join('')}</ol></section>`;
   return html;
@@ -205,8 +280,8 @@ const invullen = h => {
 const vandaag = new Date().toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
 const OVER = `<h1 id="over">Over dit boek</h1>
 <p>Dit boek is de tekst van de website <a href="${SITE}">hoe-economie-werkt.be</a>. Het legt de basis van economie uit in gewone taal en past die toe op België.</p>
-<p>Op de site staan rekentools: kleine simulaties waarin je zelf iets verandert en ziet wat er dan gebeurt. In dit boek staat van elke tool een afbeelding, met een link naar de tool op de site.</p>
-<p>De cijfers en bronnen zijn die van de site op ${vandaag}. De bronnen staan als genummerde noten aan het einde van elk hoofdstuk.</p>`;
+<p>Op de website staan rekentools: kleine simulaties waarin je zelf iets verandert en ziet wat er dan gebeurt. In dit boek staat elke rekentool als figuur, in een of meer standen, met een bijschrift dat uitlegt wat je ziet. Onder elke figuur staat een link naar de tool, zodat je er zelf mee kunt rekenen.</p>
+<p>De cijfers en bronnen zijn die van de website op ${vandaag}. De bronnen staan als genummerde noten aan het einde van elk hoofdstuk.</p>`;
 
 // 6. de cover, als afbeelding van 1600 bij 2560 pixels
 const fonts = (await readFile(join(ROOT, 'css', 'site.css'), 'utf8')).match(/@font-face\{[^}]*\}/g).join('\n').replace(/\.\.\/fonts\//g, '/fonts/');
@@ -224,7 +299,9 @@ await writeFile(join(BOEK, 'cover.png'), cover);
 // 7. de epub (EPUB 3, met een toc.ncx voor oudere lezers)
 const xhtml = (titel, body) => `<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="nl" xml:lang="nl"><head><meta charset="utf-8"/><title>${titel}</title><link rel="stylesheet" href="stijl.css"/></head><body>\n${body}\n</body></html>`;
 const STIJL = `body{line-height:1.5}
-h1,h2,h3,h4{font-family:sans-serif;line-height:1.2}h1{font-size:1.8em;margin:0 0 1em}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.1em;margin-top:1.3em}h4{font-size:1em;margin:1em 0 .2em}
+h1,h2,h3,h4{font-family:sans-serif;line-height:1.2;page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid}
+figure,.vak,.kader li,.term{page-break-inside:avoid;break-inside:avoid}figure img{display:block;max-height:92vh;margin:0 auto}.stand{font:600 .85em sans-serif;margin:.8em 0 .3em;page-break-after:avoid;break-after:avoid}
+.vak{margin:1em 0}h1{font-size:1.8em;margin:0 0 1em}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.1em;margin-top:1.3em}h4{font-size:1em;margin:1em 0 .2em}
 .lead{font-size:1.08em}.kader{border-left:3px solid #b3264a;padding:.4em .8em;margin:1em 0;background:#f3ecf5}.kader h4:first-child{margin-top:0}
 .botst{font-style:italic}figure{margin:1.2em 0}figure img{max-width:100%}figcaption{font-size:.85em;color:#5b3f66;margin-top:.3em}
 .noten{font-size:.85em;margin-top:2.5em;border-top:1px solid #cdb9d4}.noten li{margin-bottom:.3em}sup.noot{font-size:.7em;line-height:0}
