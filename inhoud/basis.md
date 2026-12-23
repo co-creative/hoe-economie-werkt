@@ -1,6 +1,6 @@
 ---
 titel: Basis – Hoe economie werkt
-beschrijving: De basisprincipes van economie zijn eigenlijk eenvoudig. Zo goed als alles volgt uit drie principes: niets is gratis, ruilen maakt beide partijen rijker, en een prijs drukt uit wat schaars is.
+beschrijving: De basisprincipes van economie zijn eigenlijk eenvoudig. Zo goed als alles volgt uit drie principes: niets is gratis, handel maakt beide partijen rijker, en een prijs drukt uit wat schaars is.
 js: ja
 kop: Basis
 menu: basis.html

@@ -40,7 +40,7 @@ Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
 "De economie is een taart van vaste grootte."
 
 :::div
-<small>Waarom het niet klopt</small>Als de ene rijker wordt, moet de andere armer worden? Nee: ruil, uitvindingen en een hogere productiviteit maken de taart groter. De wereld is vandaag veel rijker dan in 1990, met miljarden mensen meer. Verschillen in beloning zijn trouwens een deel van de reden waarom de taart groeit (zie [Ongelijkheid](welvaart.html#ongelijkheid)).
+<small>Waarom het niet klopt</small>Als de ene rijker wordt, moet de andere armer worden? Nee: handel, uitvindingen en een hogere productiviteit maken de taart groter. De wereld is vandaag veel rijker dan in 1990, met miljarden mensen meer. Verschillen in beloning zijn trouwens een deel van de reden waarom de taart groeit (zie [Ongelijkheid](welvaart.html#ongelijkheid)).
 
 {.ok}
 <small>Wat er wel van klopt</small>Hoe de extra taart verdeeld wordt, is een echte vraag. Niet iedereen wint evenveel, en sommige groepen gaan er een tijd op achteruit.
