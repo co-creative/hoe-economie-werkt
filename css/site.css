@@ -267,7 +267,7 @@ p+.grid,p+.demo{margin-top:32px}
 .principes strong{display:block;margin-bottom:6px;font:500 23px/1.25 var(--kop)}.principes span{color:var(--soft)}.wij{max-width:44em}
 .delen{padding-block:80px;background:var(--bg2)}
 .delen ul{margin:12px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
-.delen a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:8px 40px;align-items:center;padding:22px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.delen li>a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:8px 40px;align-items:center;padding:22px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .delen a:hover strong{color:var(--rose)}
 .delen strong{font:500 30px/1.15 var(--kop)}
 .delen a>span{color:var(--soft)}
@@ -303,14 +303,14 @@ dt{font:500 21px/1.25 var(--kop);color:var(--rose)}dd{margin:4px 0 0}
 .hoofdstuk{grid-template-columns:minmax(0,1fr);padding-top:40px}
 .inhoud{position:static;max-height:none}
 .tabs{flex-direction:column;gap:6px;padding-bottom:32px}.tabs a{border-radius:8px;padding:12px 16px}
-.delen a{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 40px}
+.delen li>a{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 40px}
 .delen .over{grid-column:2}
 .hero .twee,.mythes .wrap,.reken .wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
 .demo,.duo,.calc,.opt,details>div,.rijen .box{grid-template-columns:minmax(0,1fr)}
 .rijen .box{gap:6px}.rijen .box p,.opt .mix{grid-column:auto}
-.delen a{grid-template-columns:minmax(0,1fr);gap:8px}.delen .over{grid-column:auto}
+.delen li>a{grid-template-columns:minmax(0,1fr);gap:8px}.delen .over{grid-column:auto}
 .delen,.reken,.principes{padding-block:56px}.lus{display:block}.lus svg{display:none}.lus div:nth-of-type(n){max-width:none;margin:0;padding:16px 0;border-top:1px solid var(--line);text-align:left}.mythes .wrap{padding-block:56px}
 #sdt,#mtxt{min-height:0}
 .legende{grid-template-columns:minmax(0,1fr)}.nettouit b,.nettouit .hot b{font-size:17px}#ng{font-size:14px}
@@ -333,7 +333,10 @@ dt{font:500 21px/1.25 var(--kop);color:var(--rose)}dd{margin:4px 0 0}
 .boekhero .klein{font-size:15px;color:var(--soft);margin:14px 0 0}
 .boekcover img{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .waarom{padding-block:80px}
-.waarom .twee{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.waarom .twee{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 64px;align-items:center}
+.waarom .kringvak{margin:0}
+#rekenen .wrap{display:block}
+#rekenen p{max-width:34em}
 .waarom p{font-size:19px;line-height:1.6;max-width:34em}
 .delen .deelnaam{margin:48px 0 4px;font:600 15px var(--kop);text-transform:uppercase;letter-spacing:.12em;color:var(--dusk)}
 .delen .over{font-size:15px}
@@ -348,3 +351,4 @@ dt{font:500 21px/1.25 var(--kop);color:var(--rose)}dd{margin:4px 0 0}
 .rekenblok .lead{margin-bottom:8px}
 .rekenblok .meer{color:var(--soft);font-size:16px}
 @media(max-width:760px){.boekhero .twee,.waarom .twee{grid-template-columns:minmax(0,1fr)}.boekcover img{max-width:240px}}
+.delen .naknop .knop{color:#fff}
