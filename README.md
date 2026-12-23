@@ -75,3 +75,5 @@ gh api -X PUT repos/co-creative/hoe-economie-werkt/pages -F https_enforced=true
 ```
 
 Verifieer het domein ook voor de organisatie (Organization settings → Pages → Add a domain). GitHub geeft dan een TXT-record om toe te voegen, zodat niemand anders het domein aan een eigen repository kan koppelen.
+
+Wijzig je `css/site.css` of `js/site.js`, pas dan in elke pagina het nummer achter `?v=` aan. Anders tonen browsers nog even de oude, bewaarde versie.
