@@ -11,9 +11,9 @@ sjabloon: rekentool
 {.lead}
 Handel is geen nulsomspel, een "zero-sum game" waarin de ene wint wat de andere verliest. Als landen, bedrijven of mensen zich toeleggen op wat ze relatief het best kunnen, en daarna handel drijven, dan maken ze met hetzelfde werk samen meer, en kunnen ze er allebei op vooruitgaan. Dat geldt zelfs voor wie overal beter in is. Economen noemen dat het "comparatief voordeel".
 
-De Britse econoom David Ricardo legde het in 1817 uit met Portugal en Engeland, wijn en stof. Stel dat Portugal beide beter kan. Toch loont handel, want het gaat om wat je opgeeft. Voor een meter stof geeft Engeland één fles wijn op, en Portugal twee. Stof maken kost Engeland dus minder.
+De Britse econoom David Ricardo legde het in 1817 uit met Portugal en Engeland, wijn en stof. Neem dat Portugal met al zijn werk 10 miljoen flessen wijn kan maken, of 5 miljoen meter stof. Engeland kan met al zijn werk 4 miljoen flessen maken, of 4 miljoen meter. Portugal is dus in allebei beter. Toch loont handel, want het gaat niet om hoeveel een land kan maken, maar om wat het ervoor opgeeft. Als Portugal een meter stof meer maakt, dan maakt het twee flessen wijn minder. Engeland geeft voor een meter stof maar één fles wijn op. Stof is dus goedkoper voor Engeland, en wijn goedkoper voor Portugal. Dat is het comparatief voordeel: elk land legt zich toe op wat het maakt met het kleinste verlies aan iets anders.
 
-In het begin maakt elk land alles zelf. Verschuif het werk, en zoek een verdeling waarbij er samen meer wijn én meer stof is.
+In het begin maakt elk land alles zelf. Verschuif het werk, en zoek een verdeling waarbij er in totaal meer wijn én meer stof is.
 
 :::html bestand=html/reken-handel.html
 
