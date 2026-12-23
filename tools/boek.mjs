@@ -136,6 +136,12 @@ const OMZET = String.raw`(async () => {
   };
   const alinea = el => inl(el).replace(/\s+⟦F/g, '⟦F').replace(/ +/g, ' ').trim();
 
+  // de titel net boven een grafiek (een kleine alinea of een titel) wordt het onderschrift
+  const onderschrift = uit => {
+    const m = uit.length && uit[uit.length - 1].match(/^<(p class="klein"|h3|h4)[^>]*>(.*)<\/(p|h3|h4)>$/s);
+    if (!m || /⟦F|^Bron/.test(m[2])) return ''; // een bronvermelding hoort bij wat ervoor kwam
+    uit.pop(); return '<figcaption>' + m[2] + '</figcaption>';
+  };
   const INLINE = /^(A|B|STRONG|EM|I|SUP|SUB|SPAN|SMALL|BR|CODE|ABBR)$/;
   const blokken = (el, vak) => {
     // een kader met losse tekst, zoals <div class="note"><b>Titel</b> tekst <a>…</a></div>: titel en alinea's apart
@@ -162,7 +168,7 @@ const OMZET = String.raw`(async () => {
         if (k.id) ids.push(k.id);
         const titel = tool ? 'Rekentool: ' + kop(k) : (k.getAttribute('aria-label') || k.querySelector('[aria-label]')?.getAttribute('aria-label') || kop(k)).trim();
         uit.push('<figure' + (k.id ? ' id="' + k.id + '"' : '') + (tool ? ' class="tool"' : '') + '>⟦IMG|' + nr + '|' + attr(titel) + '⟧' +
-          (tool ? '<figcaption><b>' + esc(titel) + (/[.?!]$/.test(titel) ? '' : '.') + '</b> ⟦CAP|' + k.id + '|' + (id || '') + '⟧' + [...k.querySelectorAll('a.bron')].map(inl).join('') + '</figcaption>' : '') + '</figure>');
+          (tool ? '' : onderschrift(uit)) + (tool ? '<figcaption><b>' + esc(titel) + (/[.?!]$/.test(titel) ? '' : '.') + '</b> ⟦CAP|' + k.id + '|' + (id || '') + '⟧' + [...k.querySelectorAll('a.bron')].map(inl).join('') + '</figcaption>' : '') + '</figure>');
         continue;
       }
       if (k.matches(STAAF)) { // een reeks staafjes wordt één afbeelding; de cijfers staan in de alt-tekst
@@ -174,7 +180,7 @@ const OMZET = String.raw`(async () => {
           const naam = sp ? [...sp.childNodes].filter(c => c !== sub).map(c => c.textContent).join('').trim() : '';
           lijst.push(naam + (sub ? ' (' + sub.textContent.trim() + ')' : '') + ': ' + (h.querySelector('b')?.textContent.trim() || ''));
         }
-        i--; uit.push('<figure class="staven">⟦IMG|' + nr + '|' + attr(lijst.join('; ')) + '⟧</figure>'); continue;
+        i--; const cap = onderschrift(uit); uit.push('<figure class="staven">⟦IMG|' + nr + '|' + attr(lijst.join('; ')) + '⟧' + cap + '</figure>'); continue;
       }
       if (t === 'H1') { // de titel van het tabblad is preciezer: de drie Belgische pagina's heten allemaal 'België'
         const naam = PAGINA === 'index' ? 'Inleiding' : document.title.split(' – ')[0].replace(/^België: (.)/, (_, c) => c.toUpperCase());
@@ -182,7 +188,7 @@ const OMZET = String.raw`(async () => {
       }
       if (t === 'H2') { uit.push('<h2' + idVan(k) + '>' + alinea(k) + '</h2>'); continue; }
       if (t === 'H3' || t === 'H4') { uit.push(vak ? '<h4>' + alinea(k) + '</h4>' : '<h3' + idVan(k) + '>' + alinea(k) + '</h3>'); continue; }
-      if (t === 'P') { const x = alinea(k); if (x) uit.push('<p' + (k.matches('.botst') ? ' class="botst"' : k.matches('.lead') ? ' class="lead"' : '') + '>' + x + '</p>'); continue; }
+      if (t === 'P') { const x = alinea(k); if (x) uit.push('<p' + (k.matches('.botst') ? ' class="botst"' : k.matches('.lead') ? ' class="lead"' : k.matches('.small') ? ' class="klein"' : '') + '>' + x + '</p>'); continue; }
       if (t === 'UL' || t === 'OL') {
         const l = t.toLowerCase(), item = li => {
           const a = li.children.length === 1 && li.firstElementChild.matches('a') ? li.firstElementChild : null, kop = a?.querySelector('strong, b');
@@ -285,10 +291,11 @@ const invullen = h => {
       return doel ? `<a href="${bestandVan(doelen.get(doel))}#${doel}">${t}</a>` : t;
     })
     .replace(/⟦IMG\|(\d+)\|([^⟧]*)⟧/g, (_, nr, t) => beelden.get(`${h.naam}-${nr}`).map(({ bestand, label }) =>
-      (label ? `<p class="stand">${label}</p>` : '') + `<img src="images/${bestand}" alt="${t}${label ? ': ' + label : ''}"/>`).join(''))
+      `<img src="images/${bestand}" alt="${t}${label ? ': ' + label : ''}"/>` + (label ? `<p class="stand">${label}</p>` : '')).join(''))
     .replace(/<b>[^<]*<\/b> (⟦CAP\|([^|]*)\|)/g, (_, cap, tool) => `<b>Rekentool: ${TOOLS[tool]?.titel || ''}</b> ${cap}`)
     .replace(/⟦CAP\|([^|]*)\|([^⟧]*)⟧/g, (_, tool, id) => `${TOOLS[tool]?.bijschrift || ''} Op <a href="${SITE}${h.naam}.html${id ? '#' + id : ''}">hoe-economie-werkt.be</a> kun je dit zelf veranderen.`.trim());
   html = html.replace(/<\/sup><sup class="noot">/g, ',</sup><sup class="noot">'); // twee noten na elkaar: 19,20 en niet 1920
+  html = html.replace(/((?:<h[1-4][^>]*>[^<]*(?:<(?!\/h[1-4])[^<]*)*<\/h[1-4]>\s*)+)(<(p|ul|ol)\b[^>]*>[^<]*(?:<(?!\/\3>)[^<]*)*<\/\3>)/g, '<div class="samen">$1$2</div>');
   if (noten.length) html += `\n<section class="noten" epub:type="endnotes"><h2>Noten</h2><ol>${noten.join('')}</ol></section>`;
   return html;
 };
@@ -314,10 +321,10 @@ await writeFile(join(BOEK, 'cover.png'), cover);
 // 7. de epub (EPUB 3, met een toc.ncx voor oudere lezers)
 const xhtml = (titel, body) => `<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="nl" xml:lang="nl"><head><meta charset="utf-8"/><title>${titel}</title><link rel="stylesheet" href="stijl.css"/></head><body>\n${body}\n</body></html>`;
 const STIJL = `body{line-height:1.5}
-h1,h2,h3,h4{font-family:sans-serif;line-height:1.2;page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid}
-figure,.vak,.kader li,.term{page-break-inside:avoid;break-inside:avoid}figure img{display:block;max-height:92vh;margin:0 auto}.stand{font:600 .85em sans-serif;margin:.8em 0 .3em;page-break-after:avoid;break-after:avoid}
-.vak{margin:1em 0}h1{font-size:1.8em;margin:0 0 1em}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.1em;margin-top:1.3em}h4{font-size:1em;margin:1em 0 .2em}
-.lead{font-size:1.08em}.kader{border-left:3px solid #b3264a;padding:.4em .8em;margin:1em 0;background:#f3ecf5}.kader h4:first-child{margin-top:0}
+h1,h2,h3,h4{font-family:sans-serif;line-height:1.2;page-break-after:avoid;break-after:avoid;-webkit-column-break-after:avoid;page-break-inside:avoid;break-inside:avoid;-webkit-column-break-inside:avoid}
+.samen,figure,.vak,.kader,.term{page-break-inside:avoid;break-inside:avoid;-webkit-column-break-inside:avoid}figure img{display:block;max-height:92vh;margin:0 auto}.stand{font:600 .85em sans-serif;margin:.3em 0 1em;text-align:center;page-break-before:avoid;break-before:avoid}figcaption{page-break-before:avoid;break-before:avoid}.klein{font-size:.85em}
+.vak{border:1px solid #cdb9d4;border-radius:6px;padding:.5em .9em;margin:1.2em 0}.vak h4:first-child{margin-top:.2em}.vak p:last-child,.kader p:last-child{margin-bottom:.2em}h1{font-size:1.8em;margin:0 0 1em}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.1em;margin-top:1.3em}h4{font-size:1em;margin:1em 0 .2em}
+.lead{font-size:1.08em}.kader{border:1px solid #e3cfe6;border-left:4px solid #b3264a;border-radius:4px;padding:.5em .9em;margin:1.2em 0;background:#f6eff7}.kader h4:first-child{margin-top:0}
 .botst{font-style:italic}figure{margin:1.2em 0}figure img{max-width:100%}figcaption{font-size:.85em;color:#5b3f66;margin-top:.3em}
 .noten{font-size:.85em;margin-top:2.5em;border-top:1px solid #cdb9d4}.noten li{margin-bottom:.3em}sup.noot{font-size:.7em;line-height:0}
 .deel{text-align:center;margin-top:35%}.deel p{text-transform:uppercase;letter-spacing:.15em;margin:0}.deel h1{margin-top:.3em}a{color:#b3264a}`;
