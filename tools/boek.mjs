@@ -17,7 +17,7 @@ import { deflateRawSync, crc32 } from 'node:zlib';
 import { TEKENINGEN, staven, verdeling } from './boek-figuren.mjs';
 import { bouwPagina, BOEK as HOOFDSTUKKEN } from './bouw.mjs';
 import { lees, html } from './md.mjs';
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, renameSync } from 'node:fs';
 
 const BOEKDATA = { medium: 'boek', site: false, boek: true };
 
@@ -46,6 +46,13 @@ const LETTERS = `fonts:
 function maakPdf(bron = 'boek.md', uit = 'hoe-economie-werkt.pdf') {
   const pdf = join(BOEK, uit);
   const netpdf = spawnSync('netpdf', ['template', 'render', '--template', join(WERK, bron), '--data', join(WERK, 'data.json'), '--output', pdf, '--force'], { encoding: 'utf8', shell: true });
+  // de cover ervoor (gemaakt in stap 6)
+  if (netpdf.status === 0 && existsSync(join(WERK, 'cover.pdf'))) {
+    const binnen = join(WERK, 'binnenwerk.pdf');
+    renameSync(pdf, binnen);
+    const samen = spawnSync('netpdf', ['merge', join(WERK, 'cover.pdf'), binnen, '--output', pdf, '--force'], { encoding: 'utf8', shell: true });
+    if (samen.status !== 0) { renameSync(binnen, pdf); console.error(`De cover kon niet voor de pdf: ${samen.stderr || samen.stdout}`); }
+  }
   if (netpdf.status === 0) console.error(`Klaar: ${pdf}`);
   else console.error(`De pdf is niet gelukt:\n${netpdf.stderr || netpdf.stdout || netpdf.error}`);
 }
@@ -339,20 +346,40 @@ const voorwerk = naam => {
 };
 const VOORAF = voorwerk('woord-vooraf'), OVER = voorwerk('over');
 
-// 6. de cover, als afbeelding van 1600 bij 2560 pixels
+// 6. de cover. Eén ontwerp, 700 punten breed; de hoogte volgt de verhouding. Drie afbeeldingen:
+//    boek/cover.png         1800 x 2700 (6 x 9 inch, 300 ppi): in de epub en als eerste blad van de pdf
+//    boek/leanpub-cover.png 2100 x 3000 (7 x 10 inch, wat Leanpub vraagt): op te laden bij Leanpub
+//    img/cover.png           800 x 1200: voor de startpagina van de site
 const fonts = (await readFile(join(ROOT, 'css', 'site.css'), 'utf8')).match(/@font-face\{[^}]*\}/g).join('\n').replace(/\.\.\/fonts\//g, '/fonts/');
-await venster(800, 1280);
-await writeFile(join(WERK, 'cover.html'), `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${fonts}
-body{margin:0;width:800px;height:1280px;background:#1a0f1f;color:#fff;font-family:"Inter Tight",Inter,sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:110px 80px;box-sizing:border-box}
-h1{font-weight:300;font-size:104px;line-height:1;margin:0;letter-spacing:-.02em}p{font:400 30px/1.4 Inter,sans-serif;color:#d9cfe0;margin:40px 0 0;max-width:600px}
-img{width:100%}.site{font:600 24px Inter,sans-serif;color:#ff8fa3}</style></head><body>
-<div><h1>${TITEL}</h1><p>${ONDERTITEL}</p></div>${kringBeeld ? `<img src="images/${kringBeeld}" alt=""/>` : ''}<div class="site">${AUTEUR}</div></body></html>`);
-await open(BASIS + 'boek/werk/cover.html');
-// wachten op de lettertypes en de tekening, maar nooit langer dan 5 seconden: een decode() die niet afloopt, hield het boek tegen
-await evalueer('Promise.race([document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : i.decode().catch(() => {})))), new Promise(r => setTimeout(r, 5000))]).then(() => 1)');
-const cover = Buffer.from((await pagina('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 800, height: 1280, scale: 1 } })).data, 'base64');
+const kring = (await readFile(join(ROOT, 'inhoud', 'html', 'index-1.html'), 'utf8')).trim();
+async function maakCover(breed, hoog) {
+  const B = 700, H = Math.round(B * hoog / breed);
+  await venster(B, H);
+  await writeFile(join(WERK, 'cover.html'), `<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/css/site.css"><style>${fonts}
+html,body{margin:0;width:${B}px;height:${H}px;overflow:hidden}
+body.cover{background:radial-gradient(ellipse 85% 42% at 50% 72%,#40224a 0%,#1a0f1f 72%);color:#fff;font-family:Inter,sans-serif;display:flex;flex-direction:column;padding:${Math.round(H * .08)}px 64px ${Math.round(H * .06)}px;box-sizing:border-box}
+.cover h1{font:300 112px/.93 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em;margin:0;color:#fff}
+.cover .streep{display:block;width:72px;height:5px;background:#ff8fa3;border-radius:3px;margin:40px 0 24px}
+.cover .onder{font-size:26px;line-height:1.4;color:#d9cfe0;margin:0;padding:0;max-width:520px}
+.cover .beeld{flex:1;display:flex;align-items:center;justify-content:center;margin:24px 0}
+.cover .beeld .kring{width:92%;margin:0;padding:0;background:none}
+.cover .beeld svg{width:100%;height:auto;display:block}
+.cover .auteur{font:600 26px Inter,sans-serif;letter-spacing:.01em;color:#ff8fa3;margin:0}</style></head><body class="donker cover">
+<h1>Hoe<br>economie<br>werkt</h1><span class="streep"></span><p class="onder">${ONDERTITEL}</p>
+<div class="beeld">${kring}</div><div class="auteur">${AUTEUR}</div></body></html>`);
+  await open(BASIS + 'boek/werk/cover.html');
+  await evalueer('Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 5000))]).then(() => 1)');
+  return Buffer.from((await pagina('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: B, height: H, scale: breed / B / 2 } })).data, 'base64');
+}
+const cover = await maakCover(1800, 2700);
 await writeFile(join(BOEK, 'cover.png'), cover);
-await writeFile(join(ROOT, 'img', 'cover.png'), cover); // de site toont de cover ook
+await writeFile(join(BOEK, 'leanpub-cover.png'), await maakCover(2100, 3000));
+await writeFile(join(ROOT, 'img', 'cover.png'), await maakCover(800, 1200)); // de site toont de cover ook
+// de cover als eerste blad van de pdf, met een leeg blad erachter, zodat de titelpagina rechts blijft
+await writeFile(join(WERK, 'coverpdf.html'), `<!DOCTYPE html><html><head><style>@page{size:6in 9in;margin:0}html,body{margin:0}img{display:block;width:6in;height:9in}div{height:9in;break-before:page}</style></head><body><img src="/boek/cover.png"><div></div></body></html>`);
+await open(BASIS + 'boek/werk/coverpdf.html');
+await evalueer('Promise.all([...document.images].map(i => i.decode())).then(() => 1)');
+await writeFile(join(WERK, 'cover.pdf'), Buffer.from((await pagina('Page.printToPDF', { preferCSSPageSize: true, printBackground: true, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 })).data, 'base64'));
 
 // 7. de epub (EPUB 3, met een toc.ncx voor oudere lezers)
 const xhtml = (titel, body) => `<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="nl" xml:lang="nl"><head><meta charset="utf-8"/><title>${titel}</title><link rel="stylesheet" href="stijl.css"/></head><body>\n${body}\n</body></html>`;

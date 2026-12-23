@@ -28,7 +28,7 @@ Als pdf en als e-boek. Op Leanpub kun je eerst een gratis voorbeeld lezen.
 
 :::div .boekcover
 {-}
-<a href="{{ leanpub }}"><img src="img/cover.png" alt="Cover van het boek Hoe economie werkt" width="400" height="640"></a>
+<a href="{{ leanpub }}"><img src="img/cover.png" alt="Cover van het boek Hoe economie werkt" width="400" height="600"></a>
 :::
 :::
 :::
