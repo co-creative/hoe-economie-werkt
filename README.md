@@ -16,6 +16,14 @@ De kop, het menu en de voettekst staan in elke pagina apart. Pas je ze aan, doe 
 
 Een bron citeer je in de tekst met `<a class="bron" href="https://..." title="Naam van de bron">[bron]</a>`. Zet ze ook in de lijst in `woordenlijst.html`.
 
+## Het boek
+
+```powershell
+node tools/boek.mjs
+```
+
+Dat maakt van de site een e-boek, `boek/hoe-economie-werkt.epub`, met een cover in `boek/cover.png`. Nodig: Node.js 22 of nieuwer en Microsoft Edge (voor Chrome: zet `BROWSER` op het pad naar `chrome.exe`). Het script opent elke pagina in een onzichtbaar browservenster, haalt de tekst eruit en maakt een afbeelding van elke rekentool en grafiek, met een link naar de tool op de site. De bronnen worden genummerde noten aan het einde van elk hoofdstuk. De map `boek/` staat in `.gitignore`, zodat het boek niet op de site komt. De pdf volgt met netdocs, zodra die de functies uit https://github.com/co-creative/netdocs/issues/3 heeft.
+
 ## Teksten bewerken en opmerkingen plaatsen
 
 ```powershell

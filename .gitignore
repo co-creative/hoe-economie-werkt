@@ -1,3 +1,6 @@
 # opmerkingen uit de lokale editor
 tools/opmerkingen.json
 tools/*.tmp
+
+# het boek: gemaakt met node tools/boek.mjs; niet op de site zetten
+boek/
