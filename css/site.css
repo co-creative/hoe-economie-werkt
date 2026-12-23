@@ -64,6 +64,8 @@ main section>h3,.pro>h3{font-size:clamp(25px,2.8vw,30px);line-height:1.2;margin:
 p+.grid,p+.demo{margin-top:32px}
 .box p{margin:0;max-width:34em}
 .box p+p{margin-top:10px}
+.kolommen{columns:2 300px;column-gap:48px;margin-bottom:-32px}
+.kolommen .box{break-inside:avoid;padding-bottom:32px}
 .rijen{display:block;border-bottom:1px solid var(--line)}
 .rijen .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 40px;padding:22px 0;border-top:1px solid var(--line)}
 .rijen .box h3{margin:0}
