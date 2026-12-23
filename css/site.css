@@ -366,3 +366,4 @@ dt{font:500 21px/1.25 var(--kop);color:var(--rose)}dd{margin:4px 0 0}
 .toolnav a:hover strong{color:var(--rose)}
 .toolnav .volgende{text-align:right}
 @media(max-width:760px){.toolnav{grid-template-columns:minmax(0,1fr)}.toolnav .volgende{text-align:left}}
+.delen.toollijst{background:none;padding-block:24px 88px}
