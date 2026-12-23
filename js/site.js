@@ -412,7 +412,7 @@ toneel(sb,bouwSneeuw);const roSch=new ResizeObserver(sdraw);roSch.observe(sch);
 document.querySelectorAll('[data-schuld]').forEach(k=>k.addEventListener('click',()=>{k.dataset.schuld.split(',').forEach((w,i)=>$(['sp','sr2','sg'][i]).value=w);sdraw();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('sroll').click()}));
 }
 
-/* vrije markt: hoeveel bakkers telt het dorp? (Cournot: 100 broden minder per euro, niemand koopt boven € 8, kost € 2) */
+/* vrije markt: hoeveel operatoren telt het land? (Cournot: kost € 6 per abonnement per maand, niemand betaalt meer dan € 50) */
 if($('mprijs')){
 let samen=false;
 const pl=$('tplein'),kl=['#ff8fa3','#8f7aa8','#7fb592','#ffd98a','#e0506f'];
@@ -420,19 +420,22 @@ const bouwPlein=smal=>{const W=smal?440:840,H=smal?430:330,per=smal?5:10,b=smal?
   pl.setAttribute('viewBox',`0 0 ${W} ${H}`);
   pl.innerHTML=`<rect width="${W}" height="${H}" fill="#4a2f58"/><path d="M0 ${yy[0]-40}Q${W*.25} ${yy[0]-110} ${W*.5} ${yy[0]-50}T${W} ${yy[0]-60}V${H}H0z" fill="#3c2547"/><rect y="${yy[0]}" width="${W}" height="${H}" fill="#241529"/>
   <g transform="translate(${W/2} 46)"><path d="M-70 -34h140v58h-140z" fill="#1a0f1f" stroke="#ff8fa3" stroke-width="2"/>${tekst(0,6,'bprijs','groot')}${tekst(0,18,'bwat','mini')}</g>
-  ${reeks(10,i=>zet(x0+i%per*b,yy[Math.floor(i/per)],`<path d="M-30 0v-66h60v66z" class="leegpand"/><g class="stuk pand"><path d="M-32 0v-68h64v68z" fill="#f3e8f5"/><path d="M-37 -68L-26 -92h52l11 24z" fill="#5b3f66"/><path d="M-25 -5v-37h31v37z" fill="#ffd98a"/><path d="M-21 -10q4 -9 11 -9t11 9z" fill="#b36a4c"/><path d="M11 0v-42h15v42z" fill="#5b3f66"/>${reeks(4,j=>`<path d="M${-34+j*17} -58h17v9a8.500 8.500 0 0 1 -17 0z" fill="${j%2?'#fff':kl[i%5]}"/>`)}<path class="luik" d="M-26 -47h33v25h-33zM-26 -41h33M-26 -35h33M-26 -29h33"/></g>`))}
+  ${reeks(10,i=>zet(x0+i%per*b,yy[Math.floor(i/per)],`<path d="M-30 0v-66h60v66z" class="leegpand"/><g class="stuk pand"><path d="M-32 0v-68h64v68z" fill="#f3e8f5"/><path d="M-37 -68L-26 -92h52l11 24z" fill="#5b3f66"/><path d="M-25 -5v-37h31v37z" fill="#ffd98a"/><rect x="-16" y="-38" width="13" height="23" rx="2.5" fill="#5b3f66"/><rect x="-14" y="-35" width="9" height="15" fill="#8fd3ff"/><path class="mast" d="M17 -92v-13M10 -110q7 -7 14 0M6 -115q11 -11 22 0"/><path d="M11 0v-42h15v42z" fill="#5b3f66"/>${reeks(4,j=>`<path d="M${-34+j*17} -58h17v9a8.500 8.500 0 0 1 -17 0z" fill="${j%2?'#fff':kl[i%5]}"/>`)}<path class="luik" d="M-26 -47h33v25h-33zM-26 -41h33M-26 -35h33M-26 -29h33"/></g>`))}
   ${reeks(10,i=>i%per?`<path class="touw" data-t="${i}" d="M${x0+(i%per-1)*b} ${yy[Math.floor(i/per)]-92}q${b/2} 24 ${b} 0"/>`:'')}
-  ${reeks(12,i=>zet((smal?28:70)+i*(smal?35:63.5),H-58,`<g class="koper">${mens('','<path class="brood" d="M9 -8l12 -17q5 -2 5 3l-12 17q-5 1 -5 -3z"/>')}</g>`))}
+  ${reeks(12,i=>zet((smal?28:70)+i*(smal?35:63.5),H-58,`<g class="koper">${mens('','<rect class="gsm" x="11" y="-30" width="10" height="17" rx="2.5"/>')}</g>`))}
   ${tekst(W/2,H-24,'bkoop')}`;teken();};
-const prijs=(n,af)=>af?5:(8+2*n)/(n+1);
-const teken=()=>{const n=+$('mn').value,p=prijs(n,samen),q=100*(8-p),e=x=>'€ '+nl(x,2);
-  $('mnv').textContent=n;$('mprijs').textContent=e(p);$('mq').textContent=nl(Math.round(q));$('mw').textContent=eur(q*(p-2));
-  $('mt').textContent=n===1?'Eén bakker heeft een monopolie. Hij bakt minder en vraagt meer, want klanten kunnen nergens anders heen.'
-    :samen?`${n} bakkers, maar toch de prijs van een monopolie. De klant heeft op papier keuze, in de praktijk niet. Dat is een kartel.`
-    :n<4?'Met een paar concurrenten daalt de prijs al flink.':'Wie te veel vraagt, verliest klanten aan de buren. De prijs zakt richting de kost van € 2.';
+const prijs=(n,af)=>af?28:(50+6*n)/(n+1);
+const teken=()=>{const n=+$('mn').value,p=prijs(n,samen),q=1000*(50-p)/44,e=x=>'€ '+nl(x,2);
+  $('mnv').textContent=n;$('mprijs').textContent=e(p);$('mq').textContent=nl(Math.round(q));$('mw').textContent=eur(Math.round(q*(p-6)/10)*10);
+  $('mt').textContent=n===1?'Eén operator heeft een monopolie. Hij vraagt veel, want klanten kunnen nergens anders heen. Zo was het in België tot de jaren negentig.'
+    :samen?`${n} operatoren, maar toch de prijs van een monopolie. De klant heeft op papier keuze, in de praktijk niet. Dat is een kartel, en dat is verboden.`
+    :n===2?'Met een tweede operator zakt de prijs al flink.'
+    :n===3?'Drie operatoren: zo zag de Belgische markt er tot eind 2024 uit. Kleine abonnementen waren hier duurder dan in de buurlanden.'
+    :n===4?'Een vierde operator drukt de prijs nog wat verder. In België kwam Digi er eind 2024 bij, en de anderen verlaagden de prijzen van hun goedkope merken.'
+    :'Wie te veel vraagt, verliest klanten aan de concurrenten. De prijs zakt richting de kost van € 6.';
 
-  if($('bprijs')){$('bprijs').textContent=e(p);$('bwat').textContent='per brood';eerste(pl,'.pand',n);pl.querySelectorAll('.touw').forEach(x=>x.classList.toggle('vast',+x.dataset.t<n));const m=Math.round(q/50);pl.querySelectorAll('.koper .mens').forEach((x,i)=>x.classList.toggle('mis',i>=m));
-    pl.classList.toggle('kartel',samen&&n>1);$('bkoop').textContent=`${m} van de 12 klanten kopen brood`;}
+  if($('bprijs')){$('bprijs').textContent=e(p);$('bwat').textContent='per maand';eerste(pl,'.pand',n);pl.querySelectorAll('.touw').forEach(x=>x.classList.toggle('vast',+x.dataset.t<n));const m=Math.round(12*q/1000);pl.querySelectorAll('.koper .mens').forEach((x,i)=>x.classList.toggle('mis',i>=m));
+    pl.classList.toggle('kartel',samen&&n>1);$('bkoop').textContent=`${m} van de 12 klanten nemen het abonnement`;}
   $('mk1').setAttribute('aria-pressed',!samen);$('mk2').setAttribute('aria-pressed',samen);};
 $('mk1').addEventListener('click',()=>{samen=false;teken()});
 $('mk2').addEventListener('click',()=>{samen=true;if($('mn').value==='1')$('mn').value=3;teken()});

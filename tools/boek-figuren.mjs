@@ -140,11 +140,12 @@ export const TEKENINGEN = {
     s += legende(X(4), Y(760), [['2% groei per jaar', ROOS, 'lijn'], ['1% groei per jaar', PAARS, 'lijn']]) + tekst(X(4), Y(760) + 80, 'Beide beginnen bij € 100.', { s: 17, c: GRIJS });
     return svg(a.hoogte, s);
   },
-  'reken-bakkers': () => {
-    const gr = [['Eén bakker', 5, 300], ['Vijf bakkers die concurreren', 3, 500], ['Vijf bakkers met een afspraak', 5, 300]];
-    let s = groepen('Prijs van een brood', gr.map(g => [g[0], [g[1]]]), [['prijs', ROOS]], { max: 6, f: v => eur(v, 2) });
-    s += `<line x1="20" y1="${80 + 200}" x2="${W - 20}" y2="${80 + 200}" stroke="${INKT}" stroke-width="2" stroke-dasharray="8 6"/>` + tekst(W - 20, 80 + 200 - 10, 'kost: € 2', { s: 17, a: 'end' });
-    s += `<g transform="translate(0 470)">${groepen('Broden verkocht per dag', gr.map(g => [g[0], [g[2]]]), [['broden', PAARS]], { max: 600 })}</g>`;
+  'reken-operatoren': () => {
+    const gr = [['Eén operator', 28, 500], ['Vier die concurreren', 14.8, 800], ['Vier met een afspraak', 28, 500]], kost = 6, max = 30;
+    let s = groepen('Prijs van een abonnement per maand', gr.map(g => [g[0], [g[1]]]), [['prijs', ROOS]], { max, f: v => eur(v, 2) });
+    const y = 80 + 300 - 300 * kost / max;
+    s += `<line x1="20" y1="${y}" x2="${W - 20}" y2="${y}" stroke="${INKT}" stroke-width="2" stroke-dasharray="8 6"/>` + tekst(W - 20, y - 10, `kost: € ${kost}`, { s: 17, a: 'end' });
+    s += `<g transform="translate(0 470)">${groepen('Klanten die het abonnement nemen, per 1.000', gr.map(g => [g[0], [g[2]]]), [['klanten', PAARS]], { max: 1000 })}</g>`;
     return svg(930, s);
   },
   'reken-vermogen': () => {

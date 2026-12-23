@@ -119,11 +119,14 @@ Grote bedrijven kunnen lobbyen voor subsidies of voor regels die nieuwkomers bui
 :::
 :::
 
-### Hoeveel bakkers telt het dorp? {style=margin-top:48px}
-Een brood bakken kost € 2, het loon van de bakker inbegrepen. Hoe lager de prijs, hoe meer brood het dorp koopt. {{ site: Kijk wat er gebeurt als er concurrenten bijkomen, en wat er gebeurt als ze samen de prijs afspreken. | boek: De figuur toont wat er gebeurt als er concurrenten bijkomen, en wat er gebeurt als ze samen de prijs afspreken. }}
+### Hoeveel operatoren telt het land? {style=margin-top:48px}
+In de jaren negentig had België één gsm-operator, later drie. Kleine abonnementen bleven hier duurder dan in de buurlanden.[^bipt-prijzen-2024] In december 2024 kwam Digi erbij als vierde operator, met een abonnement van € 5 per maand voor 15 GB. De andere operatoren verlaagden daarop de prijzen van hun goedkope merken.[^astel-digi] {{ site: Kijk in het vereenvoudigde model wat er met de prijs gebeurt als er operatoren bijkomen, en wat er gebeurt als ze samen de prijs afspreken. | boek: De figuur toont, in een vereenvoudigd model, wat er met de prijs gebeurt als er operatoren bijkomen, en wat er gebeurt als ze samen de prijs afspreken. }}
 
-:::rekentool id=reken-bakkers titel="Hoeveel bakkers telt het dorp?" kort="Wat concurrentie en geheime afspraken met de prijs doen."
-Een brood bakken kost € 2. Eén bakker met een monopolie vraagt € 5 en verkoopt 300 broden per dag. Met vijf bakkers die concurreren, zakt de prijs naar € 3 en worden er 500 broden verkocht. Spreken die vijf bakkers de prijs af, dan zijn we terug bij € 5 en 300 broden, alsof er maar één bakker was. Dat is een kartel.
+[^bipt-prijzen-2024]: [BIPT: vergelijkende internationale prijzenstudie 2024](https://www.bipt.be/consumenten/publicatie/bipt-publiceert-zijn-vergelijkende-internationale-prijzenstudie-voor-2024)
+[^astel-digi]: [Astel: Digi in België, prijs en reacties van Proximus, Telenet en Orange](https://www.astel.be/nl/info/operator-nieuws/digi-in-belgie-prijs-en-reacties-van-proximus-telenet-en-orange_4945)
+
+:::rekentool id=reken-operatoren titel="Hoeveel operatoren telt het land?" kort="Wat een extra concurrent en geheime afspraken met de prijs van een gsm-abonnement doen."
+Een abonnement kost de operator € 6 per maand. Eén operator met een monopolie vraagt € 28, en de helft van de klanten neemt het. Met vier operatoren die concurreren, zakt de prijs naar € 14,80 en nemen acht op de tien klanten het. Spreken die vier de prijs af, dan zijn we terug bij € 28, alsof er maar één operator was. Dat is een kartel.
 :::
 
 {div .note}

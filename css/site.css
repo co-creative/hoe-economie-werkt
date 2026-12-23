@@ -190,7 +190,7 @@ p+.grid,p+.demo{margin-top:32px}
 .mens{fill:#ff8fa3;transition:fill .3s}.mens.werk{fill:#a48fbd}.mens .mond,.mens .sip{fill:none;stroke:#1a0f1f;stroke-width:1.6;stroke-linecap:round}
 .mens .sip,.mens.mis .mond{display:none}.mens.mis .sip{display:inline}.mens.mis{fill:#7b6888}
 .mens .haar{fill:#fff}.mens .stok{fill:none;stroke:#f3e8f5;stroke-width:3;stroke-linecap:round}.mens .arm{fill:none;stroke:#a48fbd;stroke-width:5;stroke-linecap:round}
-.mens .zweet{fill:#bfe3f5;opacity:0}.zwaar .zweet{opacity:1}.zwaar .werk .mond{display:none}.zwaar .werk .sip{display:inline}.mens .brood{fill:#e0a066}.mens.mis .brood{display:none}
+.mens .zweet{fill:#bfe3f5;opacity:0}.zwaar .zweet{opacity:1}.zwaar .werk .mond{display:none}.zwaar .werk .sip{display:inline}.mens .brood{fill:#e0a066}.mens.mis .brood{display:none}.mens .gsm{fill:#1a0f1f;stroke:#d9cfe0;stroke-width:1.5}.mens.mis .gsm{display:none}.mast{fill:none;stroke:#d9cfe0;stroke-width:2.5;stroke-linecap:round}
 .wiek{transform-box:view-box;transform-origin:0 0;animation:draai 7s linear infinite}
 .waar .wiek{transform-origin:0 -22px;animation-duration:.9s}.waar.over{filter:grayscale(1) brightness(.75)}.waar.over .wiek{animation:none}
 #lsmog,#szon,.oud,.nieuw{transition:opacity .8s}.nieuw,.schoon .oud{opacity:0}.schoon .nieuw{opacity:1}

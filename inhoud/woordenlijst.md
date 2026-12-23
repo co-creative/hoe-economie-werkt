@@ -261,6 +261,8 @@ Zelfregulering
 - [ABA Journal: de opsplitsing van Standard Oil (1911)](https://www.abajournal.com/magazine/article/may-15-1911-supreme-court-orders-standard-oil-breakup)
 - [Wikipedia: Standard Oil, marktaandeel tot 1911](https://en.wikipedia.org/wiki/Standard_Oil)
 - [Europese Commissie: boete voor het truckkartel (2016)](https://ec.europa.eu/commission/presscorner/detail/en/IP_16_2582)
+- [BIPT: vergelijkende internationale prijzenstudie 2024](https://www.bipt.be/consumenten/publicatie/bipt-publiceert-zijn-vergelijkende-internationale-prijzenstudie-voor-2024)
+- [Astel: Digi in België, prijs en reacties van Proximus, Telenet en Orange](https://www.astel.be/nl/info/operator-nieuws/digi-in-belgie-prijs-en-reacties-van-proximus-telenet-en-orange_4945)
 - [VRT NWS: kartel in de bewakingssector (2024)](https://www.vrt.be/vrtnws/nl/2024/07/03/drie-grote-bewakingsfirmas-krijgen-voor-meer-dan-47-miljoen-euro/)
 - [Jan Dhondt: geschiedenis van de sociale wetgeving in België (1960)](https://www.marxists.org/nederlands/dhondt/1960/geschiedenis/13.htm)
 - [Rekenhof via RTBF: de kost van de bankencrisis (2013)](https://www.rtbf.be/article/cinq-ans-apres-lehman-brothers-la-facture-de-la-crise-pour-la-belgique-8085877)
