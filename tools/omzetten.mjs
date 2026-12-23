@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dom, INLINE, attrLijst, attr, klassen } from './html.mjs';
-import { schrijfAttrs } from './md.mjs';
+import { schrijfAttrs, naarMd, escMd, attrsObj, heeftAttrs } from './md.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INHOUD = path.join(ROOT, 'inhoud');
@@ -49,12 +49,6 @@ class Ruw extends Error {}
 const elementen = n => n.kids.filter(k => k.tag);
 const leeg = k => !k.tag && !k.tekst.trim();
 const isInline = k => !k.tag || (INLINE.has(k.tag) && !VERBODEN.has(k.tag) && k.kids.every(isInline));
-const attrsObj = n => {
-  const a = { klassen: [] };
-  for (const [k, v] of attrLijst(n.attrs)) { if (k === 'class') a.klassen = v.split(/\s+/).filter(Boolean); else if (k === 'id') a.id = v; else a[k] = v; }
-  return a;
-};
-const heeftAttrs = a => a.klassen.length || Object.keys(a).length > 1;
 
 export function zetOm(pagina, src) {
   const d = dom(src), html = elementen(d).find(k => k.tag === 'html');
@@ -67,7 +61,7 @@ export function zetOm(pagina, src) {
   let wachtend = [], ruwNr = 0;
 
   /* ---- tekst ---- */
-  const esc = t => t.replace(/[ \t\n\r]+/g, ' ').replace(/[\\*[\]]/g, '\\$&').replace(/\{\{/g, '\\{\\{').replace(/\|/g, '\\|');
+  const esc = escMd;
   const label = (titel, url) => {
     const sleutel = titel + '|' + url;
     if (noten.has(sleutel)) return noten.get(sleutel);
@@ -78,27 +72,7 @@ export function zetOm(pagina, src) {
     wachtend.push(`[^${x}]: [${titel.replace(/[\]\\]/g, '\\$&')}](${url})`);
     return x;
   };
-  const inl = kids => {
-    let uit = '';
-    kids.forEach((k, j) => {
-      if (!k.tag) { uit += esc(k.tekst); return; }
-      const a = attrsObj(k), i = binnen(k);
-      if (k.tag === 'a' && a.klassen.join(' ') === 'bron' && i === '[bron]' && a.href && a.title !== undefined && Object.keys(a).length === 3) {
-        if (uit.endsWith('&nbsp;')) uit = uit.slice(0, -6);
-        else if (!/ $/.test(uit) && uit !== '') throw new Ruw('bron zonder spatie ervoor');
-        uit += `[^${label(a.title, a.href)}]`; return;
-      }
-      if ((k.tag === 'b' || k.tag === 'i') && !heeftAttrs(a) && k.kids.length) {
-        const t = inl(k.kids), m = k.tag === 'b' ? '**' : '*';
-        if (!t.trim() || /^\s|\s$/.test(t) || (k.tag === 'i' && /^\*|\*$/.test(t))) throw new Ruw('vet of cursief met spaties aan de rand');
-        uit += m + t + m; return;
-      }
-      if (k.tag === 'a' && attrLijst(k.attrs).length === 1 && a.href !== undefined && !/[()\s]/.test(a.href)) { uit += `[${inl(k.kids)}](${a.href})`; return; }
-      if (k.tag === 'br') { uit += src.slice(k.start, k.end); return; }
-      uit += src.slice(k.start, k.openEnd) + inl(k.kids) + `</${k.tag}>`;
-    });
-    return uit;
-  };
+  const inl = kids => naarMd(kids, src, label, Ruw);
   // een regel mag niet beginnen met iets dat op een blok lijkt
   const veilig = t => t.trim().replace(/^(#{1,6}\s|- |\d+\. |:::|\{|: )/, m => '\\' + m);
 

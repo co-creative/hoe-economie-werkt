@@ -14,19 +14,21 @@ export const SITE = { medium: 'site', site: true, boek: false };
 const MENU = [['basis.html', 'Basis'], ['geld.html', 'Geld'], ['welvaart.html', 'Welvaart'], ['groei.html', 'Groei'], ['systemen.html', 'Vrije markt'], ['overheid.html', 'Overheid'], ['beleid.html', 'Beleid'], ['belgie.html', 'België'], ['woordenlijst.html', 'Woordenlijst']];
 const TABS = [['belgie.html', 'Werk en welvaart'], ['belgie-begroting.html', 'Belastingen en begroting'], ['belgie-beleid.html', 'Beleid en keuzes']];
 const VOET = '<footer class="voet donker"><div class="wrap"><span>De basis van economie in gewone taal, toegepast op België.</span><nav aria-label="Onderaan"><a href="index.html#principes">Waar we van vertrekken</a><a href="index.html#mythes">Mythes</a><a href="woordenlijst.html">Woordenlijst</a><a href="woordenlijst.html#bronnen">Bronnen</a></nav></div></footer>';
-const versie = f => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
+const versie = (f, root = ROOT) => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
 
-const extraKop = m => fs.readFileSync(path.join(INHOUD, m['kop-html']), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+const extraKop = (m, IN) => fs.readFileSync(path.join(IN, m['kop-html']), 'utf8').replace(/\r\n/g, '\n').trimEnd();
 export const paginas = () => fs.readdirSync(INHOUD).filter(f => f.endsWith('.md')).map(f => f.replace(/\.md$/, ''));
 
 // opties.data: SITE of de data voor het boek; opties.boek: ook de tekst voor het boek, als data-attributen
 export function bouwPagina(naam, opties = {}) {
+  const root = opties.map || ROOT, IN = path.join(root, 'inhoud');
   const bestand = `inhoud/${naam}.md`;
-  const { meta: m, boom, noten } = lees(fs.readFileSync(path.join(INHOUD, naam + '.md'), 'utf8'), bestand);
+  const { meta: m, boom, noten } = lees(fs.readFileSync(path.join(IN, naam + '.md'), 'utf8'), bestand);
   const data = opties.data || SITE;
   const ctx = { data, noten, bron: () => { throw new Error('bron in de kop van de pagina'); } };
   const inl = t => inline(t, ctx);
-  const inhoudHtml = html(boom, { data, noten, map: INHOUD, boek: opties.boek, top: m.sjabloon !== 'start' });
+  const inhoudHtml = html(boom, { data, noten, map: IN, boek: opties.boek, merk: opties.merk, top: m.sjabloon !== 'start' });
+  const M = sleutel => opties.merk ? opties.merk({ type: 'meta', sleutel }, 'tekst', {}) : '';
   const kop = [
     '<!DOCTYPE html>',
     `<!-- Gemaakt uit ${bestand}: pas dat bestand aan en draai daarna node tools/bouw.mjs -->`,
@@ -36,10 +38,10 @@ export function bouwPagina(naam, opties = {}) {
     `<meta property="og:title" content="${m['og-titel'] ?? m.titel}">`,
     `<meta property="og:description" content="${m['og-beschrijving'] ?? m.beschrijving}">`,
     '<meta property="og:type" content="website">',
-    `<link rel="stylesheet" href="css/site.css?v=${versie('css/site.css')}">`,
-    ...(m['kop-html'] && m['kop-html-na-js'] !== 'ja' ? [extraKop(m)] : []),
-    ...(m.js === 'ja' ? [`<script src="js/site.js?v=${versie('js/site.js')}" defer></script>`] : []),
-    ...(m['kop-html'] && m['kop-html-na-js'] === 'ja' ? [extraKop(m)] : []),
+    `<link rel="stylesheet" href="css/site.css?v=${versie('css/site.css', root)}">`,
+    ...(m['kop-html'] && m['kop-html-na-js'] !== 'ja' ? [extraKop(m, IN)] : []),
+    ...(m.js === 'ja' ? [`<script src="js/site.js?v=${versie('js/site.js', root)}" defer></script>`] : []),
+    ...(m['kop-html'] && m['kop-html-na-js'] === 'ja' ? [extraKop(m, IN)] : []),
     '</head>', '<body>',
   ];
   let lijf;
@@ -49,8 +51,8 @@ export function bouwPagina(naam, opties = {}) {
     lijf = [
       '<header class="deelkop donker"><div class="wrap">',
       `  <div class="balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Onderwerpen">${menu}</nav></div>`,
-      `  <h1>${inl(m.kop)}</h1>`,
-      `  <p>${inl(m.intro ?? m.beschrijving)}</p>`,
+      `  <h1${M('kop')}>${inl(m.kop)}</h1>`,
+      `  <p${M(m.intro !== undefined ? 'intro' : 'beschrijving')}>${inl(m.intro ?? m.beschrijving)}</p>`,
       ...(m.tabs === 'ja' ? [`  <nav class="tabs" aria-label="Delen over België">${TABS.map(([h, t]) => `<a href="${h}"${h === naam + '.html' ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`] : []),
       '</div></header>', '',
     ];
@@ -58,7 +60,7 @@ export function bouwPagina(naam, opties = {}) {
     else {
       lijf.push('<div class="hoofdstuk wrap">', '<nav class="inhoud" aria-label="In dit deel"><b>In dit deel</b>',
         ...inhoud(boom).map(x => `<a href="#${x.id}">${inl(x.tekst)}</a>`), '</nav>', '<main>', inhoudHtml, '</main>', '</div>', '');
-      if (m.volgend) lijf.push(`<a class="volgend" href="${m.volgend}"><span class="wrap"><strong>${inl(m['volgend-titel'])}</strong><span><b>${inl(m['volgend-label'])}</b>${inl(m['volgend-tekst'])}</span></span></a>`);
+      if (m.volgend) lijf.push(`<a class="volgend" href="${m.volgend}"><span class="wrap"><strong${M('volgend-titel')}>${inl(m['volgend-titel'])}</strong><span><b>${inl(m['volgend-label'])}</b>${opties.merk ? `<span${M('volgend-tekst')}>${inl(m['volgend-tekst'])}</span>` : inl(m['volgend-tekst'])}</span></span></a>`);
     }
   }
   return [...kop, ...lijf, VOET, '</body>', '</html>', ''].join('\n');

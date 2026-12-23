@@ -7,6 +7,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { lijst, doe, zetBestand } from './opmerkingen.mjs';
+import { isMd, mdBestand, eenheden, pasToeMd, deelMd } from './bewerk-md.mjs';
+import { bouwPagina } from './bouw.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const INLINE = new Set(['b', 'strong', 'i', 'em', 'a', 'sup', 'sub', 'br', 'small', 'span']);
@@ -202,8 +204,30 @@ export function start({ map, poort }) {
     }
     return voor;
   };
+  // een pagina uit inhoud/*.md: de editor schrijft in de .md en bouwt de pagina opnieuw
+  const relPad = f => path.relative(map, f).replace(/\\/g, '/');
+  const bron = pagina => isMd(map, pagina) ? lees(relPad(mdBestand(map, pagina))) : lees(pagina);
+  const opslaanMd = ({ pagina, hash: h, edits = [], op }) => {
+    const mdf = relPad(mdBestand(map, pagina)), src = lees(mdf), d = dyn();
+    if (hash(src) !== h) return { fout: 'Het bestand is intussen buiten de editor gewijzigd. Kopieer je tekst en herlaad de pagina.' };
+    const { uit, leeg, paren } = pasToeMd(map, pagina, src, d, edits, op, schoon);
+    const mds = Object.fromEntries(paginas().filter(f => isMd(map, f) && f !== pagina).map(f => [relPad(mdBestand(map, f)), lees(relPad(mdBestand(map, f)))]));
+    const nieuw = { ...deelMd(mds, paren) };
+    if (uit !== src) nieuw[mdf] = uit;
+    const naHtml = Object.keys(nieuw).map(f => path.basename(f, '.md') + '.html');
+    // eerst de .md schrijven, dan de pagina's opnieuw bouwen; alles samen terug te draaien
+    const allesNieuw = { ...nieuw };
+    if (Object.keys(nieuw).length) {
+      const voor = schrijf(nieuw);
+      try { for (const f of naHtml) allesNieuw[f] = bouwPagina(f.replace('.html', ''), { map }); Object.assign(voor, schrijf(Object.fromEntries(naHtml.map(f => [f, allesNieuw[f]])))); }
+      catch (e) { schrijf(voor); throw e; }
+      terug.push({ voor, na: allesNieuw }); if (terug.length > 100) terug.shift();
+    }
+    return { hash: hash(lees(mdf)), leeg, herlaad: !!op, ook: naHtml.filter(f => f !== pagina), terug: terug.length };
+  };
   const opslaan = ({ pagina, hash: h, edits = [], op }) => {
     if (!paginas().includes(pagina)) throw new Error('Onbekende pagina');
+    if (isMd(map, pagina)) return opslaanMd({ pagina, hash: h, edits, op });
     const src = lees(pagina), d = dyn();
     if (hash(src) !== h) return { fout: 'Het bestand is intussen buiten de editor gewijzigd. Kopieer je tekst en herlaad de pagina.' };
     const { uit, paren, leeg } = pasToe(src, d, edits, op), nieuw = {};
@@ -251,14 +275,15 @@ export function start({ map, poort }) {
     if (url === '/__bewerk/staat') {
       const f = new URL(req.url, 'http://x').searchParams.get('pagina');
       if (!paginas().includes(f)) return stuur(404, 'text/plain', 'Niet gevonden');
-      try { return stuur(200, 'application/json', JSON.stringify({ hash: hash(lees(f)), opmerkingen: lijst(map) })); } catch (e) { return stuur(500, 'text/plain', e.message); }
+      try { return stuur(200, 'application/json', JSON.stringify({ hash: hash(bron(f)), opmerkingen: lijst(map) })); } catch (e) { return stuur(500, 'text/plain', e.message); }
     }
     const rel = url === '/' ? 'index.html' : url.slice(1), vol = path.resolve(map, rel);
     if (!vol.startsWith(path.resolve(map) + path.sep) || rel.split(/[\\/]/).some(x => x.startsWith('.')) || !fs.existsSync(vol) || !fs.statSync(vol).isFile()) return stuur(404, 'text/plain', 'Niet gevonden');
     if (paginas().includes(rel)) {
-      const src = lees(rel);
+      const src = bron(rel);
       const info = JSON.stringify({ pagina: rel, hash: hash(src), token, terug: terug.length, paginas: paginas() }).replace(/</g, '\\u003c');
-      try { return stuur(200, 'text/html', toon(src, dyn(), `<script>window.BEWERK=${info}</script><script src="/__bewerk/client.js" defer></script>`)); } catch (e) { return stuur(500, 'text/plain', `${rel} is niet bewerkbaar: ${e.message}`); }
+      const kop = `<script>window.BEWERK=${info}</script><script src="/__bewerk/client.js" defer></script>`;
+      try { return stuur(200, 'text/html', isMd(map, rel) ? eenheden(map, rel, src, dyn()).html.replace('</head>', kop + '</head>') : toon(src, dyn(), kop)); } catch (e) { return stuur(500, 'text/plain', `${rel} is niet bewerkbaar: ${e.message}`); }
     }
     stuur(200, SOORT[path.extname(vol)] || 'application/octet-stream', fs.readFileSync(vol));
   });

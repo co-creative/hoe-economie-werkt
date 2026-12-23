@@ -1,20 +1,42 @@
 # Hoe economie werkt
 
-De basis van economie in gewone taal, toegepast op België. Statische pagina's met lokaal gehoste lettertypes (Inter en Inter Tight, SIL Open Font License), zonder externe scripts, trackers of buildstap.
+De basis van economie in gewone taal, toegepast op België. Statische pagina's met lokaal gehoste lettertypes (Inter en Inter Tight, SIL Open Font License), zonder externe scripts of trackers. De tekst staat in `inhoud/*.md`; `node tools/bouw.mjs` maakt daar de HTML-pagina's van, en `node tools/boek.mjs` het boek.
 
 | Bestand | Inhoud |
 |---|---|
+| `inhoud/*.md` | De tekst van elke pagina, in Markdown. Pas de tekst hier aan, niet in de HTML |
+| `inhoud/html/` | Stukken HTML die geen Markdown kunnen zijn: de rekentools, tekeningen en extra scripts in de kop |
 | `index.html` | Startpagina: kringloop, overzicht van de acht delen, rekentools en mythes |
 | `basis.html`, `geld.html`, `welvaart.html`, `groei.html`, `systemen.html` (Vrije markt), `overheid.html`, `beleid.html`, `belgie.html` | De acht delen, in leesvolgorde |
 | `belgie-begroting.html`, `belgie-beleid.html` | Vervolg van het deel België. Wat specifiek over België gaat, hoort op een van de drie Belgische pagina's |
 | `woordenlijst.html` | Woordenlijst en bronnen |
 | `css/site.css` | Alle vormgeving; de kleuren staan bovenaan |
 | `js/site.js` | De rekentools en grafieken |
-| `tools/` | De lokale editor en `netto-bijdrage.mjs`, dat de cijfers voor de tool "Wie draagt netto bij?" bij de OESO ophaalt (`node tools/netto-bijdrage.mjs`); de site zelf gebruikt die niet |
+| `tools/` | `bouw.mjs` (de pagina's maken), `boek.mjs` (het boek), de lokale editor en `netto-bijdrage.mjs`, dat de cijfers voor de tool "Wie draagt netto bij?" bij de OESO ophaalt (`node tools/netto-bijdrage.mjs`); de site zelf gebruikt die niet |
 
-De kop, het menu en de voettekst staan in elke pagina apart. Pas je ze aan, doe dat dan in alle bestanden. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina.
+De HTML-pagina's worden gemaakt: elke pagina begint met een regel die zegt uit welk `.md`-bestand ze komt. Pas je een `.md` aan, draai dan `node tools/bouw.mjs` en zet de `.md` en de HTML samen in Git. `node tools/bouw.mjs --controle` meldt een pagina die niet meer bij haar `.md` past. De kop, het menu en de voettekst staan één keer, in `tools/bouw.mjs`. Ook het nummer achter `?v=` zet `bouw.mjs` zelf. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina (`inhoud/html/index-kop.html`).
 
-Een bron citeer je in de tekst met `<a class="bron" href="https://..." title="Naam van de bron">[bron]</a>`. Zet ze ook in de lijst in `woordenlijst.html`.
+## Teksten schrijven
+
+Elke pagina is een `.md`-bestand in de Markdown van netdocs, met een paar eigen blokken. Bovenaan staan de titel, de beschrijving, het menu en "Volgend deel", als `sleutel: waarde`.
+
+| Schrijf | Wordt |
+|---|---|
+| `## Titel {#id}` | Een nieuwe sectie met dat id. "In dit deel" volgt vanzelf. Met `kort="…"` staat er een kortere titel in "In dit deel", met `inhoud=nee` geen |
+| `### Titel` | Een tussentitel |
+| `**vet**`, `*cursief*`, `[tekst](geld.html#rente)` | Vet, cursief, een link |
+| `…waard.[^ecb-doel]` en ergens op de pagina `[^ecb-doel]: [ECB: de doelstelling van 2% inflatie](https://…)` | Een bron: `[bron]` op de site, een genummerde noot in het boek. Zet ze ook in de lijst in `inhoud/woordenlijst.md` |
+| `{.lead}` op de regel boven een alinea | Een klasse voor die alinea (hier: de inleiding van een sectie) |
+| `:::kader kop="Onze conclusie"` … `:::` | Een kader met een vette titel |
+| `:::raster .rijen` met daarin `:::vak` … `:::` | Vakken naast elkaar |
+| `:::naast` met daarin twee keer `:::div` … `:::` | Tekst en een grafiek naast elkaar |
+| `:::staven` met regels `- België \| 42,1% \| 95.7 \| be` | Staafjes: naam, getal, lengte in %, en `be` (België, in kleur) of `goal` (een doel) |
+| `:::rekentool id=reken-lening titel="…"`, met een bijschrift, `:::` | De rekentool uit `inhoud/html/reken-lening.html`. In het boek staat de tekening uit `tools/boek-figuren.mjs`, met de titel en het bijschrift |
+| `:::html` … `:::` of `:::html bestand=html/…` | HTML zoals ze is |
+| `:::if site` … `:::` en `:::if boek` … `:::` | Alleen op de site, of alleen in het boek |
+| `{{ site: hieronder \| boek: verderop }}` | Een stukje tekst dat verschilt tussen de site en het boek |
+
+Blokken sluit je met `:::` op een eigen regel; ze mogen in elkaar staan. Laat een witregel tussen twee alinea's.
 
 ## Het boek
 
@@ -22,7 +44,7 @@ Een bron citeer je in de tekst met `<a class="bron" href="https://..." title="Na
 node tools/boek.mjs
 ```
 
-Dat maakt van de site een e-boek, `boek/hoe-economie-werkt.epub`, een pdf op 6 bij 9 inch, `boek/hoe-economie-werkt.pdf`, en een cover in `boek/cover.png`. Nodig: Node.js 22 of nieuwer en Microsoft Edge (voor Chrome: zet `BROWSER` op het pad naar `chrome.exe`). Het script opent elke pagina in een onzichtbaar browservenster, haalt de tekst eruit en maakt een afbeelding van elke rekentool en grafiek, met een link naar de tool op de site. De bronnen worden genummerde noten aan het einde van elk hoofdstuk. De map `boek/` staat in `.gitignore`, zodat het boek niet op de site komt. Voor de pdf zet het script de hoofdstukken om naar één Markdown-sjabloon (`boek/werk/boek.md`) en maakt `netpdf` (netdocs) er de pdf van. Installeer het één keer met `dotnet tool install --global Net.Code.Pdf.Cli --prerelease`.
+Dat maakt uit `inhoud/*.md` een e-boek, `boek/hoe-economie-werkt.epub`, een pdf op 6 bij 9 inch, `boek/hoe-economie-werkt.pdf`, en een cover in `boek/cover.png`. Nodig: Node.js 22 of nieuwer en Microsoft Edge (voor Chrome: zet `BROWSER` op het pad naar `chrome.exe`). Het script bouwt elke pagina met de tekst voor het boek (`:::if boek`, `{{ site: … | boek: … }}` en de bijschriften van de rekentools), opent ze in een onzichtbaar browservenster, haalt de tekst eruit en maakt een afbeelding van elke grafiek en een tekening van elke rekentool, met een link naar de tool op de site. `node tools/boek.mjs geld` maakt alleen dat hoofdstuk, om snel na te kijken. De bronnen worden genummerde noten aan het einde van elk hoofdstuk. De map `boek/` staat in `.gitignore`, zodat het boek niet op de site komt. Voor de pdf zet het script de hoofdstukken om naar één Markdown-sjabloon (`boek/werk/boek.md`) en maakt `netpdf` (netdocs) er de pdf van. Installeer het één keer met `dotnet tool install --global Net.Code.Pdf.Cli --prerelease`.
 
 ## Teksten bewerken en opmerkingen plaatsen
 
@@ -32,13 +54,13 @@ node tools/bewerk.mjs
 
 Open daarna http://localhost:4321. Je ziet de echte pagina's, met onderaan een balk. Nodig: Node.js, verder niets. De editor draait alleen op je eigen computer; de gepubliceerde site blijft gewone HTML.
 
-- **Bewerken:** klik in een tekst en typ. Ctrl+S slaat op in het HTML-bestand. Enter maakt een nieuwe alinea of een nieuw punt, Shift+Enter een nieuwe regel.
+- **Bewerken:** klik in een tekst en typ. Ctrl+S slaat op in het `.md`-bestand en bouwt de pagina opnieuw. Enter maakt een nieuwe alinea of een nieuw punt, Shift+Enter een nieuwe regel.
 - **Blokken:** kies in de balk het blok rond de cursor en verplaats, dupliceer of verwijder het. Dat wordt meteen opgeslagen. *Terugdraaien* maakt de laatste keer opslaan ongedaan, zolang de editor draait.
 - **Titels:** pas je een titel aan, dan volgen het menu, de inhoudsopgave en 'Volgend deel' vanzelf.
 - **Bekijken:** schakelt het bewerken uit, zodat links en rekentools gewoon werken.
 - **Opmerking:** selecteer tekst, of klik op *Opmerking* en wijs iets aan. Handig voor wat je niet zelf wilt aanpassen.
 
-Teksten die `js/site.js` maakt, zoals de uitkomsten van de rekentools, pas je in dat bestand aan. Een opmerking erbij plaatsen kan wel.
+Teksten die `js/site.js` maakt, zoals de uitkomsten van de rekentools, pas je in dat bestand aan. De rekentools zelf staan in `inhoud/html/`. Tekst die verschilt tussen site en boek (`{{ … }}` of `:::if`) pas je in de `.md` aan. Een opmerking erbij plaatsen kan overal.
 
 De opmerkingen staan in `tools/opmerkingen.json`. Dat bestand staat in `.gitignore` en komt dus niet op de site.
 
@@ -84,4 +106,4 @@ gh api -X PUT repos/co-creative/hoe-economie-werkt/pages -F https_enforced=true
 
 Verifieer het domein ook voor de organisatie (Organization settings → Pages → Add a domain). GitHub geeft dan een TXT-record om toe te voegen, zodat niemand anders het domein aan een eigen repository kan koppelen.
 
-Wijzig je `css/site.css` of `js/site.js`, pas dan in elke pagina het nummer achter `?v=` aan. Anders tonen browsers nog even de oude, bewaarde versie.
+Wijzig je `css/site.css` of `js/site.js`, draai dan `node tools/bouw.mjs`: dat zet een nieuw nummer achter `?v=`, zodat browsers niet de oude, bewaarde versie tonen.

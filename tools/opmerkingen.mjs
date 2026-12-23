@@ -66,6 +66,16 @@ export function regel(src, { citaat, voor = '', sectie }) {
   return { regel: src.slice(0, at).split('\n').length, exact: p >= 0 };
 }
 
+/* Hetzelfde voor een pagina uit inhoud/*.md: de opmaak telt niet mee bij het zoeken. */
+export function regelMd(src, { citaat, sectie }) {
+  const plat = r => r.replace(/\[\^[^\]]+\]/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '').replace(/\*\*|\*|\\/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  const regels = src.split('\n'), zoek = String(citaat || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  let i = zoek ? regels.findIndex(r => plat(r).includes(zoek)) : -1;
+  const exact = i >= 0;
+  if (i < 0 && sectie) i = regels.findIndex(r => new RegExp(`(#|id=)${sectie}(\\s|\\}|$)`).test(r));
+  return i < 0 ? null : { regel: i + 1, exact };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), m = a.indexOf('--map');
   const map = m >= 0 ? path.resolve(a.splice(m, 2)[1]) : path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -78,8 +88,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const l = lijst(map).filter(o => wat === 'alles' || o.open);
       if (!l.length) console.log('Geen opmerkingen.');
       for (const o of l) {
-        const f = path.join(map, o.pagina), r = fs.existsSync(f) ? regel(fs.readFileSync(f, 'utf8'), o) : null;
-        console.log(`[${o.id}] ${o.pagina}${r ? ':' + r.regel : ''}${o.sectie ? ' #' + o.sectie : ''}${o.open ? '' : ' (afgehandeld)'}`);
+        const md = path.join(map, 'inhoud', o.pagina.replace(/\.html$/, '.md')), f = path.join(map, o.pagina);
+        const r = fs.existsSync(md) ? regelMd(fs.readFileSync(md, 'utf8'), o) : fs.existsSync(f) ? regel(fs.readFileSync(f, 'utf8'), o) : null;
+        console.log(`[${o.id}] ${fs.existsSync(md) ? 'inhoud/' + path.basename(md) : o.pagina}${r ? ':' + r.regel : ''}${o.sectie ? ' #' + o.sectie : ''}${o.open ? '' : ' (afgehandeld)'}`);
         if (o.element) console.log(`  op: ${o.element}`);
         if (o.citaat) console.log(`  bij: "${o.citaat}"${r && r.exact ? '' : ' (staat niet letterlijk in de bron: gewijzigd of door js/site.js gemaakt)'}`);
         o.berichten.forEach(b => console.log(`  ${b.van}: ${b.tekst.replace(/\n/g, '\n    ')}`));

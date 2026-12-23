@@ -13,6 +13,7 @@
 //   **vet**, *cursief*, [link](adres), \ aan het einde van een regel: nieuwe regel. Gewone HTML in de tekst blijft staan.
 import fs from 'node:fs';
 import path from 'node:path';
+import { dom, attrLijst } from './html.mjs';
 
 // blokken die niet gesloten worden, en blokken waarvan de inhoud letterlijk blijft staan
 export const BLAD = new Set(['toc', 'pageBreak', 'spacer']);
@@ -65,8 +66,8 @@ export function lees(src, bestand = '') {
     i++;
   }
   const noten = {}, wortel = { type: 'wortel', kids: [], van: i }, stapel = [wortel];
-  let attrs = null;
-  const voeg = n => { if (attrs) { n.a = { ...attrs, ...n.a, klassen: [...attrs.klassen, ...(n.a?.klassen || [])] }; attrs = null; } n.a ||= { klassen: [] }; stapel.at(-1).kids.push(n); return n; };
+  let attrs = null, attrRegel;
+  const voeg = n => { n.attrRegel = attrs ? attrRegel : undefined; if (attrs) { n.a = { ...attrs, ...n.a, klassen: [...attrs.klassen, ...(n.a?.klassen || [])] }; attrs = null; } n.a ||= { klassen: [] }; stapel.at(-1).kids.push(n); return n; };
   while (i < regels.length) {
     const r = regels[i], start = i;
     let m;
@@ -85,18 +86,18 @@ export function lees(src, bestand = '') {
       if (!BLAD.has(naam) && naam !== 'html') stapel.push(n);
       i++; continue;
     }
-    if ((m = r.match(/^\{(?!\{)(.*)\}\s*$/))) { attrs = leesAttrs(m[1]); i++; continue; }
+    if ((m = r.match(/^\{(?!\{)(.*)\}\s*$/))) { attrs = leesAttrs(m[1]); attrRegel = i; i++; continue; }
     if ((m = r.match(/^(#{1,6})\s+(.*?)(?:\s+\{([^{}]*)\})?\s*$/))) { voeg({ type: 'kop', niveau: m[1].length, tekst: m[2], a: m[3] ? leesAttrs(m[3]) : undefined, van: start, tot: i }); i++; continue; }
     if ((m = r.match(/^\[\^([^\]]+)\]:\s*\[((?:\\.|[^\]\\])*)\]\((.*)\)\s*$/))) {
       if (noten[m[1]]) fout(i, `bron [^${m[1]}] staat er twee keer`);
       noten[m[1]] = { titel: m[2].replace(/\\(.)/g, '$1'), url: m[3] }; i++; continue;
     }
     if ((m = r.match(/^(- |\d+\. )/))) {
-      const n = voeg({ type: 'lijst', geordend: m[1] !== '- ', items: [], van: start });
+      const n = voeg({ type: 'lijst', geordend: m[1] !== '- ', items: [], itemRegels: [], van: start });
       while (i < regels.length && /^(- |\d+\. )/.test(regels[i]) === true && (/^- /.test(regels[i]) !== n.geordend)) {
-        const it = [regels[i].replace(/^(- |\d+\. )/, '')];
+        const it = [regels[i].replace(/^(- |\d+\. )/, '')], b = i;
         for (i++; i < regels.length && /^ {2,}\S/.test(regels[i]); i++) it.push(regels[i].trim());
-        n.items.push(it.join('\n'));
+        n.items.push(it.join('\n')); n.itemRegels.push([b, i - 1]);
       }
       n.tot = i - 1; continue;
     }
@@ -105,7 +106,7 @@ export function lees(src, bestand = '') {
     voeg({ type: 'alinea', tekst: lijnen.join('\n'), van: start, tot: i - 1 });
   }
   if (stapel.length > 1) fout(stapel.at(-1).van, `:::${stapel.at(-1).naam} wordt niet gesloten`);
-  return { meta, boom: wortel, noten };
+  return { meta, boom: wortel, noten, regels };
 }
 
 /* ---- tekst in een alinea ---- */
@@ -172,6 +173,8 @@ export function html(boom, opties) {
     bron: (n, plakt) => `${plakt ? '&nbsp;' : ''}<a class="bron" href="${n.url}" title="${n.titel}">[bron]</a>`,
   };
   const inl = t => inline(t, ctx);
+  let inIf = 0;
+  const M = (n, soort, info = {}) => opties.merk ? opties.merk(n, soort, { ...info, inIf: inIf > 0 }) : '';
   const tagVan = (n, standaard) => n.a.tag ?? standaard;
   const blokken = (kids, top) => {
     const uit = [];
@@ -179,7 +182,7 @@ export function html(boom, opties) {
       const n = kids[k];
       if (top && n.type === 'kop' && n.niveau === 2) { // een ## op het hoogste niveau: een <section> tot de volgende ##
         let e = k + 1; while (e < kids.length && !(kids[e].type === 'kop' && kids[e].niveau === 2) && !(kids[e].type === 'blok' && kids[e].naam === 'section')) e++;
-        uit.push(`<section${htmlAttrs(n.a)}>\n<h2>${inl(n.tekst)}</h2>\n${blokken(kids.slice(k + 1, e), false)}\n</section>`);
+        uit.push(`<section${htmlAttrs(n.a)}>\n<h2${M(n, 'tekst')}>${inl(n.tekst)}</h2>\n${blokken(kids.slice(k + 1, e), false)}\n</section>`);
         k = e - 1; continue;
       }
       uit.push(blok(n));
@@ -188,12 +191,12 @@ export function html(boom, opties) {
   };
   const blok = n => {
     switch (n.type) {
-      case 'kop': return `<h${n.niveau}${htmlAttrs(n.a)}>${inl(n.tekst)}</h${n.niveau}>`;
+      case 'kop': return `<h${n.niveau}${htmlAttrs(n.a)}${M(n, 'tekst')}${n.niveau > 2 ? M(n, 'blok') : ''}>${inl(n.tekst)}</h${n.niveau}>`;
       case 'alinea': {
         const t = tagVan(n, 'p');
-        return t === '-' ? inl(n.tekst) : `<${t}${htmlAttrs(n.a)}>${inl(n.tekst)}</${t}>`;
+        return t === '-' ? (opties.merk ? `<span${M(n, 'tekst')}>${inl(n.tekst)}</span>` : inl(n.tekst)) : `<${t}${htmlAttrs(n.a)}${M(n, 'tekst')}${M(n, 'blok')}>${inl(n.tekst)}</${t}>`;
       }
-      case 'lijst': { const t = n.geordend ? 'ol' : 'ul'; return `<${t}${htmlAttrs(n.a)}>\n${n.items.map(x => `<li>${inl(x)}</li>`).join('\n')}\n</${t}>`; }
+      case 'lijst': { const t = n.geordend ? 'ol' : 'ul'; return `<${t}${htmlAttrs(n.a)}>\n${n.items.map((x, i) => `<li${M(n, 'tekst', { item: i })}${M(n, 'blok', { item: i })}>${inl(x)}</li>`).join('\n')}\n</${t}>`; }
       case 'html': return n.a.bestand ? fs.readFileSync(path.join(opties.map, n.a.bestand), 'utf8').replace(/\r\n/g, '\n').replace(/\n$/, '') : n.ruw;
       case 'staven': return n.ruw.split('\n').filter(r => r.trim()).map(r => {
         const [label, tekst, breedte, ...soort] = r.replace(/^- /, '').split(/\s*\|\s*/);
@@ -202,7 +205,8 @@ export function html(boom, opties) {
       case 'blok': {
         if (n.naam === 'if') {
           const veld = n.a.tag;
-          return opties.data?.[veld] ? blokken(n.kids, false) : '';
+          if (!opties.data?.[veld]) return '';
+          inIf++; const h = blokken(n.kids, false); inIf--; return h;
         }
         if (BLAD.has(n.naam)) return '';
         if (n.naam === 'rekentool') {
@@ -213,13 +217,13 @@ export function html(boom, opties) {
         }
         if (n.naam === 'dl') return `<dl${htmlAttrs(n.a)}>\n${n.kids.map(d => {
           const [term, ...def] = d.tekst.split(/\n: /), m = term.match(/^(.*?)(?:\s+\{([^{}]*)\})?$/s);
-          return `<div><dt${m[2] ? htmlAttrs(leesAttrs(m[2])) : ''}>${inl(m[1])}</dt><dd>${inl(def.join('\n'))}</dd></div>`;
+          return `<div${M(d, 'blok')}><dt${m[2] ? htmlAttrs(leesAttrs(m[2])) : ''}${M(d, 'tekst', { deel: 'dt' })}>${inl(m[1])}</dt><dd${M(d, 'tekst', { deel: 'dd' })}>${inl(def.join('\n'))}</dd></div>`;
         }).join('\n')}\n</dl>`;
         const [tag, klasse] = ALIAS[n.naam] || [n.naam, ''];
         if (!TAGS.has(tag)) throw new MdFout(`Onbekend blok :::${n.naam} (regel ${n.van + 1})`);
         const a = { ...n.a, klassen: [...(klasse ? [klasse] : []), ...n.a.klassen] };
         const titel = n.a.kop !== undefined ? `<b>${inl(n.a.kop)}</b>` : '';
-        return `<${tag}${htmlAttrs(a)}>${titel}\n${blokken(n.kids, false)}\n</${tag}>`;
+        return `<${tag}${htmlAttrs(a)}${['section', 'header', 'main'].includes(tag) ? '' : M(n, 'blok')}>${titel}\n${blokken(n.kids, false)}\n</${tag}>`;
       }
     }
     throw new MdFout('Onbekend soort blok: ' + n.type);
@@ -232,3 +236,43 @@ export const inhoud = boom => {
   const uit = [], loop = n => { for (const k of n.kids || []) { if (k.type === 'kop' && k.niveau === 2 && k.a.id && k.a.inhoud !== 'nee') uit.push({ id: k.a.id, tekst: k.a.kort ?? k.tekst }); if (k.type === 'blok' && k.naam !== 'if') loop(k); } };
   loop(boom); return uit;
 };
+
+/* ---- terug van HTML naar Markdown (voor tools/omzetten.mjs en de editor) ---- */
+export const escMd = t => t.replace(/[ \t\n\r]+/g, ' ').replace(/[\\*[\]]/g, '\\$&').replace(/\{\{/g, '\\{\\{').replace(/\|/g, '\\|');
+export const attrsObj = n => {
+  const a = { klassen: [] };
+  for (const [k, v] of attrLijst(n.attrs)) { if (k === 'class') a.klassen = v.split(/\s+/).filter(Boolean); else if (k === 'id') a.id = v; else a[k] = v; }
+  return a;
+};
+export const heeftAttrs = a => a.klassen.length || Object.keys(a).length > 1;
+// kids: knopen uit dom(src); label(titel, url): de naam van de bron, of null (dan blijft de link HTML);
+// Fout: zonder Fout blijft wat geen Markdown kan worden gewoon HTML
+export function naarMd(kids, src, label, Fout) {
+  let uit = '';
+  const nee = t => { if (Fout) throw new Fout(t); return false; };
+  const ruw = k => src.slice(k.start, k.openEnd) + naarMd(k.kids, src, label, Fout) + `</${k.tag}>`;
+  for (const k of kids) {
+    if (!k.tag) { uit += escMd(k.tekst); continue; }
+    const a = attrsObj(k), i = src.slice(k.openEnd, k.closeStart);
+    if (k.tag === 'a' && a.klassen.join(' ') === 'bron' && i === '[bron]' && a.href && a.title !== undefined && Object.keys(a).length === 3) {
+      const l = label(a.title, a.href);
+      if (l && (uit.endsWith('&nbsp;') || uit.endsWith('\u00a0') || / $/.test(uit) || uit === '' || nee('bron zonder spatie ervoor'))) {
+        uit = uit.replace(/(&nbsp;|\u00a0)$/, '');
+        uit += `[^${l}]`; continue;
+      }
+    }
+    if ((k.tag === 'b' || k.tag === 'i') && !heeftAttrs(a) && k.kids.length) {
+      const t = naarMd(k.kids, src, label, Fout), m = k.tag === 'b' ? '**' : '*';
+      if (!(!t.trim() || /^\s|\s$/.test(t) || (k.tag === 'i' && /^\*|\*$/.test(t))) || nee('vet of cursief met spaties aan de rand')) { uit += m + t + m; continue; }
+    }
+    if (k.tag === 'a' && attrLijst(k.attrs).length === 1 && a.href !== undefined && !/[()\s]/.test(a.href)) { uit += `[${naarMd(k.kids, src, label, Fout)}](${a.href})`; continue; }
+    if (k.tag === 'br') { uit += src.slice(k.start, k.end); continue; }
+    uit += ruw(k);
+  }
+  return uit;
+}
+// een stuk HTML uit de editor; noten: de bronnen van de pagina
+export function htmlNaarMd(html, noten) {
+  const terug = new Map(Object.entries(noten).map(([naam, n]) => [n.titel + '|' + n.url, naam]));
+  return naarMd(dom(html).kids, html, (t, u) => terug.get(t + '|' + u) ?? null).trim().replace(/^(#{1,6}\s|- |\d+\. |:::|\{|: )/, m => '\\' + m);
+}
