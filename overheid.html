@@ -9,7 +9,7 @@
 <meta property="og:description" content="De overheid is scheidsrechter, verzekeraar en grote klant tegelijk. Wat doet ze, hoe betaalt ze dat, en waar wringt het?">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="css/site.css?v=423fec85">
-<script src="js/site.js?v=ab4f8e05" defer></script>
+<script src="js/site.js?v=d12cd1cb" defer></script>
 </head>
 <body>
 <header class="deelkop donker"><div class="wrap">
@@ -95,27 +95,29 @@
 <section id="vermogen">
   <h2>Vermogensbelasting</h2>
   <p class="lead">Een vermogensbelasting gaat over wat je bezit, los van wat je verdient. Je betaalt elk jaar opnieuw een percentage van je spaargeld, aandelen, bedrijf of vastgoed, ook als dat bezit niets opbrengt.</p>
-  <p>Dat is iets anders dan een belasting op wat je vermogen opbrengt, of op een huis dat je koopt of erft. Zulke belastingen bestaan bijna overal. Wie een vermogensbelasting wil, moet dus ook zeggen of die er bovenop komt, of iets anders vervangt. Wat België vandaag al heft, lees je bij <a href="belgie-begroting.html#vermogen-vandaag">Belasting op vermogen</a>.</p>
+  <p>Dat is iets anders dan een belasting op wat je vermogen opbrengt, zoals een meerwaardebelasting, die alleen de winst belast als je verkoopt. Het is ook iets anders dan een belasting op een huis dat je koopt of erft. Zulke belastingen bestaan bijna overal. Wie een vermogensbelasting wil, moet dus ook zeggen of die er bovenop komt, of iets anders vervangt. Wat België vandaag al heft, lees je bij <a href="belgie-begroting.html#vermogen-vandaag">Belasting op vermogen</a>.</p>
 
   <h3>Wat blijft er over van je opbrengst?</h3>
+  <p>Vergelijk de twee. Een vermogensbelasting neemt elk jaar een stukje van wat je bezit, ook als het niets opbracht. Een meerwaardebelasting, of vermogenswinstbelasting, neemt een deel van de winst, en als er geen winst is, betaal je niets. België heeft sinds 2026 een meerwaardebelasting van 10%, maar geen algemene vermogensbelasting.</p>
   <div class="donker toneel" id="reken-vermogen">
     <svg id="tglas" class="tafereel" role="img" aria-label="Drie glazen: je opbrengst, wat er overblijft na inflatie, en wat er overblijft na belasting"></svg>
   <div class="calc paneel">
     <div>
-      <label for="rd">Rendement per jaar <b id="rdv"></b></label><input type="range" id="rd" min="0" max="10" step="0.5" value="4">
+      <div class="keuze" role="group" aria-label="Kies een soort belasting"><button type="button" id="bv" aria-pressed="true">Vermogensbelasting</button><button type="button" id="bm" aria-pressed="false">Meerwaardebelasting</button></div>
+      <label for="rd">Rendement per jaar <b id="rdv"></b></label><input type="range" id="rd" min="-6" max="10" step="0.5" value="4">
       <label for="if">Inflatie <b id="ifv"></b></label><input type="range" id="if" min="0" max="6" step="0.5" value="2">
-      <label for="vt">Vermogensbelasting <b id="vtv"></b></label><input type="range" id="vt" min="0" max="3" step="0.1" value="1">
-      <p class="small">Dit geldt alleen voor het deel van het vermogen dat belast wordt. In veel voorstellen ligt er een hoge drempel, en daaronder betaal je niets. Andere belastingen op de opbrengst zijn niet meegeteld. Rood is wat er van je vermogen zelf af gaat.</p>
+      <label for="vt"><span id="vtn">Vermogensbelasting, op je hele vermogen</span> <b id="vtv"></b></label><input type="range" id="vt" min="0" max="3" step="0.1" value="1">
+      <p class="small" id="vtu">Dit geldt alleen voor het deel van het vermogen dat belast wordt. In veel voorstellen ligt er een hoge drempel, en daaronder betaal je niets. Andere belastingen op de opbrengst zijn niet meegeteld. Rood is wat er van je vermogen zelf af gaat.</p>
     </div>
     <div class="out" aria-live="polite">
       <div><span>Opbrengst van € 100 vermogen</span><b id="o1"></b></div>
       <div><span>Verlies aan koopkracht door inflatie</span><b id="o2"></b></div>
-      <div><span>Vermogensbelasting</span><b id="o3"></b></div>
+      <div><span id="o3n">Vermogensbelasting</span><b id="o3"></b></div>
       <div class="hot"><span>Zo veel rijker ben je echt na een jaar</span><b id="o4"></b></div>
       <p id="ot"></p>
     </div>
   </div></div>
-  <p>1% klinkt weinig, maar het kan een groot deel van je echte opbrengst opslokken. In een slecht beursjaar betaal je zelfs belasting terwijl je vermogen krimpt.</p>
+  <p>Een vermogensbelasting van 1% klinkt weinig, maar ze kan een groot deel van je echte opbrengst opslokken. In een slecht beursjaar betaal je zelfs belasting terwijl je vermogen krimpt. Een meerwaardebelasting volgt de winst: in een slecht jaar betaal je niets. Ze belast wel ook de winst die alleen de inflatie goedmaakt, waardoor ze op je echte opbrengst zwaarder weegt dan het tarief doet vermoeden.</p>
 
   <h3>Waar botst een vermogensbelasting met de basisprincipes?</h3>
   <div class="grid rijen">

@@ -242,27 +242,43 @@ $('bakebar').innerHTML=bake.map(([t,v,c])=>`<div style="width:${v}%;background:$
 $('bakekeys').innerHTML=bake.map(([t,v,c])=>`<span style="--c:${c}">${t}: € ${v}</span>`).join('');
 }
 
-/* vermogensbelasting, per € 100 belast vermogen */
+/* vermogensbelasting of meerwaardebelasting, per € 100 belast vermogen */
 if($('rd')){
 const gl=$('tglas'),hoog=14;
+let mw=false;const tarief={v:1,m:10};
 const bouwGlas=smal=>{const W=smal?440:840,b=smal?84:120,mid=i=>W/6*(1+2*i);
   gl.setAttribute('viewBox',`0 0 ${W} 330`);
   gl.innerHTML=`<rect width="${W}" height="330" fill="#33203b"/><rect y="226" width="${W}" height="104" fill="#241529"/>
   ${reeks(3,i=>zet(mid(i),226,`<rect class="peil spook" x="${-b/2+5}" y="-140" width="${b-10}" height="140"/><rect class="peil${i===2?' goud':''}" id="gp${i}" x="${-b/2+5}" y="-140" width="${b-10}" height="140"/><path d="M${-b/2} -150V-6q0 6 6 6h${b-12}q6 0 6 -6V-150" fill="none" stroke="#f3e8f5" stroke-width="4" stroke-linecap="round"/><path d="M${b/2-16} -134v90" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".3"/><rect class="tekortpeil" id="gt${i}" x="${-b/2}" y="5" width="${b}" height="72"/>`)+tekst(mid(i),smal?28:30,'gn'+i)+tekst(mid(i),smal?56:60,'gw'+i,'groot'))}
   ${[0,1].map(i=>zet((mid(i)+mid(i+1))/2,0,`<g id="gd${i}">${reeks(4,j=>`<path class="drup" d="M0 118q9 13 0 19q-9 -6 0 -19" style="animation-delay:${-j*.4}s"/>`)}</g><ellipse class="plas" id="gl${i}" cy="290" rx="${smal?28:60}" ry="8"/>`)+tekst((mid(i)+mid(i+1))/2,320,'gx'+i)).join('')}`;calc();};
-const toonGlas=(r,i,t)=>{if(!$('gp0'))return;const w=[r,r-i,Math.round(10*(r-i-t))/10],e=x=>(x<0?'\u2212':'')+'€ '+nl(Math.abs(x),2);
-  ['Opbrengst','Na inflatie','Na belasting'].forEach((n,k)=>{$('gn'+k).textContent=n;$('gw'+k).textContent=e(w[k]);$('gp'+k).style.transform=`scaleY(${Math.max(0,w[k])/10})`;$('gt'+k).style.transform=`scaleY(${Math.max(0,-w[k])/9})`;
-    gl.querySelectorAll('.spook')[k].style.transform=`scaleY(${k?Math.max(0,w[k-1])/10:0})`;$('gw'+k).setAttribute('class','groot'+(w[k]<0?' rood':k===2&&w[k]>0?' goud':''))});
-  [[i,'inflatie'],[t,'belasting']].forEach(([v,n],k)=>{$('gd'+k).style.opacity=v?1:0;$('gl'+k).style.transform=`scale(${Math.sqrt(v/6)})`;$('gx'+k).textContent=v?n:''});};
-const calc=()=>{const r=+$('rd').value,i=+$('if').value,t=+$('vt').value,echt=r-i,over=Math.round(10*(echt-t))/10;
-  const e=x=>(x<0?'\u2212':'')+'€ '+nl(Math.abs(x),2);
+const e=x=>(x<0?'\u2212':'')+'€ '+nl(Math.abs(x),2),r2=x=>Math.round(100*x)/100;
+const toonGlas=(r,i,b)=>{if(!$('gp0'))return;const w=[r,r2(r-i),r2(r-i-b)];
+  ['Opbrengst','Na inflatie','Na belasting'].forEach((n,k)=>{$('gn'+k).textContent=n;$('gw'+k).textContent=e(w[k]);$('gp'+k).style.transform=`scaleY(${Math.min(1,Math.max(0,w[k])/10)})`;$('gt'+k).style.transform=`scaleY(${Math.min(1,Math.max(0,-w[k])/9)})`;
+    gl.querySelectorAll('.spook')[k].style.transform=`scaleY(${k?Math.min(1,Math.max(0,w[k-1])/10):0})`;$('gw'+k).setAttribute('class','groot'+(w[k]<0?' rood':k===2&&w[k]>0?' goud':''))});
+  [[i,'inflatie'],[b,'belasting']].forEach(([v,n],k)=>{$('gd'+k).style.opacity=v?1:0;$('gl'+k).style.transform=`scale(${Math.sqrt(Math.min(v,6)/6)})`;$('gx'+k).textContent=v?n:''});};
+const calc=()=>{const r=+$('rd').value,i=+$('if').value,t=+$('vt').value,echt=r2(r-i);
+  const b=mw?r2(Math.max(0,r)*t/100):t,over=r2(echt-b),naam=mw?'meerwaardebelasting':'vermogensbelasting';
   $('rdv').textContent=pct(r);$('ifv').textContent=pct(i);$('vtv').textContent=pct(t);
-  $('o1').textContent=e(r);$('o2').textContent=e(-i);$('o3').textContent=e(-t);$('o4').textContent=e(over);
-  toonGlas(r,i,t);
-  $('ot').textContent=!t?(echt>0?'Zonder vermogensbelasting hou je je hele echte opbrengst.':echt?'De inflatie is hoger dan je opbrengst, dus je vermogen verliest koopkracht, ook zonder vermogensbelasting.':'De inflatie eet je hele opbrengst op, ook zonder vermogensbelasting.')
+  $('o1').textContent=e(r);$('o2').textContent=e(-i);$('o3').textContent=e(-b);$('o4').textContent=e(over);
+  toonGlas(r,i,b);
+  $('ot').textContent=!t?(r<0?`Je vermogen krimpt, ook zonder ${naam}.`:echt>0?`Zonder ${naam} hou je je hele echte opbrengst.`:echt?`De inflatie is hoger dan je opbrengst, dus je vermogen verliest koopkracht, ook zonder ${naam}.`:`De inflatie eet je hele opbrengst op, ook zonder ${naam}.`)
+    :mw?(r<=0?'Je maakt geen winst, dus je betaalt geen meerwaardebelasting. Een vermogensbelasting zou je nu wel betalen.'
+      :echt<=0?'Je betaalt belasting op winst die alleen de inflatie goedmaakt. Echt rijker word je niet.'
+      :!i?`De belasting neemt ${pct(t)} van je winst.`
+      :`De belasting is ${pct(t)} van je winst, maar ${nl(100*b/echt)}% van je echte opbrengst, omdat ook de winst die alleen de inflatie goedmaakt belast wordt.`)
+    :r<0?'Je vermogen krimpt, en toch betaal je de belasting. Een meerwaardebelasting zou je nu niet betalen.'
     :echt<=0?'Ook zonder belasting word je niet rijker, want de inflatie is minstens even hoog als je opbrengst. De belasting komt daar nog bij.'
     :over<0?'De belasting is hoger dan je echte opbrengst, dus je vermogen verliest koopkracht.'
     :`De belasting neemt ${nl(100*t/echt)}% van je echte opbrengst.`;};
+const kies=m=>{if(m===mw)return;tarief[mw?'m':'v']=+$('vt').value;mw=m;const vt=$('vt');
+  $('bv').setAttribute('aria-pressed',!mw);$('bm').setAttribute('aria-pressed',mw);
+  [vt.min,vt.max,vt.step]=mw?[0,50,1]:[0,3,0.1];vt.value=tarief[mw?'m':'v'];
+  $('vtn').textContent=mw?'Meerwaardebelasting, op je winst':'Vermogensbelasting, op je hele vermogen';
+  $('o3n').textContent=mw?'Meerwaardebelasting':'Vermogensbelasting';
+  $('vtu').textContent=mw?'We rekenen alsof je elk jaar verkoopt en de winst belast wordt. In België is de eerste 10.000 euro winst per jaar vrijgesteld. Rood is wat er van je vermogen zelf af gaat.'
+    :'Dit geldt alleen voor het deel van het vermogen dat belast wordt. In veel voorstellen ligt er een hoge drempel, en daaronder betaal je niets. Andere belastingen op de opbrengst zijn niet meegeteld. Rood is wat er van je vermogen zelf af gaat.';
+  calc();};
+$('bv').addEventListener('click',()=>kies(false));$('bm').addEventListener('click',()=>kies(true));
 ['rd','if','vt'].forEach(i=>$(i).addEventListener('input',calc));toneel(gl,bouwGlas);
 }
 
