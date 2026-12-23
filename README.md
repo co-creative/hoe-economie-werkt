@@ -5,7 +5,8 @@ De basis van economie in gewone taal, toegepast op België. Statische pagina's m
 | Bestand | Inhoud |
 |---|---|
 | `index.html` | Startpagina: kringloop, overzicht van de acht delen, rekentools en mythes |
-| `basis.html`, `geld.html`, `welvaart.html`, `groei.html`, `systemen.html` (Markt of plan), `overheid.html`, `beleid.html`, `belgie.html` | De acht delen, in leesvolgorde |
+| `basis.html`, `geld.html`, `welvaart.html`, `groei.html`, `systemen.html` (Vrije markt), `overheid.html`, `beleid.html`, `belgie.html` | De acht delen, in leesvolgorde |
+| `belgie-begroting.html`, `belgie-beleid.html` | Vervolg van het deel België. Wat specifiek over België gaat, hoort op een van de drie Belgische pagina's |
 | `woordenlijst.html` | Woordenlijst en bronnen |
 | `css/site.css` | Alle vormgeving; de kleuren staan bovenaan |
 | `js/site.js` | De rekentools en grafieken |
