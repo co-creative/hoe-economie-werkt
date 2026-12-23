@@ -12,6 +12,7 @@ import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { deflateRawSync, crc32 } from 'node:zlib';
+import { TEKENINGEN, staven, verdeling } from './boek-figuren.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOEK = join(ROOT, 'boek');
@@ -62,28 +63,27 @@ const geladen = () => new Promise(ok => { const f = m => { if (m.method === 'Pag
 const open = async url => { const klaar = geladen(); await pagina('Page.navigate', { url }); await klaar; };
 const evalueer = async expr => { const r = await pagina('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
 
-// De rekentools staan in het boek als figuur: de tool in een of meer standen, zonder knoppen of schuifjes,
-// met een bijschrift dat zegt wat je ziet. 'standen': [label, code die de stand instelt]. In die code
-// bestaan klik(selector) en zet(id, waarde).
+// De rekentools staan in het boek als één tekening die het idee uitlegt (zie boek-figuren.mjs),
+// met een bijschrift dat zegt wat je ziet, en een link naar de tool op de site.
 const TOOLS = {
-  'reken-ruil': { titel: 'Waarom drijven landen handel?', standen: [['Ieder voor zich', ''], ['Elk land doet waar het relatief het best in is', "klik('#rknop')"], ['Na de handel', "klik('#rknop')"]], bijschrift: 'Als elk land de helft van zijn werk aan wijn en de helft aan stof besteedt, dan maken ze samen 7 miljoen flessen wijn en 4,5 miljoen meter stof. Legt Portugal zich vooral op wijn toe en Engeland helemaal op stof, dan maken ze met hetzelfde werk 8 miljoen flessen en 5 miljoen meter. Daarna ruilen ze: Portugal stuurt 3 miljoen flessen naar Engeland en krijgt er 2 miljoen meter stof voor terug, zodat elk land meer heeft dan zonder handel.' },
-  'reken-prijs': { titel: 'Wat doet een maximumprijs?', standen: [['Een maximumprijs onder het evenwicht', ''], ['Een minimumprijs boven het evenwicht', "klik('#pm2'); zet('pc', 80)"]], bijschrift: 'Bij een maximumprijs van € 30 willen mensen 70 ventilatoren kopen, maar bedrijven maken er maar 30: er is een tekort van 40. Bij een minimumprijs van € 80 willen bedrijven er 80 verkopen, maar kopen mensen er maar 20: er blijft een overschot van 60 liggen.' },
-  'reken-co2': { titel: 'Wie moet eerst minder CO2 uitstoten?', standen: [['Iedereen de helft minder', ''], ['Een prijs van € 200 per ton', "klik('#ykp')"]], bijschrift: 'Beide aanpakken halen hetzelfde doel: 45.000 ton uitstoot. Als iedereen de helft minder moet uitstoten, dan kost dat € 11,3 miljoen. Met een prijs van € 200 per ton schakelen stroom en cement vanzelf om, omdat dat voor hen goedkoper is dan betalen, en betaalt de luchtvaart. Dat kost maar € 4,7 miljoen, en de overheid krijgt er € 9 miljoen bij, die ze kan teruggeven of gebruiken om andere belastingen te verlagen.' },
-  'reken-lening': { titel: 'Hoe maakt een bank geld?', standen: [['Je leent € 10.000', "klik('#next')"], ['Je lost de lening af', "for (let i = 0; i < 4; i++) klik('#next')"]], bijschrift: 'Je hebt € 2.000 gespaard en leent € 10.000. De bank zet dat bedrag op je rekening en noteert een even grote schuld: er is nu € 10.000 meer geld, gemaakt met één boeking. Je betaalt er de aannemer mee, het geld gaat rond en komt via je loon bij je terug. Als je de lening aflost, dan schrapt de bank je schuld en het geld dat ze bij de lening maakte. Wat overblijft, is € 1.600 bij jou en de € 400 rente bij anderen: samen weer € 2.000, net als bij het begin.' },
-  'reken-sparen': { titel: 'Wat is je spaargeld later waard?', standen: [['', '']], bijschrift: 'Als je 30 jaar lang € 100 per maand opzijzet tegen 5% rendement per jaar, dan heb je op het einde € 83.226, terwijl je zelf € 36.000 inlegde. Het grootste deel is dus rente op rente. Door 2% inflatie per jaar koop je daarmee wel maar evenveel als met € 45.947 vandaag.' },
-  'reken-groei': { titel: '1% of 2% groei, maakt dat uit?', standen: [['', '']], bijschrift: 'Twee landen beginnen met hetzelfde inkomen van € 100. Na 50 jaar is het inkomen bij 1% groei per jaar € 164 en bij 2% groei € 269. Het land dat 2% groeit, is dan 64% rijker, ook al lijkt het verschil per jaar klein.' },
-  'reken-bakkers': { titel: 'Hoeveel bakkers telt het dorp?', standen: [['Eén bakker', ''], ['Vijf bakkers die concurreren', "zet('mn', 5)"], ['Vijf bakkers die de prijs afspreken', "klik('#mk2')"]], bijschrift: 'Een brood bakken kost € 2. Eén bakker met een monopolie vraagt € 5 en verkoopt 300 broden per dag, met € 900 extra winst. Met vijf bakkers die concurreren, zakt de prijs naar € 3: er worden 500 broden verkocht en de extra winst daalt tot € 500. Spreken diezelfde vijf bakkers de prijs af, dan zijn we terug bij € 5 en 300 broden, alsof er maar één bakker was. Dat is een kartel.' },
-  'reken-vermogen': { titel: 'Vermogensbelasting of meerwaardebelasting?', standen: [['Vermogensbelasting', ''], ['Meerwaardebelasting', "klik('#bm')"]], bijschrift: 'Een vermogen van € 100 brengt 4% op, maar door 2% inflatie is de echte opbrengst maar € 2. Een vermogensbelasting van 1% neemt € 1, dus de helft van die echte opbrengst. Een meerwaardebelasting van 10% neemt € 0,40, wat 20% van de echte opbrengst is, omdat ook de winst die alleen de inflatie goedmaakt belast wordt.' },
-  'reken-netto': { titel: 'Wie draagt netto bij?', standen: [['', '']], bijschrift: 'Per vijfde van de gezinnen, van het laagste inkomen links naar het hoogste rechts: boven de lijn wat een gezin gemiddeld ontvangt, onder de lijn wat het betaalt, en bovenaan het saldo per jaar. De laagste drie groepen ontvangen netto, de hoogste twee dragen netto bij: het rijkste vijfde gemiddeld € 70.333 per jaar. Het paneel onderaan toont de bedragen per post voor het middelste vijfde.' },
-  'reken-vergrijzing': { titel: 'Hoeveel werkenden per gepensioneerde?', standen: [['2025', ''], ['2070', "klik('#y70')"]], bijschrift: 'Als 73% van de mensen tussen 20 en 64 jaar werkt, zoals vandaag, dan dragen in 2025 26 werkenden samen 10 gepensioneerden. In 2070 zijn dat er nog 17, omdat er meer ouderen zijn. Meer mensen aan het werk is de belangrijkste manier om dat op te vangen.' },
-  'reken-schuld': { titel: 'Waar staat de Belgische schuld in 2040?', standen: [['', '']], bijschrift: 'Als de overheid elk jaar een tekort van 3% van het bbp heeft, de rente 2,1% is en de economie nominaal 3% per jaar groeit, dan loopt de schuld op tot 137% van het bbp in 2040.' },
+  'reken-ruil': { titel: 'Waarom drijven landen handel?', bijschrift: 'Zonder handel maakt elk land alles zelf en besteedt het de helft van zijn werk aan wijn en de helft aan stof. Samen hebben ze dan 7 miljoen flessen wijn en 4,5 miljoen meter stof. Als Portugal zich vooral op wijn toelegt en Engeland helemaal op stof, en ze daarna ruilen, dan hebben ze met hetzelfde werk 8 miljoen flessen en 5 miljoen meter.' },
+  'reken-prijs': { titel: 'Wat doet een maximumprijs?', bijschrift: 'Zonder ingreep ligt de prijs op € 50, waar evenveel ventilatoren gemaakt als gevraagd worden. Bij een maximumprijs van € 30 willen mensen er 70 kopen, maar maken bedrijven er maar 30: een tekort van 40. Bij een minimumprijs van € 80 willen bedrijven er 80 verkopen, maar kopen mensen er maar 20: een overschot van 60.' },
+  'reken-co2': { titel: 'Wie moet eerst minder CO2 uitstoten?', bijschrift: 'Wat het kost om de uitstoot van een elektriciteitscentrale, een cementfabriek en een luchtvaartmaatschappij samen tot 45.000 ton te verlagen. Elke aanpak haalt dat doel. Met een prijs van € 200 per ton schakelen stroom en cement vanzelf om, omdat dat voor hen goedkoper is dan betalen, en betaalt de luchtvaart. Dat kost even weinig als een overheid die precies weet waar het goedkoopst is, en de overheid krijgt er € 9 miljoen bij.' },
+  'reken-lening': { titel: 'Hoe maakt een bank geld?', bijschrift: 'Je hebt € 2.000 gespaard en leent € 10.000. De bank zet dat bedrag op je rekening en noteert een even grote schuld: er is € 10.000 geld bij, gemaakt met één boeking. Dat geld gaat rond, naar de aannemer en via je loon terug naar jou. Als je de lening aflost, dan schrapt de bank je schuld en het geld dat ze bij de lening maakte. Er is weer € 2.000, net als bij het begin.' },
+  'reken-sparen': { titel: 'Wat is je spaargeld later waard?', bijschrift: 'Als je 30 jaar lang € 100 per maand opzijzet tegen 5% rendement per jaar, dan heb je op het einde € 83.226, terwijl je zelf € 36.000 inlegde. Het grootste deel is rente op rente, en dat deel groeit vooral in de laatste jaren. Door 2% inflatie per jaar koop je met dat bedrag wel maar evenveel als met € 45.947 vandaag.' },
+  'reken-groei': { titel: '1% of 2% groei, maakt dat uit?', bijschrift: 'Twee landen beginnen met hetzelfde inkomen van € 100, na inflatie. Na 50 jaar is het inkomen bij 1% groei per jaar € 164 en bij 2% groei € 269: het land dat 2% groeit, is dan 64% rijker. Na 100 jaar is het verschil € 270 tegen € 724.' },
+  'reken-bakkers': { titel: 'Hoeveel bakkers telt het dorp?', bijschrift: 'Een brood bakken kost € 2. Eén bakker met een monopolie vraagt € 5 en verkoopt 300 broden per dag. Met vijf bakkers die concurreren, zakt de prijs naar € 3 en worden er 500 broden verkocht. Spreken die vijf bakkers de prijs af, dan zijn we terug bij € 5 en 300 broden, alsof er maar één bakker was. Dat is een kartel.' },
+  'reken-vermogen': { titel: 'Vermogensbelasting of meerwaardebelasting?', bijschrift: 'Een vermogen van € 100 brengt 4% op, maar 2% inflatie neemt de helft van die opbrengst weg. Een vermogensbelasting van 1% neemt € 1, de helft van de echte opbrengst. Een meerwaardebelasting van 10% neemt € 0,40, wat 20% van de echte opbrengst is, omdat ook de winst die alleen de inflatie goedmaakt belast wordt.' },
+  'reken-netto': { titel: 'Wie draagt netto bij?', bijschrift: 'Alles wat een gezin aan de overheid betaalt, min alles wat het terugkrijgt in geld en in diensten, gemiddeld per jaar en per vijfde van de gezinnen, van het laagste inkomen links naar het hoogste rechts. De laagste drie groepen ontvangen netto, de hoogste twee dragen netto bij. Cijfers voor 2022.' },
+  'reken-vergrijzing': { titel: 'Hoeveel werkenden per gepensioneerde?', bijschrift: 'Als 73% van de mensen tussen 20 en 64 jaar werkt, zoals vandaag, dan dragen in 2025 26 werkenden samen 10 gepensioneerden. In 2070 zijn dat er nog 17, omdat er meer ouderen zijn.' },
+  'reken-schuld': { titel: 'Waar staat de Belgische schuld in 2040?', bijschrift: 'Als de overheid elk jaar een primair tekort van 3% van het bbp heeft (het tekort zonder de rente), de rente op de schuld gemiddeld 2,1% is en de economie met inflatie 3% per jaar groeit, dan stijgt de schuld van 108% van het bbp in 2025 tot 137% in 2040.' },
 };
 // zinnen die over de site of over knoppen gaan: [pagina, wat er staat, wat er in het boek staat]
 const TEKST = [
   ['index', 'Op deze site staat die basis, in acht delen en in gewone taal. Je kunt bij elk deel beginnen.', 'Dit boek legt die basis uit, in gewone taal. Je kunt bij elk hoofdstuk beginnen.'],
   ['index', 'Acht principes vormen de basis van deze site.', 'Acht principes vormen de basis van dit boek.'],
   ['index', 'De makers van deze site:', 'De makers van dit boek:'],
-  ['index', '<p>Kies een groep en volg het geld.</p>', ''],
+  ['basis', '<p>Kies een groep en volg het geld.</p>', ''],
   ['woordenlijst', 'de bronnen van deze site', 'de bronnen van dit boek'],
   ['basis', 'Verschuif het werk, en zoek een verdeling waarbij er samen meer wijn én meer stof is.', 'De figuur toont wat er gebeurt als elk land zich toelegt op wat het relatief het best kan.'],
   ['basis', '<p>In de winkel hieronder kun je beide zelf uitproberen.</p>', '<p>De winkel in de figuur toont beide.</p>'],
@@ -102,8 +102,8 @@ const OMZET = String.raw`(async () => {
   await document.fonts.ready;
   const PAGINA = location.pathname.split('/').pop().replace('.html', '') || 'index';
   const FIGUUR = '.toneel, .lus, .spec, .kring, svg.laf, .taartblok, svg.schijven, .bake, .pov';
-  const STAAF = '.hb, .yout.leg > div';
-  const SLA_OVER = 'nav, script, style, footer, button, input, select, label, form, .volgend, .tabs, .balk, .knop, #delen, #rekenen';
+  const STAAF = '.hb';
+  const SLA_OVER = 'nav, script, style, footer, button, input, select, label, form, .volgend, .tabs, .balk, .knop, #delen, #rekenen, .hero .kring, .hero #kringuit, .hero .kringnoot';
   const figuren = [], ids = [];
   const zichtbaar = el => { const s = getComputedStyle(el); return s.display !== 'none' && s.visibility !== 'hidden'; };
   const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -163,7 +163,11 @@ const OMZET = String.raw`(async () => {
       if (k.matches(FIGUUR)) {
         const nr = figuren.length + 1; k.setAttribute('data-boekfig', nr);
         const tool = k.matches('.toneel');
-        figuren.push({ nr, tool: tool ? k.id : '' });
+        const fig = { nr, tool: tool ? k.id : '' };
+        if (k.matches('.pov')) fig.staven = [...k.children].map(d => ({ label: d.querySelector('span').textContent.trim(), tekst: d.querySelector('b').textContent.trim() }));
+        if (k.matches('.bake')) fig.delen = [...k.querySelectorAll('.keys span')].map(e => e.textContent.trim());
+        if (k.nextElementSibling?.matches('.yout.leg')) { kids[i + 1].setAttribute('data-boekfig', nr); i++; } // de legende hoort bij de grafiek
+        figuren.push(fig);
         const id = k.id || (tool ? k.closest('section')?.id : '');
         if (k.id) ids.push(k.id);
         const titel = tool ? 'Rekentool: ' + kop(k) : (k.getAttribute('aria-label') || k.querySelector('[aria-label]')?.getAttribute('aria-label') || kop(k)).trim();
@@ -172,13 +176,14 @@ const OMZET = String.raw`(async () => {
         continue;
       }
       if (k.matches(STAAF)) { // een reeks staafjes wordt één afbeelding; de cijfers staan in de alt-tekst
-        const nr = figuren.length + 1, lijst = [];
-        figuren.push({ nr, tool: '' });
+        const nr = figuren.length + 1, lijst = [], rijen = [];
+        figuren.push({ nr, tool: '', staven: rijen });
         while (i < kids.length && kids[i].matches(STAAF)) {
           const h = kids[i++], sp = h.querySelector('span'), sub = sp?.querySelector('small');
           h.setAttribute('data-boekfig', nr);
           const naam = sp ? [...sp.childNodes].filter(c => c !== sub).map(c => c.textContent).join('').trim() : '';
           lijst.push(naam + (sub ? ' (' + sub.textContent.trim() + ')' : '') + ': ' + (h.querySelector('b')?.textContent.trim() || ''));
+          rijen.push({ label: naam, sub: sub?.textContent.trim() || '', tekst: h.querySelector('b')?.textContent.trim() || '', nadruk: h.matches('.be'), doel: h.matches('.goal'), breedte: parseFloat(h.querySelector('i')?.style.width) || 0 });
         }
         i--; const cap = onderschrift(uit); uit.push('<figure class="staven">⟦IMG|' + nr + '|' + attr(lijst.join('; ')) + '⟧' + cap + '</figure>'); continue;
       }
@@ -227,6 +232,15 @@ const OMZET = String.raw`(async () => {
   return { html, figuren, ids, gemist: [...new Set(gemist)] };
 })()`;
 
+// een getal uit een tekst als '72,8%', '€ 2.814', '4 à 5%' of '< 2%'
+const getal = t => { const m = t.replace(/(\d)\.(\d{3})/g, '$1$2').match(/(\d+(?:,\d+)?)(?:\s*à\s*(\d+(?:,\d+)?))?/); if (!m) return NaN; const a = parseFloat(m[1].replace(',', '.')); return m[2] ? (a + parseFloat(m[2].replace(',', '.'))) / 2 : a; };
+const tekenStaven = rijen => {
+  const r = rijen.map(x => ({ ...x, waarde: getal(x.tekst) }));
+  if (r.some(x => isNaN(x.waarde))) r.forEach(x => { x.waarde = x.breedte; x.tekst ||= ''; }); // geen getallen: de lengtes van de site
+  const alle = re => r.every(x => re.test(x.tekst)), lang = Math.max(...r.map(x => Math.max(x.label.length, x.sub?.length * .8 || 0)));
+  return staven(r, { prefix: alle(/^€/) ? '€ ' : '', suffix: alle(/mld/) ? ' mld' : alle(/mln/) ? ' mln' : '', labelBreedte: Math.min(460, Math.max(170, lang * 14 + 20)) });
+};
+
 // 4. elke pagina omzetten en afbeeldingen maken
 await rm(WERK, { recursive: true, force: true });
 await rm(join(BOEK, 'manuscript'), { recursive: true, force: true }); // van een vroegere versie van dit script
@@ -241,29 +255,28 @@ for (const [naam, deel] of PAGINAS) {
   const r = await evalueer(OMZET);
   r.ids.forEach(i => doelen.has(i) || doelen.set(i, naam));
   r.gemist.forEach(g => console.error(`  let op: ${naam}: grafiek die geen afbeelding werd: ${g}`));
-  await evalueer(`(() => { const s = document.createElement('style'); s.textContent = '.boekbeeld button:not([aria-pressed="true"]), .boekbeeld input, .boekbeeld select, .boekbeeld .waar, .boekbeeld #stp { display: none !important }'; document.head.append(s); })()`);
-  for (const { nr, tool } of r.figuren) {
-    const standen = tool ? (TOOLS[tool]?.standen || [['', '']]) : [['', '']];
-    if (tool && !TOOLS[tool]) console.error(`  let op: ${tool} staat niet in TOOLS`);
-    beelden.set(`${naam}-${nr}`, []);
-    for (const [s, [label, doe]] of standen.entries()) {
-      // in beeld brengen, zodat bewegende tools spelen, de stand instellen en wachten tot alles stilstaat
-      const b = await evalueer(`(async () => {
-        const els = [...document.querySelectorAll('[data-boekfig="${nr}"]')], wacht = ms => new Promise(r => setTimeout(r, ms));
-        const klik = sel => document.querySelector(sel).click();
-        const zet = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); };
-        els[0].classList.remove('boekbeeld'); els[0].scrollIntoView({ block: 'center', behavior: 'instant' }); await wacht(${s ? 300 : 1500});
-        ${doe || ''};
-        await wacht(${tool ? 4000 : 2500}); ${tool ? "els[0].classList.add('boekbeeld'); await wacht(300);" : ''}
-        const rs = els.map(e => e.getBoundingClientRect()), x = Math.min(...rs.map(r => r.left)), y = Math.min(...rs.map(r => r.top));
-        const uit = [...els[0].querySelectorAll('${process.env.TOOLTEKST === '2' ? 'p, .big, b' : '[aria-live], .kop, b'}')].map(e => e.textContent.trim()).filter(Boolean).join(' | ');
-        return { uit, x: x + scrollX, y: y + scrollY, w: Math.max(...rs.map(r => r.right)) - x, h: Math.max(...rs.map(r => r.bottom)) - y }; })()`);
-      if (tool && process.env.TOOLTEKST) console.error(`  ${tool} [${label}]: ${b.uit}`);
-      const { data } = await pagina('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: Math.floor(b.x), y: Math.floor(b.y), width: Math.ceil(b.w), height: Math.ceil(b.h), scale: 1 } });
-      const bestand = `${naam}-${nr}${standen.length > 1 ? '-' + (s + 1) : ''}.png`;
-      await writeFile(join(BEELD, bestand), Buffer.from(data, 'base64'));
-      beelden.get(`${naam}-${nr}`).push({ bestand, label });
-    }
+  for (const fig of r.figuren) {
+    const { nr, tool } = fig, bestand = `${naam}-${nr}.png`;
+    let teken = tool ? TEKENINGEN[tool] && TEKENINGEN[tool]() : '';
+    if (tool && !teken) console.error(`  let op: geen tekening voor ${tool}`);
+    if (fig.staven) teken = tekenStaven(fig.staven);
+    if (fig.delen) teken = verdeling(fig.delen.map(d => { const m = d.match(/^(.*):\s*€\s*([\d,.]+)/); return [m[1], getal(m[2])]; }));
+    let b;
+    if (teken) // een eigen tekening: bovenaan de pagina zetten en fotograferen
+      b = await evalueer(`(async () => { document.getElementById('boekteken')?.remove(); const d = document.createElement('div'); d.id = 'boekteken';
+        d.style.cssText = 'position:absolute;left:0;top:0;z-index:2147483647;background:#fff;padding:24px;width:1000px;box-sizing:content-box;line-height:0;visibility:visible'; d.innerHTML = ${JSON.stringify(teken)};
+        document.body.append(d); await document.fonts.ready; scrollTo(0, 0); await new Promise(r => setTimeout(r, 100)); const r = d.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; })()`);
+    else // een grafiek van de site, met witte marge rondom
+      b = await evalueer(`(async () => { document.getElementById('boekteken')?.remove();
+        const els = [...document.querySelectorAll('[data-boekfig="${nr}"]')]; els[0].scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => setTimeout(r, 2500));
+        const rs = els.map(e => e.getBoundingClientRect()), m = 28, x = Math.min(...rs.map(r => r.left)) - m, y = Math.min(...rs.map(r => r.top)) - m;
+        document.documentElement.style.background = document.body.style.background = '#fff'; document.body.style.visibility = 'hidden'; document.querySelectorAll('[data-boekfig]').forEach(e => e.style.visibility = ''); els.forEach(e => { e.style.visibility = 'visible';
+          // een grafiek op een donkere achtergrond houdt die achtergrond, met wat ruimte rond de tekening
+          for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const bg = getComputedStyle(a).backgroundColor; if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { if (!/255, 255, 255|247|248|249|250/.test(bg)) { e.style.background = bg; e.style.outline = '18px solid ' + bg; } break; } } }); // alleen de grafiek, op wit
+        return { x: x + scrollX, y: y + scrollY, w: Math.max(...rs.map(r => r.right)) + m - x, h: Math.max(...rs.map(r => r.bottom)) + m - y }; })()`);
+    const { data } = await pagina('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: Math.floor(b.x), y: Math.floor(b.y), width: Math.ceil(b.w), height: Math.ceil(b.h), scale: teken ? 1.5 : 1 } });
+    await writeFile(join(BEELD, bestand), Buffer.from(data, 'base64'));
+    beelden.set(`${naam}-${nr}`, [{ bestand, label: '' }]);
   }
   hoofdstukken.push({ naam, deel, html: r.html, titel: r.html.match(/<h1[^>]*>(.*?)<\/h1>/)[1] });
   console.error(`${naam}: ${r.html.replace(/<[^>]+>/g, ' ').split(/\s+/).length} woorden, ${r.figuren.length} afbeeldingen`);
@@ -293,7 +306,7 @@ const invullen = h => {
     .replace(/⟦IMG\|(\d+)\|([^⟧]*)⟧/g, (_, nr, t) => beelden.get(`${h.naam}-${nr}`).map(({ bestand, label }) =>
       `<img src="images/${bestand}" alt="${t}${label ? ': ' + label : ''}"/>` + (label ? `<p class="stand">${label}</p>` : '')).join(''))
     .replace(/<b>[^<]*<\/b> (⟦CAP\|([^|]*)\|)/g, (_, cap, tool) => `<b>Rekentool: ${TOOLS[tool]?.titel || ''}</b> ${cap}`)
-    .replace(/⟦CAP\|([^|]*)\|([^⟧]*)⟧/g, (_, tool, id) => `${TOOLS[tool]?.bijschrift || ''} Op <a href="${SITE}${h.naam}.html${id ? '#' + id : ''}">hoe-economie-werkt.be</a> kun je dit zelf veranderen.`.trim());
+    .replace(/⟦CAP\|([^|]*)\|([^⟧]*)⟧/g, (_, tool, id) => `${TOOLS[tool]?.bijschrift || ''} Op <a href="${SITE}${h.naam}.html${id ? '#' + id : ''}">hoe-economie-werkt.be</a> kun je er zelf mee rekenen.`.trim());
   html = html.replace(/<\/sup><sup class="noot">/g, ',</sup><sup class="noot">'); // twee noten na elkaar: 19,20 en niet 1920
   html = html.replace(/((?:<h[1-4][^>]*>[^<]*(?:<(?!\/h[1-4])[^<]*)*<\/h[1-4]>\s*)+)(<(p|ul|ol)\b[^>]*>[^<]*(?:<(?!\/\3>)[^<]*)*<\/\3>)/g, '<div class="samen">$1$2</div>');
   if (noten.length) html += `\n<section class="noten" epub:type="endnotes"><h2>Noten</h2><ol>${noten.join('')}</ol></section>`;
@@ -320,7 +333,7 @@ await writeFile(join(BOEK, 'cover.png'), cover);
 
 // 7. de epub (EPUB 3, met een toc.ncx voor oudere lezers)
 const xhtml = (titel, body) => `<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="nl" xml:lang="nl"><head><meta charset="utf-8"/><title>${titel}</title><link rel="stylesheet" href="stijl.css"/></head><body>\n${body}\n</body></html>`;
-const STIJL = `body{line-height:1.5}
+const STIJL = `body{line-height:1.5;font-family:serif}p,li,figcaption{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 h1,h2,h3,h4{font-family:sans-serif;line-height:1.2;page-break-after:avoid;break-after:avoid;-webkit-column-break-after:avoid;page-break-inside:avoid;break-inside:avoid;-webkit-column-break-inside:avoid}
 .samen,figure,.vak,.kader,.term{page-break-inside:avoid;break-inside:avoid;-webkit-column-break-inside:avoid}figure img{display:block;max-height:92vh;margin:0 auto}.stand{font:600 .85em sans-serif;margin:.3em 0 1em;text-align:center;page-break-before:avoid;break-before:avoid}figcaption{page-break-before:avoid;break-before:avoid}.klein{font-size:.85em}
 .vak{border:1px solid #cdb9d4;border-radius:6px;padding:.5em .9em;margin:1.2em 0}.vak h4:first-child{margin-top:.2em}.vak p:last-child,.kader p:last-child{margin-bottom:.2em}h1{font-size:1.8em;margin:0 0 1em}h2{font-size:1.35em;margin-top:1.6em}h3{font-size:1.1em;margin-top:1.3em}h4{font-size:1em;margin:1em 0 .2em}
@@ -433,14 +446,14 @@ function naarMarkdown() {
     if (typeof k === 'string') return k.trim() ? [ontsnap(k).trim(), ''] : [];
     const kop = n => { const id = k.attr.id && !geplaatst.has(k.attr.id) ? k.attr.id : ''; if (id) geplaatst.add(id); return [`${'#'.repeat(n)} ${alinea(k)}${id ? ` {#${id}}` : ''}`, '']; };
     switch (k.tag) {
-      case 'h1': return [':::pageBreak', ':::', '', ...kop(2)];
+      case 'h1': return [':::pageBreak', ':::', '', ':::spacer spacingCm=2.5', ':::', '', ...kop(2)];
       case 'h2': return kop(3);
       case 'h3': return vak ? [`**${alinea(k)}**`, ''] : kop(4);
       case 'h4': return vak ? [`**${alinea(k)}**`, ''] : kop(5);
       case 'p': { const x = alinea(k); return x ? [k.attr.class === 'stand' || k.attr.class === 'klein' ? `*${x}*` : x, ''] : []; }
       case 'ul': case 'ol': return [...k.kids.filter(l => l.tag === 'li').map((l, i) => (k.tag === 'ul' ? '- ' : `${i + 1}. `) + alinea(l)), ''];
       case 'img': return [`![${ontsnap(k.attr.alt || '')}](${k.attr.src})`, ''];
-      case 'figcaption': return [alinea(k), ''];
+      case 'figcaption': { const x = alinea(k), m = x.match(/^(\*\*[^*]+\*\*)\s*(.*)$/s); return [m ? `${m[1]} *${m[2]}*` : `*${x}*`, '']; }
       case 'aside': case 'div':
         if (/kader|vak/.test(k.attr.class || '')) { const r = k.kids.flatMap(c => blok(c, true)); while (r.at(-1) === '') r.pop(); return [...r.map(l => l ? '> ' + l : '>'), '']; }
         return k.kids.flatMap(c => blok(c, vak));
@@ -470,46 +483,57 @@ outline: 3
 page:
   widthCm: 15.24
   heightCm: 22.86
-  marginsCm: [1.9, 1.8, 2.0, 1.8]
+  marginsCm: [2.0, 2.0, 2.3, 2.0]
 fonts:
+  Source Serif:
+    regular: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-400-normal.woff2').replace(/\\/g, '/')}
+    bold: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-600-normal.woff2').replace(/\\/g, '/')}
+    italic: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-400-italic.woff2').replace(/\\/g, '/')}
+    boldItalic: ${join(ROOT, 'tools', 'fonts', 'source-serif-4-latin-600-italic.woff2').replace(/\\/g, '/')}
   Inter:
     regular: ${join(ROOT, 'fonts', 'inter-latin-400-normal.woff2').replace(/\\/g, '/')}
     bold: ${join(ROOT, 'fonts', 'inter-latin-600-normal.woff2').replace(/\\/g, '/')}
-    italic: ${join(ROOT, 'fonts', 'inter-latin-400-normal.woff2').replace(/\\/g, '/')}
-    boldItalic: ${join(ROOT, 'fonts', 'inter-latin-600-normal.woff2').replace(/\\/g, '/')}
   Inter Tight:
     regular: ${join(ROOT, 'fonts', 'inter-tight-latin-500-normal.woff2').replace(/\\/g, '/')}
     bold: ${join(ROOT, 'fonts', 'inter-tight-latin-700-normal.woff2').replace(/\\/g, '/')}
 theme:
-  fontName: "Inter"
-  fontSize: 9.5
+  fontName: "Source Serif"
+  fontSize: 10
   accentColor: "#b3264a"
-  textColor: "#24152b"
+  textColor: "#1f1a22"
   headerText: ""
   footerText: ""
   pageNumberText: "{page}"
   firstPageFooterText: ""
 styles:
-  heading: { fontName: "Inter Tight", bold: true }
-  h1: { fontSize: 24, spaceBefore: 5, spaceAfter: 0.6 }
-  h2: { fontSize: 19, spaceAfter: 0.5 }
-  h3: { fontSize: 13.5, spaceBefore: 0.5, spaceAfter: 0.2 }
-  h4: { fontSize: 11, spaceBefore: 0.35, spaceAfter: 0.15 }
-  h5: { fontSize: 10, spaceBefore: 0.25, spaceAfter: 0.1 }
-  quote: { color: "#3d2647" }
+  heading: { fontName: "Inter Tight", bold: true, color: "#24152b" }
+  h1: { fontSize: 26, spaceAfter: 0.8 }
+  h2: { fontSize: 20, spaceBefore: 2.2, spaceAfter: 0.7 }
+  h3: { fontSize: 13, spaceBefore: 0.55, spaceAfter: 0.2 }
+  h4: { fontSize: 10.5, spaceBefore: 0.4, spaceAfter: 0.12 }
+  h5: { fontSize: 10, spaceBefore: 0.3, spaceAfter: 0.1 }
+  paragraph: { alignment: justify, spaceAfter: 0.16 }
+  list: { alignment: left, spaceAfter: 0.08 }
+  quote: { fontSize: 9.5, color: "#3a2843", alignment: justify }
 markdown:
   breaks: false
   blankLines: collapse
 ---
 
-:::spacer spacingCm=5
+:::spacer spacingCm=6
 :::
 
-# ${TITEL}
+:::paragraph left=2 top=5.5 width=11.2 fontSize=34 bold=true alignment=left
+${TITEL}
+:::
 
+:::paragraph left=2 top=9.2 width=11.2 fontSize=13 italic=true alignment=left
 ${ONDERTITEL}
+:::
 
-${SITE.replace(/\/$/, '')}
+:::paragraph left=2 top=19.5 width=11.2 fontSize=10 alignment=left
+hoe-economie-werkt.be
+:::
 
 `;
   return kop + regels.join('\n').replace(/\n{3,}/g, '\n\n').replace(/\](?=\[\^)/g, '],') + '\n'; // twee noten na elkaar: 19,20
