@@ -10,7 +10,7 @@ De basis van economie in gewone taal, toegepast op België. Statische pagina's m
 | `woordenlijst.html` | Woordenlijst en bronnen |
 | `css/site.css` | Alle vormgeving; de kleuren staan bovenaan |
 | `js/site.js` | De rekentools en grafieken |
-| `tools/` | De lokale editor; de site zelf gebruikt die niet |
+| `tools/` | De lokale editor en `netto-bijdrage.mjs`, dat de cijfers voor de tool "Wie draagt netto bij?" bij de OESO ophaalt (`node tools/netto-bijdrage.mjs`); de site zelf gebruikt die niet |
 
 De kop, het menu en de voettekst staan in elke pagina apart. Pas je ze aan, doe dat dan in alle bestanden. Oude links zoals `/#geld` stuurt `index.html` door naar de juiste pagina.
 

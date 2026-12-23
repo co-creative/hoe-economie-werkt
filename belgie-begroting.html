@@ -8,8 +8,8 @@
 <meta property="og:title" content="België: belastingen en begroting – Hoe economie werkt">
 <meta property="og:description" content="België heft hoge belastingen en herverdeelt veel. Toch heeft het elk jaar een tekort, en de vergrijzing maakt de rekening nog zwaarder.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/site.css?v=423fec85">
-<script src="js/site.js?v=d12cd1cb" defer></script>
+<link rel="stylesheet" href="css/site.css?v=2f5619a5">
+<script src="js/site.js?v=a213a1f0" defer></script>
 </head>
 <body>
 <header class="deelkop donker"><div class="wrap">
@@ -25,6 +25,7 @@
 <a href="#wie-betaalt">Wie betaalt de belastingen?</a>
 <a href="#vermogen-vandaag">Belasting op vermogen</a>
 <a href="#herverdeling">Herverdeling</a>
+<a href="#netto-bijdrage">Wie draagt netto bij?</a>
 <a href="#vergrijzing">Vergrijzing</a>
 <a href="#pensioenen-en-zorg">Pensioenen en zorg</a>
 <a href="#omslag-of-kapitalisatie">Omslag of kapitalisatie</a>
@@ -163,6 +164,40 @@
     <div class="box"><h3>Wat het cijfer niet toont</h3><p>Het gaat over inkomen, niet over vermogen. Gratis of goedkoop onderwijs en zorg tellen niet mee. En veel herverdeling kan ook betekenen dat veel mensen geen inkomen uit werk hebben: als meer mensen werken, hoeft er minder herverdeeld te worden.</p></div>
   </div>
   <div class="note"><b>Meer of minder?</b> Hoeveel herverdeling goed is, blijft een politieke keuze. Maar wie zegt dat België te weinig herverdeelt, moet erbij vertellen dat geen enkel ander OESO-land het bij de inkomens sterker doet. En wie zegt dat het te veel is, moet erbij vertellen wat er dan mag wegvallen.</div>
+</section>
+
+<section id="netto-bijdrage">
+  <h2>Wie draagt netto bij, wie ontvangt netto?</h2>
+  <p class="lead">Tel je alles samen wat een gezin aan de overheid betaalt en alles wat het terugkrijgt, dan dragen de rijkste 40% van de gezinnen netto bij. Het middelste vijfde krijgt iets meer terug dan het betaalt, en de armste 40% ontvangt netto.</p>
+  <p>We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.&nbsp;<a class="bron" href="https://www.nbb.be/doc/dq/e/dq3/histo/neya22.pdf" title="Nationale Bank: Distributional national accounts (2025)">[bron]</a>&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EGDNA_INC_INC%40DF_INC_INC&amp;df%5Bag%5D=OECD.SDD.NAD" title="Nationale Bank via OESO: inkomen, belastingen en uitkeringen per vijfde van de gezinnen (2022)">[bron]</a> Btw en accijnzen en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat. Zet hieronder zelf aan of uit wat je wilt meetellen.</p>
+  <div class="donker toneel" id="reken-netto">
+    <svg id="tnetto" class="tafereel" role="img" aria-label="Per vijfde van de gezinnen: wat een gezin gemiddeld ontvangt, naar boven, en wat het betaalt, naar onder, met het saldo erboven"></svg>
+    <div class="paneel duo"><div>
+      <p class="small">Kies een groep</p>
+      <div class="keuze" role="group" aria-label="Kies een groep gezinnen"><button type="button" data-vijfde="0" aria-pressed="false">Laagste</button><button type="button" data-vijfde="1" aria-pressed="false">Tweede</button><button type="button" data-vijfde="2" aria-pressed="true">Middelste</button><button type="button" data-vijfde="3" aria-pressed="false">Vierde</button><button type="button" data-vijfde="4" aria-pressed="false">Hoogste</button></div>
+      <p class="small">Wat een gezin betaalt</p>
+      <div class="keuze posten" role="group" aria-label="Wat een gezin betaalt" id="nbetaalt"></div>
+      <p class="small">Wat een gezin ontvangt</p>
+      <div class="keuze posten" role="group" aria-label="Wat een gezin ontvangt" id="nontvangt"></div>
+      </div><div>
+      <div class="out" aria-live="polite">
+        <div><span>Betaalt per jaar</span><b id="nb"></b></div>
+        <div><span>Ontvangt per jaar</span><b id="no"></b></div>
+        <div class="hot"><span id="nsn">Saldo</span><b id="ns"></b></div>
+        <p id="nt"></p>
+      </div>
+    </div>
+    <p class="small">Gemiddelden in euro per gezin per jaar, 2022. Sociale bijdragen zijn die van werknemer, werkgever en zelfstandige, ook voor aanvullende pensioenen via het werk. Uitkeringen zijn onder meer pensioenen, kinderbijslag, werkloosheids- en ziekte-uitkeringen en het leefloon. Zorg is wat de ziekteverzekering terugbetaalt, ook de verhoogde tegemoetkoming. Andere diensten zijn onder meer cultuur, jeugdwerk en steun voor mensen met een handicap. Het sociaal tarief voor energie zit er niet apart in. Geschat: btw en accijnzen, verdeeld volgens wat elke groep uitgeeft aan voeding, energie, tabak, brandstof en andere zaken, en de onroerende voorheffing, registratierechten en erf- en schenkbelasting, verdeeld volgens het inkomen uit woningen en uit vermogen.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
+  </div></div>
+  <h3>Hoe je de cijfers leest</h3>
+  <div class="grid rijen">
+    <div class="box"><h3>Pensioenen tellen als uitkering</h3><p>Gepensioneerden hebben vaak een lager inkomen en staan dus vooral in de lagere groepen. Hun pensioen telt hier als uitkering, ook al betaalden ze er vroeger zelf bijdragen voor. Wie over een heel leven rekent, ziet dus kleinere verschillen. Ook een gezin in het hoogste vijfde ontvangt gemiddeld ongeveer 24.000 euro aan uitkeringen, onder meer wettelijke en aanvullende pensioenen.</p></div>
+    <div class="box"><h3>Zorg en onderwijs</h3><p>Zorg is in elke groep ongeveer evenveel waard, rond 7.000 euro per gezin. Onderwijs daalt van ongeveer 8.500 euro in het laagste vijfde naar 4.800 euro in het hoogste, omdat er in de lagere groepen meer kinderen zijn.</p></div>
+    <div class="box"><h3>De rijkste 1%</h3><p>Die groep is te klein om hier apart te tonen. Volgens de Nationale Bank betaalt ze in verhouding minder sociale bijdragen, omdat een groter deel van haar inkomen uit vermogen komt. Meer daarover bij <a href="#wie-betaalt">Wie betaalt de belastingen?</a></p></div>
+    <div class="box"><h3>Wat niet meetelt</h3><p>De vennootschapsbelasting telt niet mee, en ook niet wat de overheid voor iedereen samen uitgeeft, zoals defensie, wegen, politie, justitie en de rente op de schuld. Daarom draagt het gemiddelde gezin netto ongeveer 7.800 euro bij: daarmee betaalt de overheid die gezamenlijke uitgaven, en wat ze tekortkomt, leent ze.</p></div>
+  </div>
+  <div class="note"><b>Wat dat betekent</b>
+    <p>Een gezin in het hoogste vijfde betaalt gemiddeld ongeveer 100.000 euro per jaar en krijgt er ongeveer 39.000 euro aan uitkeringen en diensten voor terug. Een gezin in het laagste vijfde betaalt ongeveer 12.800 euro en krijgt 34.800 euro terug. Ook wie weinig verdient, betaalt dus heel wat, vooral via btw en sociale bijdragen. Hoeveel herverdeling goed is, blijft een politieke keuze, maar ze is in België groot. Zie ook <a href="#herverdeling">Herverdeling</a>.</p></div>
 </section>
 
 <section id="vergrijzing">
