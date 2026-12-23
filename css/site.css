@@ -133,10 +133,11 @@ p+.grid,p+.demo{margin-top:32px}
 .kpi span{display:block;font-size:16px;line-height:1.45}
 .altm b{color:var(--rose)}
 .egrid .wide{grid-column:1/-1}
-.circle{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0 16px}
-.circle div{padding:20px 24px;border-radius:8px;background:var(--bg2)}
-.circle b{display:block;margin-bottom:6px;font:500 21px/1.25 var(--kop);color:var(--rose)}
-.circle p{margin:0}
+.lus{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:12px 32px;align-items:center;margin:32px 0 16px}
+.lus svg{grid-area:2/2;width:100%;fill:none;stroke:var(--rose);stroke-width:5}.lus .punt{fill:var(--rose);stroke:none}
+.lus b{display:block;margin-bottom:6px;font:500 21px/1.25 var(--kop);color:var(--rose)}.lus p{margin:0}
+.lus div:nth-of-type(1){grid-area:1/1/2/4;max-width:21em;margin:auto;text-align:center}.lus div:nth-of-type(2){grid-area:2/3}
+.lus div:nth-of-type(3){grid-area:3/1/4/4;max-width:21em;margin:auto;text-align:center}.lus div:nth-of-type(4){grid-area:2/1;text-align:right}
 .opt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:16px 32px;padding:24px 0;border-top:1px solid var(--line)}
 .opt h3,.opt p{margin:0}
 .opt small{display:block;margin-bottom:4px;font-size:15px;font-weight:600;color:var(--dusk)}
@@ -247,6 +248,9 @@ p+.grid,p+.demo{margin-top:32px}
 .hero .keuze{justify-content:center;margin:24px 0 14px}
 .kringnoot{margin:8px auto 0;text-align:center;font-size:14px;color:var(--soft)}
 #kringuit{min-height:4.8em;margin:0 auto;text-align:center;font-size:16px;color:var(--soft)}
+.principes{padding-block:80px}.principes ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 40px;margin:32px 0;padding:0;list-style:none}
+.principes li a{display:block;height:100%;padding:18px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.principes li a:hover strong{color:var(--rose)}
+.principes strong{display:block;margin-bottom:6px;font:500 23px/1.25 var(--kop)}.principes span{color:var(--soft)}.wij{max-width:44em}
 .delen{padding-block:80px;background:var(--bg2)}
 .delen ul{margin:12px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
 .delen a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:8px 40px;align-items:center;padding:22px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
@@ -254,7 +258,7 @@ p+.grid,p+.demo{margin-top:32px}
 .delen strong{font:500 30px/1.15 var(--kop)}
 .delen a>span{color:var(--soft)}
 .delen .vraag{color:var(--ink);font-size:20px;line-height:1.4;text-wrap:balance}
-.delen .over{font-size:15px;line-height:1.45}
+.delen .over{font-size:17px;line-height:1.45}
 .reken{--rose:#1a0f1f;--ink:#1a0f1f;--soft:#1a0f1f;--dusk:#1a0f1f;padding-block:80px;background:#ff8fa3;color:#1a0f1f}
 .reken .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px 72px;align-items:start}
 .reken p{font-size:19px;margin:0}
@@ -293,7 +297,7 @@ dt{font:500 21px/1.25 var(--kop);color:var(--rose)}dd{margin:4px 0 0}
 .demo,.duo,.calc,.opt,details>div,.rijen .box{grid-template-columns:minmax(0,1fr)}
 .rijen .box{gap:6px}.rijen .box p,.opt .mix{grid-column:auto}
 .delen a{grid-template-columns:minmax(0,1fr);gap:8px}.delen .over{grid-column:auto}
-.delen,.reken{padding-block:56px}.mythes .wrap{padding-block:56px}
+.delen,.reken,.principes{padding-block:56px}.lus{display:block}.lus svg{display:none}.lus div:nth-of-type(n){max-width:none;margin:0;padding:16px 0;border-top:1px solid var(--line);text-align:left}.mythes .wrap{padding-block:56px}
 #sdt,#mtxt{min-height:0}
 }
 @media(max-width:480px){

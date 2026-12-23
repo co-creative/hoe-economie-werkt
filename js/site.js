@@ -21,7 +21,7 @@ const uitleg={
  g:'Gezinnen: werkenden, gepensioneerden, zieken, werklozen, kinderen. Ze krijgen lonen, diensten en uitkeringen. Ze kopen, sparen en betalen belastingen. Sommige lenen ook, bijvoorbeeld voor een huis.',
  b:'Bedrijven krijgen geld uit aankopen en leningen. Ze betalen lonen en belastingen, en kopen ook bij elkaar.',
  o:'De overheid krijgt belastingen van gezinnen en bedrijven. Ze betaalt diensten en uitkeringen. Ze is ook werkgever en klant: ze betaalt lonen en koopt bij bedrijven. Komt ze geld tekort, dan leent ze.',
- k:'Banken krijgen spaargeld binnen en geven leningen, aan bedrijven maar ook aan gezinnen en de overheid.'};
+ k:'Banken bewaren spaargeld en geven leningen, aan bedrijven maar ook aan gezinnen en de overheid. Ze lenen daarbij niet gewoon het spaargeld door: bij elke lening maken ze nieuw geld. Hoe dat werkt, lees je bij Geld.'};
 const leeg=$('kringuit').textContent,knoppen=document.querySelectorAll('[data-wie]');
 let wie=null;
 const toon=()=>{
