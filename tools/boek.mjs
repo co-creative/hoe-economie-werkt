@@ -130,6 +130,8 @@ const OMZET = String.raw`(async () => {
     if (t === 'SUP') return '<sup>' + binnen().trim() + '</sup>';
     if (t === 'BR') return ' ';
     if (t === 'SMALL' && n.closest('.opt')) return '<b>' + binnen().trim() + ':</b> ';
+    // een label vooraan een alinea, zoals 'Waarom het niet klopt' of 'Sommigen zeggen': vet, op een eigen regel
+    if (/^(SMALL|B|STRONG|SPAN)$/.test(t) && n.parentElement.tagName === 'P' && n === n.parentElement.firstChild && /^[A-Z]/.test(n.nextSibling?.textContent || '')) return '<b>' + binnen().trim() + '</b><br/>';
     return binnen();
   };
   const alinea = el => inl(el).replace(/\s+⟦F/g, '⟦F').replace(/ +/g, ' ').trim();
