@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Gemaakt uit inhoud/belgie-begroting.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -8,8 +9,8 @@
 <meta property="og:title" content="België: belastingen en begroting – Hoe economie werkt">
 <meta property="og:description" content="België heft hoge belastingen en herverdeelt veel. Toch heeft het elk jaar een tekort, en de vergrijzing maakt de rekening nog zwaarder.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/site.css?v=e62cb646">
-<script src="js/site.js?v=49e5c364" defer></script>
+<link rel="stylesheet" href="css/site.css?v=8bde1049">
+<script src="js/site.js?v=1e7fcf6f" defer></script>
 </head>
 <body>
 <header class="deelkop donker"><div class="wrap">
@@ -36,141 +37,163 @@
 </nav>
 <main>
 <section id="belastingen">
-  <h2>Hoge belastingen</h2>
-  <p class="lead">België is een van de landen met de hoogste belastingen. In 2024 kwam alles samen, met sociale bijdragen inbegrepen, uit op 42,1% van het bbp. Van de 38 OESO-landen vroegen er maar vijf meer.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
-  <div class="demo">
-    <div>
-      <p class="small" style="margin:0 0 4px">Alle belastingen en sociale bijdragen, in % van het bbp, 2024</p>
-      <div class="hb"><span>Denemarken</span><div class="t"><i style="width:100%"></i></div><b>44,0%</b></div>
-      <div class="hb"><span>Frankrijk</span><div class="t"><i style="width:98.4%"></i></div><b>43,3%</b></div>
-      <div class="hb be"><span>België</span><div class="t"><i style="width:95.7%"></i></div><b>42,1%</b></div>
-      <div class="hb"><span>Nederland</span><div class="t"><i style="width:88.4%"></i></div><b>38,9%</b></div>
-      <div class="hb"><span>Duitsland</span><div class="t"><i style="width:86.4%"></i></div><b>38,0%</b></div>
-      <div class="hb"><span>OESO-gemiddelde</span><div class="t"><i style="width:77%"></i></div><b>33,9%</b></div>
-      <div class="hb"><span>Verenigde Staten</span><div class="t"><i style="width:58%"></i></div><b>25,5%</b></div>
-      <p class="small">Bron: OESO.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
-    </div>
-    <div>
-      <p class="small" style="margin:0 0 4px">Waar het vandaan komt: België en het OESO-gemiddelde, in % van het bbp, 2024</p>
-      <div class="hb be"><span>Sociale bijdragen</span><div class="t"><i style="width:100%"></i></div><b>13,0%</b></div>
-      <div class="hb"><span>OESO</span><div class="t"><i style="width:69.2%"></i></div><b>9,0%</b></div>
-      <div class="hb be"><span>Personenbelasting</span><div class="t"><i style="width:91.5%"></i></div><b>11,9%</b></div>
-      <div class="hb"><span>OESO</span><div class="t"><i style="width:63.8%"></i></div><b>8,3%</b></div>
-      <div class="hb be"><span>Btw en accijnzen</span><div class="t"><i style="width:74.6%"></i></div><b>9,7%</b></div>
-      <div class="hb"><span>OESO</span><div class="t"><i style="width:79.2%"></i></div><b>10,3%</b></div>
-      <div class="hb be"><span>Winst van bedrijven</span><div class="t"><i style="width:33.8%"></i></div><b>4,4%</b></div>
-      <div class="hb"><span>OESO</span><div class="t"><i style="width:27.7%"></i></div><b>3,6%</b></div>
-      <div class="hb be"><span>Bezit en overdracht</span><div class="t"><i style="width:24.6%"></i></div><b>3,2%</b></div>
-      <div class="hb"><span>OESO</span><div class="t"><i style="width:13.1%"></i></div><b>1,7%</b></div>
-      <p class="small">Btw en accijnzen omvatten ook andere belastingen op goederen en diensten. Bron: OESO.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
-    </div>
-  </div>
-  <p>Van die vijf soorten ligt er maar één onder het gemiddelde: de belastingen op wat je koopt. Het verschil zit vooral bij werk.</p>
-  <h3>Nergens wordt werk zwaarder belast</h3>
-  <div class="demo">
-    <div>
-      <p>Van elke 100 euro die een werkgever uitgeeft aan een alleenstaande met een gemiddeld loon, gaat ongeveer 52,5 euro naar belastingen en sociale bijdragen. Geen enkel ander OESO-land vraagt zoveel. Het gemiddelde van de 38 landen ligt op 35,1 euro. Daar staan onder meer een pensioen, een ziekteverzekering en een uitkering bij werkloosheid tegenover. In landen met lagere lasten betaal je daar vaak een groter deel van zelf.</p>
-      <div class="hb be"><span>België</span><div class="t"><i style="width:52.5%"></i></div><b>52,5%</b></div>
-      <div class="hb"><span>OESO-gemiddelde</span><div class="t"><i style="width:35.1%"></i></div><b>35,1%</b></div>
-      <p class="small">Belastingwig op de loonkost, alleenstaande zonder kinderen met een gemiddeld loon, 2025. Bron: OESO, Taxing Wages 2026.&nbsp;<a class="bron" href="https://oecd.org/en/about/news/press-releases/2026/04/taxes-on-labour-continue-to-rise-across-oecd-countries.html" title="OESO: Taxing Wages 2026">[bron]</a></p>
-    </div>
-    <div>
-      <h3>Is dat erg?</h3>
-      <p>Dat hangt af van wat je ervoor terugkrijgt. Denemarken heeft nog hogere belastingen, maar daar werken veel meer mensen, zodat de last over meer schouders verdeeld is. In België houden de lasten op werk volgens veel economen net mensen aan de kant. Dat zie je in de <a href="belgie.html#cirkel">vicieuze cirkel</a>.</p>
-      <p>En ondanks die hoge belastingen geeft de overheid nog altijd meer uit dan ze ontvangt: in 2025 was er een <a href="#tekort-en-schuld">tekort</a> van 5,2% van het bbp. Hoe belastingen in het algemeen werken, lees je bij <a href="overheid.html#belastingen">Overheid</a>.</p>
-    </div>
-  </div>
+<h2>Hoge belastingen</h2>
+<p class="lead">België is een van de landen met de hoogste belastingen. In 2024 kwam alles samen, met sociale bijdragen inbegrepen, uit op 42,1% van het bbp. Van de 38 OESO-landen vroegen er maar vijf meer.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
+<div class="demo">
+<div>
+<p class="small" style="margin:0 0 4px">Alle belastingen en sociale bijdragen, in % van het bbp, 2024</p>
+<div class="hb"><span>Denemarken</span><div class="t"><i style="width:100%"></i></div><b>44,0%</b></div>
+<div class="hb"><span>Frankrijk</span><div class="t"><i style="width:98.4%"></i></div><b>43,3%</b></div>
+<div class="hb be"><span>België</span><div class="t"><i style="width:95.7%"></i></div><b>42,1%</b></div>
+<div class="hb"><span>Nederland</span><div class="t"><i style="width:88.4%"></i></div><b>38,9%</b></div>
+<div class="hb"><span>Duitsland</span><div class="t"><i style="width:86.4%"></i></div><b>38,0%</b></div>
+<div class="hb"><span>OESO-gemiddelde</span><div class="t"><i style="width:77%"></i></div><b>33,9%</b></div>
+<div class="hb"><span>Verenigde Staten</span><div class="t"><i style="width:58%"></i></div><b>25,5%</b></div>
+<p class="small">Bron: OESO.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
+</div>
+<div>
+<p class="small" style="margin:0 0 4px">Waar het vandaan komt: België en het OESO-gemiddelde, in % van het bbp, 2024</p>
+<div class="hb be"><span>Sociale bijdragen</span><div class="t"><i style="width:100%"></i></div><b>13,0%</b></div>
+<div class="hb"><span>OESO</span><div class="t"><i style="width:69.2%"></i></div><b>9,0%</b></div>
+<div class="hb be"><span>Personenbelasting</span><div class="t"><i style="width:91.5%"></i></div><b>11,9%</b></div>
+<div class="hb"><span>OESO</span><div class="t"><i style="width:63.8%"></i></div><b>8,3%</b></div>
+<div class="hb be"><span>Btw en accijnzen</span><div class="t"><i style="width:74.6%"></i></div><b>9,7%</b></div>
+<div class="hb"><span>OESO</span><div class="t"><i style="width:79.2%"></i></div><b>10,3%</b></div>
+<div class="hb be"><span>Winst van bedrijven</span><div class="t"><i style="width:33.8%"></i></div><b>4,4%</b></div>
+<div class="hb"><span>OESO</span><div class="t"><i style="width:27.7%"></i></div><b>3,6%</b></div>
+<div class="hb be"><span>Bezit en overdracht</span><div class="t"><i style="width:24.6%"></i></div><b>3,2%</b></div>
+<div class="hb"><span>OESO</span><div class="t"><i style="width:13.1%"></i></div><b>1,7%</b></div>
+<p class="small">Btw en accijnzen omvatten ook andere belastingen op goederen en diensten. Bron: OESO.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
+</div>
+</div>
+<p>Van die vijf soorten ligt er maar één onder het gemiddelde: de belastingen op wat je koopt. Het verschil zit vooral bij werk.</p>
+<h3>Nergens wordt werk zwaarder belast</h3>
+<div class="demo">
+<div>
+<p>Van elke 100 euro die een werkgever uitgeeft aan een alleenstaande met een gemiddeld loon, gaat ongeveer 52,5 euro naar belastingen en sociale bijdragen. Geen enkel ander OESO-land vraagt zoveel. Het gemiddelde van de 38 landen ligt op 35,1 euro. Daar staan onder meer een pensioen, een ziekteverzekering en een uitkering bij werkloosheid tegenover. In landen met lagere lasten betaal je daar vaak een groter deel van zelf.</p>
+<div class="hb be"><span>België</span><div class="t"><i style="width:52.5%"></i></div><b>52,5%</b></div>
+<div class="hb"><span>OESO-gemiddelde</span><div class="t"><i style="width:35.1%"></i></div><b>35,1%</b></div>
+<p class="small">Belastingwig op de loonkost, alleenstaande zonder kinderen met een gemiddeld loon, 2025. Bron: OESO, Taxing Wages 2026.&nbsp;<a class="bron" href="https://oecd.org/en/about/news/press-releases/2026/04/taxes-on-labour-continue-to-rise-across-oecd-countries.html" title="OESO: Taxing Wages 2026">[bron]</a></p>
+</div>
+<div>
+<h3>Is dat erg?</h3>
+<p>Dat hangt af van wat je ervoor terugkrijgt. Denemarken heeft nog hogere belastingen, maar daar werken veel meer mensen, zodat de last over meer schouders verdeeld is. In België houden de lasten op werk volgens veel economen net mensen aan de kant. Dat zie je in de <a href="belgie.html#cirkel">vicieuze cirkel</a>.</p>
+<p>En ondanks die hoge belastingen geeft de overheid nog altijd meer uit dan ze ontvangt: in 2025 was er een <a href="#tekort-en-schuld">tekort</a> van 5,2% van het bbp. Hoe belastingen in het algemeen werken, lees je bij <a href="overheid.html#belastingen">Overheid</a>.</p>
+</div>
+</div>
 </section>
-
 <section id="wie-betaalt">
-  <h2>Wie betaalt de belastingen?</h2>
-  <p class="lead">Wie meer verdient, betaalt in België niet alleen meer euro's belasting, maar ook een groter deel van zijn inkomen. Dat geldt tot bij de allerrijksten: de rijkste 1% betaalt in verhouding net iets minder.</p>
-  <div class="demo">
-    <div>
-      <p>Bij de personenbelasting is het verschil het grootst. De 10% hoogste inkomens betaalden in 2022 38% ervan, en de hoogste helft samen bijna 89%. De laagste helft betaalde dus ongeveer 11%.&nbsp;<a class="bron" href="https://decheckers.be/factchecks/factcheck-de-10-van-de-rijkste-mensen-in-belgi-dragen-50-bij-aan-de-personenbelasting-aldus-georges-louis-bouchez---dit-is-onjuist" title="Statbel via deCheckers: wie betaalt de personenbelasting (2025)">[bron]</a> Soms hoor je dat de rijkste 10% de helft van de personenbelasting betaalt, maar volgens de cijfers van Statbel is dat te hoog.</p>
-      <p>De personenbelasting brengt wel maar ruim een vierde van alle belastingen op. Btw en accijnzen wegen in verhouding zwaarder bij lage inkomens, omdat die bijna alles uitgeven wat ze verdienen.</p>
-    </div>
-    <div>
-      <p class="small" style="margin:0 0 4px">Wie betaalt de personenbelasting, 2022</p>
-      <div class="hb be"><span>Hoogste 10%</span><div class="t"><i style="width:75.9%"></i></div><b>38,2%</b></div>
-      <div class="hb be"><span>Volgende 40%</span><div class="t"><i style="width:100%"></i></div><b>50,3%</b></div>
-      <div class="hb be"><span>Laagste 50%</span><div class="t"><i style="width:22.9%"></i></div><b>11,5%</b></div>
-      <p class="small">Inkomens per persoon, niet per gezin. Bron: Statbel, via deCheckers.&nbsp;<a class="bron" href="https://decheckers.be/factchecks/factcheck-de-10-van-de-rijkste-mensen-in-belgi-dragen-50-bij-aan-de-personenbelasting-aldus-georges-louis-bouchez---dit-is-onjuist" title="Statbel via deCheckers: wie betaalt de personenbelasting (2025)">[bron]</a></p>
-    </div>
-  </div>
-  <h3>De rijkste 1% betaalt in verhouding minder</h3>
-  <p>In 2025 bracht de Nationale Bank voor het eerst gegevens van de fiscus en Statbel samen met enquêtes, zodat ook inkomen uit vermogen meetelt. Daaruit blijkt dat het deel van je inkomen dat naar belastingen en bijdragen gaat, stijgt naarmate je meer verdient. Bij de rijkste 10% daalt het weer een beetje, en dat komt bijna volledig door de rijkste 1%, gezinnen met gemiddeld 430.000 euro inkomen per jaar.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/06/23/ongelijkheid-inkomen-sterkste-schouders-1-procent-rijksten-word/" title="Nationale Bank via VRT NWS: belastingdruk per inkomensgroep (2025)">[bron]</a> Zij halen meer van hun inkomen uit aandelen, effecten en vastgoed, en dat wordt lichter belast dan loon. Op een dividend gaat 30% roerende voorheffing af, zonder sociale bijdragen. Op het hoogste deel van een loon betaal je 50% personenbelasting, plus de gemeentebelasting, en daarvoor gingen er al sociale bijdragen af.</p>
-  <p>Samen met de uitkeringen maken de belastingen de verschillen wel veel kleiner. Voor belastingen en uitkeringen had de rijkste 10% 29,9% van alle inkomen, daarna nog 21,2%. De armste 10% ging van 1,2% naar 4,2%.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/06/23/ongelijkheid-inkomen-sterkste-schouders-1-procent-rijksten-word/" title="Nationale Bank via VRT NWS: belastingdruk per inkomensgroep (2025)">[bron]</a> Hoe dat zich verhoudt tot andere landen, lees je bij <a href="#herverdeling">Herverdeling</a>.</p>
-  <div class="note"><b>Wat dat betekent</b>
-    <p>In België dragen de sterkste schouders de zwaarste lasten, zolang hun inkomen uit werk komt. Wie zijn inkomen vooral uit vermogen haalt, betaalt in verhouding minder. Wie de allerrijksten meer wil laten bijdragen, moet dus niet naar de tarieven op hoge lonen kijken, want die zijn al hoog, maar naar hoe inkomen uit vermogen belast wordt. Dat lees je in het volgende stuk.</p></div>
+<h2>Wie betaalt de belastingen?</h2>
+<p class="lead">Wie meer verdient, betaalt in België niet alleen meer euro's belasting, maar ook een groter deel van zijn inkomen. Dat geldt tot bij de allerrijksten: de rijkste 1% betaalt in verhouding net iets minder.</p>
+<div class="demo">
+<div>
+<p>Bij de personenbelasting is het verschil het grootst. De 10% hoogste inkomens betaalden in 2022 38% ervan, en de hoogste helft samen bijna 89%. De laagste helft betaalde dus ongeveer 11%.&nbsp;<a class="bron" href="https://decheckers.be/factchecks/factcheck-de-10-van-de-rijkste-mensen-in-belgi-dragen-50-bij-aan-de-personenbelasting-aldus-georges-louis-bouchez---dit-is-onjuist" title="Statbel via deCheckers: wie betaalt de personenbelasting (2025)">[bron]</a> Soms hoor je dat de rijkste 10% de helft van de personenbelasting betaalt, maar volgens de cijfers van Statbel is dat te hoog.</p>
+<p>De personenbelasting brengt wel maar ruim een vierde van alle belastingen op. Btw en accijnzen wegen in verhouding zwaarder bij lage inkomens, omdat die bijna alles uitgeven wat ze verdienen.</p>
+</div>
+<div>
+<p class="small" style="margin:0 0 4px">Wie betaalt de personenbelasting, 2022</p>
+<div class="hb be"><span>Hoogste 10%</span><div class="t"><i style="width:75.9%"></i></div><b>38,2%</b></div>
+<div class="hb be"><span>Volgende 40%</span><div class="t"><i style="width:100%"></i></div><b>50,3%</b></div>
+<div class="hb be"><span>Laagste 50%</span><div class="t"><i style="width:22.9%"></i></div><b>11,5%</b></div>
+<p class="small">Inkomens per persoon, niet per gezin. Bron: Statbel, via deCheckers.&nbsp;<a class="bron" href="https://decheckers.be/factchecks/factcheck-de-10-van-de-rijkste-mensen-in-belgi-dragen-50-bij-aan-de-personenbelasting-aldus-georges-louis-bouchez---dit-is-onjuist" title="Statbel via deCheckers: wie betaalt de personenbelasting (2025)">[bron]</a></p>
+</div>
+</div>
+<h3>De rijkste 1% betaalt in verhouding minder</h3>
+<p>In 2025 bracht de Nationale Bank voor het eerst gegevens van de fiscus en Statbel samen met enquêtes, zodat ook inkomen uit vermogen meetelt. Daaruit blijkt dat het deel van je inkomen dat naar belastingen en bijdragen gaat, stijgt naarmate je meer verdient. Bij de rijkste 10% daalt het weer een beetje, en dat komt bijna volledig door de rijkste 1%, gezinnen met gemiddeld 430.000 euro inkomen per jaar.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/06/23/ongelijkheid-inkomen-sterkste-schouders-1-procent-rijksten-word/" title="Nationale Bank via VRT NWS: belastingdruk per inkomensgroep (2025)">[bron]</a> Zij halen meer van hun inkomen uit aandelen, effecten en vastgoed, en dat wordt lichter belast dan loon. Op een dividend gaat 30% roerende voorheffing af, zonder sociale bijdragen. Op het hoogste deel van een loon betaal je 50% personenbelasting, plus de gemeentebelasting, en daarvoor gingen er al sociale bijdragen af.</p>
+<p>Samen met de uitkeringen maken de belastingen de verschillen wel veel kleiner. Voor belastingen en uitkeringen had de rijkste 10% 29,9% van alle inkomen, daarna nog 21,2%. De armste 10% ging van 1,2% naar 4,2%.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/06/23/ongelijkheid-inkomen-sterkste-schouders-1-procent-rijksten-word/" title="Nationale Bank via VRT NWS: belastingdruk per inkomensgroep (2025)">[bron]</a> Hoe dat zich verhoudt tot andere landen, lees je bij <a href="#herverdeling">Herverdeling</a>.</p>
+<div class="note"><b>Wat dat betekent</b>
+<p>In België dragen de sterkste schouders de zwaarste lasten, zolang hun inkomen uit werk komt. Wie zijn inkomen vooral uit vermogen haalt, betaalt in verhouding minder. Wie de allerrijksten meer wil laten bijdragen, moet dus niet naar de tarieven op hoge lonen kijken, want die zijn al hoog, maar naar hoe inkomen uit vermogen belast wordt. Dat lees je in het volgende stuk.</p>
+</div>
 </section>
-
 <section id="vermogen-vandaag">
-  <h2>Belasting op vermogen</h2>
-  <p class="lead">Vaak hoor je dat vermogen in België nauwelijks belast wordt. Dat klopt niet. Er is geen algemene <a href="overheid.html#vermogen">vermogensbelasting</a>, maar wel een reeks belastingen als je het koopt, bezit, verkoopt, doorgeeft of er iets mee verdient.</p>
-  <div class="grid rijen">
-    <div class="box"><h3>Als je koopt</h3><p>Op een huis of grond betaal je registratierechten, en op de meeste aankopen en verkopen van aandelen een beurstaks.</p></div>
-    <div class="box"><h3>Zolang je bezit</h3><p>Eigenaars betalen elk jaar onroerende voorheffing. Op effectenrekeningen van gemiddeld meer dan 1 miljoen euro komt daar de effectentaks bij. Die verdubbelde in 2026 van 0,15% naar 0,30% per jaar.&nbsp;<a class="bron" href="https://financien.belgium.be/nl/ondernemingen/overige-belastingen/diverse-taksen/jaarlijkse-taks-effectenrekeningen" title="FOD Financiën: jaarlijkse taks op de effectenrekeningen">[bron]</a></p></div>
-    <div class="box"><h3>Als het iets opbrengt</h3><p>Op de meeste dividenden en intresten gaat 30% roerende voorheffing af.&nbsp;<a class="bron" href="https://www.wikifin.be/nl/belasting-werk-en-inkomen/belastingaangifte/je-roerend-inkomen/de-belastingen-op-je-belgische" title="Wikifin: roerende voorheffing op dividenden en intresten">[bron]</a> Bij dividenden betaalde het bedrijf eerst al vennootschapsbelasting op de winst.</p></div>
-    <div class="box"><h3>Als je verkoopt</h3><p>Sinds 1 januari 2026 is er een meerwaardebelasting: 10% op de winst als je aandelen, obligaties, fondsen of crypto verkoopt. De eerste 10.000 euro winst per jaar is vrijgesteld.&nbsp;<a class="bron" href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting" title="FOD Financiën: meerwaardebelasting">[bron]</a></p></div>
-    <div class="box"><h3>Als je het doorgeeft</h3><p>Bij een overlijden betalen de erfgenamen erfbelasting, en bij een schenking vaak schenkbelasting. De tarieven verschillen per gewest en stijgen naarmate je minder nauw verwant bent.</p></div>
-  </div>
-  <div class="demo" style="margin-top:48px">
-    <div>
-      <h3>Is dat veel?</h3>
-      <p>Ja, als je kijkt naar wat het opbrengt. Belastingen op bezit en op de overdracht ervan brachten in 2024 3,2% van het bbp op, bijna dubbel zo veel als gemiddeld in de OESO. Alleen het Verenigd Koninkrijk, Frankrijk, Canada en Luxemburg halen er meer uit. De roerende voorheffing en de meerwaardebelasting zitten daar nog niet in, want die tellen als belasting op inkomen.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
-      <p>Bij erf- en schenkbelasting staat België met 0,6% van het bbp zelfs tweede, na Frankrijk.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
-    </div>
-    <div>
-      <p class="small" style="margin:0 0 4px">Belastingen op bezit en overdracht, in % van het bbp, 2024</p>
-      <div class="hb"><span>Frankrijk</span><div class="t"><i style="width:100%"></i></div><b>3,4%</b></div>
-      <div class="hb be"><span>België</span><div class="t"><i style="width:93.5%"></i></div><b>3,2%</b></div>
-      <div class="hb"><span>Italië</span><div class="t"><i style="width:67.2%"></i></div><b>2,3%</b></div>
-      <div class="hb"><span>Denemarken</span><div class="t"><i style="width:40.8%"></i></div><b>1,4%</b></div>
-      <div class="hb"><span>Nederland</span><div class="t"><i style="width:40.2%"></i></div><b>1,4%</b></div>
-      <div class="hb"><span>Duitsland</span><div class="t"><i style="width:27.2%"></i></div><b>0,9%</b></div>
-      <div class="hb"><span>OESO-gemiddelde</span><div class="t"><i style="width:49.7%"></i></div><b>1,7%</b></div>
-      <p class="small">Bron: OESO.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
-    </div>
-  </div>
-  <div class="note"><b>Wat critici daarop zeggen</b>
-    <p>Dat de opbrengst hoog is, komt ook doordat Belgen veel vermogen hebben. Dat zegt dus niet dat de tarieven hoog zijn. Een groot deel komt bovendien van woningen, en die belasting treft ook gewone gezinnen, terwijl de rijkste 10% van de gezinnen 80% van de beursaandelen bezit.&nbsp;<a class="bron" href="https://visie.net/artikel/factcheck-belast-belgie-vermogen-al-zwaarder-dan-bijna-elk-ander-land" title="Visie: belast België vermogen al zwaarder dan elders? (2026)">[bron]</a></p>
-    <p>Beide kloppen: België haalt veel uit vermogen, maar niet elk soort vermogen draagt evenveel bij. Een huis kopen wordt zwaar belast, een grote aandelenportefeuille lichter. Een hervorming kan dat verschil kleiner maken zonder dat de totale belasting stijgt.</p></div>
+<h2>Belasting op vermogen</h2>
+<p class="lead">Vaak hoor je dat vermogen in België nauwelijks belast wordt. Dat klopt niet. Er is geen algemene <a href="overheid.html#vermogen">vermogensbelasting</a>, maar wel een reeks belastingen als je het koopt, bezit, verkoopt, doorgeeft of er iets mee verdient.</p>
+<div class="grid rijen">
+<div class="box">
+<h3>Als je koopt</h3>
+<p>Op een huis of grond betaal je registratierechten, en op de meeste aankopen en verkopen van aandelen een beurstaks.</p>
+</div>
+<div class="box">
+<h3>Zolang je bezit</h3>
+<p>Eigenaars betalen elk jaar onroerende voorheffing. Op effectenrekeningen van gemiddeld meer dan 1 miljoen euro komt daar de effectentaks bij. Die verdubbelde in 2026 van 0,15% naar 0,30% per jaar.&nbsp;<a class="bron" href="https://financien.belgium.be/nl/ondernemingen/overige-belastingen/diverse-taksen/jaarlijkse-taks-effectenrekeningen" title="FOD Financiën: jaarlijkse taks op de effectenrekeningen">[bron]</a></p>
+</div>
+<div class="box">
+<h3>Als het iets opbrengt</h3>
+<p>Op de meeste dividenden en intresten gaat 30% roerende voorheffing af.&nbsp;<a class="bron" href="https://www.wikifin.be/nl/belasting-werk-en-inkomen/belastingaangifte/je-roerend-inkomen/de-belastingen-op-je-belgische" title="Wikifin: roerende voorheffing op dividenden en intresten">[bron]</a> Bij dividenden betaalde het bedrijf eerst al vennootschapsbelasting op de winst.</p>
+</div>
+<div class="box">
+<h3>Als je verkoopt</h3>
+<p>Sinds 1 januari 2026 is er een meerwaardebelasting: 10% op de winst als je aandelen, obligaties, fondsen of crypto verkoopt. De eerste 10.000 euro winst per jaar is vrijgesteld.&nbsp;<a class="bron" href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting" title="FOD Financiën: meerwaardebelasting">[bron]</a></p>
+</div>
+<div class="box">
+<h3>Als je het doorgeeft</h3>
+<p>Bij een overlijden betalen de erfgenamen erfbelasting, en bij een schenking vaak schenkbelasting. De tarieven verschillen per gewest en stijgen naarmate je minder nauw verwant bent.</p>
+</div>
+</div>
+<div class="demo" style="margin-top:48px">
+<div>
+<h3>Is dat veel?</h3>
+<p>Ja, als je kijkt naar wat het opbrengt. Belastingen op bezit en op de overdracht ervan brachten in 2024 3,2% van het bbp op, bijna dubbel zo veel als gemiddeld in de OESO. Alleen het Verenigd Koninkrijk, Frankrijk, Canada en Luxemburg halen er meer uit. De roerende voorheffing en de meerwaardebelasting zitten daar nog niet in, want die tellen als belasting op inkomen.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
+<p>Bij erf- en schenkbelasting staat België met 0,6% van het bbp zelfs tweede, na Frankrijk.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
+</div>
+<div>
+<p class="small" style="margin:0 0 4px">Belastingen op bezit en overdracht, in % van het bbp, 2024</p>
+<div class="hb"><span>Frankrijk</span><div class="t"><i style="width:100%"></i></div><b>3,4%</b></div>
+<div class="hb be"><span>België</span><div class="t"><i style="width:93.5%"></i></div><b>3,2%</b></div>
+<div class="hb"><span>Italië</span><div class="t"><i style="width:67.2%"></i></div><b>2,3%</b></div>
+<div class="hb"><span>Denemarken</span><div class="t"><i style="width:40.8%"></i></div><b>1,4%</b></div>
+<div class="hb"><span>Nederland</span><div class="t"><i style="width:40.2%"></i></div><b>1,4%</b></div>
+<div class="hb"><span>Duitsland</span><div class="t"><i style="width:27.2%"></i></div><b>0,9%</b></div>
+<div class="hb"><span>OESO-gemiddelde</span><div class="t"><i style="width:49.7%"></i></div><b>1,7%</b></div>
+<p class="small">Bron: OESO.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
+</div>
+</div>
+<div class="note"><b>Wat critici daarop zeggen</b>
+<p>Dat de opbrengst hoog is, komt ook doordat Belgen veel vermogen hebben. Dat zegt dus niet dat de tarieven hoog zijn. Een groot deel komt bovendien van woningen, en die belasting treft ook gewone gezinnen, terwijl de rijkste 10% van de gezinnen 80% van de beursaandelen bezit.&nbsp;<a class="bron" href="https://visie.net/artikel/factcheck-belast-belgie-vermogen-al-zwaarder-dan-bijna-elk-ander-land" title="Visie: belast België vermogen al zwaarder dan elders? (2026)">[bron]</a></p>
+<p>Beide kloppen: België haalt veel uit vermogen, maar niet elk soort vermogen draagt evenveel bij. Een huis kopen wordt zwaar belast, een grote aandelenportefeuille lichter. Een hervorming kan dat verschil kleiner maken zonder dat de totale belasting stijgt.</p>
+</div>
 </section>
-
 <section id="herverdeling">
-  <h2>Herverdeling</h2>
-  <p class="lead">De overheid neemt meer bij wie veel verdient en geeft meer aan wie weinig heeft, met belastingen, bijdragen en uitkeringen. Weinig mensen weten dat België dat sterker doet dan elk ander rijk land.</p>
-  <div class="demo">
-    <div>
-      <p>Bij mensen op arbeidsleeftijd maken belastingen en uitkeringen de inkomensongelijkheid 38% kleiner. Dat is het meest van alle 35 OESO-landen met cijfers.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_WISE_IDD%40DF_IDD&amp;df%5Bag%5D=OECD.WISE.INE" title="OESO: inkomensverdeling voor en na belastingen en uitkeringen">[bron]</a> Tel je de gepensioneerden mee, dan is het zelfs 49%, en ook dan staat België bovenaan.</p>
-      <p>Het resultaat is dat de inkomens in België erg gelijk zijn. In 2024 hadden in de EU alleen Slovakije, Tsjechië en Slovenië een lagere Gini-coëfficiënt.&nbsp;<a class="bron" href="https://www.vlaanderen.be/statistiek-vlaanderen/inkomen-en-armoede/inkomensongelijkheid-gini-index" title="Statistiek Vlaanderen: gini-index, België en EU">[bron]</a></p>
-    </div>
-    <div>
-      <p class="small" style="margin:0 0 4px">Zo veel kleiner wordt de ongelijkheid door belastingen en uitkeringen</p>
-      <div class="hb be"><span>België</span><div class="t"><i style="width:100%"></i></div><b>38%</b></div>
-      <div class="hb"><span>Ierland</span><div class="t"><i style="width:90.2%"></i></div><b>34%</b></div>
-      <div class="hb"><span>Finland</span><div class="t"><i style="width:87%"></i></div><b>33%</b></div>
-      <div class="hb"><span>Frankrijk</span><div class="t"><i style="width:78.8%"></i></div><b>30%</b></div>
-      <div class="hb"><span>Nederland</span><div class="t"><i style="width:65.9%"></i></div><b>25%</b></div>
-      <div class="hb"><span>Duitsland</span><div class="t"><i style="width:60.8%"></i></div><b>23%</b></div>
-      <div class="hb"><span>Verenigde Staten</span><div class="t"><i style="width:43.7%"></i></div><b>16%</b></div>
-      <p class="small">Daling van de Gini-coëfficiënt, 18 tot 65 jaar, 2024. Eigen berekening op cijfers van de OESO.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_WISE_IDD%40DF_IDD&amp;df%5Bag%5D=OECD.WISE.INE" title="OESO: inkomensverdeling voor en na belastingen en uitkeringen">[bron]</a></p>
-    </div>
-  </div>
-  <div class="grid" style="margin-top:40px">
-    <div class="box"><h3>Wat het oplevert</h3><p>Wie ziek wordt, zijn job verliest of oud wordt, valt minder diep dan elders. De kloof tussen hoge en lage inkomens is klein, en dat geeft rust in een samenleving.</p></div>
-    <div class="box"><h3>Wat het kost</h3><p>Het geld komt vooral van belastingen en bijdragen op werk. Voor wie van een uitkering naar een laag loon gaat, blijft er daardoor soms weinig extra over. Zie <a href="belgie.html#te-weinig-mensen-aan-het-werk">Te weinig mensen aan het werk</a>.</p></div>
-    <div class="box"><h3>Wat het cijfer niet toont</h3><p>Het gaat over inkomen, niet over vermogen. Gratis of goedkoop onderwijs en zorg tellen niet mee. En veel herverdeling kan ook betekenen dat veel mensen geen inkomen uit werk hebben: als meer mensen werken, hoeft er minder herverdeeld te worden.</p></div>
-  </div>
-  <div class="note"><b>Meer of minder?</b> Hoeveel herverdeling goed is, blijft een politieke keuze. Maar wie zegt dat België te weinig herverdeelt, moet erbij vertellen dat geen enkel ander OESO-land het bij de inkomens sterker doet. En wie zegt dat het te veel is, moet erbij vertellen wat er dan mag wegvallen.</div>
+<h2>Herverdeling</h2>
+<p class="lead">De overheid neemt meer bij wie veel verdient en geeft meer aan wie weinig heeft, met belastingen, bijdragen en uitkeringen. Weinig mensen weten dat België dat sterker doet dan elk ander rijk land.</p>
+<div class="demo">
+<div>
+<p>Bij mensen op arbeidsleeftijd maken belastingen en uitkeringen de inkomensongelijkheid 38% kleiner. Dat is het meest van alle 35 OESO-landen met cijfers.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_WISE_IDD%40DF_IDD&amp;df%5Bag%5D=OECD.WISE.INE" title="OESO: inkomensverdeling voor en na belastingen en uitkeringen">[bron]</a> Tel je de gepensioneerden mee, dan is het zelfs 49%, en ook dan staat België bovenaan.</p>
+<p>Het resultaat is dat de inkomens in België erg gelijk zijn. In 2024 hadden in de EU alleen Slovakije, Tsjechië en Slovenië een lagere Gini-coëfficiënt.&nbsp;<a class="bron" href="https://www.vlaanderen.be/statistiek-vlaanderen/inkomen-en-armoede/inkomensongelijkheid-gini-index" title="Statistiek Vlaanderen: gini-index, België en EU">[bron]</a></p>
+</div>
+<div>
+<p class="small" style="margin:0 0 4px">Zo veel kleiner wordt de ongelijkheid door belastingen en uitkeringen</p>
+<div class="hb be"><span>België</span><div class="t"><i style="width:100%"></i></div><b>38%</b></div>
+<div class="hb"><span>Ierland</span><div class="t"><i style="width:90.2%"></i></div><b>34%</b></div>
+<div class="hb"><span>Finland</span><div class="t"><i style="width:87%"></i></div><b>33%</b></div>
+<div class="hb"><span>Frankrijk</span><div class="t"><i style="width:78.8%"></i></div><b>30%</b></div>
+<div class="hb"><span>Nederland</span><div class="t"><i style="width:65.9%"></i></div><b>25%</b></div>
+<div class="hb"><span>Duitsland</span><div class="t"><i style="width:60.8%"></i></div><b>23%</b></div>
+<div class="hb"><span>Verenigde Staten</span><div class="t"><i style="width:43.7%"></i></div><b>16%</b></div>
+<p class="small">Daling van de Gini-coëfficiënt, 18 tot 65 jaar, 2024. Eigen berekening op cijfers van de OESO.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_WISE_IDD%40DF_IDD&amp;df%5Bag%5D=OECD.WISE.INE" title="OESO: inkomensverdeling voor en na belastingen en uitkeringen">[bron]</a></p>
+</div>
+</div>
+<div class="grid" style="margin-top:40px">
+<div class="box">
+<h3>Wat het oplevert</h3>
+<p>Wie ziek wordt, zijn job verliest of oud wordt, valt minder diep dan elders. De kloof tussen hoge en lage inkomens is klein, en dat geeft rust in een samenleving.</p>
+</div>
+<div class="box">
+<h3>Wat het kost</h3>
+<p>Het geld komt vooral van belastingen en bijdragen op werk. Voor wie van een uitkering naar een laag loon gaat, blijft er daardoor soms weinig extra over. Zie <a href="belgie.html#te-weinig-mensen-aan-het-werk">Te weinig mensen aan het werk</a>.</p>
+</div>
+<div class="box">
+<h3>Wat het cijfer niet toont</h3>
+<p>Het gaat over inkomen, niet over vermogen. Gratis of goedkoop onderwijs en zorg tellen niet mee. En veel herverdeling kan ook betekenen dat veel mensen geen inkomen uit werk hebben: als meer mensen werken, hoeft er minder herverdeeld te worden.</p>
+</div>
+</div>
+<div class="note"><b>Meer of minder?</b> Hoeveel herverdeling goed is, blijft een politieke keuze. Maar wie zegt dat België te weinig herverdeelt, moet erbij vertellen dat geen enkel ander OESO-land het bij de inkomens sterker doet. En wie zegt dat het te veel is, moet erbij vertellen wat er dan mag wegvallen.</div>
 </section>
-
 <section id="netto-bijdrage">
-  <h2>Wie draagt netto bij, wie ontvangt netto?</h2>
-  <p class="lead">Tel je alles samen wat een gezin aan de overheid betaalt en alles wat het terugkrijgt, dan dragen de rijkste 40% van de gezinnen netto bij. Het middelste vijfde krijgt iets meer terug dan het betaalt, en de armste 40% ontvangt netto.</p>
-  <p>We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.&nbsp;<a class="bron" href="https://www.nbb.be/doc/dq/e/dq3/histo/neya22.pdf" title="Nationale Bank: Distributional national accounts (2025)">[bron]</a>&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EGDNA_INC_INC%40DF_INC_INC&amp;df%5Bag%5D=OECD.SDD.NAD" title="Nationale Bank via OESO: inkomen, belastingen en uitkeringen per vijfde van de gezinnen (2022)">[bron]</a> Btw en accijnzen, de vennootschapsbelasting en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat. Zet hieronder zelf aan of uit wat je wilt meetellen.</p>
-  <div class="donker toneel" id="reken-netto">
+<h2>Wie draagt netto bij, wie ontvangt netto?</h2>
+<p class="lead">Tel je alles samen wat een gezin aan de overheid betaalt en alles wat het terugkrijgt, dan dragen de rijkste 40% van de gezinnen netto bij. Het middelste vijfde krijgt iets meer terug dan het betaalt, en de armste 40% ontvangt netto.</p>
+<p>We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.&nbsp;<a class="bron" href="https://www.nbb.be/doc/dq/e/dq3/histo/neya22.pdf" title="Nationale Bank: Distributional national accounts (2025)">[bron]</a>&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EGDNA_INC_INC%40DF_INC_INC&amp;df%5Bag%5D=OECD.SDD.NAD" title="Nationale Bank via OESO: inkomen, belastingen en uitkeringen per vijfde van de gezinnen (2022)">[bron]</a> Btw en accijnzen, de vennootschapsbelasting en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat. Zet hieronder zelf aan of uit wat je wilt meetellen.</p>
+<div class="donker toneel" id="reken-netto">
     <svg id="tnetto" class="tafereel" role="img" aria-label="Per vijfde van de gezinnen: wat een gezin gemiddeld ontvangt, naar boven, en wat het betaalt, naar onder, met het saldo erboven"></svg>
     <div class="legende"><span class="small">Betaalt</span><div class="keuze posten" role="group" aria-label="Wat een gezin betaalt" id="nbetaalt"></div>
       <span class="small">Ontvangt</span><div class="keuze posten" role="group" aria-label="Wat een gezin ontvangt" id="nontvangt"></div></div>
@@ -193,41 +216,56 @@
       <p class="small"><sup>*</sup> De grenzen van de groep voor een alleenstaande, volgens de inkomens van 2024. ° Zelf geschat, zie de uitleg onder de tool.</p>
     </div>
   </div></div>
-  <p class="small">Gemiddelden in euro per gezin per jaar, 2022. Inkomen uit werk is voor belastingen en bijdragen: het loon met de werkgeversbijdragen erbij, en het inkomen van zelfstandigen. Inkomen uit vermogen en woning bestaat uit intresten, dividenden, huur en de waarde van zelf in je eigen huis wonen. De grenzen tussen de groepen gaan over het netto beschikbare inkomen per volwassene-equivalent volgens de enquête van Statbel (EU-SILC 2025, inkomen van 2024)&nbsp;<a class="bron" href="https://ec.europa.eu/eurostat/databrowser/view/ilc_di01/default/table?lang=en" title="Statbel via Eurostat: verdeling van het inkomen per vijfde, EU-SILC">[bron]</a>: een tweede volwassene telt voor de helft, een kind onder 14 jaar voor 0,3. Sociale bijdragen zijn die van werknemer, werkgever en zelfstandige, ook voor aanvullende pensioenen via het werk. Uitkeringen zijn onder meer pensioenen, kinderbijslag, werkloosheids- en ziekte-uitkeringen en het leefloon. Zorg is wat de ziekteverzekering terugbetaalt, ook de verhoogde tegemoetkoming. Andere diensten zijn onder meer cultuur, jeugdwerk en steun voor mensen met een handicap. Het sociaal tarief voor energie zit er niet apart in. Geschat: de vennootschapsbelasting, zoals hieronder uitgelegd; btw en accijnzen, verdeeld volgens wat elke groep uitgeeft aan voeding, energie, tabak, brandstof en andere zaken, en de onroerende voorheffing, registratierechten en erf- en schenkbelasting, verdeeld volgens het inkomen uit woningen en uit vermogen.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
-  <h3>Waaruit bestaan de uitkeringen?</h3>
-  <div class="demo">
-    <div>
-      <p class="small" style="margin:0 0 8px">Uitkeringen in geld in België, 2022</p>
-      <div class="taartblok"><svg class="taart" viewBox="0 0 220 220" role="img" aria-label="Uitkeringen in geld in België, 2022: pensioenen 66%, ziekte en invaliditeit 17%, kinderbijslag 9%, werkloosheid 6%, leefloon en andere bijstand 2%"><path d="M110.0 10.0A100 100 0 1 1 26.6 165.2L61.6 142.0A58 58 0 1 0 110.0 52.0Z" fill="#e0506f" stroke="#f6f0f8" stroke-width="2"><title>Pensioenen: 66,4 miljard euro</title></path><path d="M26.6 165.2A100 100 0 0 1 21.8 62.9L58.8 82.7A58 58 0 0 0 61.6 142.0Z" fill="#8f7aa8" stroke="#f6f0f8" stroke-width="2"><title>Ziekte en invaliditeit: 17,3 miljard euro</title></path><path d="M21.8 62.9A100 100 0 0 1 60.7 23.0L81.4 59.5A58 58 0 0 0 58.8 82.7Z" fill="#b39cca" stroke="#f6f0f8" stroke-width="2"><title>Kinderbijslag: 9,1 miljard euro</title></path><path d="M60.7 23.0A100 100 0 0 1 94.7 11.2L101.1 52.7A58 58 0 0 0 81.4 59.5Z" fill="#5b3f66" stroke="#f6f0f8" stroke-width="2"><title>Werkloosheid: 5,8 miljard euro</title></path><path d="M94.7 11.2A100 100 0 0 1 110.0 10.0L110.0 52.0A58 58 0 0 0 101.1 52.7Z" fill="#33203b" stroke="#f6f0f8" stroke-width="2"><title>Leefloon en andere bijstand: 2,5 miljard euro</title></path><text x="110" y="106" text-anchor="middle" class="taartgetal">101</text><text x="110" y="128" text-anchor="middle" class="taartlabel">miljard euro</text></svg>
+<p class="small">Gemiddelden in euro per gezin per jaar, 2022. Inkomen uit werk is voor belastingen en bijdragen: het loon met de werkgeversbijdragen erbij, en het inkomen van zelfstandigen. Inkomen uit vermogen en woning bestaat uit intresten, dividenden, huur en de waarde van zelf in je eigen huis wonen. De grenzen tussen de groepen gaan over het netto beschikbare inkomen per volwassene-equivalent volgens de enquête van Statbel (EU-SILC 2025, inkomen van 2024)&nbsp;<a class="bron" href="https://ec.europa.eu/eurostat/databrowser/view/ilc_di01/default/table?lang=en" title="Statbel via Eurostat: verdeling van het inkomen per vijfde, EU-SILC">[bron]</a>: een tweede volwassene telt voor de helft, een kind onder 14 jaar voor 0,3. Sociale bijdragen zijn die van werknemer, werkgever en zelfstandige, ook voor aanvullende pensioenen via het werk. Uitkeringen zijn onder meer pensioenen, kinderbijslag, werkloosheids- en ziekte-uitkeringen en het leefloon. Zorg is wat de ziekteverzekering terugbetaalt, ook de verhoogde tegemoetkoming. Andere diensten zijn onder meer cultuur, jeugdwerk en steun voor mensen met een handicap. Het sociaal tarief voor energie zit er niet apart in. Geschat: de vennootschapsbelasting, zoals hieronder uitgelegd; btw en accijnzen, verdeeld volgens wat elke groep uitgeeft aan voeding, energie, tabak, brandstof en andere zaken, en de onroerende voorheffing, registratierechten en erf- en schenkbelasting, verdeeld volgens het inkomen uit woningen en uit vermogen.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
+<h3>Waaruit bestaan de uitkeringen?</h3>
+<div class="demo">
+<div>
+<p class="small" style="margin:0 0 8px">Uitkeringen in geld in België, 2022</p>
+<div class="taartblok"><svg class="taart" viewBox="0 0 220 220" role="img" aria-label="Uitkeringen in geld in België, 2022: pensioenen 66%, ziekte en invaliditeit 17%, kinderbijslag 9%, werkloosheid 6%, leefloon en andere bijstand 2%"><path d="M110.0 10.0A100 100 0 1 1 26.6 165.2L61.6 142.0A58 58 0 1 0 110.0 52.0Z" fill="#e0506f" stroke="#f6f0f8" stroke-width="2"><title>Pensioenen: 66,4 miljard euro</title></path><path d="M26.6 165.2A100 100 0 0 1 21.8 62.9L58.8 82.7A58 58 0 0 0 61.6 142.0Z" fill="#8f7aa8" stroke="#f6f0f8" stroke-width="2"><title>Ziekte en invaliditeit: 17,3 miljard euro</title></path><path d="M21.8 62.9A100 100 0 0 1 60.7 23.0L81.4 59.5A58 58 0 0 0 58.8 82.7Z" fill="#b39cca" stroke="#f6f0f8" stroke-width="2"><title>Kinderbijslag: 9,1 miljard euro</title></path><path d="M60.7 23.0A100 100 0 0 1 94.7 11.2L101.1 52.7A58 58 0 0 0 81.4 59.5Z" fill="#5b3f66" stroke="#f6f0f8" stroke-width="2"><title>Werkloosheid: 5,8 miljard euro</title></path><path d="M94.7 11.2A100 100 0 0 1 110.0 10.0L110.0 52.0A58 58 0 0 0 101.1 52.7Z" fill="#33203b" stroke="#f6f0f8" stroke-width="2"><title>Leefloon en andere bijstand: 2,5 miljard euro</title></path><text x="110" y="106" text-anchor="middle" class="taartgetal">101</text><text x="110" y="128" text-anchor="middle" class="taartlabel">miljard euro</text></svg>
 <ul class="taartlegende"><li><i style="background:#e0506f"></i>Pensioenen<b>66,4 mld · 66%</b></li><li><i style="background:#8f7aa8"></i>Ziekte en invaliditeit<b>17,3 mld · 17%</b></li><li><i style="background:#b39cca"></i>Kinderbijslag<b>9,1 mld · 9%</b></li><li><i style="background:#5b3f66"></i>Werkloosheid<b>5,8 mld · 6%</b></li><li><i style="background:#33203b"></i>Leefloon en andere bijstand<b>2,5 mld · 2%</b></li></ul></div>
-      <p class="small">Bron: Eurostat, uitgaven voor sociale bescherming.&nbsp;<a class="bron" href="https://ec.europa.eu/eurostat/databrowser/view/spr_exp_ftm/default/table?lang=en" title="Eurostat: uitgaven voor sociale bescherming per soort, België (2022)">[bron]</a></p>
-    </div>
-    <div>
-      <p>Twee derde van alle uitkeringen in geld zijn pensioenen. Werkloosheidsuitkeringen en het leefloon zijn samen nog geen 8%. Ziekte en invaliditeit wegen meer dan dubbel zo zwaar als werkloosheid: in België zijn meer mensen langdurig ziek dan werkloos. Meer over de pensioenen bij <a href="#pensioenen-en-zorg">Pensioenen en zorg</a>.</p>
-      <p>Hoe die soorten over de vijf groepen verdeeld zijn, staat niet in de cijfers van de Nationale Bank, die alleen het totaal per groep geeft. Daarom kan de rekentool werkloosheid en leefloon niet apart tonen.</p>
-    </div>
-  </div>
-  <h3>Hoe je de cijfers leest</h3>
-  <div class="grid rijen">
-    <div class="box"><h3>Pensioenen tellen als uitkering</h3><p>Gepensioneerden hebben vaak een lager inkomen en staan dus vooral in de lagere groepen. Hun pensioen telt hier als uitkering, ook al betaalden ze er vroeger zelf bijdragen voor. Wie over een heel leven rekent, ziet dus kleinere verschillen. Ook een gezin in het hoogste vijfde ontvangt gemiddeld ongeveer 24.000 euro aan uitkeringen, onder meer wettelijke en aanvullende pensioenen.</p></div>
-    <div class="box"><h3>Zorg en onderwijs</h3><p>Zorg is in elke groep ongeveer evenveel waard, rond 7.000 euro per gezin. Onderwijs daalt van ongeveer 8.500 euro in het laagste vijfde naar 4.800 euro in het hoogste, omdat er in de lagere groepen meer kinderen zijn.</p></div>
-    <div class="box"><h3>De rijkste 1%</h3><p>Die groep is te klein om hier apart te tonen. Volgens de Nationale Bank betaalt ze in verhouding minder sociale bijdragen, omdat een groter deel van haar inkomen uit vermogen komt. Meer daarover bij <a href="#wie-betaalt">Wie betaalt de belastingen?</a></p></div>
-    <div class="box"><h3>De vennootschapsbelasting</h3><p>Bedrijven betalen de vennootschapsbelasting, in 2022 ongeveer 21,7 miljard euro, maar een bedrijf is geen mens: uiteindelijk dragen aandeelhouders, werknemers of klanten die belasting. Wij volgen de gangbare aanname dat 75% bij de aandeelhouders terechtkomt, via lagere winsten, en 25% bij de werknemers, via lagere lonen.&nbsp;Die verdeling gebruikt onder meer het Congressional Budget Office in de Verenigde Staten.&nbsp;<a class="bron" href="https://www.cbo.gov/publication/59297" title="Congressional Budget Office: The Distribution of Household Income">[bron]</a> Sommige economen denken dat werknemers in een kleine, open economie zoals België een groter deel dragen, omdat kapitaal makkelijker naar het buitenland trekt dan mensen. Ongeveer 41% van de winsten van Belgische bedrijven gaat naar aandeelhouders in het buitenland, en dat deel telt niet mee bij de Belgische gezinnen.&nbsp;<a class="bron" href="https://ec.europa.eu/eurostat/databrowser/view/nasa_10_nf_tr/default/table?lang=en" title="Eurostat: nationale rekeningen per sector, dividenden en herbelegde winsten">[bron]</a> Wat overblijft, verdelen we volgens het inkomen uit vermogen en uit loon. Zo komt het grootste deel bij het hoogste vijfde terecht, gemiddeld ongeveer 9.300 euro per gezin.</p></div>
-    <div class="box"><h3>Wat niet meetelt</h3><p>Wat de overheid voor iedereen samen uitgeeft, zoals defensie, wegen, politie, justitie en de rente op de schuld, telt niet mee, omdat je het niet per gezin kunt toewijzen. Daarom draagt het gemiddelde gezin netto ongeveer 10.800 euro bij: daarmee betaalt de overheid die gezamenlijke uitgaven, en wat ze tekortkomt, leent ze.</p></div>
-  </div>
-  <div class="note"><b>Wat dat betekent</b>
-    <p>Een gezin in het hoogste vijfde betaalt gemiddeld ongeveer 109.000 euro per jaar en krijgt er ongeveer 39.000 euro aan uitkeringen en diensten voor terug. Een gezin in het laagste vijfde betaalt ongeveer 13.200 euro en krijgt 34.800 euro terug. Ook wie weinig verdient, betaalt dus heel wat, vooral via btw en sociale bijdragen. Hoeveel herverdeling goed is, blijft een politieke keuze, maar ze is in België groot. Zie ook <a href="#herverdeling">Herverdeling</a>.</p></div>
+<p class="small">Bron: Eurostat, uitgaven voor sociale bescherming.&nbsp;<a class="bron" href="https://ec.europa.eu/eurostat/databrowser/view/spr_exp_ftm/default/table?lang=en" title="Eurostat: uitgaven voor sociale bescherming per soort, België (2022)">[bron]</a></p>
+</div>
+<div>
+<p>Twee derde van alle uitkeringen in geld zijn pensioenen. Werkloosheidsuitkeringen en het leefloon zijn samen nog geen 8%. Ziekte en invaliditeit wegen meer dan dubbel zo zwaar als werkloosheid: in België zijn meer mensen langdurig ziek dan werkloos. Meer over de pensioenen bij <a href="#pensioenen-en-zorg">Pensioenen en zorg</a>.</p>
+<p>Hoe die soorten over de vijf groepen verdeeld zijn, staat niet in de cijfers van de Nationale Bank, die alleen het totaal per groep geeft. Daarom kan de rekentool werkloosheid en leefloon niet apart tonen.</p>
+</div>
+</div>
+<h3>Hoe je de cijfers leest</h3>
+<div class="grid rijen">
+<div class="box">
+<h3>Pensioenen tellen als uitkering</h3>
+<p>Gepensioneerden hebben vaak een lager inkomen en staan dus vooral in de lagere groepen. Hun pensioen telt hier als uitkering, ook al betaalden ze er vroeger zelf bijdragen voor. Wie over een heel leven rekent, ziet dus kleinere verschillen. Ook een gezin in het hoogste vijfde ontvangt gemiddeld ongeveer 24.000 euro aan uitkeringen, onder meer wettelijke en aanvullende pensioenen.</p>
+</div>
+<div class="box">
+<h3>Zorg en onderwijs</h3>
+<p>Zorg is in elke groep ongeveer evenveel waard, rond 7.000 euro per gezin. Onderwijs daalt van ongeveer 8.500 euro in het laagste vijfde naar 4.800 euro in het hoogste, omdat er in de lagere groepen meer kinderen zijn.</p>
+</div>
+<div class="box">
+<h3>De rijkste 1%</h3>
+<p>Die groep is te klein om hier apart te tonen. Volgens de Nationale Bank betaalt ze in verhouding minder sociale bijdragen, omdat een groter deel van haar inkomen uit vermogen komt. Meer daarover bij <a href="#wie-betaalt">Wie betaalt de belastingen?</a></p>
+</div>
+<div class="box">
+<h3>De vennootschapsbelasting</h3>
+<p>Bedrijven betalen de vennootschapsbelasting, in 2022 ongeveer 21,7 miljard euro, maar een bedrijf is geen mens: uiteindelijk dragen aandeelhouders, werknemers of klanten die belasting. Wij volgen de gangbare aanname dat 75% bij de aandeelhouders terechtkomt, via lagere winsten, en 25% bij de werknemers, via lagere lonen.&nbsp;Die verdeling gebruikt onder meer het Congressional Budget Office in de Verenigde Staten.&nbsp;<a class="bron" href="https://www.cbo.gov/publication/59297" title="Congressional Budget Office: The Distribution of Household Income">[bron]</a> Sommige economen denken dat werknemers in een kleine, open economie zoals België een groter deel dragen, omdat kapitaal makkelijker naar het buitenland trekt dan mensen. Ongeveer 41% van de winsten van Belgische bedrijven gaat naar aandeelhouders in het buitenland, en dat deel telt niet mee bij de Belgische gezinnen.&nbsp;<a class="bron" href="https://ec.europa.eu/eurostat/databrowser/view/nasa_10_nf_tr/default/table?lang=en" title="Eurostat: nationale rekeningen per sector, dividenden en herbelegde winsten">[bron]</a> Wat overblijft, verdelen we volgens het inkomen uit vermogen en uit loon. Zo komt het grootste deel bij het hoogste vijfde terecht, gemiddeld ongeveer 9.300 euro per gezin.</p>
+</div>
+<div class="box">
+<h3>Wat niet meetelt</h3>
+<p>Wat de overheid voor iedereen samen uitgeeft, zoals defensie, wegen, politie, justitie en de rente op de schuld, telt niet mee, omdat je het niet per gezin kunt toewijzen. Daarom draagt het gemiddelde gezin netto ongeveer 10.800 euro bij: daarmee betaalt de overheid die gezamenlijke uitgaven, en wat ze tekortkomt, leent ze.</p>
+</div>
+</div>
+<div class="note"><b>Wat dat betekent</b>
+<p>Een gezin in het hoogste vijfde betaalt gemiddeld ongeveer 109.000 euro per jaar en krijgt er ongeveer 39.000 euro aan uitkeringen en diensten voor terug. Een gezin in het laagste vijfde betaalt ongeveer 13.200 euro en krijgt 34.800 euro terug. Ook wie weinig verdient, betaalt dus heel wat, vooral via btw en sociale bijdragen. Hoeveel herverdeling goed is, blijft een politieke keuze, maar ze is in België groot. Zie ook <a href="#herverdeling">Herverdeling</a>.</p>
+</div>
 </section>
-
 <section id="vergrijzing">
-  <h2>Vergrijzing</h2>
-  <div class="demo stapel">
-    <div>
-      <p>We leven langer, en dat is goed nieuws. Maar er worden weinig kinderen geboren, ongeveer 1,5 per vrouw, en de babyboomers gaan met pensioen. Vandaag zijn er voor elke 100 Belgen op arbeidsleeftijd (18–66) 28 mensen van 67 of ouder. Dat heet de afhankelijkheidsratio. In 2040 worden dat er 37, in 2070 43.</p>
-      <p>Pensioenen en zorg worden grotendeels betaald door wie vandaag werkt. In ons omslagstelsel gaan de bijdragen van deze maand meteen naar de pensioenen van deze maand. Hoeveel werkenden er per gepensioneerde zijn, bepaalt dus hoe zwaar de rekening per werkende is.</p>
-      <p>Kies hieronder een jaar en kijk wat er verandert als meer mensen werken.</p>
-    </div>
-    <div class="donker toneel" id="reken-vergrijzing">
+<h2>Vergrijzing</h2>
+<div class="demo stapel">
+<div>
+<p>We leven langer, en dat is goed nieuws. Maar er worden weinig kinderen geboren, ongeveer 1,5 per vrouw, en de babyboomers gaan met pensioen. Vandaag zijn er voor elke 100 Belgen op arbeidsleeftijd (18–66) 28 mensen van 67 of ouder. Dat heet de afhankelijkheidsratio. In 2040 worden dat er 37, in 2070 43.</p>
+<p>Pensioenen en zorg worden grotendeels betaald door wie vandaag werkt. In ons omslagstelsel gaan de bijdragen van deze maand meteen naar de pensioenen van deze maand. Hoeveel werkenden er per gepensioneerde zijn, bepaalt dus hoe zwaar de rekening per werkende is.</p>
+<p>Kies hieronder een jaar en kijk wat er verandert als meer mensen werken.</p>
+</div>
+<div class="donker toneel" id="reken-vergrijzing">
     <svg id="tplank" class="tafereel" role="img" aria-label="Werkenden dragen samen een plank met tien gepensioneerden"></svg>
     <div class="paneel duo"><div>
       <div class="yr keuze" role="group" aria-label="Kies een jaar"><button id="y25" aria-pressed="true">2025</button><button id="y40" aria-pressed="false">2040</button><button id="y70" aria-pressed="false">2070</button></div>
@@ -238,95 +276,116 @@
       <p class="small" id="wpt"></p>
       <p class="small">Ruwe benadering: aantal 18- tot 66-jarigen maal de werkzaamheidsgraad, gedeeld door het aantal 67-plussers. Bron bevolking: Federaal Planbureau.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/02/11/vergrijzing-van-de-belgische-bevolking-versnelt-nog-in-de-komend/" title="Federaal Planbureau via VRT NWS: vergrijzing">[bron]</a></p>
     </div>
-  </div></div></div>
+  </div></div>
+</div>
 </section>
-
 <section id="pensioenen-en-zorg">
-  <h2>Pensioenen en zorg</h2>
-  <div class="grid">
-    <div class="box"><h3>Een kwart van alles wat we verdienen</h3><p>Pensioenen, zorg, werkloosheid, ziekte en kinderbijslag samen kosten vandaag 25,7% van het bbp. Volgens de Studiecommissie voor de Vergrijzing stijgt dat tot 27,2% in 2050, en stabiliseert het daarna.&nbsp;<a class="bron" href="https://blog.forumforthefuture.be/nl/article/vergrijzing-in-belgie-tegen-2070-sociale-uitgaven-stijgen-tot-2050-en-stabiliseren-daarna/31874" title="Studiecommissie voor de Vergrijzing: sociale uitgaven tot 2070">[bron]</a> De pensioenen alleen kostten in 2024 al 11,3% van het bbp.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/07/10/pensioen-ambtenaren-werknemers-zelfstandigen-jambon/" title="VRT NWS: impact pensioenhervorming">[bron]</a></p></div>
-    <div class="box"><h3>De hervorming remt, maar kost ook</h3><p>De recente pensioenhervorming remt de stijging flink af. Daar staat tegenover dat toekomstige pensioenen lager worden dan zonder hervorming, voor ambtenaren gemiddeld bijna 12% en voor werknemers ruim 9% tegen 2070.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/07/10/pensioen-ambtenaren-werknemers-zelfstandigen-jambon/" title="VRT NWS: impact pensioenhervorming">[bron]</a> Elke hervorming maakt die afweging. Als je de kosten wilt verlagen, dan krijgen mensen een lager pensioen, werken ze langer, of allebei.</p></div>
-    <div class="box"><h3>Zorg groeit vanzelf mee</h3><p>Hoe ouder we worden, hoe meer zorg we nodig hebben, en zorg wordt relatief duurder (het Baumol-effect bij <a href="belgie.html#publieke-en-private-jobs">Publieke en private jobs</a>). Tussen 2024 en 2070 stijgen vooral de uitgaven voor gezondheidszorg, met 2,1% van het bbp.&nbsp;<a class="bron" href="https://blog.forumforthefuture.be/nl/article/vergrijzing-in-belgie-tegen-2070-sociale-uitgaven-stijgen-tot-2050-en-stabiliseren-daarna/31874" title="Studiecommissie voor de Vergrijzing: sociale uitgaven tot 2070">[bron]</a></p></div>
-    <div class="box"><h3>Ramingen schuiven mee</h3><p>De cijfers hangen sterk af van aannames over geboortes, productiviteit en beleid. Tussen de verslagen van 2024 en 2025 daalde de geraamde meerkost tot 2070 van 3,6 naar 1,7% van het bbp, vooral door de pensioenhervorming.&nbsp;<a class="bron" href="https://blog.forumforthefuture.be/nl/article/de-regeringsmaatregelen-remmen-de-stijging-van-de-sociale-uitgaven-af-de-analyse-van-de-studiecommissie-voor-de-vergrijzing./27831" title="Studiecommissie voor de Vergrijzing: jaarverslag 2025">[bron]</a> Als de productiviteit trager groeit dan verwacht, dan wordt de rekening weer zwaarder.</p></div>
-  </div>
-  <h3>Hoe hoog is een pensioen?</h3>
-  <p>In januari 2025 kregen bijna 2 miljoen gepensioneerden zonder ambtenarenpensioen samen ongeveer 40,7 miljard euro per jaar aan wettelijk pensioen, gemiddeld 1.705 euro bruto per maand. Bijna de helft krijgt tussen 1.500 en 2.000 euro: daar ligt het minimumpensioen. In januari 2024 kreeg 41% van alle gepensioneerden een minimumpensioen.&nbsp;<a class="bron" href="https://www.sfpd.fgov.be/media/Jaarverslagen/2025-JVRA-NL-Numbers.pdf" title="Federale Pensioendienst: kerncijfers uit het jaarverslag (2025)">[bron]</a> Een op de vijf krijgt minder dan 1.250 euro, meestal omdat ze maar kort als werknemer of zelfstandige in België werkten of alleen een klein overlevingspensioen hebben. Hoge wettelijke pensioenen zijn zeldzaam, want het pensioen heeft een plafond: ongeveer 5% krijgt 2.750 euro of meer.</p>
-  <div class="grafiek">
+<h2>Pensioenen en zorg</h2>
+<div class="grid">
+<div class="box">
+<h3>Een kwart van alles wat we verdienen</h3>
+<p>Pensioenen, zorg, werkloosheid, ziekte en kinderbijslag samen kosten vandaag 25,7% van het bbp. Volgens de Studiecommissie voor de Vergrijzing stijgt dat tot 27,2% in 2050, en stabiliseert het daarna.&nbsp;<a class="bron" href="https://blog.forumforthefuture.be/nl/article/vergrijzing-in-belgie-tegen-2070-sociale-uitgaven-stijgen-tot-2050-en-stabiliseren-daarna/31874" title="Studiecommissie voor de Vergrijzing: sociale uitgaven tot 2070">[bron]</a> De pensioenen alleen kostten in 2024 al 11,3% van het bbp.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/07/10/pensioen-ambtenaren-werknemers-zelfstandigen-jambon/" title="VRT NWS: impact pensioenhervorming">[bron]</a></p>
+</div>
+<div class="box">
+<h3>De hervorming remt, maar kost ook</h3>
+<p>De recente pensioenhervorming remt de stijging flink af. Daar staat tegenover dat toekomstige pensioenen lager worden dan zonder hervorming, voor ambtenaren gemiddeld bijna 12% en voor werknemers ruim 9% tegen 2070.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/07/10/pensioen-ambtenaren-werknemers-zelfstandigen-jambon/" title="VRT NWS: impact pensioenhervorming">[bron]</a> Elke hervorming maakt die afweging. Als je de kosten wilt verlagen, dan krijgen mensen een lager pensioen, werken ze langer, of allebei.</p>
+</div>
+<div class="box">
+<h3>Zorg groeit vanzelf mee</h3>
+<p>Hoe ouder we worden, hoe meer zorg we nodig hebben, en zorg wordt relatief duurder (het Baumol-effect bij <a href="belgie.html#publieke-en-private-jobs">Publieke en private jobs</a>). Tussen 2024 en 2070 stijgen vooral de uitgaven voor gezondheidszorg, met 2,1% van het bbp.&nbsp;<a class="bron" href="https://blog.forumforthefuture.be/nl/article/vergrijzing-in-belgie-tegen-2070-sociale-uitgaven-stijgen-tot-2050-en-stabiliseren-daarna/31874" title="Studiecommissie voor de Vergrijzing: sociale uitgaven tot 2070">[bron]</a></p>
+</div>
+<div class="box">
+<h3>Ramingen schuiven mee</h3>
+<p>De cijfers hangen sterk af van aannames over geboortes, productiviteit en beleid. Tussen de verslagen van 2024 en 2025 daalde de geraamde meerkost tot 2070 van 3,6 naar 1,7% van het bbp, vooral door de pensioenhervorming.&nbsp;<a class="bron" href="https://blog.forumforthefuture.be/nl/article/de-regeringsmaatregelen-remmen-de-stijging-van-de-sociale-uitgaven-af-de-analyse-van-de-studiecommissie-voor-de-vergrijzing./27831" title="Studiecommissie voor de Vergrijzing: jaarverslag 2025">[bron]</a> Als de productiviteit trager groeit dan verwacht, dan wordt de rekening weer zwaarder.</p>
+</div>
+</div>
+<h3>Hoe hoog is een pensioen?</h3>
+<p>In januari 2025 kregen bijna 2 miljoen gepensioneerden zonder ambtenarenpensioen samen ongeveer 40,7 miljard euro per jaar aan wettelijk pensioen, gemiddeld 1.705 euro bruto per maand. Bijna de helft krijgt tussen 1.500 en 2.000 euro: daar ligt het minimumpensioen. In januari 2024 kreeg 41% van alle gepensioneerden een minimumpensioen.&nbsp;<a class="bron" href="https://www.sfpd.fgov.be/media/Jaarverslagen/2025-JVRA-NL-Numbers.pdf" title="Federale Pensioendienst: kerncijfers uit het jaarverslag (2025)">[bron]</a> Een op de vijf krijgt minder dan 1.250 euro, meestal omdat ze maar kort als werknemer of zelfstandige in België werkten of alleen een klein overlevingspensioen hebben. Hoge wettelijke pensioenen zijn zeldzaam, want het pensioen heeft een plafond: ongeveer 5% krijgt 2.750 euro of meer.</p>
+<div class="grafiek">
     <p class="small" style="margin:0 0 8px">Gepensioneerden per schijf van hun wettelijk pensioen, januari 2025</p>
     <svg class="schijven" viewBox="0 0 650 250" role="img" aria-label="Gepensioneerden zonder ambtenarenpensioen per schijf van 250 euro bruto per maand, januari 2025. 43% krijgt tussen 1.500 en 2.000 euro."><rect x="4.0" y="166.6" width="42.0" height="43.4" rx="2" fill="#8f7aa8"><title>0 tot 250 euro: 7,0%</title></rect><text x="25.0" y="160.6" text-anchor="middle">7%</text><text x="25.0" y="228" text-anchor="middle">0</text><rect x="54.0" y="187.7" width="42.0" height="22.3" rx="2" fill="#8f7aa8"><title>250 tot 500 euro: 3,6%</title></rect><text x="75.0" y="181.7" text-anchor="middle">4%</text><text x="75.0" y="228" text-anchor="middle">250</text><rect x="104.0" y="187.7" width="42.0" height="22.3" rx="2" fill="#8f7aa8"><title>500 tot 750 euro: 3,6%</title></rect><text x="125.0" y="181.7" text-anchor="middle">4%</text><text x="125.0" y="228" text-anchor="middle">500</text><rect x="154.0" y="190.2" width="42.0" height="19.8" rx="2" fill="#8f7aa8"><title>750 tot 1.000 euro: 3,2%</title></rect><text x="175.0" y="184.2" text-anchor="middle">3%</text><text x="175.0" y="228" text-anchor="middle">750</text><rect x="204.0" y="189.5" width="42.0" height="20.5" rx="2" fill="#8f7aa8"><title>1.000 tot 1.250 euro: 3,3%</title></rect><text x="225.0" y="183.5" text-anchor="middle">3%</text><text x="225.0" y="228" text-anchor="middle">1.000</text><rect x="254.0" y="180.2" width="42.0" height="29.8" rx="2" fill="#8f7aa8"><title>1.250 tot 1.500 euro: 4,8%</title></rect><text x="275.0" y="174.2" text-anchor="middle">5%</text><text x="275.0" y="228" text-anchor="middle">1.250</text><rect x="304.0" y="122.6" width="42.0" height="87.4" rx="2" fill="#e0506f"><title>1.500 tot 1.750 euro: 14,1%</title></rect><text x="325.0" y="116.6" text-anchor="middle">14%</text><text x="325.0" y="228" text-anchor="middle">1.500</text><rect x="354.0" y="29.0" width="42.0" height="181.0" rx="2" fill="#e0506f"><title>1.750 tot 2.000 euro: 29,2%</title></rect><text x="375.0" y="23.0" text-anchor="middle">29%</text><text x="375.0" y="228" text-anchor="middle">1.750</text><rect x="404.0" y="135.6" width="42.0" height="74.4" rx="2" fill="#8f7aa8"><title>2.000 tot 2.250 euro: 12,0%</title></rect><text x="425.0" y="129.6" text-anchor="middle">12%</text><text x="425.0" y="228" text-anchor="middle">2.000</text><rect x="454.0" y="159.8" width="42.0" height="50.2" rx="2" fill="#8f7aa8"><title>2.250 tot 2.500 euro: 8,1%</title></rect><text x="475.0" y="153.8" text-anchor="middle">8%</text><text x="475.0" y="228" text-anchor="middle">2.250</text><rect x="504.0" y="173.4" width="42.0" height="36.6" rx="2" fill="#8f7aa8"><title>2.500 tot 2.750 euro: 5,9%</title></rect><text x="525.0" y="167.4" text-anchor="middle">6%</text><text x="525.0" y="228" text-anchor="middle">2.500</text><rect x="554.0" y="192.0" width="42.0" height="18.0" rx="2" fill="#8f7aa8"><title>2.750 tot 3.000 euro: 2,9%</title></rect><text x="575.0" y="186.0" text-anchor="middle">3%</text><text x="575.0" y="228" text-anchor="middle">2.750</text><rect x="604.0" y="196.4" width="42.0" height="13.6" rx="2" fill="#8f7aa8"><title>3.000+ tot 3.250 euro: 2,2%</title></rect><text x="625.0" y="190.4" text-anchor="middle">2%</text><text x="625.0" y="228" text-anchor="middle">3.000+</text><line x1="0" x2="650" y1="210" y2="210" stroke="#cdb9d4"/><text x="325.0" y="248" text-anchor="middle" class="as">euro bruto per maand</text></svg>
     <p class="small">Werknemers en zelfstandigen, ook met een overlevingspensioen. Zonder wie ook ambtenaar was, omdat de statistiek van die mensen alleen het deel als werknemer of zelfstandige telt, en zonder aanvullend pensioen. Bron: Federale Pensioendienst, jaarlijkse statistiek, eigen optelling.&nbsp;<a class="bron" href="https://www.sfpd.fgov.be/media/Stat/Jaarlijks/nl_statistiek_2025.pdf" title="Federale Pensioendienst: jaarlijkse statistiek van de uitkeringsgerechtigden (2025)">[bron]</a></p>
   </div>
-  <div class="demo">
-    <div>
-      <p class="small" style="margin:0 0 4px">Gemiddeld wettelijk pensioen, netto per maand, en aantal gepensioneerden, januari 2025, per loopbaan</p>
-      <div class="hb"><span>Werknemer<small>1,44 miljoen</small></span><div class="t"><i style="width:55.5%"></i></div><b>€ 1.562</b></div>
-      <div class="hb"><span>Werknemer en zelfstandige<small>529.000</small></span><div class="t"><i style="width:57.4%"></i></div><b>€ 1.615</b></div>
-      <div class="hb be"><span>Werknemer en ambtenaar<small>326.000</small></span><div class="t"><i style="width:83.9%"></i></div><b>€ 2.362</b></div>
-      <div class="hb be"><span>Ambtenaar<small>210.000</small></span><div class="t"><i style="width:91.1%"></i></div><b>€ 2.563</b></div>
-      <div class="hb"><span>Zelfstandige<small>93.000</small></span><div class="t"><i style="width:42.1%"></i></div><b>€ 1.185</b></div>
-      <div class="hb"><span>Alle drie<small>54.000</small></span><div class="t"><i style="width:76.7%"></i></div><b>€ 2.157</b></div>
-      <div class="hb be"><span>Zelfstandige en ambtenaar<small>13.000</small></span><div class="t"><i style="width:100.0%"></i></div><b>€ 2.814</b></div>
-      <p class="small">Aantallen afgerond, berekend uit het aandeel per loopbaan in 2,67 miljoen gepensioneerden. Bron: Federale Pensioendienst.&nbsp;<a class="bron" href="https://www.sfpd.fgov.be/media/Jaarverslagen/2025-JVRA-NL-Numbers.pdf" title="Federale Pensioendienst: kerncijfers uit het jaarverslag (2025)">[bron]</a></p>
-    </div>
-    <div class="uitg">
-      <p class="small" style="margin:0 0 4px">Totaal uitbetaald per stelsel, 2025</p>
-      <div class="hb"><span>Werknemers<small>58%</small></span><div class="t"><i style="width:100.0%"></i></div><b>39,9 mld</b></div>
-      <div class="hb be"><span>Ambtenaren<small>34%</small></span><div class="t"><i style="width:58.6%"></i></div><b>23,4 mld</b></div>
-      <div class="hb"><span>Zelfstandigen<small>8%</small></span><div class="t"><i style="width:14.3%"></i></div><b>5,7 mld</b></div>
-      <p>In 2025 betaalde de Pensioendienst 69 miljard euro aan wettelijke pensioenen. Ongeveer een op de vijf gepensioneerden heeft een ambtenarenpensioen, soms naast een ander pensioen, en daar gaat een derde van dat bedrag naartoe. Hun pensioen wordt anders berekend: op het loon van de laatste tien jaar, en niet op het loon van de hele loopbaan met een plafond, zoals bij werknemers. Zelfstandigen bouwen het laagste wettelijk pensioen op, omdat ze ook lagere bijdragen betalen.</p>
-    </div>
-  </div>
+<div class="demo">
+<div>
+<p class="small" style="margin:0 0 4px">Gemiddeld wettelijk pensioen, netto per maand, en aantal gepensioneerden, januari 2025, per loopbaan</p>
+<div class="hb"><span>Werknemer<small>1,44 miljoen</small></span><div class="t"><i style="width:55.5%"></i></div><b>€ 1.562</b></div>
+<div class="hb"><span>Werknemer en zelfstandige<small>529.000</small></span><div class="t"><i style="width:57.4%"></i></div><b>€ 1.615</b></div>
+<div class="hb be"><span>Werknemer en ambtenaar<small>326.000</small></span><div class="t"><i style="width:83.9%"></i></div><b>€ 2.362</b></div>
+<div class="hb be"><span>Ambtenaar<small>210.000</small></span><div class="t"><i style="width:91.1%"></i></div><b>€ 2.563</b></div>
+<div class="hb"><span>Zelfstandige<small>93.000</small></span><div class="t"><i style="width:42.1%"></i></div><b>€ 1.185</b></div>
+<div class="hb"><span>Alle drie<small>54.000</small></span><div class="t"><i style="width:76.7%"></i></div><b>€ 2.157</b></div>
+<div class="hb be"><span>Zelfstandige en ambtenaar<small>13.000</small></span><div class="t"><i style="width:100.0%"></i></div><b>€ 2.814</b></div>
+<p class="small">Aantallen afgerond, berekend uit het aandeel per loopbaan in 2,67 miljoen gepensioneerden. Bron: Federale Pensioendienst.&nbsp;<a class="bron" href="https://www.sfpd.fgov.be/media/Jaarverslagen/2025-JVRA-NL-Numbers.pdf" title="Federale Pensioendienst: kerncijfers uit het jaarverslag (2025)">[bron]</a></p>
+</div>
+<div class="uitg">
+<p class="small" style="margin:0 0 4px">Totaal uitbetaald per stelsel, 2025</p>
+<div class="hb"><span>Werknemers<small>58%</small></span><div class="t"><i style="width:100.0%"></i></div><b>39,9 mld</b></div>
+<div class="hb be"><span>Ambtenaren<small>34%</small></span><div class="t"><i style="width:58.6%"></i></div><b>23,4 mld</b></div>
+<div class="hb"><span>Zelfstandigen<small>8%</small></span><div class="t"><i style="width:14.3%"></i></div><b>5,7 mld</b></div>
+<p>In 2025 betaalde de Pensioendienst 69 miljard euro aan wettelijke pensioenen. Ongeveer een op de vijf gepensioneerden heeft een ambtenarenpensioen, soms naast een ander pensioen, en daar gaat een derde van dat bedrag naartoe. Hun pensioen wordt anders berekend: op het loon van de laatste tien jaar, en niet op het loon van de hele loopbaan met een plafond, zoals bij werknemers. Zelfstandigen bouwen het laagste wettelijk pensioen op, omdat ze ook lagere bijdragen betalen.</p>
+</div>
+</div>
 </section>
-
 <section id="omslag-of-kapitalisatie">
-  <h2>Omslag of kapitalisatie</h2>
-  <p class="lead">Je kunt pensioenen op twee manieren betalen. België leunt vooral op de eerste manier, Nederland veel meer op de tweede.</p>
-  <div class="grid">
-    <div class="box"><h3>Omslag</h3><p>Wie vandaag werkt, betaalt de pensioenen van vandaag: er wordt dus niets opzijgezet. Zo werkt het wettelijk pensioen in België, en ook de AOW in Nederland. Het "rendement" is de groei van de totale loonmassa: meer werkenden en hogere lonen. Er is geen beursrisico, maar als er per gepensioneerde minder werkenden zijn, komt de rekening bij een kleinere groep terecht.</p></div>
-    <div class="box"><h3>Kapitalisatie</h3><p>Elke generatie spaart voor zichzelf. De bijdragen worden belegd in aandelen, obligaties en vastgoed, over de hele wereld, en het pensioen hangt af van wat die beleggingen opbrengen. Op lange termijn lag dat rendement meestal hoger dan de groei van de loonmassa, maar daar staan wel beursrisico en inflatierisico tegenover.&nbsp;<a class="bron" href="https://www.oecd.org/en/publications/oecd-pensions-outlook-2026_a51aa775-en/full-report/executive-summary_4df91072.html" title="OESO: Pensions Outlook 2026">[bron]</a></p></div>
-    <div class="box"><h3>Nederland</h3><p>Bovenop de AOW bouwen bijna alle Nederlandse werknemers via hun werk een pensioen op in fondsen. Samen hebben die meer vermogen dan het hele Nederlandse bbp. Met een nieuwe wet stappen de fondsen tegen 2028 over naar persoonlijke potjes: als de beleggingen het goed doen, stijgt het pensioen sneller, maar het kan ook dalen.&nbsp;<a class="bron" href="https://www.rijksoverheid.nl/onderwerpen/pensioen/overgang-naar-nieuwe-pensioenstelsel" title="Rijksoverheid: overgang naar het nieuwe pensioenstelsel">[bron]</a></p></div>
-    <div class="box"><h3>België</h3><p>Ook hier bestaat een aanvullend pensioen via het werk, de tweede pijler. Ongeveer 78% van de beroepsbevolking bouwt er een op, maar vaak gaat het om kleine bedragen.&nbsp;<a class="bron" href="https://www.fsma.be/sites/default/files/media/files/2025-12/sectoroverzicht_2025.pdf" title="FSMA: De tweede pensioenpijler in beeld (2025)">[bron]</a> Het wettelijk pensioen blijft veruit de belangrijkste bron. De regering wil het aanvullend pensioen uitbreiden naar alle werknemers.</p></div>
-  </div>
-  <div class="note">
-    <h3>Waarom niet gewoon overstappen?</h3>
-    <p>Bij een overstap betaalt één generatie dubbel: die moet de pensioenen van vandaag blijven betalen en tegelijk voor zichzelf sparen. Daarom gebeurt zo'n omschakeling, als ze er komt, over tientallen jaren.</p>
-    <p>Kapitalisatie ontsnapt ook niet helemaal aan de vergrijzing: gepensioneerden verkopen hun beleggingen om te leven, en wat ze kopen, moet nog altijd gemaakt worden door wie dan werkt. Daarom kiezen de meeste landen voor een mengvorm: twee bronnen, elk met een ander risico.</p>
-  </div>
+<h2>Omslag of kapitalisatie</h2>
+<p class="lead">Je kunt pensioenen op twee manieren betalen. België leunt vooral op de eerste manier, Nederland veel meer op de tweede.</p>
+<div class="grid">
+<div class="box">
+<h3>Omslag</h3>
+<p>Wie vandaag werkt, betaalt de pensioenen van vandaag: er wordt dus niets opzijgezet. Zo werkt het wettelijk pensioen in België, en ook de AOW in Nederland. Het "rendement" is de groei van de totale loonmassa: meer werkenden en hogere lonen. Er is geen beursrisico, maar als er per gepensioneerde minder werkenden zijn, komt de rekening bij een kleinere groep terecht.</p>
+</div>
+<div class="box">
+<h3>Kapitalisatie</h3>
+<p>Elke generatie spaart voor zichzelf. De bijdragen worden belegd in aandelen, obligaties en vastgoed, over de hele wereld, en het pensioen hangt af van wat die beleggingen opbrengen. Op lange termijn lag dat rendement meestal hoger dan de groei van de loonmassa, maar daar staan wel beursrisico en inflatierisico tegenover.&nbsp;<a class="bron" href="https://www.oecd.org/en/publications/oecd-pensions-outlook-2026_a51aa775-en/full-report/executive-summary_4df91072.html" title="OESO: Pensions Outlook 2026">[bron]</a></p>
+</div>
+<div class="box">
+<h3>Nederland</h3>
+<p>Bovenop de AOW bouwen bijna alle Nederlandse werknemers via hun werk een pensioen op in fondsen. Samen hebben die meer vermogen dan het hele Nederlandse bbp. Met een nieuwe wet stappen de fondsen tegen 2028 over naar persoonlijke potjes: als de beleggingen het goed doen, stijgt het pensioen sneller, maar het kan ook dalen.&nbsp;<a class="bron" href="https://www.rijksoverheid.nl/onderwerpen/pensioen/overgang-naar-nieuwe-pensioenstelsel" title="Rijksoverheid: overgang naar het nieuwe pensioenstelsel">[bron]</a></p>
+</div>
+<div class="box">
+<h3>België</h3>
+<p>Ook hier bestaat een aanvullend pensioen via het werk, de tweede pijler. Ongeveer 78% van de beroepsbevolking bouwt er een op, maar vaak gaat het om kleine bedragen.&nbsp;<a class="bron" href="https://www.fsma.be/sites/default/files/media/files/2025-12/sectoroverzicht_2025.pdf" title="FSMA: De tweede pensioenpijler in beeld (2025)">[bron]</a> Het wettelijk pensioen blijft veruit de belangrijkste bron. De regering wil het aanvullend pensioen uitbreiden naar alle werknemers.</p>
+</div>
+</div>
+<div class="note">
+<h3>Waarom niet gewoon overstappen?</h3>
+<p>Bij een overstap betaalt één generatie dubbel: die moet de pensioenen van vandaag blijven betalen en tegelijk voor zichzelf sparen. Daarom gebeurt zo'n omschakeling, als ze er komt, over tientallen jaren.</p>
+<p>Kapitalisatie ontsnapt ook niet helemaal aan de vergrijzing: gepensioneerden verkopen hun beleggingen om te leven, en wat ze kopen, moet nog altijd gemaakt worden door wie dan werkt. Daarom kiezen de meeste landen voor een mengvorm: twee bronnen, elk met een ander risico.</p>
+</div>
 </section>
-
 <section>
-  <div class="grid">
-    <div>
-      <h2 id="overheidsuitgaven">Overheidsuitgaven</h2>
-      <p class="small">Overheidsuitgaven in % van het bbp, 2025</p>
-      <div class="hb be"><span>België</span><div class="t"><i style="width:91%"></i></div><b>54%</b></div>
-      <div class="hb"><span>EU-gemiddelde</span><div class="t"><i style="width:82%"></i></div><b>≈49%</b></div>
-      <p style="margin-top:16px">Van elke 100 euro die er in België verdiend wordt, passeert meer dan de helft via de overheid. Ruim de helft van die uitgaven (52,5%) gaat naar sociale bescherming en gezondheidszorg.&nbsp;<a class="bron" href="https://www.brusselstimes.com/2455769/defence-spending-reaches-25-year-high" title="Brussels Times: overheidsuitgaven 2025">[bron]</a></p>
-          </div>
-    <div>
-      <h2 id="tekort-en-schuld">Tekort en schuld</h2>
-      <p class="small">België 2025 tegenover de Europese norm</p>
-      <div class="hb be"><span>Schuld</span><div class="t"><i style="width:90%"></i></div><b>108%</b></div>
-      <div class="hb"><span>Norm schuld</span><div class="t"><i style="width:50%"></i></div><b>60%</b></div>
-      <div class="hb be"><span>Tekort</span><div class="t"><i style="width:4.3%"></i></div><b>5,2%</b></div>
-      <div class="hb"><span>Norm tekort</span><div class="t"><i style="width:2.5%"></i></div><b>3%</b></div>
-      <p style="margin-top:16px">Het tekort is wat de overheid in één jaar meer uitgeeft dan ze binnenkrijgt. De schuld is de optelsom van alle tekorten (zie <a href="overheid.html#tekort-en-schuld">Overheid</a>). Op die schuld betaal je rente, en dat geld kan niet meer naar scholen of zorg.</p>
-      <p class="small">Bron: OESO, Economic Survey België 2026; Europese begrotingsregels.&nbsp;<a class="bron" href="https://www.oecd.org/en/publications/2026/11/oecd-economic-surveys-belgium-2026_3844d138.html" title="OESO: Economic Survey België 2026">[bron]</a> <a class="bron" href="https://www.wam.ae/en/article/bz1ufpu-national-bank-belgium-warns-budget-path-remains" title="Nationale Bank van België over het begrotingspad (via WAM)">[bron]</a></p>
-    </div>
-  </div>
+<div class="grid">
+<div>
+<h2 id="overheidsuitgaven">Overheidsuitgaven</h2>
+<p class="small">Overheidsuitgaven in % van het bbp, 2025</p>
+<div class="hb be"><span>België</span><div class="t"><i style="width:91%"></i></div><b>54%</b></div>
+<div class="hb"><span>EU-gemiddelde</span><div class="t"><i style="width:82%"></i></div><b>≈49%</b></div>
+<p style="margin-top:16px">Van elke 100 euro die er in België verdiend wordt, passeert meer dan de helft via de overheid. Ruim de helft van die uitgaven (52,5%) gaat naar sociale bescherming en gezondheidszorg.&nbsp;<a class="bron" href="https://www.brusselstimes.com/2455769/defence-spending-reaches-25-year-high" title="Brussels Times: overheidsuitgaven 2025">[bron]</a></p>
+</div>
+<div>
+<h2 id="tekort-en-schuld">Tekort en schuld</h2>
+<p class="small">België 2025 tegenover de Europese norm</p>
+<div class="hb be"><span>Schuld</span><div class="t"><i style="width:90%"></i></div><b>108%</b></div>
+<div class="hb"><span>Norm schuld</span><div class="t"><i style="width:50%"></i></div><b>60%</b></div>
+<div class="hb be"><span>Tekort</span><div class="t"><i style="width:4.3%"></i></div><b>5,2%</b></div>
+<div class="hb"><span>Norm tekort</span><div class="t"><i style="width:2.5%"></i></div><b>3%</b></div>
+<p style="margin-top:16px">Het tekort is wat de overheid in één jaar meer uitgeeft dan ze binnenkrijgt. De schuld is de optelsom van alle tekorten (zie <a href="overheid.html#tekort-en-schuld">Overheid</a>). Op die schuld betaal je rente, en dat geld kan niet meer naar scholen of zorg.</p>
+<p class="small">Bron: OESO, Economic Survey België 2026; Europese begrotingsregels.&nbsp;<a class="bron" href="https://www.oecd.org/en/publications/2026/11/oecd-economic-surveys-belgium-2026_3844d138.html" title="OESO: Economic Survey België 2026">[bron]</a> <a class="bron" href="https://www.wam.ae/en/article/bz1ufpu-national-bank-belgium-warns-budget-path-remains" title="Nationale Bank van België over het begrotingspad (via WAM)">[bron]</a></p>
+</div>
+</div>
 </section>
-
 <section id="schuld">
-  <h2>Het sneeuwbaleffect</h2>
-  <div class="demo stapel">
-    <div>
-      <p>Of een staatsschuld houdbaar is, hangt van drie dingen af: het primair saldo (wat de overheid ontvangt min wat ze uitgeeft, zonder de rente mee te tellen), de gemiddelde rente op de schuld, en de groei van de economie (inflatie inbegrepen).</p>
-      <p>Als de economie sneller groeit dan de rente die je betaalt, dan wordt de schuld vanzelf kleiner in verhouding tot het bbp, zolang het primair tekort beperkt blijft. Als de rente hoger is dan de groei, dan groeit de schuld ook zonder nieuwe uitgaven. Je leent dan om de rente te betalen, en betaalt vervolgens rente op die lening: dat is het sneeuwbaleffect.</p>
-      <p>Jarenlang hielp de dalende rente België. De rentelasten zakten van ongeveer 11% van het bbp naar 1,6% in 2022.&nbsp;<a class="bron" href="https://www.bnpparibasfortis.be/nl/public/article/de-belgische-overheidsschuld-begrijpen" title="BNP Paribas Fortis: de Belgische overheidsschuld begrijpen">[bron]</a> Nu oude, goedkope leningen vervallen en tegen een hogere rente vervangen worden, draait dat om. Volgens het Planbureau verdubbelen de rentelasten van alle Belgische overheden samen van 14 miljard euro in 2025 naar 27,5 miljard in 2031.&nbsp;<a class="bron" href="https://blog.forumforthefuture.be/nl/article/miljarden-rentefactuur/32220" title="Federaal Planbureau: de rentefactuur">[bron]</a></p>
-      <h3>Geen eigen munt meer</h3>
-      <p>Vroeger kon België zijn frank devalueren of zelf de rente bepalen. In de eurozone kan dat niet meer. De ECB zet de rente voor 21 landen tegelijk, en de financiële markten bepalen hoeveel extra rente België betaalt. Dat beschermt tegen hoge inflatie en muntcrisissen, maar maakt het land ook afhankelijk van het vertrouwen van beleggers. Griekenland ondervond in 2010 hoe snel dat kan omslaan.</p>
-    </div>
-    <div class="donker toneel" id="reken-schuld">
+<h2>Het sneeuwbaleffect</h2>
+<div class="demo stapel">
+<div>
+<p>Of een staatsschuld houdbaar is, hangt van drie dingen af: het primair saldo (wat de overheid ontvangt min wat ze uitgeeft, zonder de rente mee te tellen), de gemiddelde rente op de schuld, en de groei van de economie (inflatie inbegrepen).</p>
+<p>Als de economie sneller groeit dan de rente die je betaalt, dan wordt de schuld vanzelf kleiner in verhouding tot het bbp, zolang het primair tekort beperkt blijft. Als de rente hoger is dan de groei, dan groeit de schuld ook zonder nieuwe uitgaven. Je leent dan om de rente te betalen, en betaalt vervolgens rente op die lening: dat is het sneeuwbaleffect.</p>
+<p>Jarenlang hielp de dalende rente België. De rentelasten zakten van ongeveer 11% van het bbp naar 1,6% in 2022.&nbsp;<a class="bron" href="https://www.bnpparibasfortis.be/nl/public/article/de-belgische-overheidsschuld-begrijpen" title="BNP Paribas Fortis: de Belgische overheidsschuld begrijpen">[bron]</a> Nu oude, goedkope leningen vervallen en tegen een hogere rente vervangen worden, draait dat om. Volgens het Planbureau verdubbelen de rentelasten van alle Belgische overheden samen van 14 miljard euro in 2025 naar 27,5 miljard in 2031.&nbsp;<a class="bron" href="https://blog.forumforthefuture.be/nl/article/miljarden-rentefactuur/32220" title="Federaal Planbureau: de rentefactuur">[bron]</a></p>
+<h3>Geen eigen munt meer</h3>
+<p>Vroeger kon België zijn frank devalueren of zelf de rente bepalen. In de eurozone kan dat niet meer. De ECB zet de rente voor 21 landen tegelijk, en de financiële markten bepalen hoeveel extra rente België betaalt. Dat beschermt tegen hoge inflatie en muntcrisissen, maar maakt het land ook afhankelijk van het vertrouwen van beleggers. Griekenland ondervond in 2010 hoe snel dat kan omslaan.</p>
+</div>
+<div class="donker toneel" id="reken-schuld">
     <svg id="tsneeuw" class="tafereel" role="img" aria-label="Een sneeuwbal die van 2025 tot 2040 een helling af rolt en even groot wordt als de schuld"></svg>
     <div class="paneel duo"><div>
       <h3>Reken zelf: de schuld tot 2040</h3>
@@ -344,24 +403,24 @@
       <p class="small" id="sot"></p>
       <p class="small">Vertrekpunt: een schuld van 108% van het bbp in 2025. De standaardwaarden zijn een ruwe schatting voor 2025: een tekort van 5,2%, waarvan ongeveer 2,2% rentelasten. Een negatief primair tekort is een overschot. Vereenvoudigd: in werkelijkheid past de rente zich maar geleidelijk aan.</p>
     </div>
-  </div></div></div>
+  </div></div>
+</div>
 </section>
-
 <section id="investeringen">
-  <h2>Overheidsinvesteringen</h2>
-  <p class="lead">Wegen, spoorlijnen en schoolgebouwen maken een land op lange termijn rijker. België geeft daar weinig aan uit.</p>
-  <div class="demo">
-    <div>
-      <p>Wie moet besparen, schrapt vaak eerst de <a href="beleid.html#investeren-of-consumeren">investeringen</a>, want dat merkt niemand meteen. Tijdens de besparingen van de jaren tachtig werden de investeringen fors teruggeschroefd, en ze zijn nooit helemaal hersteld.&nbsp;<a class="bron" href="https://www.kbc.com/en/economics/publications/belgium-needs-major-public-investment-wave.html" title="KBC: Belgium needs major public investment wave">[bron]</a> België behoort tot de EU-landen die het minst investeren.&nbsp;<a class="bron" href="https://www.kbc.com/en/economics/publications/belgium-needs-major-public-investment-wave.html" title="KBC: Belgium needs major public investment wave">[bron]</a></p>
-      <p>Slechts een kwart van de Belgische gezinnen heeft glasvezel tot in huis, het laagste aandeel van de EU.&nbsp;<a class="bron" href="https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025019.pdf" title="IMF: Public investment in Belgium (2025)">[bron]</a></p>
-    </div>
-    <div>
-      <p class="small">Overheidsinvesteringen in België, in % van het bbp</p>
-      <div class="hb"><span>Jaren 60 en 70</span><div class="t"><i style="width:90%"></i></div><b>4 à 5%</b></div>
-      <div class="hb"><span>Begin jaren 90</span><div class="t"><i style="width:36%"></i></div><b>&lt; 2%</b></div>
-      <div class="hb be"><span>2021</span><div class="t"><i style="width:54%"></i></div><b>2,7%</b></div>
-    </div>
-  </div>
+<h2>Overheidsinvesteringen</h2>
+<p class="lead">Wegen, spoorlijnen en schoolgebouwen maken een land op lange termijn rijker. België geeft daar weinig aan uit.</p>
+<div class="demo">
+<div>
+<p>Wie moet besparen, schrapt vaak eerst de <a href="beleid.html#investeren-of-consumeren">investeringen</a>, want dat merkt niemand meteen. Tijdens de besparingen van de jaren tachtig werden de investeringen fors teruggeschroefd, en ze zijn nooit helemaal hersteld.&nbsp;<a class="bron" href="https://www.kbc.com/en/economics/publications/belgium-needs-major-public-investment-wave.html" title="KBC: Belgium needs major public investment wave">[bron]</a> België behoort tot de EU-landen die het minst investeren.&nbsp;<a class="bron" href="https://www.kbc.com/en/economics/publications/belgium-needs-major-public-investment-wave.html" title="KBC: Belgium needs major public investment wave">[bron]</a></p>
+<p>Slechts een kwart van de Belgische gezinnen heeft glasvezel tot in huis, het laagste aandeel van de EU.&nbsp;<a class="bron" href="https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025019.pdf" title="IMF: Public investment in Belgium (2025)">[bron]</a></p>
+</div>
+<div>
+<p class="small">Overheidsinvesteringen in België, in % van het bbp</p>
+<div class="hb"><span>Jaren 60 en 70</span><div class="t"><i style="width:90%"></i></div><b>4 à 5%</b></div>
+<div class="hb"><span>Begin jaren 90</span><div class="t"><i style="width:36%"></i></div><b>&lt; 2%</b></div>
+<div class="hb be"><span>2021</span><div class="t"><i style="width:54%"></i></div><b>2,7%</b></div>
+</div>
+</div>
 </section>
 </main>
 </div>

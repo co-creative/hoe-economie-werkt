@@ -1,9 +1,9 @@
-// Maakt van de site een e-boek: boek/hoe-economie-werkt.epub, met een cover in boek/cover.png.
-// Gebruik: node tools/boek.mjs
-// Nodig: Node.js 22 of nieuwer en Microsoft Edge (of Chrome: zet dan BROWSER=pad/naar/chrome.exe).
-// Het script opent elke pagina in een onzichtbaar browservenster, haalt de tekst eruit, maakt een
-// afbeelding van elke rekentool en grafiek, en zet alles samen in een epub. De site zelf verandert niet.
-// De pdf volgt later met netdocs (zie https://github.com/co-creative/netdocs/issues/3).
+// Maakt het boek uit inhoud/*.md: boek/hoe-economie-werkt.epub, boek/hoe-economie-werkt.pdf en boek/cover.png.
+// Gebruik: node tools/boek.mjs [pagina]
+// Nodig: Node.js 22 of nieuwer, Microsoft Edge (of Chrome: zet dan BROWSER=pad/naar/chrome.exe) en netpdf voor de pdf.
+// Het script bouwt elke pagina zoals voor de site, maar met de tekst voor het boek ({{ site: … | boek: … }}, :::if boek
+// en de bijschriften van de rekentools). Het opent die pagina's in een onzichtbaar browservenster, haalt de tekst eruit,
+// maakt een afbeelding van elke grafiek en een eigen tekening van elke rekentool, en zet alles samen. De site verandert niet.
 
 import { createServer } from 'node:http';
 import { readFile, readdir, mkdir, rm, writeFile } from 'node:fs/promises';
@@ -13,6 +13,9 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { deflateRawSync, crc32 } from 'node:zlib';
 import { TEKENINGEN, staven, verdeling } from './boek-figuren.mjs';
+import { bouwPagina } from './bouw.mjs';
+
+const BOEKDATA = { medium: 'boek', site: false, boek: true };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOEK = join(ROOT, 'boek');
@@ -32,7 +35,8 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const server = createServer(async (req, res) => {
   const pad = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html';
   let inhoud;
-  try { inhoud = await readFile(join(ROOT, pad)); } catch { res.writeHead(404); res.end(); return; }
+  try { inhoud = /^[\w-]+\.html$/.test(pad) ? bouwPagina(pad.replace('.html', ''), { data: BOEKDATA, boek: true }) : await readFile(join(ROOT, pad)); }
+  catch (e) { if (/^[\w-]+\.html$/.test(pad)) console.error(e.message); res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': TYPES[extname(pad)] || 'application/octet-stream' }); res.end(inhoud);
 }).listen(0);
 const BASIS = `http://127.0.0.1:${server.address().port}/`;
@@ -63,38 +67,6 @@ const geladen = () => new Promise(ok => { const f = m => { if (m.method === 'Pag
 const open = async url => { const klaar = geladen(); await pagina('Page.navigate', { url }); await klaar; };
 const evalueer = async expr => { const r = await pagina('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
 
-// De rekentools staan in het boek als één tekening die het idee uitlegt (zie boek-figuren.mjs),
-// met een bijschrift dat zegt wat je ziet, en een link naar de tool op de site.
-const TOOLS = {
-  'reken-ruil': { titel: 'Waarom drijven landen handel?', bijschrift: 'Zonder handel maakt elk land alles zelf en besteedt het de helft van zijn werk aan wijn en de helft aan stof. Samen hebben ze dan 7 miljoen flessen wijn en 4,5 miljoen meter stof. Als Portugal zich vooral op wijn toelegt en Engeland helemaal op stof, en ze daarna ruilen, dan hebben ze met hetzelfde werk 8 miljoen flessen en 5 miljoen meter.' },
-  'reken-prijs': { titel: 'Wat doet een maximumprijs?', bijschrift: 'Zonder ingreep ligt de prijs op € 50, waar evenveel ventilatoren gemaakt als gevraagd worden. Bij een maximumprijs van € 30 willen mensen er 70 kopen, maar maken bedrijven er maar 30: een tekort van 40. Bij een minimumprijs van € 80 willen bedrijven er 80 verkopen, maar kopen mensen er maar 20: een overschot van 60.' },
-  'reken-co2': { titel: 'Wie moet eerst minder CO2 uitstoten?', bijschrift: 'Wat het kost om de uitstoot van een elektriciteitscentrale, een cementfabriek en een luchtvaartmaatschappij samen tot 45.000 ton te verlagen. Elke aanpak haalt dat doel. Met een prijs van € 200 per ton schakelen stroom en cement vanzelf om, omdat dat voor hen goedkoper is dan betalen, en betaalt de luchtvaart. Dat kost even weinig als een overheid die precies weet waar het goedkoopst is, en de overheid krijgt er € 9 miljoen bij.' },
-  'reken-lening': { titel: 'Hoe maakt een bank geld?', bijschrift: 'Je hebt € 2.000 gespaard en leent € 10.000. De bank zet dat bedrag op je rekening en noteert een even grote schuld: er is € 10.000 geld bij, gemaakt met één boeking. Dat geld gaat rond, naar de aannemer en via je loon terug naar jou. Als je de lening aflost, dan schrapt de bank je schuld en het geld dat ze bij de lening maakte. Er is weer € 2.000, net als bij het begin.' },
-  'reken-sparen': { titel: 'Wat is je spaargeld later waard?', bijschrift: 'Als je 30 jaar lang € 100 per maand opzijzet tegen 5% rendement per jaar, dan heb je op het einde € 83.226, terwijl je zelf € 36.000 inlegde. Het grootste deel is rente op rente, en dat deel groeit vooral in de laatste jaren. Door 2% inflatie per jaar koop je met dat bedrag wel maar evenveel als met € 45.947 vandaag.' },
-  'reken-groei': { titel: '1% of 2% groei, maakt dat uit?', bijschrift: 'Twee landen beginnen met hetzelfde inkomen van € 100, na inflatie. Na 50 jaar is het inkomen bij 1% groei per jaar € 164 en bij 2% groei € 269: het land dat 2% groeit, is dan 64% rijker. Na 100 jaar is het verschil € 270 tegen € 724.' },
-  'reken-bakkers': { titel: 'Hoeveel bakkers telt het dorp?', bijschrift: 'Een brood bakken kost € 2. Eén bakker met een monopolie vraagt € 5 en verkoopt 300 broden per dag. Met vijf bakkers die concurreren, zakt de prijs naar € 3 en worden er 500 broden verkocht. Spreken die vijf bakkers de prijs af, dan zijn we terug bij € 5 en 300 broden, alsof er maar één bakker was. Dat is een kartel.' },
-  'reken-vermogen': { titel: 'Vermogensbelasting of meerwaardebelasting?', bijschrift: 'Een vermogen van € 100 brengt 4% op, maar 2% inflatie neemt de helft van die opbrengst weg. Een vermogensbelasting van 1% neemt € 1, de helft van de echte opbrengst. Een meerwaardebelasting van 10% neemt € 0,40, wat 20% van de echte opbrengst is, omdat ook de winst die alleen de inflatie goedmaakt belast wordt.' },
-  'reken-netto': { titel: 'Wie draagt netto bij?', bijschrift: 'Alles wat een gezin aan de overheid betaalt, min alles wat het terugkrijgt in geld en in diensten, gemiddeld per jaar en per vijfde van de gezinnen, van het laagste inkomen links naar het hoogste rechts. De laagste drie groepen ontvangen netto, de hoogste twee dragen netto bij. Cijfers voor 2022.' },
-  'reken-vergrijzing': { titel: 'Hoeveel werkenden per gepensioneerde?', bijschrift: 'Als 73% van de mensen tussen 20 en 64 jaar werkt, zoals vandaag, dan dragen in 2025 26 werkenden samen 10 gepensioneerden. In 2070 zijn dat er nog 17, omdat er meer ouderen zijn.' },
-  'reken-schuld': { titel: 'Waar staat de Belgische schuld in 2040?', bijschrift: 'Als de overheid elk jaar een primair tekort van 3% van het bbp heeft (het tekort zonder de rente), de rente op de schuld gemiddeld 2,1% is en de economie met inflatie 3% per jaar groeit, dan stijgt de schuld van 108% van het bbp in 2025 tot 137% in 2040.' },
-};
-// zinnen die over de site of over knoppen gaan: [pagina, wat er staat, wat er in het boek staat]
-const TEKST = [
-  ['index', 'Op deze site staat die basis, in acht delen en in gewone taal. Je kunt bij elk deel beginnen.', 'Dit boek legt die basis uit, in gewone taal. Je kunt bij elk hoofdstuk beginnen.'],
-  ['index', 'Acht principes vormen de basis van deze site.', 'Acht principes vormen de basis van dit boek.'],
-  ['index', 'De makers van deze site:', 'De makers van dit boek:'],
-  ['basis', '<p>Kies een groep en volg het geld.</p>', ''],
-  ['woordenlijst', 'de bronnen van deze site', 'de bronnen van dit boek'],
-  ['basis', 'Verschuif het werk, en zoek een verdeling waarbij er samen meer wijn én meer stof is.', 'De figuur toont wat er gebeurt als elk land zich toelegt op wat het relatief het best kan.'],
-  ['basis', '<p>In de winkel hieronder kun je beide zelf uitproberen.</p>', '<p>De winkel in de figuur toont beide.</p>'],
-  ['basis', 'zoals je in het rekenvoorbeeld hieronder ziet.', 'zoals het rekenvoorbeeld verderop toont.'],
-  ['basis', 'Hieronder staan vier regels die politici vaak voorstellen, en een prijs per ton. Ze kunnen allemaal het doel halen. Welke is het goedkoopst?', 'Politici stellen vaak regels voor, zoals iedereen de helft minder laten uitstoten. Een andere manier is een prijs per ton. Ze kunnen allemaal het doel halen, maar de kost verschilt sterk.'],
-  ['systemen', 'Kijk wat er gebeurt als er concurrenten bijkomen, en wat er gebeurt als ze samen de prijs afspreken.', 'De figuur toont wat er gebeurt als er concurrenten bijkomen, en wat er gebeurt als ze samen de prijs afspreken.'],
-  ['belgie-begroting', ' Zet hieronder zelf aan of uit wat je wilt meetellen.', ''],
-  ['belgie-begroting', '<p>Kies hieronder een jaar en kijk wat er verandert als meer mensen werken.</p>', ''],
-  ['belgie-begroting', 'zoals hieronder uitgelegd', 'zoals verderop uitgelegd'],
-  ['belgie-beleid', 'Hieronder staan bij elk thema twee gangbare standpunten.', 'Bij elk thema staan eerst twee gangbare standpunten.'],
-];
 
 // 3. de omzetting naar eenvoudige XHTML, uitgevoerd in de pagina zelf.
 //    Bronnen, interne links en afbeeldingen worden merktekens die stap 5 invult.
@@ -170,9 +142,9 @@ const OMZET = String.raw`(async () => {
         figuren.push(fig);
         const id = k.id || (tool ? k.closest('section')?.id : '');
         if (k.id) ids.push(k.id);
-        const titel = tool ? 'Rekentool: ' + kop(k) : (k.getAttribute('aria-label') || k.querySelector('[aria-label]')?.getAttribute('aria-label') || kop(k)).trim();
+        const titel = tool ? 'Rekentool: ' + (k.dataset.boekTitel || kop(k)) : (k.getAttribute('aria-label') || k.querySelector('[aria-label]')?.getAttribute('aria-label') || kop(k)).trim();
         uit.push('<figure' + (k.id ? ' id="' + k.id + '"' : '') + (tool ? ' class="tool"' : '') + '>⟦IMG|' + nr + '|' + attr(titel) + '⟧' +
-          (tool ? '' : onderschrift(uit)) + (tool ? '<figcaption><b>' + esc(titel) + (/[.?!]$/.test(titel) ? '' : '.') + '</b> ⟦CAP|' + k.id + '|' + (id || '') + '⟧' + [...k.querySelectorAll('a.bron')].map(inl).join('') + '</figcaption>' : '') + '</figure>');
+          (tool ? '' : onderschrift(uit)) + (tool ? '<figcaption><b>' + esc(titel) + (/[.?!]$/.test(titel) ? '' : '.') + '</b> ' + (k.dataset.boekBijschrift || '').replace(/&(?!(amp|lt|gt|quot|#\d+);)/g, '&amp;') + ' ⟦CAP|' + k.id + '|' + (id || '') + '⟧' + [...k.querySelectorAll('a.bron')].map(inl).join('') + '</figcaption>' : '') + '</figure>');
         continue;
       }
       if (k.matches(STAAF)) { // een reeks staafjes wordt één afbeelding; de cijfers staan in de alt-tekst
@@ -289,10 +261,6 @@ const host = url => { try { return new URL(url).hostname.replace(/^www\./, ''); 
 const ampersand = s => s.replace(/&(?!(amp|lt|gt|quot|#\d+);)/g, '&amp;');
 const invullen = h => {
   let n = 0; const noten = [];
-  for (const [p, oud, nieuw] of TEKST.filter(t => t[0] === h.naam)) {
-    if (h.html.split(oud).length !== 2) throw new Error(`${p}: deze tekst staat er niet precies één keer: ${oud}`);
-    h.html = h.html.replace(oud, nieuw);
-  }
   let html = h.html
     .replace(/⟦F\|([^|]*)\|([^⟧]*)⟧/g, (_, t, url) => {
       n++; noten.push(`<li id="n${n}"><a href="#r${n}">↑</a> ${t.trim()}. <a href="${ampersand(url)}">${host(url)}</a></li>`);
@@ -305,8 +273,7 @@ const invullen = h => {
     })
     .replace(/⟦IMG\|(\d+)\|([^⟧]*)⟧/g, (_, nr, t) => beelden.get(`${h.naam}-${nr}`).map(({ bestand, label }) =>
       `<img src="images/${bestand}" alt="${t}${label ? ': ' + label : ''}"/>` + (label ? `<p class="stand">${label}</p>` : '')).join(''))
-    .replace(/<b>[^<]*<\/b> (⟦CAP\|([^|]*)\|)/g, (_, cap, tool) => `<b>Rekentool: ${TOOLS[tool]?.titel || ''}</b> ${cap}`)
-    .replace(/⟦CAP\|([^|]*)\|([^⟧]*)⟧/g, (_, tool, id) => `${TOOLS[tool]?.bijschrift || ''} Op <a href="${SITE}${h.naam}.html${id ? '#' + id : ''}">hoe-economie-werkt.be</a> kun je er zelf mee rekenen.`.trim());
+    .replace(/⟦CAP\|([^|]*)\|([^⟧]*)⟧/g, (_, tool, id) => `Op <a href="${SITE}${h.naam}.html${id ? '#' + id : ''}">hoe-economie-werkt.be</a> kun je er zelf mee rekenen.`);
   html = html.replace(/<\/sup><sup class="noot">/g, ',</sup><sup class="noot">'); // twee noten na elkaar: 19,20 en niet 1920
   html = html.replace(/((?:<h[1-4][^>]*>[^<]*(?:<(?!\/h[1-4])[^<]*)*<\/h[1-4]>\s*)+)(<(p|ul|ol)\b[^>]*>[^<]*(?:<(?!\/\3>)[^<]*)*<\/\3>)/g, '<div class="samen">$1$2</div>');
   if (noten.length) html += `\n<section class="noten" epub:type="endnotes"><h2>Noten</h2><ol>${noten.join('')}</ol></section>`;

@@ -1,0 +1,19 @@
+<div class="donker toneel" id="reken-schuld">
+    <svg id="tsneeuw" class="tafereel" role="img" aria-label="Een sneeuwbal die van 2025 tot 2040 een helling af rolt en even groot wordt als de schuld"></svg>
+    <div class="paneel duo"><div>
+      <h3>Reken zelf: de schuld tot 2040</h3>
+      <div class="keuze" role="group" aria-label="Kies een situatie"><button type="button" data-schuld="3,2.1,3" aria-pressed="true">Vandaag</button><button type="button" data-schuld="3,4.5,3" aria-pressed="false">De rente stijgt boven de groei</button><button type="button" data-schuld="0,4.5,3" aria-pressed="false">Zelfde rente, zonder primair tekort</button></div>
+      <label for="sp">Primair tekort, in % van het bbp <b id="spv"></b></label><input type="range" id="sp" min="-2" max="6" step="0.1" value="3">
+      <label for="sr2">Gemiddelde rente op de schuld <b id="sr2v"></b></label><input type="range" id="sr2" min="0" max="6" step="0.1" value="2.1">
+      <label for="sg">Groei van de economie, inflatie inbegrepen <b id="sgv"></b></label><input type="range" id="sg" min="0" max="6" step="0.1" value="3">
+      <button type="button" id="sroll">Laat de sneeuwbal rollen</button>
+      </div><div>
+      <svg id="sch" role="img" aria-label="Verloop van de Belgische schuld tot 2040"></svg>
+      <div class="yout" aria-live="polite">
+        <div><span>Schuld in 2040</span><b id="so1"></b></div>
+        <div><span>Rentelasten in 2040</span><b id="so2"></b></div>
+      </div>
+      <p class="small" id="sot"></p>
+      <p class="small">Vertrekpunt: een schuld van 108% van het bbp in 2025. De standaardwaarden zijn een ruwe schatting voor 2025: een tekort van 5,2%, waarvan ongeveer 2,2% rentelasten. Een negatief primair tekort is een overschot. Vereenvoudigd: in werkelijkheid past de rente zich maar geleidelijk aan.</p>
+    </div>
+  </div></div>

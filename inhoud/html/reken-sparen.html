@@ -1,0 +1,17 @@
+<div class="donker toneel" id="reken-sparen">
+    <svg id="tpot" class="tafereel" role="img" aria-label="Een spaarpot die zich vult met eigen munten en rentemunten"></svg>
+    <div class="paneel duo"><div>
+      <label for="sm">Elke maand opzij <b id="smv"></b></label><input type="range" id="sm" min="25" max="1000" step="25" value="100">
+      <label for="sj">Aantal jaren <b id="sjv"></b></label><input type="range" id="sj" min="1" max="45" step="1" value="30">
+      <label for="sr">Rendement per jaar <b id="srv"></b></label><input type="range" id="sr" min="0" max="10" step="0.5" value="5">
+      <label for="si">Inflatie per jaar <b id="siv"></b></label><input type="range" id="si" min="0" max="6" step="0.5" value="2">
+      <button type="button" id="jspeel">Vul de pot jaar per jaar</button>
+      </div><div>
+      <p style="margin-top:16px">Na afloop heb je</p>
+      <div class="big" id="fv"></div>
+      <div class="stackbar"><i id="fv1" style="background:var(--rose)"></i><i id="fv2" style="background:#ffd98a"></i></div>
+      <div class="lg"><span style="--c:var(--rose)" id="fvl1"></span><span style="--c:#ffd98a" id="fvl2"></span></div>
+      <p id="fvr" aria-live="polite" style="margin-top:18px"></p>
+    </div>
+      <p class="small">Roze munten legde je zelf in, gouden munten zijn rente. Door inflatie worden de munten kleiner: je kunt er minder mee kopen.</p>
+  </div></div>

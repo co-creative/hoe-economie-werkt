@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Gemaakt uit inhoud/groei.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -8,8 +9,8 @@
 <meta property="og:title" content="Groei – Hoe economie werkt">
 <meta property="og:description" content="Wat het bbp meet, waarom een klein beetje groei zo veel uitmaakt, en hoe een economie kan groeien zonder de planeet op te gebruiken.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/site.css?v=e62cb646">
-<script src="js/site.js?v=49e5c364" defer></script>
+<link rel="stylesheet" href="css/site.css?v=8bde1049">
+<script src="js/site.js?v=1e7fcf6f" defer></script>
 </head>
 <body>
 <header class="deelkop donker"><div class="wrap">
@@ -30,29 +31,37 @@
 </nav>
 <main>
 <section id="wat-is-het-bbp">
-  <h2>Wat is het bbp?</h2>
-  <p class="lead">Het bruto binnenlands product is de waarde van alles wat een land in een jaar maakt: brood, huizen, software, een knipbeurt, een les wiskunde. Als het bbp groeit, dan maken we samen meer waarde dan het jaar ervoor.</p>
-  <div class="demo">
-    <div>
-      <p>Daarbij telt alleen de toegevoegde waarde mee, want anders tel je dubbel. Als een bakker voor € 1 bloem koopt en het brood verkoopt voor € 3, dan voegt hij € 2 toe. Wat de boer en de molenaar toevoegen, wordt bij hen geteld.</p>
-      <p>Als alleen de prijzen stijgen, dan is er eigenlijk niets extra gemaakt. Economen halen de inflatie er daarom uit en spreken van reële groei. En om landen of generaties te vergelijken, deel je door het aantal inwoners.</p>
-      <p>Het bbp is een maat voor productie, niet voor geluk. Maar in landen met een hoog bbp per inwoner leven mensen meestal wel langer, gaan ze langer naar school en krijgen ze betere zorg.</p>
-    </div>
-    <div>
-      <p>Wat het bbp niet laat zien:</p>
-      <div class="grid rijen">
-    <div class="box"><h3>Onbetaald werk</h3><p>Zorgen voor je kinderen of vrijwilligerswerk telt niet mee. Als je iemand betaalt om hetzelfde te doen, dan telt het wel mee.</p></div>
-    <div class="box"><h3>Schade aan de natuur</h3><p>Een fabriek die vervuilt, verhoogt het bbp, en het opruimen achteraf verhoogt het nog eens. De schade zelf wordt er niet van afgetrokken.</p></div>
-    <div class="box"><h3>Wie wat krijgt</h3><p>Het bbp is een totaal: het zegt dus niet hoe de welvaart verdeeld is.</p></div>
-      </div>
-    </div>
-  </div>
+<h2>Wat is het bbp?</h2>
+<p class="lead">Het bruto binnenlands product is de waarde van alles wat een land in een jaar maakt: brood, huizen, software, een knipbeurt, een les wiskunde. Als het bbp groeit, dan maken we samen meer waarde dan het jaar ervoor.</p>
+<div class="demo">
+<div>
+<p>Daarbij telt alleen de toegevoegde waarde mee, want anders tel je dubbel. Als een bakker voor € 1 bloem koopt en het brood verkoopt voor € 3, dan voegt hij € 2 toe. Wat de boer en de molenaar toevoegen, wordt bij hen geteld.</p>
+<p>Als alleen de prijzen stijgen, dan is er eigenlijk niets extra gemaakt. Economen halen de inflatie er daarom uit en spreken van reële groei. En om landen of generaties te vergelijken, deel je door het aantal inwoners.</p>
+<p>Het bbp is een maat voor productie, niet voor geluk. Maar in landen met een hoog bbp per inwoner leven mensen meestal wel langer, gaan ze langer naar school en krijgen ze betere zorg.</p>
+</div>
+<div>
+<p>Wat het bbp niet laat zien:</p>
+<div class="grid rijen">
+<div class="box">
+<h3>Onbetaald werk</h3>
+<p>Zorgen voor je kinderen of vrijwilligerswerk telt niet mee. Als je iemand betaalt om hetzelfde te doen, dan telt het wel mee.</p>
+</div>
+<div class="box">
+<h3>Schade aan de natuur</h3>
+<p>Een fabriek die vervuilt, verhoogt het bbp, en het opruimen achteraf verhoogt het nog eens. De schade zelf wordt er niet van afgetrokken.</p>
+</div>
+<div class="box">
+<h3>Wie wat krijgt</h3>
+<p>Het bbp is een totaal: het zegt dus niet hoe de welvaart verdeeld is.</p>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <section id="klein-verschil-groot-gevolg">
-  <h2>Klein verschil, groot gevolg</h2>
-  <p class="lead">Of een economie 1% of 2% per jaar groeit, merk je van jaar op jaar nauwelijks. Maar groei stapelt zich op, net zoals rente op rente. Over een heel mensenleven maakt dat een enorm verschil.</p>
-  <div class="donker toneel" id="reken-groei">
+<h2>Klein verschil, groot gevolg</h2>
+<p class="lead">Of een economie 1% of 2% per jaar groeit, merk je van jaar op jaar nauwelijks. Maar groei stapelt zich op, net zoals rente op rente. Over een heel mensenleven maakt dat een enorm verschil.</p>
+<div class="donker toneel" id="reken-groei">
     <svg id="tstad" class="tafereel" role="img" aria-label="Twee steden: een met 1% en een met 2% groei per jaar"></svg>
     <div class="paneel duo"><div>
       <label for="gj">Aantal jaren <b id="gjv"></b></label><input type="range" id="gj" min="10" max="100" step="5" value="50">
@@ -66,83 +75,111 @@
       <p class="small">Inkomen na inflatie, dus in koopkracht. Elke verdieping staat voor € 10.</p>
     </div>
   </div></div>
-  <p style="margin-top:40px">Zo werd Zuid-Korea in één mensenleven rijk. In 1960 had een Zuid-Koreaan gemiddeld maar een zevende van het inkomen van een Belg. Vandaag is het verschil vrijwel weg.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database" title="Maddison Project via Our World in Data: bbp per inwoner op lange termijn">[bron]</a></p>
+<p style="margin-top:40px">Zo werd Zuid-Korea in één mensenleven rijk. In 1960 had een Zuid-Koreaan gemiddeld maar een zevende van het inkomen van een Belg. Vandaag is het verschil vrijwel weg.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database" title="Maddison Project via Our World in Data: bbp per inwoner op lange termijn">[bron]</a></p>
 </section>
-
 <section id="waarom-groei-nodig-is">
-  <h2>Waarom groei nodig is</h2>
-  <p class="lead">Groei is geen doel op zich, maar ze maakt andere dingen mogelijk, en zonder groei worden veel problemen lastiger.</p>
-  <div class="grid">
-    <div class="box"><h3>Iedereen kan vooruit</h3><p>In een economie die stilstaat, kan de ene alleen meer krijgen als de andere minder krijgt. Als de taart groeit, dan hoeft vooruitgang voor de ene geen verlies voor de andere te zijn, en dat zorgt voor minder conflicten in de samenleving.</p></div>
-    <div class="box"><h3>De vergrijzing betalen</h3><p>Er komen meer gepensioneerden per werkende, en dus blijven pensioenen en zorg alleen betaalbaar als elke werkende meer waarde maakt. Zie <a href="belgie-begroting.html#vergrijzing">Vergrijzing</a>.</p></div>
-    <div class="box"><h3>Schulden dragen</h3><p>Een schuld weegt minder als het inkomen groeit. Als de economie stilstaat, dan moet elke euro rente uit besparingen of hogere belastingen komen. Zie het <a href="belgie-begroting.html#schuld">sneeuwbaleffect</a>.</p></div>
-    <div class="box"><h3>Armoede verslaan</h3><p>Honderden miljoenen mensen leven nog in extreme armoede. Herverdelen helpt, maar geen enkel land raakte ooit uit massale armoede zonder te groeien.</p></div>
-  </div>
-  <p style="margin-top:32px">Waar komt groei vandaan? Harder werken helpt maar één keer. Blijvende groei komt van betere ideeën, betere machines en een betere opleiding, zodat je in hetzelfde uur meer kunt produceren. Dat is <a href="welvaart.html#productiviteit">productiviteit</a>.</p>
+<h2>Waarom groei nodig is</h2>
+<p class="lead">Groei is geen doel op zich, maar ze maakt andere dingen mogelijk, en zonder groei worden veel problemen lastiger.</p>
+<div class="grid">
+<div class="box">
+<h3>Iedereen kan vooruit</h3>
+<p>In een economie die stilstaat, kan de ene alleen meer krijgen als de andere minder krijgt. Als de taart groeit, dan hoeft vooruitgang voor de ene geen verlies voor de andere te zijn, en dat zorgt voor minder conflicten in de samenleving.</p>
+</div>
+<div class="box">
+<h3>De vergrijzing betalen</h3>
+<p>Er komen meer gepensioneerden per werkende, en dus blijven pensioenen en zorg alleen betaalbaar als elke werkende meer waarde maakt. Zie <a href="belgie-begroting.html#vergrijzing">Vergrijzing</a>.</p>
+</div>
+<div class="box">
+<h3>Schulden dragen</h3>
+<p>Een schuld weegt minder als het inkomen groeit. Als de economie stilstaat, dan moet elke euro rente uit besparingen of hogere belastingen komen. Zie het <a href="belgie-begroting.html#schuld">sneeuwbaleffect</a>.</p>
+</div>
+<div class="box">
+<h3>Armoede verslaan</h3>
+<p>Honderden miljoenen mensen leven nog in extreme armoede. Herverdelen helpt, maar geen enkel land raakte ooit uit massale armoede zonder te groeien.</p>
+</div>
+</div>
+<p style="margin-top:32px">Waar komt groei vandaan? Harder werken helpt maar één keer. Blijvende groei komt van betere ideeën, betere machines en een betere opleiding, zodat je in hetzelfde uur meer kunt produceren. Dat is <a href="welvaart.html#productiviteit">productiviteit</a>.</p>
 </section>
-
 <section id="groei-en-de-planeet">
-  <h2>Groei en de planeet</h2>
-  <p class="lead">Lang gingen groei en vervuiling samen op. Daaruit besluiten velen dat we de planeet alleen redden door te stoppen met groeien. Dat klopt niet met de cijfers: groei kan samengaan met minder vervuiling, en welvaart helpt om dat te betalen. Economen noemen dat ontkoppeling.&nbsp;<a class="bron" href="https://www.eea.europa.eu/en/analysis/publications/key-trends-and-drivers-in-ghg-emissions-in-the-eu" title="Europees Milieuagentschap: broeikasgassen en bbp in de EU">[bron]</a></p>
-  <h3>Europese Unie, 1990 = 100</h3>
-  <svg class="laf lijn" viewBox="0 0 460 305" role="img" aria-label="Lijngrafiek voor de Europese Unie, 1990 is 100. In 2024 staat de economie op 173, de CO2-uitstoot met invoer erbij op 75 en de eigen CO2-uitstoot op 62.">
+<h2>Groei en de planeet</h2>
+<p class="lead">Lang gingen groei en vervuiling samen op. Daaruit besluiten velen dat we de planeet alleen redden door te stoppen met groeien. Dat klopt niet met de cijfers: groei kan samengaan met minder vervuiling, en welvaart helpt om dat te betalen. Economen noemen dat ontkoppeling.&nbsp;<a class="bron" href="https://www.eea.europa.eu/en/analysis/publications/key-trends-and-drivers-in-ghg-emissions-in-the-eu" title="Europees Milieuagentschap: broeikasgassen en bbp in de EU">[bron]</a></p>
+<h3>Europese Unie, 1990 = 100</h3>
+<svg class="laf lijn" viewBox="0 0 460 305" role="img" aria-label="Lijngrafiek voor de Europese Unie, 1990 is 100. In 2024 staat de economie op 173, de CO2-uitstoot met invoer erbij op 75 en de eigen CO2-uitstoot op 62.">
         <path d="M50 252.1 H450" style="stroke:var(--line)"/><text x="42" y="257.1" text-anchor="end">50</text><path d="M50 162.9 H450" style="stroke:var(--line)"/><text x="42" y="167.9" text-anchor="end">100</text><path d="M50 73.6 H450" style="stroke:var(--line)"/><text x="42" y="78.6" text-anchor="end">150</text>
         <text x="50" y="298">1990</text><text x="450" y="298" text-anchor="end">2024</text>
         <path d="M50.0 162.9 L61.8 160.3 L73.5 158.6 L85.3 159.7 L97.1 154.8 L108.8 149.7 L120.6 146.0 L132.4 140.8 L144.1 134.8 L155.9 128.6 L167.6 120.2 L179.4 115.4 L191.2 113.0 L202.9 110.8 L214.7 104.8 L226.5 100.1 L238.2 91.5 L250.0 83.7 L261.8 82.1 L273.5 93.2 L285.3 87.8 L297.1 82.8 L308.8 84.7 L320.6 84.7 L332.4 80.5 L344.1 74.2 L355.9 68.9 L367.6 61.1 L379.4 55.2 L391.2 49.7 L402.9 65.9 L414.7 48.2 L426.5 37.6 L438.2 36.2 L450.0 31.8" style="fill:none;stroke:var(--staaf2);stroke-width:3.5"/>
         <path d="M50.0 162.9 L61.8 167.4 L73.5 155.7 L85.3 167.7 L97.1 171.8 L108.8 169.4 L120.6 172.0 L132.4 177.5 L144.1 174.0 L155.9 172.5 L167.6 169.4 L179.4 169.6 L191.2 170.0 L202.9 162.3 L214.7 159.5 L226.5 156.3 L238.2 153.1 L250.0 152.6 L261.8 154.0 L273.5 170.7 L285.3 164.1 L297.1 170.7 L308.8 182.5 L320.6 185.5 L332.4 191.4 L344.1 193.4 L355.9 190.3 L367.6 188.9 L379.4 186.9 L391.2 193.8 L402.9 207.6 L414.7 195.4 L426.5 195.8 L438.2 207.0 L450.0 207.9" style="fill:none;stroke:var(--staaf);stroke-width:3;stroke-dasharray:7 5"/>
         <path d="M50.0 162.9 L61.8 165.9 L73.5 171.8 L85.3 175.0 L97.1 175.8 L108.8 173.7 L120.6 169.7 L132.4 172.8 L144.1 173.2 L155.9 175.8 L167.6 175.2 L179.4 172.6 L191.2 172.6 L202.9 168.7 L214.7 168.3 L226.5 169.1 L238.2 168.3 L250.0 170.8 L261.8 174.7 L273.5 187.6 L285.3 183.5 L297.1 188.3 L308.8 191.5 L320.6 195.1 L332.4 201.6 L344.1 199.1 L355.9 198.9 L367.6 197.7 L379.4 201.1 L391.2 207.7 L402.9 220.7 L414.7 212.5 L426.5 215.5 L438.2 227.4 L450.0 230.1" style="fill:none;stroke:var(--dusk);stroke-width:3.5"/>
       </svg>
-  <div class="yout leg">
-    <div style="border-top:4px solid var(--staaf2)"><span>Omvang van de economie</span><b>+73%</b></div>
-    <div style="border-top:4px dashed var(--staaf)"><span>CO2, met invoer erbij</span><b>−25%</b></div>
-    <div style="border-top:4px solid var(--dusk)"><span>CO2 op eigen bodem</span><b>−38%</b></div>
-  </div>
-  <p class="small">"Met invoer" telt ook de CO2 mee die vrijkomt bij het maken van wat we invoeren, en trekt die van onze uitvoer af. Bronnen: Wereldbank (reëel bbp)&nbsp;<a class="bron" href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD?locations=EU-BE" title="Wereldbank: reëel bbp, EU en België">[bron]</a>, Global Carbon Project via Our World in Data (CO2 uit fossiele brandstoffen en cement)&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a>. Voor België en Luxemburg ontbreken de cijfers met invoer in de eerste jaren, en daar is de eigen uitstoot gebruikt. Op het EU-totaal maakt dat weinig uit.</p>
-  <div class="grid" style="margin-top:40px">
-    <div class="box"><h3>Groeien is niet hetzelfde als meer spullen</h3><p>Een smartphone vervangt een camera, een gps, een radio en een stapel kaarten. Een geïsoleerd huis geeft evenveel warmte met minder gas. Voor meer waarde heb je dus niet altijd meer materiaal nodig.</p></div>
-    <div class="box"><h3>Wie het zich kan permitteren, ruimt op</h3><p>De uitstoot van zwaveldioxide, de stof achter zure regen, daalde in Europa tussen 1990 en 2022 met ongeveer 80%, terwijl de economie groeide.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/so-emissions-by-world-region-in-million-tonnes" title="Our World in Data: uitstoot van zwaveldioxide">[bron]</a> Filters, zuivere brandstof en strenge regels kosten immers geld, en een rijk land kan dat makkelijker betalen.</p></div>
-    <div class="box"><h3>Bossen komen terug</h3><p>In rijke landen groeide het bos sinds 1990 met bijna 3%, terwijl er in de armste landen 16% verdween.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/forest-area-km" title="FAO via Our World in Data: bosoppervlakte">[bron]</a> Wie arm is, kapt vaker bos voor brandhout en landbouwgrond.</p></div>
-    <div class="box"><h3>Krimpen lost het niet op</h3><p>In 2020 legde corona de wereld stil. De economie kromp, miljoenen mensen verloren hun inkomen, en de CO2-uitstoot daalde met amper 5%.&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a> Een lockdown is iets anders dan een geplande krimp, maar het toont wel hoe weinig minder activiteit alleen oplevert. Om naar nul te gaan heb je andere energie nodig.</p></div>
-  </div>
-  <div class="note"><b>Het gaat niet vanzelf</b> Vervuiling daalt niet omdat een land rijk wordt, maar omdat een rijk land schonere techniek kan betalen én er regels voor maakt. De belangrijkste regel is dat vervuilen geld moet kosten. Dan zoeken bedrijven zelf naar de goedkoopste manier om het minder te doen. Zie <a href="basis.html#externaliteiten">externaliteiten</a>.</div>
-  <div class="note" id="donut"><b>En de donuteconomie?</b>
-    <p>De Britse econome Kate Raworth tekent de economie als een donut. De binnenste ring is wat iedereen minstens nodig heeft, zoals voedsel, zorg en onderwijs. De buitenste ring is wat de planeet aankan. Een goede economie blijft daartussen.&nbsp;<a class="bron" href="https://doughnuteconomics.org/about-doughnut-economics" title="Doughnut Economics Action Lab: wat is de donut?">[bron]</a> Het beeld herinnert eraan dat armoede en milieu allebei tellen.</p>
-    <p>Maar de donut zegt niet hoe je er komt, of hoe je kiest als de twee ringen botsen. Mag een fabriek er komen die mensen uit de armoede haalt, maar ook vervuilt? Een prijs op vervuiling helpt bij die afweging, een tekening niet. In een studie uit 2018 zat geen enkel van de ruim 150 onderzochte landen in de donut.&nbsp;<a class="bron" href="https://www.nature.com/articles/s41893-018-0021-4" title="O'Neill e.a.: A good life for all within planetary boundaries (2018)">[bron]</a></p>
-    <p>Ook over groei blijft ze vaag. Volgens econoom Branko Milanovic moet de wereldeconomie verdrievoudigen om iedereen het middeninkomen van de rijke landen te geven, en gaat Raworth die rekensom uit de weg.&nbsp;<a class="bron" href="https://www.globalpolicyjournal.com/blog/12/07/2018/book-review-doughnut-economics-seven-ways-think-21st-century-economist" title="Branko Milanovic: recensie van Doughnut Economics (2018)">[bron]</a> De Leuvense econoom Erik Schokkaert deelt haar bezorgdheid, maar vindt dat ze een karikatuur van de economie bestrijdt.&nbsp;<a class="bron" href="https://www.ejpe.org/journal/article/view/412" title="Erik Schokkaert (KU Leuven): recensie van Doughnut Economics (2019)">[bron]</a></p>
-    <p>Voorstanders antwoorden dat de donut een kompas is en geen model. <b>Onze mening:</b> het blijft een vaag concept dat weinig houvast biedt. Bijna iedereen is het eens met het doel, maar wie een beslissing moet nemen, weet na de donut nog altijd niet wat te doen.</p></div>
+<div class="yout leg">
+<div style="border-top:4px solid var(--staaf2)"><span>Omvang van de economie</span><b>+73%</b></div>
+<div style="border-top:4px dashed var(--staaf)"><span>CO2, met invoer erbij</span><b>−25%</b></div>
+<div style="border-top:4px solid var(--dusk)"><span>CO2 op eigen bodem</span><b>−38%</b></div>
+</div>
+<p class="small">"Met invoer" telt ook de CO2 mee die vrijkomt bij het maken van wat we invoeren, en trekt die van onze uitvoer af. Bronnen: Wereldbank (reëel bbp)&nbsp;<a class="bron" href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD?locations=EU-BE" title="Wereldbank: reëel bbp, EU en België">[bron]</a>, Global Carbon Project via Our World in Data (CO2 uit fossiele brandstoffen en cement)&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a>. Voor België en Luxemburg ontbreken de cijfers met invoer in de eerste jaren, en daar is de eigen uitstoot gebruikt. Op het EU-totaal maakt dat weinig uit.</p>
+<div class="grid" style="margin-top:40px">
+<div class="box">
+<h3>Groeien is niet hetzelfde als meer spullen</h3>
+<p>Een smartphone vervangt een camera, een gps, een radio en een stapel kaarten. Een geïsoleerd huis geeft evenveel warmte met minder gas. Voor meer waarde heb je dus niet altijd meer materiaal nodig.</p>
+</div>
+<div class="box">
+<h3>Wie het zich kan permitteren, ruimt op</h3>
+<p>De uitstoot van zwaveldioxide, de stof achter zure regen, daalde in Europa tussen 1990 en 2022 met ongeveer 80%, terwijl de economie groeide.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/so-emissions-by-world-region-in-million-tonnes" title="Our World in Data: uitstoot van zwaveldioxide">[bron]</a> Filters, zuivere brandstof en strenge regels kosten immers geld, en een rijk land kan dat makkelijker betalen.</p>
+</div>
+<div class="box">
+<h3>Bossen komen terug</h3>
+<p>In rijke landen groeide het bos sinds 1990 met bijna 3%, terwijl er in de armste landen 16% verdween.&nbsp;<a class="bron" href="https://ourworldindata.org/grapher/forest-area-km" title="FAO via Our World in Data: bosoppervlakte">[bron]</a> Wie arm is, kapt vaker bos voor brandhout en landbouwgrond.</p>
+</div>
+<div class="box">
+<h3>Krimpen lost het niet op</h3>
+<p>In 2020 legde corona de wereld stil. De economie kromp, miljoenen mensen verloren hun inkomen, en de CO2-uitstoot daalde met amper 5%.&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a> Een lockdown is iets anders dan een geplande krimp, maar het toont wel hoe weinig minder activiteit alleen oplevert. Om naar nul te gaan heb je andere energie nodig.</p>
+</div>
+</div>
+<div class="note"><b>Het gaat niet vanzelf</b> Vervuiling daalt niet omdat een land rijk wordt, maar omdat een rijk land schonere techniek kan betalen én er regels voor maakt. De belangrijkste regel is dat vervuilen geld moet kosten. Dan zoeken bedrijven zelf naar de goedkoopste manier om het minder te doen. Zie <a href="basis.html#externaliteiten">externaliteiten</a>.</div>
+<div class="note" id="donut"><b>En de donuteconomie?</b>
+<p>De Britse econome Kate Raworth tekent de economie als een donut. De binnenste ring is wat iedereen minstens nodig heeft, zoals voedsel, zorg en onderwijs. De buitenste ring is wat de planeet aankan. Een goede economie blijft daartussen.&nbsp;<a class="bron" href="https://doughnuteconomics.org/about-doughnut-economics" title="Doughnut Economics Action Lab: wat is de donut?">[bron]</a> Het beeld herinnert eraan dat armoede en milieu allebei tellen.</p>
+<p>Maar de donut zegt niet hoe je er komt, of hoe je kiest als de twee ringen botsen. Mag een fabriek er komen die mensen uit de armoede haalt, maar ook vervuilt? Een prijs op vervuiling helpt bij die afweging, een tekening niet. In een studie uit 2018 zat geen enkel van de ruim 150 onderzochte landen in de donut.&nbsp;<a class="bron" href="https://www.nature.com/articles/s41893-018-0021-4" title="O'Neill e.a.: A good life for all within planetary boundaries (2018)">[bron]</a></p>
+<p>Ook over groei blijft ze vaag. Volgens econoom Branko Milanovic moet de wereldeconomie verdrievoudigen om iedereen het middeninkomen van de rijke landen te geven, en gaat Raworth die rekensom uit de weg.&nbsp;<a class="bron" href="https://www.globalpolicyjournal.com/blog/12/07/2018/book-review-doughnut-economics-seven-ways-think-21st-century-economist" title="Branko Milanovic: recensie van Doughnut Economics (2018)">[bron]</a> De Leuvense econoom Erik Schokkaert deelt haar bezorgdheid, maar vindt dat ze een karikatuur van de economie bestrijdt.&nbsp;<a class="bron" href="https://www.ejpe.org/journal/article/view/412" title="Erik Schokkaert (KU Leuven): recensie van Doughnut Economics (2019)">[bron]</a></p>
+<p>Voorstanders antwoorden dat de donut een kompas is en geen model. <b>Onze mening:</b> het blijft een vaag concept dat weinig houvast biedt. Bijna iedereen is het eens met het doel, maar wie een beslissing moet nemen, weet na de donut nog altijd niet wat te doen.</p>
+</div>
 </section>
-
 <section id="waar-het-nog-niet-lukt">
-  <h2>Waar het nog niet lukt</h2>
-  <p class="lead">Groei en milieu kunnen dus samengaan, maar dat betekent niet dat het overal al gebeurt, of dat het snel genoeg gaat.</p>
-  <div class="grid rijen">
-    <div class="box"><h3>De wereld als geheel</h3><p>Wereldwijd steeg de CO2-uitstoot tussen 1990 en 2024 met 70%.&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a> De economie groeide wel een stuk sneller dan de uitstoot, maar voor het klimaat telt het totaal.</p></div>
-
-    <div class="box"><h3>Het tempo</h3><p>Onderzoekers Jefim Vogel en Jason Hickel bekeken elf rijke landen waar de uitstoot daalde terwijl de economie groeide. Volgens hen moet het vele malen sneller om een eerlijk deel van de klimaatdoelen te halen.&nbsp;<a class="bron" href="https://www.leeds.ac.uk/news/article/5393/" title="Vogel en Hickel: Is green growth happening? (2023)">[bron]</a> Dat het sneller moet, klopt, maar die cijfers zeggen niet hoe je dat doet. Hun eigen antwoord is "ontgroei": rijke landen moeten bewust minder produceren.</p></div>
-    <div class="box"><h3>Grondstoffen en natuur</h3><p>De wereld haalt drie keer zo veel grondstoffen uit de grond als vijftig jaar geleden.&nbsp;<a class="bron" href="https://www.unep.org/news-and-stories/press-release/rich-countries-use-six-times-more-resources-generate-10-times" title="UNEP: Global Resources Outlook 2024">[bron]</a> Voor landbouwgrond en soorten die verdwijnen, bestaat er nog geen prijs zoals voor CO2.</p></div>
-  </div>
+<h2>Waar het nog niet lukt</h2>
+<p class="lead">Groei en milieu kunnen dus samengaan, maar dat betekent niet dat het overal al gebeurt, of dat het snel genoeg gaat.</p>
+<div class="grid rijen">
+<div class="box">
+<h3>De wereld als geheel</h3>
+<p>Wereldwijd steeg de CO2-uitstoot tussen 1990 en 2024 met 70%.&nbsp;<a class="bron" href="https://github.com/owid/co2-data" title="Global Carbon Project via Our World in Data: CO2-uitstoot, met en zonder invoer">[bron]</a> De economie groeide wel een stuk sneller dan de uitstoot, maar voor het klimaat telt het totaal.</p>
+</div>
+<div class="box">
+<h3>Het tempo</h3>
+<p>Onderzoekers Jefim Vogel en Jason Hickel bekeken elf rijke landen waar de uitstoot daalde terwijl de economie groeide. Volgens hen moet het vele malen sneller om een eerlijk deel van de klimaatdoelen te halen.&nbsp;<a class="bron" href="https://www.leeds.ac.uk/news/article/5393/" title="Vogel en Hickel: Is green growth happening? (2023)">[bron]</a> Dat het sneller moet, klopt, maar die cijfers zeggen niet hoe je dat doet. Hun eigen antwoord is "ontgroei": rijke landen moeten bewust minder produceren.</p>
+</div>
+<div class="box">
+<h3>Grondstoffen en natuur</h3>
+<p>De wereld haalt drie keer zo veel grondstoffen uit de grond als vijftig jaar geleden.&nbsp;<a class="bron" href="https://www.unep.org/news-and-stories/press-release/rich-countries-use-six-times-more-resources-generate-10-times" title="UNEP: Global Resources Outlook 2024">[bron]</a> Voor landbouwgrond en soorten die verdwijnen, bestaat er nog geen prijs zoals voor CO2.</p>
+</div>
+</div>
 </section>
-
 <section id="krimpen">
-  <h2>Is krimpen de oplossing?</h2>
-  <p class="lead">Sommigen vinden dat rijke landen bewust minder moeten produceren. Dat heet ontgroei. Het botst met verschillende <a href="index.html#principes">basisprincipes</a>: vrijheid, en werken dat moet lonen.</p>
-  <p>Hickel en zijn medestanders willen sectoren afbouwen die ze minder nodig vinden, zoals vlees en zuivel, auto's, luchtvaart, mode en reclame. De koopkracht van de rijken moet omlaag, en de overheid garandeert iedereen een job.&nbsp;<a class="bron" href="https://jasonhickel.org/s/Hickel-et-al-Degrowth-can-work-heres-how-science-can-help.pdf" title="Hickel e.a.: Degrowth can work (2022)">[bron]</a> Maar wie beslist dan wat nodig is? Als de overheid dat doet, dan kom je al snel uit bij de problemen van de <a href="systemen.html#waarom-planeconomiee-n-vastliepen">planeconomie</a>.</p>
-  <p>Ook als je het verder doordenkt, werkt krimp eigenlijk tegen zichzelf. Als de economie krimpt, dan dalen de inkomens en de belastingontvangsten, terwijl schulden en pensioenen blijven. Er is dan minder geld voor schone techniek, en kiezers haken af. Als alleen de rijke landen krimpen, dan verhuist een deel van de productie bovendien naar landen met minder strenge regels.</p>
-  <p>Het wetenschappelijke bewijs is ook dun. Twee milieueconomen bekeken 561 studies met het woord "ontgroei" of "postgroei" in de titel. Bijna 90% bevatte geen eigen gegevens of rekenmodel, en was volgens hen eerder een mening dan een analyse.&nbsp;<a class="bron" href="https://cepr.org/voxeu/columns/no-solid-scientific-basis-degrowth" title="Savin en van den Bergh: No solid scientific basis for degrowth (2024)">[bron]</a></p>
-  <p>En de rest? Dat zijn ongeveer 70 studies. De meeste gaan over kleine, lokale gevallen, vaak met hoogstens enkele tientallen interviews. Zulke studies kunnen leerzaam zijn, maar ze zeggen weinig over een heel land. Slechts 17 studies werken met een model, en niet allemaal bekijken die de hele economie. Meerdere daarvan zijn eerder pessimistisch. Zo bleek uit één model dat een verschuiving naar diensten met veel handwerk maar weinig energie bespaart. Van de weinige studies over het draagvlak besloot de meerderheid dat ontgroei politiek niet haalbaar is.&nbsp;<a class="bron" href="https://ddd.uab.cat/pub/artpub/2024/e988345165ff/Reviewing_studies_of_degrowth.pdf" title="Savin en van den Bergh: Reviewing studies of degrowth, volledige studie (2024)">[bron]</a></p>
-  <p>Neem het model van Peter Victor voor Canada. In zijn ontgroeiscenario wordt het bbp ongeveer gehalveerd om de uitstoot sterk te verlagen. Volgens Victor tonen zijn scenario's volledige tewerkstelling en minder armoede.&nbsp;<a class="bron" href="https://www.sciencedirect.com/science/article/abs/pii/S0921800911001662" title="Victor: Growth, degrowth and climate change. A scenario analysis (2012)">[bron]</a> Dat lijkt ons erg optimistisch. Als gemiddeld de helft van het inkomen wegvalt, en ook veel geld voor pensioenen en zorg, dan vermijd je massale armoede alleen met een enorme herverdeling. En wie tegelijk de productie wil halveren en alles wil herverdelen, moet zo veel zelf beslissen dat je dicht bij een planeconomie uitkomt.</p>
-  <div class="note"><b>Onze conclusie</b> Ontgroei is geen serieuze piste. Ze is ook niet nodig, want de mechanismen bestaan al. Vervuiling is een <a href="basis.html#externaliteiten">externaliteit</a>: schade die niet in de prijs zit. Geef je die schade een prijs, dan krimpt vanzelf wat vervuilt, zoals steenkool, en gaan het geld en de mensen naar iets schoners. Niemand hoeft daarvoor te beslissen welke sectoren nodig zijn. Het moeilijke is om die prijs overal in te voeren. De meeste economen kiezen daarom voor een hogere prijs op vervuiling en meer onderzoek naar schone techniek.</div>
+<h2>Is krimpen de oplossing?</h2>
+<p class="lead">Sommigen vinden dat rijke landen bewust minder moeten produceren. Dat heet ontgroei. Het botst met verschillende <a href="index.html#principes">basisprincipes</a>: vrijheid, en werken dat moet lonen.</p>
+<p>Hickel en zijn medestanders willen sectoren afbouwen die ze minder nodig vinden, zoals vlees en zuivel, auto's, luchtvaart, mode en reclame. De koopkracht van de rijken moet omlaag, en de overheid garandeert iedereen een job.&nbsp;<a class="bron" href="https://jasonhickel.org/s/Hickel-et-al-Degrowth-can-work-heres-how-science-can-help.pdf" title="Hickel e.a.: Degrowth can work (2022)">[bron]</a> Maar wie beslist dan wat nodig is? Als de overheid dat doet, dan kom je al snel uit bij de problemen van de <a href="systemen.html#waarom-planeconomiee-n-vastliepen">planeconomie</a>.</p>
+<p>Ook als je het verder doordenkt, werkt krimp eigenlijk tegen zichzelf. Als de economie krimpt, dan dalen de inkomens en de belastingontvangsten, terwijl schulden en pensioenen blijven. Er is dan minder geld voor schone techniek, en kiezers haken af. Als alleen de rijke landen krimpen, dan verhuist een deel van de productie bovendien naar landen met minder strenge regels.</p>
+<p>Het wetenschappelijke bewijs is ook dun. Twee milieueconomen bekeken 561 studies met het woord "ontgroei" of "postgroei" in de titel. Bijna 90% bevatte geen eigen gegevens of rekenmodel, en was volgens hen eerder een mening dan een analyse.&nbsp;<a class="bron" href="https://cepr.org/voxeu/columns/no-solid-scientific-basis-degrowth" title="Savin en van den Bergh: No solid scientific basis for degrowth (2024)">[bron]</a></p>
+<p>En de rest? Dat zijn ongeveer 70 studies. De meeste gaan over kleine, lokale gevallen, vaak met hoogstens enkele tientallen interviews. Zulke studies kunnen leerzaam zijn, maar ze zeggen weinig over een heel land. Slechts 17 studies werken met een model, en niet allemaal bekijken die de hele economie. Meerdere daarvan zijn eerder pessimistisch. Zo bleek uit één model dat een verschuiving naar diensten met veel handwerk maar weinig energie bespaart. Van de weinige studies over het draagvlak besloot de meerderheid dat ontgroei politiek niet haalbaar is.&nbsp;<a class="bron" href="https://ddd.uab.cat/pub/artpub/2024/e988345165ff/Reviewing_studies_of_degrowth.pdf" title="Savin en van den Bergh: Reviewing studies of degrowth, volledige studie (2024)">[bron]</a></p>
+<p>Neem het model van Peter Victor voor Canada. In zijn ontgroeiscenario wordt het bbp ongeveer gehalveerd om de uitstoot sterk te verlagen. Volgens Victor tonen zijn scenario's volledige tewerkstelling en minder armoede.&nbsp;<a class="bron" href="https://www.sciencedirect.com/science/article/abs/pii/S0921800911001662" title="Victor: Growth, degrowth and climate change. A scenario analysis (2012)">[bron]</a> Dat lijkt ons erg optimistisch. Als gemiddeld de helft van het inkomen wegvalt, en ook veel geld voor pensioenen en zorg, dan vermijd je massale armoede alleen met een enorme herverdeling. En wie tegelijk de productie wil halveren en alles wil herverdelen, moet zo veel zelf beslissen dat je dicht bij een planeconomie uitkomt.</p>
+<div class="note"><b>Onze conclusie</b> Ontgroei is geen serieuze piste. Ze is ook niet nodig, want de mechanismen bestaan al. Vervuiling is een <a href="basis.html#externaliteiten">externaliteit</a>: schade die niet in de prijs zit. Geef je die schade een prijs, dan krimpt vanzelf wat vervuilt, zoals steenkool, en gaan het geld en de mensen naar iets schoners. Niemand hoeft daarvoor te beslissen welke sectoren nodig zijn. Het moeilijke is om die prijs overal in te voeren. De meeste economen kiezen daarom voor een hogere prijs op vervuiling en meer onderzoek naar schone techniek.</div>
 </section>
-
 <section id="afspraken">
-  <h2>Eén prijs voor CO2, wereldwijd</h2>
-  <p class="lead">Een prijs op vervuiling werkt pas echt als hij overal geldt. Afspraken tussen landen zijn daarom de grootste uitdaging.</p>
-  <p>CO2 stopt niet aan de grens. Een land dat zijn uitstoot verlaagt, betaalt de kosten zelf, terwijl de hele wereld ervan profiteert. Elk land heeft er dus belang bij om de anderen het werk te laten doen. En er is geen wereldregering die een land kan verplichten. Vandaag valt maar 29% van de wereldwijde uitstoot onder een CO2-prijs, en die is gemiddeld bijna 21 dollar per ton.&nbsp;<a class="bron" href="https://www.worldbank.org/en/news/press-release/2026/05/19/direct-carbon-pricing-covers-nearly-one-third-of-global-emissions" title="Wereldbank: State and Trends of Carbon Pricing (2026)">[bron]</a></p>
-  <p>Mooie beloftes volstaan dus niet: meedoen moet voordeliger zijn dan wegblijven. Nobelprijswinnaar William Nordhaus stelde daarom een klimaatclub voor. Landen in de club spreken een CO2-prijs af, en wie niet meedoet, betaalt een kleine heffing op zijn uitvoer naar de club. Volgens zijn model blijft zonder zo'n straf alleen een groep over die weinig doet.&nbsp;<a class="bron" href="https://ideas.repec.org/a/aea/aecrev/v105y2015i4p1339-70.html" title="Nordhaus: Climate clubs (2015)">[bron]</a></p>
-  <p>Het is al eens gelukt met de ozonlaag. In het Protocol van Montreal uit 1987 spraken landen af om stoffen zoals cfk's af te bouwen. Ze verboden ook de handel in die stoffen met landen die niet meededen.&nbsp;<a class="bron" href="https://ozone.unep.org/treaties/montreal-protocol/articles/article-4-control-trade-non-parties" title="Protocol van Montreal: artikel 4, handel met landen die niet meedoen">[bron]</a> De ozonlaag herstelt zich nu.&nbsp;<a class="bron" href="https://ozone.unep.org/node/4056" title="VN-milieuprogramma: feiten over de ozonlaag en het Protocol van Montreal">[bron]</a> CO2 is wel veel moeilijker, want voor cfk's waren er vrij snel alternatieven, terwijl bijna de hele economie nog energie uit olie, gas en kolen gebruikt.</p>
-  <p>De EU zet nu een stap in die richting. Sinds 2026 geldt er een CO2-heffing aan de grens op onder meer staal en cement.&nbsp;<a class="bron" href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" title="Europese Commissie: CO2-heffing aan de grens (CBAM)">[bron]</a> Wie in eigen land al een CO2-prijs betaalde, mag die aftrekken.&nbsp;<a class="bron" href="https://icapcarbonaction.com/en/news/eu-sets-method-crediting-carbon-prices-paid-abroad-under-cbam" title="ICAP: hoe een CO2-prijs in het buitenland meetelt voor de EU-heffing (2026)">[bron]</a> Zo wordt het voor andere landen interessanter om zelf een prijs in te voeren. Handelspartners kunnen dat wel als protectionisme zien en terugslaan, en voor arme landen weegt zo'n heffing zwaarder.</p>
-  <p>Het kan ook eenvoudiger. Op klimaatconferenties belooft elk land nu zijn eigen doel, en die doelen kun je moeilijk vergelijken. Vier onderzoekers stelden in 2015 voor om over één getal te onderhandelen: een minimumprijs voor CO2. Elk land belooft die prijs, op voorwaarde dat de andere dat ook doen.&nbsp;<a class="bron" href="https://www.nature.com/articles/526315a" title="MacKay, Cramton, Ockenfels en Stoft: Price carbon, I will if you will (2015)">[bron]</a> Medewerkers van het IMF werkten een versie uit voor een kleine groep grote vervuilers, met een lagere prijs voor armere landen.&nbsp;<a class="bron" href="https://www.imf.org/en/publications/staff-climate-notes/issues/2021/06/15/proposal-for-an-international-carbon-price-floor-among-large-emitters-460468" title="IMF: voorstel voor een internationale minimumprijs voor CO2 (2021)">[bron]</a> De opbrengst kan in eigen land blijven, bijvoorbeeld om andere belastingen te verlagen.</p>
-  <div class="note"><b>Onze conclusie</b> Wie zich zorgen maakt over het klimaat, steekt zijn energie beter hierin dan in ontgroei. Een gelijk speelveld, waar vervuilen overal geld kost, levert meer op dan een debat over welke sectoren moeten krimpen. Ook over één prijs wordt het hard onderhandelen, zeker over wie de armere landen helpt. Maar dan gaat het tenminste over iets dat je kunt meten en afdwingen.</div>
+<h2>Eén prijs voor CO2, wereldwijd</h2>
+<p class="lead">Een prijs op vervuiling werkt pas echt als hij overal geldt. Afspraken tussen landen zijn daarom de grootste uitdaging.</p>
+<p>CO2 stopt niet aan de grens. Een land dat zijn uitstoot verlaagt, betaalt de kosten zelf, terwijl de hele wereld ervan profiteert. Elk land heeft er dus belang bij om de anderen het werk te laten doen. En er is geen wereldregering die een land kan verplichten. Vandaag valt maar 29% van de wereldwijde uitstoot onder een CO2-prijs, en die is gemiddeld bijna 21 dollar per ton.&nbsp;<a class="bron" href="https://www.worldbank.org/en/news/press-release/2026/05/19/direct-carbon-pricing-covers-nearly-one-third-of-global-emissions" title="Wereldbank: State and Trends of Carbon Pricing (2026)">[bron]</a></p>
+<p>Mooie beloftes volstaan dus niet: meedoen moet voordeliger zijn dan wegblijven. Nobelprijswinnaar William Nordhaus stelde daarom een klimaatclub voor. Landen in de club spreken een CO2-prijs af, en wie niet meedoet, betaalt een kleine heffing op zijn uitvoer naar de club. Volgens zijn model blijft zonder zo'n straf alleen een groep over die weinig doet.&nbsp;<a class="bron" href="https://ideas.repec.org/a/aea/aecrev/v105y2015i4p1339-70.html" title="Nordhaus: Climate clubs (2015)">[bron]</a></p>
+<p>Het is al eens gelukt met de ozonlaag. In het Protocol van Montreal uit 1987 spraken landen af om stoffen zoals cfk's af te bouwen. Ze verboden ook de handel in die stoffen met landen die niet meededen.&nbsp;<a class="bron" href="https://ozone.unep.org/treaties/montreal-protocol/articles/article-4-control-trade-non-parties" title="Protocol van Montreal: artikel 4, handel met landen die niet meedoen">[bron]</a> De ozonlaag herstelt zich nu.&nbsp;<a class="bron" href="https://ozone.unep.org/node/4056" title="VN-milieuprogramma: feiten over de ozonlaag en het Protocol van Montreal">[bron]</a> CO2 is wel veel moeilijker, want voor cfk's waren er vrij snel alternatieven, terwijl bijna de hele economie nog energie uit olie, gas en kolen gebruikt.</p>
+<p>De EU zet nu een stap in die richting. Sinds 2026 geldt er een CO2-heffing aan de grens op onder meer staal en cement.&nbsp;<a class="bron" href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" title="Europese Commissie: CO2-heffing aan de grens (CBAM)">[bron]</a> Wie in eigen land al een CO2-prijs betaalde, mag die aftrekken.&nbsp;<a class="bron" href="https://icapcarbonaction.com/en/news/eu-sets-method-crediting-carbon-prices-paid-abroad-under-cbam" title="ICAP: hoe een CO2-prijs in het buitenland meetelt voor de EU-heffing (2026)">[bron]</a> Zo wordt het voor andere landen interessanter om zelf een prijs in te voeren. Handelspartners kunnen dat wel als protectionisme zien en terugslaan, en voor arme landen weegt zo'n heffing zwaarder.</p>
+<p>Het kan ook eenvoudiger. Op klimaatconferenties belooft elk land nu zijn eigen doel, en die doelen kun je moeilijk vergelijken. Vier onderzoekers stelden in 2015 voor om over één getal te onderhandelen: een minimumprijs voor CO2. Elk land belooft die prijs, op voorwaarde dat de andere dat ook doen.&nbsp;<a class="bron" href="https://www.nature.com/articles/526315a" title="MacKay, Cramton, Ockenfels en Stoft: Price carbon, I will if you will (2015)">[bron]</a> Medewerkers van het IMF werkten een versie uit voor een kleine groep grote vervuilers, met een lagere prijs voor armere landen.&nbsp;<a class="bron" href="https://www.imf.org/en/publications/staff-climate-notes/issues/2021/06/15/proposal-for-an-international-carbon-price-floor-among-large-emitters-460468" title="IMF: voorstel voor een internationale minimumprijs voor CO2 (2021)">[bron]</a> De opbrengst kan in eigen land blijven, bijvoorbeeld om andere belastingen te verlagen.</p>
+<div class="note"><b>Onze conclusie</b> Wie zich zorgen maakt over het klimaat, steekt zijn energie beter hierin dan in ontgroei. Een gelijk speelveld, waar vervuilen overal geld kost, levert meer op dan een debat over welke sectoren moeten krimpen. Ook over één prijs wordt het hard onderhandelen, zeker over wie de armere landen helpt. Maar dan gaat het tenminste over iets dat je kunt meten en afdwingen.</div>
 </section>
 </main>
 </div>

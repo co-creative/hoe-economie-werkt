@@ -1,0 +1,18 @@
+<div class="donker toneel" id="reken-vermogen">
+    <svg id="tglas" class="tafereel" role="img" aria-label="Drie glazen: je opbrengst, wat er overblijft na inflatie, en wat er overblijft na belasting"></svg>
+  <div class="calc paneel">
+    <div>
+      <div class="keuze" role="group" aria-label="Kies een soort belasting"><button type="button" id="bv" aria-pressed="true">Vermogensbelasting</button><button type="button" id="bm" aria-pressed="false">Meerwaardebelasting</button></div>
+      <label for="rd">Rendement per jaar <b id="rdv"></b></label><input type="range" id="rd" min="-6" max="10" step="0.5" value="4">
+      <label for="if">Inflatie <b id="ifv"></b></label><input type="range" id="if" min="0" max="6" step="0.5" value="2">
+      <label for="vt"><span id="vtn">Vermogensbelasting, op je hele vermogen</span> <b id="vtv"></b></label><input type="range" id="vt" min="0" max="3" step="0.1" value="1">
+      <p class="small" id="vtu">Dit geldt alleen voor het deel van het vermogen dat belast wordt. In veel voorstellen ligt er een hoge drempel, en daaronder betaal je niets. Andere belastingen op de opbrengst zijn niet meegeteld. Rood is wat er van je vermogen zelf af gaat.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><span>Opbrengst van € 100 vermogen</span><b id="o1"></b></div>
+      <div><span>Verlies aan koopkracht door inflatie</span><b id="o2"></b></div>
+      <div><span id="o3n">Vermogensbelasting</span><b id="o3"></b></div>
+      <div class="hot"><span>Zo veel rijker ben je echt na een jaar</span><b id="o4"></b></div>
+      <p id="ot"></p>
+    </div>
+  </div></div>

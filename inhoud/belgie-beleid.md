@@ -1,0 +1,182 @@
+---
+titel: België: beleid en keuzes – Hoe economie werkt
+beschrijving: Zeven Belgische maatregelen met een goede bedoeling en een neveneffect, en de keuzes die België nog moet maken.
+js: ja
+kop-html: html/belgie-beleid-kop.html
+kop-html-na-js: ja
+kop: België
+menu: belgie.html
+menu-stand: true
+tabs: ja
+volgend: index.html#mythes
+volgend-titel: Vijf hardnekkige mythes
+volgend-label: Tot slot
+volgend-tekst: Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
+sjabloon: deel
+---
+
+## Zeven voorbeelden van beleid {#voorbeelden kort="Zeven voorbeelden"}
+{.lead}
+Elk van deze maatregelen had een goede bedoeling, maar ook een neveneffect. Telkens zie je met welk [basisprincipe](index.html#principes) ze botst, en wat volgens ons een beter alternatief is. Ook dat heeft nadelen.
+
+:::div .kolommen
+:::vak
+### Woonbonus
+{.botst}
+Botst met: Niets is gratis
+
+Een belastingvoordeel op de woonlening moest kopen betaalbaarder maken. Het voordeel vertaalde zich grotendeels in hogere huizenprijzen, zodat vooral wie al een woning had er beter van werd. Vlaanderen schafte de bonus in 2020 af voor nieuwe leningen.[^rouwendal-damen-mortgage]
+
+[^rouwendal-damen-mortgage]: [Rouwendal en Damen: Mortgage subsidies and house prices (2024), samenvatting in ESB](https://esb.nu/woonbonus/)
+
+{.altm}
+**Alternatief:** Meer bouwen mogelijk maken, met snellere vergunningen en dichter bouwen. Een lager tarief op de registratierechten maakt bovendien verhuizen goedkoper. Meer aanbod doet de prijs immers dalen, terwijl een subsidie op de vraag hem net doet stijgen.
+:::
+
+:::vak
+### Brugpensioen
+{.botst}
+Botst met: Werken moet lonen
+
+Ouderen vroeger laten stoppen zou plaats maken voor jongeren. Maar het aantal jobs ligt niet vast: landen met veel vervroegd pensioen hadden geen lagere jeugdwerkloosheid.[^gruber-wise-social] Wel bleef de werkzaamheid van 55-plussers lang laag.
+
+[^gruber-wise-social]: [Gruber en Wise: Social Security Programs and Retirement around the World. The Relationship to Youth Employment (2010)](https://www.nber.org/books-and-chapters/social-security-programs-and-retirement-around-world-relationship-youth-employment)
+
+{.altm}
+**Alternatief:** Lagere lasten op lage lonen en meer leren op de werkvloer helpen jongeren aan een job. Ouderen die het zware werk niet meer aankunnen, kunnen deeltijds of in een andere functie verder werken in plaats van helemaal te stoppen.
+:::
+
+:::vak
+### Loon volgens anciënniteit
+{.botst}
+Botst met: Werken moet lonen
+
+Lonen die automatisch stijgen met de jaren belonen trouw. Maar als het loon sneller stijgt dan wat iemand opbrengt, wordt een oudere werknemer te duur, en krijgt die minder kans op een nieuwe job. Dat speelt vooral bij bedienden, veel minder bij arbeiders.[^fod-werkgelegenheid-hinderpalen]
+
+[^fod-werkgelegenheid-hinderpalen]: [FOD Werkgelegenheid: hinderpalen bij de aanwerving van oudere werknemers](https://blog.werk.belgie.be/sites/5027.fedimbo.belgium.be/files/attachments/hinderpalen_aanwerving_ouderewerknemers/index.pdf)
+
+{.altm}
+**Alternatief:** Lonen meer laten afhangen van de functie en de vaardigheden dan van het aantal dienstjaren. Dat kan geleidelijk, via nieuwe contracten en sectorakkoorden, zonder bestaande lonen te verlagen.
+:::
+
+:::vak
+### Bedrijfswagen
+{.botst}
+Botst met: Schade krijgt een prijs
+
+Een auto als deel van het loon wordt lager belast dan gewoon loon. Daardoor rijden er meer en grotere auto's, met meer files en uitstoot. Het Planbureau raamt de gemiste belastinginkomsten op 3 tot 6 miljard euro per jaar.[^federaal-planbureau-over]
+
+[^federaal-planbureau-over]: [Federaal Planbureau over de fiscale behandeling van bedrijfswagens, via VRT NWS (2025)](https://www.vrt.be/vrtnws/nl/2025/06/26/overheid-loopt-3-tot-6-miljard-euro-mis-door-fiscale-voordelen-b/)
+
+{.altm}
+**Alternatief:** Alle vormen van loon op dezelfde manier belasten en met de opbrengst de lasten op arbeid voor iedereen verlagen. Wie mobiliteit wil aanbieden, kan een mobiliteitsbudget geven waarmee de werknemer zelf kiest tussen auto, trein of fiets.
+:::
+
+:::vak
+### Dienstencheques
+{.botst}
+Botst met: Niets is gratis
+
+Met goedkope poetshulp wou de overheid zwartwerk witmaken en kwetsbare mensen aan een job helpen. Het eerste lukte deels: het zwartwerk in huis halveerde ongeveer.[^adriaenssens-e-dienstencheques] Maar volgens de bevoegde minister kosten ze Vlaanderen 1,6 miljard euro subsidies per jaar.[^vrt-nws-minister] Een deel daarvan komt terug via belastingen en minder uitkeringen. De gebruikers zijn vooral gezinnen met twee inkomens, al is ongeveer 30% ouder dan 65.[^vlaamse-overheid-wat] Voor een flink deel van de poetshulpen was het een uitweg uit een moeilijke positie. Maar velen hadden vooraf al vast werk, en weinigen stromen door naar een job zonder subsidie.[^lens-marx-e]
+
+[^adriaenssens-e-dienstencheques]: [Adriaenssens e.a.: dienstencheques en zwartwerk (2021)](https://www.cambridge.org/core/journals/journal-of-social-policy/article/subsidized-household-services-and-informal-employment-the-belgian-service-voucher-policy/67579909DDA7043D7ECC32BE6A1E2463)
+[^vrt-nws-minister]: [VRT NWS: minister Demir over de subsidies voor dienstencheques (2025)](https://www.vrt.be/vrtnws/nl/2025/12/03/demir-vlaams-parlement-dienstencheques/)
+[^vlaamse-overheid-wat]: [Vlaamse overheid: Wat weten we over dienstencheques? (2020)](https://publicaties.vlaanderen.be/download-file/37162)
+[^lens-marx-e]: [Lens, Marx e.a. (UAntwerpen): loopbanen van dienstenchequewerknemers (2020)](https://medialibrary.uantwerpen.be/files/6663/0fdaff2f-92a0-4392-9074-95566b245283.pdf)
+
+{.altm}
+**Alternatief:** De gebruiker een groter deel laten betalen, en de laagste prijs houden voor wie de hulp echt nodig heeft. Vlaanderen zet een stap: in 2027 stijgt de prijs van 10 naar 12 euro.[^vrt-nws-prijs] Met lagere lasten op alle lage lonen wordt poetshulp ook goedkoper, zonder één sector voor te trekken. Het risico is dat een deel weer in het zwart verdwijnt.
+
+[^vrt-nws-prijs]: [VRT NWS: de prijs van dienstencheques in 2027 (2026)](https://www.vrt.be/vrtnws/nl/2026/12/07/dienstencheques-worden-volgend-jaar-niet-opnieuw-duurder-vanaf/)
+:::
+
+:::vak
+### Steun voor zonnepanelen
+{.botst}
+Botst met: Niets is gratis
+
+Wie in 2006 zonnepanelen legde, kreeg 20 jaar lang 450 euro per megawattuur, ver boven de marktprijs. Pas vanaf 2010 zakte dat bedrag. Eind 2012 had ruim 8% van de Vlaamse gezinnen panelen, maar alle verbruikers betaalden mee via een hogere stroomprijs. Volgens onderzoekers van de KU Leuven had een premie bij de aankoop hetzelfde bereikt voor 1,7 miljard euro minder.[^groote-verboven-ku]
+
+[^groote-verboven-ku]: [De Groote en Verboven (KU Leuven): steun voor zonnepanelen in Vlaanderen (2016)](https://feb.kuleuven.be/research/economics/ces/documents/DPS/2016/DPS1616.pdf)
+
+{.altm}
+**Alternatief:** Een prijs op CO₂ maakt zonnepanelen vanzelf aantrekkelijker. Als er toch steun nodig is, dan werkt een kleine aankooppremie beter, die daalt naarmate panelen goedkoper worden, betaald uit de begroting in plaats van via de stroomfactuur.
+:::
+
+:::vak
+### Strenge ontslagbescherming
+{.botst}
+Botst met: Gelijke kansen
+
+Ze beschermt wie een vaste job heeft, maar omdat ontslaan duur wordt, zijn werkgevers ook voorzichtiger om iemand aan te werven. Wie nieuw is op de arbeidsmarkt of na een pauze terugkeert, merkt dat het meest.[^scarpetta-oeso-employment]
+
+[^scarpetta-oeso-employment]: [Scarpetta (OESO): Employment protection, IZA World of Labor](https://wol.iza.org/articles/employment-protection/long)
+
+{.altm}
+**Alternatief:** Mensen beschermen in plaats van jobs, zoals in Denemarken: ontslaan is er eenvoudiger, maar wie werkloos wordt, krijgt een goede uitkering en stevige begeleiding naar nieuw werk.
+:::
+:::
+
+{style=margin-top:32px}
+Waarom zulke neveneffecten zo vaak vergeten worden, lees je bij [Wat je ziet en wat je niet ziet](beleid.html#wat-je-ziet-en-wat-je-niet-ziet).
+
+### Het Planbureau rekent mee {#planbureau}
+Sinds 2014 laten Belgische partijen hun verkiezingsvoorstellen doorrekenen door het Federaal Planbureau. Elke partij mag hoogstens 30 voorstellen indienen, in 2024 samen goed voor ruim 300 maatregelen.[^vrt-nws-doorrekening] [^federaal-planbureau-doorrekening]
+
+[^vrt-nws-doorrekening]: [VRT NWS: doorrekening België en Nederland vergeleken](https://www.vrt.be/vrtnws/nl/2025/10/27/verkiezing-nederland-wilders-timmermans-doorrekening-planbureau/)
+[^federaal-planbureau-doorrekening]: [Federaal Planbureau: doorrekening verkiezingsvoorstellen 2024](https://www.dc2024.be)
+
+## Sociale woningen {#sociale-woningen}
+In Vlaanderen telt niet alleen wie eerst ingeschreven is. Wie al lang in de gemeente woont, krijgt voorrang, en een vijfde van de toewijzingen is voorbehouden voor dringende gevallen, zoals daklozen.[^vlaanderen-toewijzing-sociale] Dat is eerlijker dan een gewone wachtrij, maar er komen geen extra woningen door bij. Wie in 2024 een sociale woning kreeg, had daar gemiddeld bijna vijf jaar op gewacht.[^wonen-vlaanderen-wachtlijst]
+
+[^vlaanderen-toewijzing-sociale]: [Vlaanderen: toewijzing van sociale woningen](https://www.vlaanderen.be/lokaal-woonbeleid/betaalbaar-woonaanbod/lokaal-toewijzingsbeleid-voor-sociale-woningen/toewijzing-volgens-vier-pijlers)
+[^wonen-vlaanderen-wachtlijst]: [Wonen in Vlaanderen: wachtlijst en wachttijd (2024)](https://www.vlaanderen.be/wonen-in-vlaanderen/onderzoek-en-cijfers-wonen/jaarverslag-2024/gelijke-toegang-tot-wonen)
+
+Waarom sociale woningbouw het tekort niet vanzelf oplost, lees je bij [Sociale woningbouw](beleid.html#wonen).
+
+## Waar de meningen uiteenlopen {#meningen}
+Over het doel zijn de meeste partijen het eens: er moeten meer mensen aan het werk, en de sociale zekerheid moet betaalbaar blijven. Over de weg ernaartoe verschillen ze van mening.
+
+{{ site: Hieronder staan bij elk thema twee gangbare standpunten. | boek: Bij elk thema staan eerst twee gangbare standpunten. }} Daarna lees je onze mening: wat er volgens ons uit volgt als je van de [basisprincipes](index.html#principes) vertrekt. Je mag er gerust anders over denken.
+
+:::div .opts
+:::div .opt
+### Meer mensen aan het werk
+<small>Sommigen zeggen</small>Werken moet meer lonen dan niet werken: uitkeringen beperken in de tijd, strengere controle, lagere lasten op lage lonen.
+
+<small>Anderen zeggen</small>Investeer in wat mensen tegenhoudt: kinderopvang, opleiding, betere jobs, aangepast werk voor wie ziek was.
+
+{.mix}
+<small>Onze mening</small>Arbeid goedkoper maken en werken laten lonen, maar ook werkgevers mee verantwoordelijk maken: met prikkels of verplichtingen om te investeren in terugkeer na ziekte en in aangepaste jobs voor wie ziek is of een beperking heeft. Nederland koos voor die aanpak met de Wet verbetering poortwachter: daar betaalt de werkgever bij ziekte tot twee jaar loon door en moet hij actief werken aan re-integratie.
+:::
+
+:::div .opt
+### Pensioenen
+<small>Sommigen zeggen</small>Langer werken en een malus voor wie vroeg stopt zijn onvermijdelijk als we langer leven.
+
+<small>Anderen zeggen</small>Niet iedereen kan tot 67 werken; zware beroepen en korte loopbanen verdienen bescherming.
+
+{.mix}
+<small>Onze mening</small>De pensioenleeftijd automatisch laten meebewegen met de levensverwachting, zodat niet elke regering opnieuw moet onderhandelen, en langer werken laten lonen met een hoger pensioen per extra jaar. Daarnaast een uitzondering voor wie echt niet langer kan, vastgesteld op basis van gezondheid en de lengte van de loopbaan, niet per sector of statuut. Een deeltijds pensioen naast deeltijds werk maakt de overgang soepeler. Denemarken koppelt de pensioenleeftijd al sinds 2006 aan de levensverwachting.
+:::
+
+:::div .opt
+### Belastingen
+<small>Sommigen zeggen</small>Lasten op arbeid omlaag, betaald door besparingen op de overheid zelf.
+
+<small>Anderen zeggen</small>Lasten op arbeid omlaag, betaald door vermogen en kapitaal zwaarder te belasten.
+
+{.mix}
+<small>Onze mening</small>Lasten op arbeid omlaag, betaald door een mix: zuiniger werken bij de overheid zelf, en de belastingbasis verbreden door uitzonderingen en aftrekposten te schrappen. Dat geldt ook voor subsidies. Steun die vooral dient om de hoge loonkost te compenseren, maak je beter overbodig door die loonkost zelf te verlagen. Dat is eenvoudiger, goedkoper en het geldt voor elke job. En brede subsidies die ook terechtkomen bij wie ze niet nodig heeft, schaf je af of beperk je tot de echte doelgroep. Wat dan nog nodig is, haal je bij belastingen die de groei het minst schaden. Volgens de OESO zijn dat eerder belastingen op consumptie, vervuiling en onroerend goed dan op arbeid of bedrijfswinst. Zo dalen de lasten op werk zonder dat het tekort groeit of kapitaal wegtrekt.
+:::
+
+:::div .opt
+### Zorg
+<small>Sommigen zeggen</small>Eerst efficiënter werken: minder overlapping, meer preventie, meer marktwerking.
+
+<small>Anderen zeggen</small>Een vergrijzende bevolking heeft nu eenmaal meer zorg nodig; dat vraagt meer middelen.
+
+{.mix}
+<small>Onze mening</small>Aanvaarden dat de zorg door de vergrijzing duurder wordt, maar elke extra euro koppelen aan wat hij oplevert. Dat kan door minder te betalen per prestatie en meer voor resultaat en kwaliteit, door meer zorg dicht bij huis te organiseren in plaats van in het dure ziekenhuis, en door te investeren in preventie die later kosten bespaart. De groei van het zorgbudget volgt dan de vergrijzing, niet het aantal onderzoeken en behandelingen.
+:::
+:::

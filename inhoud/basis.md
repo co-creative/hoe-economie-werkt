@@ -1,0 +1,164 @@
+---
+titel: Basis – Hoe economie werkt
+beschrijving: De basisprincipes van economie zijn eigenlijk eenvoudig. Zo goed als alles volgt uit drie principes: niets is gratis, ruilen maakt beide partijen rijker, en een prijs drukt uit wat schaars is.
+js: ja
+kop: Basis
+menu: basis.html
+volgend: geld.html
+volgend-titel: Geld
+volgend-label: Volgend deel
+volgend-tekst: Wat geld eigenlijk is, wie het maakt, waarom het elk jaar wat minder waard wordt en hoe rente voor je kan werken.
+sjabloon: deel
+---
+
+## Schaarste en keuzes {#schaarste-en-keuzes}
+{.lead}
+Economie begint bij schaarste: mensen willen altijd meer dan er tijd, geld en grondstoffen zijn. Elke keuze die je maakt, betekent ook dat je iets anders niet doet of koopt.
+
+Economie is dus geen pleidooi voor een markt zonder regels. Ze onderzoekt hoe mensen kiezen als niet alles kan, in een bedrijf, een gezin, een ziekenhuis of een [planeconomie](systemen.html#bijna-overal-een-markteconomie). Ook waar markten falen, is een vraag voor economen.
+
+:::raster .rijen
+:::vak
+### Opportuniteitskost
+Een avond Netflix kost je geen geld, maar je had die avond ook kunnen sporten, studeren of bijverdienen. Voor een econoom is die gemiste kans de echte prijs: de opportuniteitskost.
+:::
+
+:::vak
+### "Gratis" betaalt iemand anders
+Gratis openbaar vervoer of gratis onderwijs kan een goede maatschappelijke keuze zijn. Alleen betekent 'gratis voor de gebruiker' niet dat het niets kost. Bussen en schoolgebouwen moeten gekocht en onderhouden worden, en chauffeurs en leerkrachten betaald. Dat geld komt uit belastingen, en gaat niet meer naar zorg, wegen of pensioenen. Het kost dus altijd iets. De vraag is wie betaalt en wat we ervoor laten liggen.
+:::
+
+:::vak
+### Mensen reageren op prikkels
+Als iets goedkoper wordt, dan kopen mensen er meer van. Als het zwaarder belast wordt, dan zoeken ze een uitweg. Veel beleid loopt mis omdat het er geen rekening mee houdt dat mensen hun gedrag aanpassen.
+:::
+:::
+
+## Ruilen en specialiseren {#ruilen-en-specialiseren}
+{.lead}
+Zelfs wie overal beter in is, wint erbij als hij zich specialiseert. Economen noemen dat het "comparatief voordeel". Het verklaart waarom landen, bedrijven en mensen met elkaar handelen.
+
+De Britse econoom David Ricardo legde het in 1817 uit met Portugal en Engeland, wijn en stof. Stel dat Portugal beide beter kan. Toch loont het om te ruilen, want het gaat om wat je opgeeft. Voor een meter stof geeft Engeland één fles wijn op, en Portugal twee. Stof maken kost Engeland dus minder.
+
+In het begin maakt elk land alles zelf. {{ site: Verschuif het werk, en zoek een verdeling waarbij er samen meer wijn én meer stof is. | boek: De figuur toont wat er gebeurt als elk land zich toelegt op wat het relatief het best kan. }}
+
+:::rekentool id=reken-ruil titel="Waarom drijven landen handel?"
+Zonder handel maakt elk land alles zelf en besteedt het de helft van zijn werk aan wijn en de helft aan stof. Samen hebben ze dan 7 miljoen flessen wijn en 4,5 miljoen meter stof. Als Portugal zich vooral op wijn toelegt en Engeland helemaal op stof, en ze daarna ruilen, dan hebben ze met hetzelfde werk 8 miljoen flessen en 5 miljoen meter.
+:::
+
+Dat lukt bijvoorbeeld als Portugal 80% van zijn werk op wijn zet, en Engeland alleen nog stof maakt. Met evenveel werkers en evenveel uren stijgt de productie van 7 naar 8 miljoen flessen wijn, en van 4,5 naar 5 miljoen meter stof. Bij ruilen hoeft de ene dus niet te verliezen wat de andere wint: er komt gewoon waarde bij.
+
+## Vraag, aanbod en prijzen {#vraag-aanbod-en-prijzen}
+:::naast .stapel
+:::div
+Als koffie duurder wordt, dan gaan kopers er zuiniger mee om en planten boeren meer koffie. Niemand hoeft dat te organiseren: miljoenen mensen reageren gewoon op hetzelfde prijssignaal.
+
+Waar vraag en aanbod elkaar kruisen, ligt de evenwichtsprijs. Bij die prijs wordt er ongeveer evenveel geproduceerd als mensen willen kopen. Als de vraag stijgt, bijvoorbeeld naar ventilatoren tijdens een hittegolf, dan stijgt ook de prijs, en dat trekt meer aanbod aan.
+
+Een maximumprijs onder het evenwicht lijkt sociaal. In de praktijk maken producenten dan minder, terwijl kopers net meer willen. Dat creëert een onevenwicht, in de vorm van lege rekken, wachtlijsten of een zwarte markt.
+
+Een minimumprijs werkt omgekeerd: als hij boven het evenwicht ligt, dan willen bedrijven meer verkopen dan mensen willen kopen, en blijft er een overschot over. Zo garandeerde Europa zijn boeren vanaf de jaren zestig een minimumprijs voor boter, en in de jaren zeventig ontstond er een boterberg in de koelhuizen.[^wikipedia-boterberg] Ook een minimumloon is eigenlijk een vorm van minimumprijs, namelijk voor arbeid. Het overschot heet dan werkloosheid, al zijn economen het niet eens over hoe groot dat effect is (zie [Werk en lonen](welvaart.html#werk-en-lonen)).
+
+[^wikipedia-boterberg]: [Wikipedia: de boterberg](https://en.wikipedia.org/wiki/Butter_mountain)
+
+:::if site
+In de winkel hieronder kun je beide zelf uitproberen.
+:::
+
+:::if boek
+De winkel in de figuur toont beide.
+:::
+:::
+
+:::rekentool id=reken-prijs titel="Wat doet een maximumprijs?"
+Zonder ingreep ligt de prijs op € 50, waar evenveel ventilatoren gemaakt als gevraagd worden. Bij een maximumprijs van € 30 willen mensen er 70 kopen, maar maken bedrijven er maar 30: een tekort van 40. Bij een minimumprijs van € 80 willen bedrijven er 80 verkopen, maar kopen mensen er maar 20: een overschot van 60.
+:::
+:::
+
+{#wonen style=margin-top:32px}
+Ook sociale huur ligt bewust onder de marktprijs. Wat dat doet met wachtlijsten en met het aantal woningen, lees je bij [Sociale woningbouw](beleid.html#wonen).
+
+## Externaliteiten {#externaliteiten}
+{.lead}
+Als jij een vliegticket koopt, zijn jij en de luchtvaartmaatschappij tevreden. Maar wie naast de luchthaven woont, krijgt het lawaai erbij, zonder dat iemand iets vroeg of betaalde. Zo'n gevolg voor buitenstaanders heet een externaliteit, of een extern effect. Het zit niet in de prijs, en dus geeft de prijs een verkeerd signaal.
+
+:::raster .rijen
+:::vak
+### Schade die een ander betaalt
+Een fabriek die rook uitstoot, betaalt de schade aan de longen van de buren niet. Hetzelfde geldt voor lawaai, files en CO2. Omdat die kosten niet in de prijs zitten, is het product eigenlijk te goedkoop en wordt er meer van gemaakt dan goed is.
+:::
+
+:::vak
+### Voordeel dat een ander krijgt
+Wie zich laat vaccineren, beschermt ook de mensen rondom zich. Onderzoek en opleiding leveren vaak ook iets op voor anderen. Omdat je voor dat voordeel niet betaald wordt, gebeurt er minder van dan wenselijk is.
+:::
+
+:::vak
+### Wat van niemand is, raakt op
+Visgronden in open zee zijn van niemand. Elke visser vangt vandaag dus best zoveel mogelijk, want de vis die hij laat zwemmen, wordt door een ander gevangen. Het gevolg is dat ze samen de zee leegvissen. Economen noemen dat de "tragedy of the commons". Denk aan de gemeenschappelijke weide in een dorp, waar iedereen zijn vee liet grazen tot er geen gras meer stond.
+:::
+:::
+
+### Wat je eraan kunt doen
+:::raster
+:::vak
+### Een prijs op de schade
+De Britse econoom Arthur Pigou stelde in 1920 voor om schade te belasten. Wie vervuilt, betaalt dan zelf de rekening en gaat vanzelf zuiniger om met wat schade doet. Zo'n heffing heet nog altijd een Pigou-belasting.
+
+Ierland voerde in 2002 een heffing in op plastic zakjes in de winkel. Het gebruik zakte in minder dan een jaar van zo'n 328 naar 21 zakjes per persoon per jaar.[^iers-parlement-heffing]
+
+[^iers-parlement-heffing]: [Iers parlement: de heffing op plastic zakjes](https://www.oireachtas.ie/en/debates/question/2017-05-23/593/)
+:::
+
+:::vak
+### Uitstootrechten
+Sinds 2005 heeft de EU een markt voor emissierechten.[^europese-commissie-emissiehandel] De overheid legt vast hoeveel CO2 bedrijven samen mogen uitstoten, en bedrijven kopen en verkopen rechten. Wie zijn uitstoot goedkoop kan verlagen, doet dat en verkoopt zijn rechten aan een bedrijf waarvoor dat duurder is.
+
+[^europese-commissie-emissiehandel]: [Europese Commissie: emissiehandel (EU ETS)](https://climate.ec.europa.eu/eu-action/carbon-markets/about-eu-ets_en)
+:::
+
+:::vak
+### Regels en normen
+Een verbod of een norm, zoals een maximum voor fijn stof, werkt eenvoudig en duidelijk. Het nadeel is dat iedereen hetzelfde moet doen, ook al kost dezelfde vermindering het ene bedrijf veel meer dan het andere. Samen betalen ze dan meer dan nodig, {{ site: zoals je in het rekenvoorbeeld hieronder ziet. | boek: zoals het rekenvoorbeeld verderop toont. }}
+:::
+
+:::vak
+### Zelfregulering
+Soms belooft een sector om zichzelf regels op te leggen. Dat werkt zelden zonder stok achter de deur. In 1998 beloofden de Europese autobouwers dat nieuwe wagens tegen 2008 gemiddeld nog 140 gram CO2 per kilometer zouden uitstoten. Dat doel haalden ze niet, en in 2009 maakte de EU er een verplichting van.[^dieselnet-vrijwillige-co2]
+
+[^dieselnet-vrijwillige-co2]: [DieselNet: de vrijwillige CO2-afspraak van de autobouwers](https://dieselnet.com/standards/eu/ghg_acea.php)
+:::
+:::
+
+### Wie moet eerst minder CO2 uitstoten? Een rekenvoorbeeld
+:::naast .stapel
+:::div
+Niet elke sector kan even makkelijk zonder CO2. Voor stroom bestaan er al goedkope alternatieven, zoals zon en wind. Cement is moeilijker, omdat er ook CO2 vrijkomt uit de kalksteen zelf. Het lastigst is de luchtvaart: batterijen zijn te zwaar voor lange vluchten, en schone brandstof is nog schaars en erg duur.
+
+Stel dat een stroomproducent, een cementfabriek en een luchtvaartmaatschappij samen 90.000 ton CO2 uitstoten, en dat de overheid dat wil halveren tot 45.000 ton. Een ton minder uitstoten kost € 50 bij stroom, € 130 bij cement en € 400 in de luchtvaart.
+
+{{ site: Hieronder staan vier regels die politici vaak voorstellen, en een prijs per ton. Ze kunnen allemaal het doel halen. Welke is het goedkoopst? | boek: Politici stellen vaak regels voor, zoals iedereen de helft minder laten uitstoten. Een andere manier is een prijs per ton. Ze kunnen allemaal het doel halen, maar de kost verschilt sterk. }}
+:::
+
+:::rekentool id=reken-co2 titel="Wie moet eerst minder CO2 uitstoten?"
+Wat het kost om de uitstoot van een elektriciteitscentrale, een cementfabriek en een luchtvaartmaatschappij samen tot 45.000 ton te verlagen. Elke aanpak haalt dat doel. Met een prijs van € 200 per ton schakelen stroom en cement vanzelf om, omdat dat voor hen goedkoper is dan betalen, en betaalt de luchtvaart. Dat kost even weinig als een overheid die precies weet waar het goedkoopst is, en de overheid krijgt er € 9 miljoen bij.
+:::
+:::
+
+### Waarom een prijs werkt
+Voor het klimaat maakt het niet uit waar een ton CO2 vandaan komt. Het goedkoopst is dus om te beginnen met stroom en cement. Alleen weet de overheid in werkelijkheid niet precies wat het elk bedrijf kost, en elk bedrijf heeft er belang bij om te overdrijven. Het is hetzelfde kennisprobleem als bij de [planeconomie](systemen.html#waarom-planeconomiee-n-vastliepen).
+
+Met een prijs per ton CO2 is die kennis niet nodig. Als uitstoten duurder is dan de uitstoot verlagen, dan verlaagt een bedrijf zijn uitstoot. In het andere geval betaalt het gewoon de prijs. Bij elke prijs tussen € 130 en € 400 schakelen stroom en cement vanzelf om, en betaalt de luchtvaart. Bij een markt voor emissierechten werkt het omgekeerd: de overheid geeft 45.000 rechten uit, en de handel bepaalt de prijs.
+
+In het echt zie je hetzelfde patroon. In de Europese markt voor emissierechten halveerde de uitstoot van centrales en fabrieken sinds 2005, vooral bij stroom. Die van de luchtvaart lag in 2025 ruim 30% hoger dan in 2013.[^europees-milieuagentschap-uitstoot]
+
+[^europees-milieuagentschap-uitstoot]: [Europees Milieuagentschap: uitstoot in de Europese markt voor emissierechten](https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emissions-under-the.1)
+
+Moet de luchtvaart dan niets doen? Toch wel: ze betaalt mee, al geldt de Europese CO2-prijs vooral voor vluchten binnen Europa. En om op nul uit te komen, moet ook vliegen ooit schoon worden. Nieuwe techniek heeft tijd nodig, dus wachten tot de rest klaar is, is te laat. Daarom moet in de EU sinds 2025 minstens 2% van de vliegtuigbrandstof duurzaam zijn, en 70% tegen 2050.[^europese-commissie-duurzame]
+
+[^europese-commissie-duurzame]: [Europese Commissie: duurzame vliegtuigbrandstof (ReFuelEU)](https://transport.ec.europa.eu/transport-modes/air/environment/refueleu-aviation_en)
+
+{div .note}
+**Waar de discussie over gaat** Veel economen, van links tot rechts, verkiezen een prijs op CO2 boven honderden aparte regels en subsidies, omdat de uitstoot dan daalt waar dat het goedkoopst is. Critici wijzen erop dat zo'n prijs zwaar weegt op lage inkomens en dat vervuilende productie naar landen zonder heffing kan verhuizen. Daarom geeft de EU de opbrengst deels terug en heft ze sinds 2026 ook een CO2-prijs aan de grens op onder meer staal en cement.[^europese-commissie-co2] Ook de overheid kan het trouwens mis hebben: de schade is moeilijk te meten en lobbygroepen proberen heffingen en subsidies in hun richting te duwen.
+
+[^europese-commissie-co2]: [Europese Commissie: CO2-heffing aan de grens (CBAM)](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en)
