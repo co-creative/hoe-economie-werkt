@@ -75,8 +75,10 @@ Zonder ingreep ligt de prijs op € 50, waar evenveel ventilatoren gemaakt als g
 :::
 :::
 
+:::if boek
 {#wonen style=margin-top:32px}
 Ook sociale huur ligt bewust onder de marktprijs. Wat dat doet met wachtlijsten en met het aantal woningen, lees je bij [Sociale woningbouw](beleid.html#wonen).
+:::
 
 ## Externaliteiten {#externaliteiten}
 {.lead}

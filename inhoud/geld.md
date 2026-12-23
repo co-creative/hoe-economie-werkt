@@ -52,7 +52,7 @@ Er komt dus alleen geld bij als er samen meer nieuw geleend wordt dan afgelost. 
 Toch kunnen banken niet eindeloos geld bijmaken. Ze moeten erop vertrouwen dat je terugbetaalt, ze hebben genoeg eigen kapitaal nodig, en de centrale bank (voor ons de ECB in Frankfurt) bepaalt met haar rente hoe duur lenen is. Bij een hoge rente lenen mensen minder, en komt er dus minder nieuw geld bij.
 :::
 
-:::rekentool id=reken-lening titel="Hoe maakt een bank geld?" kort="Leen € 10.000 en volg het geld tot de lening afgelost is."
+:::rekentool id=reken-lening titel="Hoe maakt een bank geld?" kort="Leen € 10.000 en volg het geld tot de lening afgelost is."
 Je hebt € 2.000 gespaard en leent € 10.000. De bank zet dat bedrag op je rekening en noteert een even grote schuld: er is € 10.000 geld bij, gemaakt met één boeking. Dat geld gaat rond, naar de aannemer en via je loon terug naar jou. Als je de lening aflost, dan schrapt de bank je schuld en het geld dat ze bij de lening maakte. Er is weer € 2.000, net als bij het begin.
 :::
 :::

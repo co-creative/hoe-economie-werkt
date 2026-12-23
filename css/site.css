@@ -367,3 +367,5 @@ dt{font:500 21px/1.25 var(--kop);color:var(--rose)}dd{margin:4px 0 0}
 .toolnav .volgende{text-align:right}
 @media(max-width:760px){.toolnav{grid-template-columns:minmax(0,1fr)}.toolnav .volgende{text-align:left}}
 .delen.toollijst{background:none;padding-block:24px 88px}
+.delen.toollijst strong{font-size:24px}
+@media(min-width:961px){.delen.toollijst li>a{grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr)}}
