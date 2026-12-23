@@ -235,9 +235,10 @@ export function zetOm(pagina, src) {
     if (keer === 0 && !heel && intro?.split(zoek).length === 2) { meta.intro = intro.replace(zoek, `{{ site: ${esc(oud)} | boek: ${esc(nieuw)} }}`); continue; }
     if (keer === 0) { meldingen.push(`${p}: tekst voor het boek niet gevonden: ${oud}`); continue; }
     if (keer > 1) throw new Error(`${p}: deze tekst staat er meer dan één keer: ${oud}`);
-    md = md.replace(zoek, heel
-      ? `\n:::if site\n${esc(heel[1])}\n:::\n` + (nieuw ? `\n:::if boek\n${esc(nieuw.replace(/^<p>|<\/p>$/g, ''))}\n:::\n` : '')
-      : `{{ site: ${esc(oud)} | boek: ${esc(nieuw)} }}`);
+    if (heel) { // de hele alinea, met de attributen op de regel erboven
+      const i = md.indexOf(zoek), voor = md.slice(0, i + 1).match(/\n(\{[^\n]*\}\n)$/), van = voor ? i + 1 - voor[1].length : i + 1;
+      md = md.slice(0, van) + `:::if site\n${md.slice(van, i + zoek.length)}:::\n` + (nieuw ? `\n:::if boek\n${esc(nieuw.replace(/^<p>|<\/p>$/g, ''))}\n:::\n` : '') + md.slice(i + zoek.length);
+    } else md = md.replace(zoek, `{{ site: ${esc(oud)} | boek: ${esc(nieuw)} }}`);
   }
 
   if (meta.intro !== undefined) { const { intro, ...rest } = meta; Object.keys(meta).forEach(k => delete meta[k]); Object.assign(meta, { titel: rest.titel, beschrijving: rest.beschrijving, intro }, rest); }
