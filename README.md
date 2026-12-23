@@ -22,7 +22,7 @@ Een bron citeer je in de tekst met `<a class="bron" href="https://..." title="Na
 node tools/boek.mjs
 ```
 
-Dat maakt van de site een e-boek, `boek/hoe-economie-werkt.epub`, met een cover in `boek/cover.png`. Nodig: Node.js 22 of nieuwer en Microsoft Edge (voor Chrome: zet `BROWSER` op het pad naar `chrome.exe`). Het script opent elke pagina in een onzichtbaar browservenster, haalt de tekst eruit en maakt een afbeelding van elke rekentool en grafiek, met een link naar de tool op de site. De bronnen worden genummerde noten aan het einde van elk hoofdstuk. De map `boek/` staat in `.gitignore`, zodat het boek niet op de site komt. De pdf volgt met netdocs, zodra die de functies uit https://github.com/co-creative/netdocs/issues/3 heeft.
+Dat maakt van de site een e-boek, `boek/hoe-economie-werkt.epub`, een pdf op 6 bij 9 inch, `boek/hoe-economie-werkt.pdf`, en een cover in `boek/cover.png`. Nodig: Node.js 22 of nieuwer en Microsoft Edge (voor Chrome: zet `BROWSER` op het pad naar `chrome.exe`). Het script opent elke pagina in een onzichtbaar browservenster, haalt de tekst eruit en maakt een afbeelding van elke rekentool en grafiek, met een link naar de tool op de site. De bronnen worden genummerde noten aan het einde van elk hoofdstuk. De map `boek/` staat in `.gitignore`, zodat het boek niet op de site komt. Voor de pdf zet het script de hoofdstukken om naar één Markdown-sjabloon (`boek/werk/boek.md`) en maakt `netpdf` (netdocs) er de pdf van. Installeer het één keer met `dotnet tool install --global Net.Code.Pdf.Cli --prerelease`.
 
 ## Teksten bewerken en opmerkingen plaatsen
 

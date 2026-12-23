@@ -7,7 +7,7 @@
 
 import { createServer } from 'node:http';
 import { readFile, readdir, mkdir, rm, writeFile } from 'node:fs/promises';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -340,7 +340,7 @@ for (const h of hoofdstukken) {
     voeg(`OEBPS/deel-${h.naam}.xhtml`, xhtml(h.deel, `<section class="deel" epub:type="part"><p>Deel</p><h1>${h.deel}</h1></section>`), 'application/xhtml+xml', { id: 'deel-' + h.naam, spine: true });
     nav.push({ titel: h.deel, href: `deel-${h.naam}.xhtml`, kids: [] });
   }
-  voeg('OEBPS/' + bestandVan(h.naam), xhtml(h.titel, invullen(h)), 'application/xhtml+xml', { id: 'h-' + h.naam, spine: true });
+  voeg('OEBPS/' + bestandVan(h.naam), xhtml(h.titel, h.xhtml = invullen(h)), 'application/xhtml+xml', { id: 'h-' + h.naam, spine: true });
   const item = { titel: h.titel, href: bestandVan(h.naam) };
   if (nav.at(-1)?.kids) nav.at(-1).kids.push(item); else nav.push(item);
 }
@@ -383,4 +383,135 @@ await cdp('Browser.close').catch(() => {});
 server.close();
 await rm(profiel, { recursive: true, force: true }).catch(() => {});
 console.error(`Klaar: ${join(BOEK, 'hoe-economie-werkt.epub')}`);
+
+// 8. de pdf, met netdocs (netpdf): de hoofdstukken worden één Markdown-sjabloon, op 6 bij 9 inch.
+//    Installeren: dotnet tool install --global Net.Code.Pdf.Cli --prerelease
+const md = naarMarkdown();
+await writeFile(join(WERK, 'boek.md'), md);
+await writeFile(join(WERK, 'data.json'), '[{}]'); // netpdf vraagt records; een boek heeft er één, leeg
+const pdf = join(BOEK, 'hoe-economie-werkt.pdf');
+const netpdf = spawnSync('netpdf', ['template', 'render', '--template', join(WERK, 'boek.md'), '--data', join(WERK, 'data.json'), '--output', pdf, '--force'], { encoding: 'utf8', shell: true });
+if (netpdf.status === 0) console.error(`Klaar: ${pdf}`);
+else console.error(`De pdf is niet gelukt:\n${netpdf.stderr || netpdf.stdout || netpdf.error}`);
+
+// eenvoudige omzetting van de XHTML van een hoofdstuk naar Markdown voor netdocs
+function naarMarkdown() {
+  const ontleed = html => { // een kleine boom: { tag, attr, kids } of tekst
+    const wortel = { tag: '', kids: [] }, stapel = [wortel];
+    for (const m of html.matchAll(/<(\/?)([a-z0-9]+)([^>]*?)(\/?)>|([^<]+)/gi)) {
+      if (m[5] !== undefined) { stapel.at(-1).kids.push(m[5]); continue; }
+      if (m[1]) { while (stapel.length > 1 && stapel.pop().tag !== m[2]) {} continue; }
+      const knoop = { tag: m[2], attr: Object.fromEntries([...m[3].matchAll(/([\w:-]+)="([^"]*)"/g)].map(a => [a[1], a[2]])), kids: [] };
+      stapel.at(-1).kids.push(knoop);
+      if (!m[4] && !/^(img|br|meta|link)$/.test(m[2])) stapel.push(knoop);
+    }
+    return wortel;
+  };
+  const ontsnap = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+    .replace(/[\\*_\[\]<>`{}]/g, c => '\\' + c).replace(/\s+/g, ' ')
+    .replace(/₂/g, '2').replace(/≈/g, '±').replace(/↑/g, '');
+  const koppen = new Set(), geplaatst = new Set(); // ids van titels in het sjabloon; ids die al gebruikt zijn
+  let hoofdstuk = '';
+  const tekstVan = k => typeof k === 'string' ? k : k.kids.map(tekstVan).join('');
+  const inline = k => {
+    if (typeof k === 'string') return ontsnap(k);
+    const binnen = () => k.kids.map(inline).join('');
+    if (k.tag === 'b') { const x = binnen().trim(); return x ? `**${x}**` : ''; }
+    if (k.tag === 'i') { const x = binnen().trim(); return x ? `*${x}*` : ''; }
+    if (k.tag === 'br') return '\\\n';
+    if (k.tag === 'sup' && k.attr.class === 'noot') return `[^${hoofdstuk}-${k.kids[0].attr.href.slice(1)}]`;
+    if (k.tag === 'a') {
+      const h = k.attr.href || '';
+      if (/^(https?|mailto):/.test(h)) return `[${binnen()}](${h.replace(/&amp;/g, '&').replace(/[()]/g, c => encodeURIComponent(c))})`;
+      const [bestand, id] = h.split('#'), doel = id && koppen.has(id) ? id : bestand ? 'h-' + bestand.replace('.xhtml', '') : '';
+      return doel && koppen.has(doel) ? `[${binnen()}](#${doel})` : binnen();
+    }
+    return binnen();
+  };
+  const alinea = k => k.kids.map(inline).join('').replace(/ +/g, ' ').replace(/^ | $/g, '').replace(/ ?\\\n ?/g, '\\\n');
+  const blok = (k, vak) => { // geeft een lijst regels terug, blokken gescheiden door een lege regel
+    if (typeof k === 'string') return k.trim() ? [ontsnap(k).trim(), ''] : [];
+    const kop = n => { const id = k.attr.id && !geplaatst.has(k.attr.id) ? k.attr.id : ''; if (id) geplaatst.add(id); return [`${'#'.repeat(n)} ${alinea(k)}${id ? ` {#${id}}` : ''}`, '']; };
+    switch (k.tag) {
+      case 'h1': return [':::pageBreak', ':::', '', ...kop(2)];
+      case 'h2': return kop(3);
+      case 'h3': return vak ? [`**${alinea(k)}**`, ''] : kop(4);
+      case 'h4': return vak ? [`**${alinea(k)}**`, ''] : kop(5);
+      case 'p': { const x = alinea(k); return x ? [k.attr.class === 'stand' || k.attr.class === 'klein' ? `*${x}*` : x, ''] : []; }
+      case 'ul': case 'ol': return [...k.kids.filter(l => l.tag === 'li').map((l, i) => (k.tag === 'ul' ? '- ' : `${i + 1}. `) + alinea(l)), ''];
+      case 'img': return [`![${ontsnap(k.attr.alt || '')}](${k.attr.src})`, ''];
+      case 'figcaption': return [alinea(k), ''];
+      case 'aside': case 'div':
+        if (/kader|vak/.test(k.attr.class || '')) { const r = k.kids.flatMap(c => blok(c, true)); while (r.at(-1) === '') r.pop(); return [...r.map(l => l ? '> ' + l : '>'), '']; }
+        return k.kids.flatMap(c => blok(c, vak));
+      case 'section':
+        if (k.attr.class === 'noten') return [...k.kids.find(c => c.tag === 'ol').kids.filter(l => l.tag === 'li').map(l =>
+          `[^${hoofdstuk}-${l.attr.id}]: ${l.kids.slice(1).map(inline).join('').trim()}`), '', ':::footnotes', ':::', ''];
+        return k.kids.flatMap(c => blok(c, vak));
+      default: return k.kids.flatMap(c => blok(c, vak));
+    }
+  };
+  // eerst alle titels kennen, zodat links vooruit ook werken
+  const delen = [['over', OVER], ...hoofdstukken.map(h => [h.naam, h.xhtml])];
+  for (const [, x] of delen) for (const m of x.matchAll(/<h[1-4][^>]*id="([^"]+)"/g)) koppen.add(m[1]);
+  const regels = [];
+  for (const [naam, x] of delen) {
+    hoofdstuk = naam;
+    const h = hoofdstukken.find(c => c.naam === naam);
+    if (h?.deel) regels.push(':::pageBreak', ':::', '', `# ${h.deel}`, '');
+    if (naam === 'over') regels.push(':::pageBreak', ':::', '', '# Inhoud', '', ':::toc levels=2', ':::', '');
+    const boom = ontleed(x);
+    for (const k of boom.kids) regels.push(...blok(k, false).map(l => l));
+  }
+  const kop = `---
+documentTitle: "${TITEL}"
+culture: nl-BE
+outline: 3
+page:
+  widthCm: 15.24
+  heightCm: 22.86
+  marginsCm: [1.9, 1.8, 2.0, 1.8]
+fonts:
+  Inter:
+    regular: ${join(ROOT, 'fonts', 'inter-latin-400-normal.woff2').replace(/\\/g, '/')}
+    bold: ${join(ROOT, 'fonts', 'inter-latin-600-normal.woff2').replace(/\\/g, '/')}
+    italic: ${join(ROOT, 'fonts', 'inter-latin-400-normal.woff2').replace(/\\/g, '/')}
+    boldItalic: ${join(ROOT, 'fonts', 'inter-latin-600-normal.woff2').replace(/\\/g, '/')}
+  Inter Tight:
+    regular: ${join(ROOT, 'fonts', 'inter-tight-latin-500-normal.woff2').replace(/\\/g, '/')}
+    bold: ${join(ROOT, 'fonts', 'inter-tight-latin-700-normal.woff2').replace(/\\/g, '/')}
+theme:
+  fontName: "Inter"
+  fontSize: 9.5
+  accentColor: "#b3264a"
+  textColor: "#24152b"
+  headerText: ""
+  footerText: ""
+  pageNumberText: "{page}"
+  firstPageFooterText: ""
+styles:
+  heading: { fontName: "Inter Tight", bold: true }
+  h1: { fontSize: 24, spaceBefore: 5, spaceAfter: 0.6 }
+  h2: { fontSize: 19, spaceAfter: 0.5 }
+  h3: { fontSize: 13.5, spaceBefore: 0.5, spaceAfter: 0.2 }
+  h4: { fontSize: 11, spaceBefore: 0.35, spaceAfter: 0.15 }
+  h5: { fontSize: 10, spaceBefore: 0.25, spaceAfter: 0.1 }
+  quote: { color: "#3d2647" }
+markdown:
+  breaks: false
+  blankLines: collapse
+---
+
+:::spacer spacingCm=5
+:::
+
+# ${TITEL}
+
+${ONDERTITEL}
+
+${SITE.replace(/\/$/, '')}
+
+`;
+  return kop + regels.join('\n').replace(/\n{3,}/g, '\n\n').replace(/\](?=\[\^)/g, '],') + '\n'; // twee noten na elkaar: 19,20
+}
 process.exit(0);
