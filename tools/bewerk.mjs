@@ -191,7 +191,7 @@ export function deel(src, dynamisch, paren, zelfde) {
 export function start({ map, poort }) {
   const token = crypto.randomBytes(16).toString('hex'), terug = [];
   const lees = f => fs.readFileSync(path.join(map, f), 'utf8');
-  const paginas = () => fs.readdirSync(map).filter(f => /^[\w-]+\.html$/.test(f));
+  const paginas = () => fs.readdirSync(map).filter(f => /^[\w-]+\.html$/.test(f) && !f.startsWith('rekentool-')); // de pagina's van de rekentools worden gemaakt uit de hoofdstukken
   const dyn = () => new Set([...lees('js/site.js').matchAll(/\$\('([\w-]+)'\)/g)].map(m => m[1]));
   const SOORT = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon' };
   const schrijf = nieuw => {

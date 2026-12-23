@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/belgie-begroting.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie draagt netto bij? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Wat een gezin betaalt en terugkrijgt, per vijfde van de gezinnen.">
+<meta property="og:title" content="Wie draagt netto bij? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Wat een gezin betaalt en terugkrijgt, per vijfde van de gezinnen.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=445967b4">
+<script src="js/site.js?v=49e5c364" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Belastingen en begroting</p>
+  <h1>Wie draagt netto bij?</h1>
+  <p>Wat een gezin betaalt en terugkrijgt, per vijfde van de gezinnen.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Deze uitleg komt uit het hoofdstuk <strong>Belastingen en begroting</strong>, bij "Wie draagt netto bij, wie ontvangt netto?".</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<p class="lead">Tel je alles samen wat een gezin aan de overheid betaalt en alles wat het terugkrijgt, dan dragen de rijkste 40% van de gezinnen netto bij. Het middelste vijfde krijgt iets meer terug dan het betaalt, en de armste 40% ontvangt netto.</p>
+<p>We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.&nbsp;<a class="bron" href="https://www.nbb.be/doc/dq/e/dq3/histo/neya22.pdf" title="Nationale Bank: Distributional national accounts (2025)">[bron]</a>&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EGDNA_INC_INC%40DF_INC_INC&amp;df%5Bag%5D=OECD.SDD.NAD" title="Nationale Bank via OESO: inkomen, belastingen en uitkeringen per vijfde van de gezinnen (2022)">[bron]</a> Btw en accijnzen, de vennootschapsbelasting en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat. Zet hieronder zelf aan of uit wat je wilt meetellen.</p>
+<div class="donker toneel" id="reken-netto">
+    <svg id="tnetto" class="tafereel" role="img" aria-label="Per vijfde van de gezinnen: wat een gezin gemiddeld ontvangt, naar boven, en wat het betaalt, naar onder, met het saldo erboven"></svg>
+    <div class="legende"><span class="small">Betaalt</span><div class="keuze posten" role="group" aria-label="Wat een gezin betaalt" id="nbetaalt"></div>
+      <span class="small">Ontvangt</span><div class="keuze posten" role="group" aria-label="Wat een gezin ontvangt" id="nontvangt"></div></div>
+    <div class="paneel duo nettopaneel"><div>
+      <div class="keuze" role="group" aria-label="Kies een groep gezinnen"><button type="button" data-vijfde="0" aria-pressed="false">Laagste</button><button type="button" data-vijfde="1" aria-pressed="false">Tweede</button><button type="button" data-vijfde="2" aria-pressed="true">Middelste</button><button type="button" data-vijfde="3" aria-pressed="false">Vierde</button><button type="button" data-vijfde="4" aria-pressed="false">Hoogste</button></div>
+      <p class="small">In welke groep zit jij?</p>
+      <div class="waar"><label for="ni">Netto per maand</label><input type="number" id="ni" min="0" step="100" inputmode="numeric" placeholder="bijvoorbeeld 3.500">
+        <label for="nvolw">Vanaf 14 jaar</label><select id="nvolw"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        <label for="nkind">Onder 14 jaar</label><select id="nkind"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <p class="small" id="nwaar">Tel alles mee wat je gezin netto per maand binnenkrijgt, ook uitkeringen, kinderbijslag en inkomen uit vermogen.</p>
+      </div><div aria-live="polite">
+      <div class="out nettouit">
+        <div><span>Inkomen uit werk</span><b id="nw"></b></div>
+        <div><span>Uit vermogen en woning</span><b id="nz"></b></div>
+        <div><span>Netto per maand<sup>*</sup></span><b id="ng"></b></div>
+        <div><span>Betaalt per jaar</span><b id="nb"></b></div>
+        <div><span>Ontvangt per jaar</span><b id="no"></b></div>
+        <div class="hot"><span id="nsn">Saldo</span><b id="ns"></b></div>
+      </div>
+      <p class="small"><sup>*</sup> De grenzen van de groep voor een alleenstaande, volgens de inkomens van 2024. ° Zelf geschat, zie de uitleg onder de tool.</p>
+    </div>
+  </div></div>
+<p class="small">Gemiddelden in euro per gezin per jaar, 2022. Inkomen uit werk is voor belastingen en bijdragen: het loon met de werkgeversbijdragen erbij, en het inkomen van zelfstandigen. Inkomen uit vermogen en woning bestaat uit intresten, dividenden, huur en de waarde van zelf in je eigen huis wonen. De grenzen tussen de groepen gaan over het netto beschikbare inkomen per volwassene-equivalent volgens de enquête van Statbel (EU-SILC 2025, inkomen van 2024)&nbsp;<a class="bron" href="https://ec.europa.eu/eurostat/databrowser/view/ilc_di01/default/table?lang=en" title="Statbel via Eurostat: verdeling van het inkomen per vijfde, EU-SILC">[bron]</a>: een tweede volwassene telt voor de helft, een kind onder 14 jaar voor 0,3. Sociale bijdragen zijn die van werknemer, werkgever en zelfstandige, ook voor aanvullende pensioenen via het werk. Uitkeringen zijn onder meer pensioenen, kinderbijslag, werkloosheids- en ziekte-uitkeringen en het leefloon. Zorg is wat de ziekteverzekering terugbetaalt, ook de verhoogde tegemoetkoming. Andere diensten zijn onder meer cultuur, jeugdwerk en steun voor mensen met een handicap. Het sociaal tarief voor energie zit er niet apart in. Geschat: de vennootschapsbelasting, zoals hieronder uitgelegd; btw en accijnzen, verdeeld volgens wat elke groep uitgeeft aan voeding, energie, tabak, brandstof en andere zaken, en de onroerende voorheffing, registratierechten en erf- en schenkbelasting, verdeeld volgens het inkomen uit woningen en uit vermogen.&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_REV_COMP_OECD%40DF_RSOECD&amp;df%5Bag%5D=OECD.CTP.TPS" title="OESO: belastingontvangsten per soort, in % van het bbp">[bron]</a></p>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Belastingen en begroting</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-vermogen.html"><span>Vorige rekentool</span><strong>Vermogensbelasting of meerwaardebelasting?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<a class="volgende" href="rekentool-vergrijzing.html"><span>Volgende rekentool</span><strong>Hoeveel werkenden per gepensioneerde?</strong></a>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>

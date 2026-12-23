@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/overheid.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vermogensbelasting of meerwaardebelasting? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Wat er overblijft van elke € 100, na inflatie en belasting.">
+<meta property="og:title" content="Vermogensbelasting of meerwaardebelasting? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Wat er overblijft van elke € 100, na inflatie en belasting.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=445967b4">
+<script src="js/site.js?v=49e5c364" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Overheid</p>
+  <h1>Vermogensbelasting of meerwaardebelasting?</h1>
+  <p>Wat er overblijft van elke € 100, na inflatie en belasting.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Deze uitleg komt uit het hoofdstuk <strong>Overheid</strong>, bij "Wat blijft er over van je opbrengst?".</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<p>Vergelijk de twee. Een vermogensbelasting neemt elk jaar een stukje van wat je bezit, ook als het niets opbracht. Een meerwaardebelasting, of vermogenswinstbelasting, neemt een deel van de winst, en als er geen winst is, betaal je niets. België heeft sinds 2026 een meerwaardebelasting van 10%, maar geen algemene vermogensbelasting.</p>
+<div class="donker toneel" id="reken-vermogen">
+    <svg id="tglas" class="tafereel" role="img" aria-label="Drie glazen: je opbrengst, wat er overblijft na inflatie, en wat er overblijft na belasting"></svg>
+  <div class="calc paneel">
+    <div>
+      <div class="keuze" role="group" aria-label="Kies een soort belasting"><button type="button" id="bv" aria-pressed="true">Vermogensbelasting</button><button type="button" id="bm" aria-pressed="false">Meerwaardebelasting</button></div>
+      <label for="rd">Rendement per jaar <b id="rdv"></b></label><input type="range" id="rd" min="-6" max="10" step="0.5" value="4">
+      <label for="if">Inflatie <b id="ifv"></b></label><input type="range" id="if" min="0" max="6" step="0.5" value="2">
+      <label for="vt"><span id="vtn">Vermogensbelasting, op je hele vermogen</span> <b id="vtv"></b></label><input type="range" id="vt" min="0" max="3" step="0.1" value="1">
+      <p class="small" id="vtu">Dit geldt alleen voor het deel van het vermogen dat belast wordt. In veel voorstellen ligt er een hoge drempel, en daaronder betaal je niets. Andere belastingen op de opbrengst zijn niet meegeteld. Rood is wat er van je vermogen zelf af gaat.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><span>Opbrengst van € 100 vermogen</span><b id="o1"></b></div>
+      <div><span>Verlies aan koopkracht door inflatie</span><b id="o2"></b></div>
+      <div><span id="o3n">Vermogensbelasting</span><b id="o3"></b></div>
+      <div class="hot"><span>Zo veel rijker ben je echt na een jaar</span><b id="o4"></b></div>
+      <p id="ot"></p>
+    </div>
+  </div></div>
+<p>Een vermogensbelasting van 1% klinkt weinig, maar ze kan een groot deel van je echte opbrengst opslokken. In een slecht beursjaar betaal je zelfs belasting terwijl je vermogen krimpt. Een meerwaardebelasting volgt de winst: in een slecht jaar betaal je niets. Ze belast wel ook de winst die alleen de inflatie goedmaakt, waardoor ze op je echte opbrengst zwaarder weegt dan het tarief doet vermoeden.</p>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Overheid</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-bakkers.html"><span>Vorige rekentool</span><strong>Hoeveel bakkers telt het dorp?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<a class="volgende" href="rekentool-netto.html"><span>Volgende rekentool</span><strong>Wie draagt netto bij?</strong></a>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>

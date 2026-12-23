@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/basis.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wat doet een maximumprijs? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Leg zelf een prijs vast en zie het tekort of het overschot.">
+<meta property="og:title" content="Wat doet een maximumprijs? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Leg zelf een prijs vast en zie het tekort of het overschot.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=445967b4">
+<script src="js/site.js?v=49e5c364" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Basis</p>
+  <h1>Wat doet een maximumprijs?</h1>
+  <p>Leg zelf een prijs vast en zie het tekort of het overschot.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Deze uitleg komt uit het hoofdstuk <strong>Basis</strong>, bij "Vraag, aanbod en prijzen".</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<div class="demo stapel">
+<div>
+<p>Als koffie duurder wordt, dan gaan kopers er zuiniger mee om en planten boeren meer koffie. Niemand hoeft dat te organiseren: miljoenen mensen reageren gewoon op hetzelfde prijssignaal.</p>
+<p>Waar vraag en aanbod elkaar kruisen, ligt de evenwichtsprijs. Bij die prijs wordt er ongeveer evenveel geproduceerd als mensen willen kopen. Als de vraag stijgt, bijvoorbeeld naar ventilatoren tijdens een hittegolf, dan stijgt ook de prijs, en dat trekt meer aanbod aan.</p>
+<p>Een maximumprijs onder het evenwicht lijkt sociaal. In de praktijk maken producenten dan minder, terwijl kopers net meer willen. Dat creëert een onevenwicht, in de vorm van lege rekken, wachtlijsten of een zwarte markt.</p>
+<p>Een minimumprijs werkt omgekeerd: als hij boven het evenwicht ligt, dan willen bedrijven meer verkopen dan mensen willen kopen, en blijft er een overschot over. Zo garandeerde Europa zijn boeren vanaf de jaren zestig een minimumprijs voor boter, en in de jaren zeventig ontstond er een boterberg in de koelhuizen.&nbsp;<a class="bron" href="https://en.wikipedia.org/wiki/Butter_mountain" title="Wikipedia: de boterberg">[bron]</a> Ook een minimumloon is eigenlijk een vorm van minimumprijs, namelijk voor arbeid. Het overschot heet dan werkloosheid, al zijn economen het niet eens over hoe groot dat effect is (zie Werk en lonen).</p>
+<p>In de winkel hieronder kun je beide zelf uitproberen.</p>
+</div>
+<div class="donker toneel" id="reken-prijs">
+      <svg id="twinkel" class="tafereel" role="img" aria-label="Een winkel met ventilatoren op het rek en klanten die er een willen kopen"></svg>
+      <div class="paneel duo"><div class="keuze" role="group" aria-label="Kies een soort prijsregel">
+        <button type="button" id="pm1" aria-pressed="true">Maximumprijs</button><button type="button" id="pm2" aria-pressed="false">Minimumprijs</button>
+      </div><div>
+      <svg id="sd" role="img" aria-label="Grafiek van vraag en aanbod met een instelbare maximum- of minimumprijs"></svg>
+      </div><div>
+      <label for="dq">Hoe graag willen mensen het? <b id="dqv"></b></label><input type="range" id="dq" min="60" max="140" step="5" value="100">
+      <label for="pc"><span id="pcn">Maximumprijs</span> van de overheid <b id="pcv"></b></label><input type="range" id="pc" min="10" max="100" step="5" value="30">
+      <div id="sdt" aria-live="polite"></div>
+    </div>
+      <p class="small">Een winkel met ventilatoren. Elk toestel en elk poppetje staat voor vijf stuks. Grijze klanten gaan met lege handen naar huis, grijze toestellen raken niet verkocht.</p>
+  </div></div>
+</div>
+<p id="wonen" style="margin-top:32px">Ook sociale huur ligt bewust onder de marktprijs. Wat dat doet met wachtlijsten en met het aantal woningen, lees je bij Sociale woningbouw.</p>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Basis</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-ruil.html"><span>Vorige rekentool</span><strong>Waarom drijven landen handel?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<a class="volgende" href="rekentool-co2.html"><span>Volgende rekentool</span><strong>Wie moet eerst minder CO2 uitstoten?</strong></a>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>

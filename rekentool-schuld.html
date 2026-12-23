@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/belgie-begroting.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waar staat de Belgische schuld in 2040? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Kies zelf het tekort, de rente en de groei.">
+<meta property="og:title" content="Waar staat de Belgische schuld in 2040? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Kies zelf het tekort, de rente en de groei.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=445967b4">
+<script src="js/site.js?v=49e5c364" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Belastingen en begroting</p>
+  <h1>Waar staat de Belgische schuld in 2040?</h1>
+  <p>Kies zelf het tekort, de rente en de groei.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Deze uitleg komt uit het hoofdstuk <strong>Belastingen en begroting</strong>, bij "Het sneeuwbaleffect".</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<div class="demo stapel">
+<div>
+<p>Of een staatsschuld houdbaar is, hangt van drie dingen af: het primair saldo (wat de overheid ontvangt min wat ze uitgeeft, zonder de rente mee te tellen), de gemiddelde rente op de schuld, en de groei van de economie (inflatie inbegrepen).</p>
+<p>Als de economie sneller groeit dan de rente die je betaalt, dan wordt de schuld vanzelf kleiner in verhouding tot het bbp, zolang het primair tekort beperkt blijft. Als de rente hoger is dan de groei, dan groeit de schuld ook zonder nieuwe uitgaven. Je leent dan om de rente te betalen, en betaalt vervolgens rente op die lening: dat is het sneeuwbaleffect.</p>
+<p>Jarenlang hielp de dalende rente België. De rentelasten zakten van ongeveer 11% van het bbp naar 1,6% in 2022.&nbsp;<a class="bron" href="https://www.bnpparibasfortis.be/nl/public/article/de-belgische-overheidsschuld-begrijpen" title="BNP Paribas Fortis: de Belgische overheidsschuld begrijpen">[bron]</a> Nu oude, goedkope leningen vervallen en tegen een hogere rente vervangen worden, draait dat om. Volgens het Planbureau verdubbelen de rentelasten van alle Belgische overheden samen van 14 miljard euro in 2025 naar 27,5 miljard in 2031.&nbsp;<a class="bron" href="https://blog.forumforthefuture.be/nl/article/miljarden-rentefactuur/32220" title="Federaal Planbureau: de rentefactuur">[bron]</a></p>
+<h3>Geen eigen munt meer</h3>
+<p>Vroeger kon België zijn frank devalueren of zelf de rente bepalen. In de eurozone kan dat niet meer. De ECB zet de rente voor 21 landen tegelijk, en de financiële markten bepalen hoeveel extra rente België betaalt. Dat beschermt tegen hoge inflatie en muntcrisissen, maar maakt het land ook afhankelijk van het vertrouwen van beleggers. Griekenland ondervond in 2010 hoe snel dat kan omslaan.</p>
+</div>
+<div class="donker toneel" id="reken-schuld">
+    <svg id="tsneeuw" class="tafereel" role="img" aria-label="Een sneeuwbal die van 2025 tot 2040 een helling af rolt en even groot wordt als de schuld"></svg>
+    <div class="paneel duo"><div>
+      <h3>Reken zelf: de schuld tot 2040</h3>
+      <div class="keuze" role="group" aria-label="Kies een situatie"><button type="button" data-schuld="3,2.1,3" aria-pressed="true">Vandaag</button><button type="button" data-schuld="3,4.5,3" aria-pressed="false">De rente stijgt boven de groei</button><button type="button" data-schuld="0,4.5,3" aria-pressed="false">Zelfde rente, zonder primair tekort</button></div>
+      <label for="sp">Primair tekort, in % van het bbp <b id="spv"></b></label><input type="range" id="sp" min="-2" max="6" step="0.1" value="3">
+      <label for="sr2">Gemiddelde rente op de schuld <b id="sr2v"></b></label><input type="range" id="sr2" min="0" max="6" step="0.1" value="2.1">
+      <label for="sg">Groei van de economie, inflatie inbegrepen <b id="sgv"></b></label><input type="range" id="sg" min="0" max="6" step="0.1" value="3">
+      <button type="button" id="sroll">Laat de sneeuwbal rollen</button>
+      </div><div>
+      <svg id="sch" role="img" aria-label="Verloop van de Belgische schuld tot 2040"></svg>
+      <div class="yout" aria-live="polite">
+        <div><span>Schuld in 2040</span><b id="so1"></b></div>
+        <div><span>Rentelasten in 2040</span><b id="so2"></b></div>
+      </div>
+      <p class="small" id="sot"></p>
+      <p class="small">Vertrekpunt: een schuld van 108% van het bbp in 2025. De standaardwaarden zijn een ruwe schatting voor 2025: een tekort van 5,2%, waarvan ongeveer 2,2% rentelasten. Een negatief primair tekort is een overschot. Vereenvoudigd: in werkelijkheid past de rente zich maar geleidelijk aan.</p>
+    </div>
+  </div></div>
+</div>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Belastingen en begroting</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-vergrijzing.html"><span>Vorige rekentool</span><strong>Hoeveel werkenden per gepensioneerde?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<span></span>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>

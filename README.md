@@ -9,13 +9,14 @@ De basis van economie in gewone taal, toegepast op België. Het boek is de hoofd
 | `inhoud/site/index.md`, `inhoud/site/rekentools.md` | De twee pagina's van de site. Het adres van het boek op Leanpub staat één keer, als `leanpub:` bovenaan `inhoud/site/index.md` |
 | `inhoud/html/` | Stukken HTML die geen Markdown kunnen zijn: de rekentools, tekeningen en extra scripts in de kop |
 | `index.html`, `rekentools.html` | De site, gemaakt uit `inhoud/site/` |
+| `rekentool-*.html` | Een pagina per rekentool, gemaakt uit de hoofdstukken: de tekst van de titel boven de tool tot de volgende titel, met de tool erin. Links naar andere hoofdstukken worden daar gewone tekst |
 | `basis.html`, `geld.html`, …, `woordenlijst.html`, `inleiding.html` | Doorverwijzingen naar de startpagina, voor oude links |
 | `img/cover.png` | De cover, voor de startpagina. `tools/boek.mjs` schrijft hem opnieuw |
 | `css/site.css` | Alle vormgeving; de kleuren staan bovenaan |
 | `js/site.js` | De rekentools en grafieken |
 | `tools/` | `bouw.mjs` (de site), `boek.mjs` (het boek), de lokale editor en `netto-bijdrage.mjs`, dat de cijfers voor de tool "Wie draagt netto bij?" bij de OESO ophaalt (`node tools/netto-bijdrage.mjs`) |
 
-`node tools/bouw.mjs` maakt de site: `index.html`, `rekentools.html` en de doorverwijzingen. Elk bestand begint met een regel die zegt waar het vandaan komt. Pas je een `.md` aan, draai dan `node tools/bouw.mjs` en zet de `.md` en de HTML samen in Git, want ook een hoofdstuk staat op de site: zijn titel, zijn `beschrijving` en de titels van zijn secties staan op de startpagina (het blok `:::hoofdstukken`), en zijn rekentools op `rekentools.html` (het blok `:::rekentools`, met de zin uit `kort=` op `:::rekentool`). `node tools/bouw.mjs --controle` meldt een bestand dat niet meer bij de bron past. Ook het nummer achter `?v=` zet `bouw.mjs` zelf. De tekening van de kringloop staat in `inhoud/html/index-1.html` (de startpagina) en, met de uitleg erbij, in `inhoud/html/basis-1.html` (het boek): pas ze op beide plaatsen aan.
+`node tools/bouw.mjs` maakt de site: `index.html`, `rekentools.html` en de doorverwijzingen. Elk bestand begint met een regel die zegt waar het vandaan komt. Pas je een `.md` aan, draai dan `node tools/bouw.mjs` en zet de `.md` en de HTML samen in Git, want ook een hoofdstuk staat op de site: zijn titel, zijn `beschrijving` en de titels van zijn secties staan op de startpagina (het blok `:::hoofdstukken`), en zijn rekentools op `rekentools.html` (het blok `:::rekentools`, met de zin uit `kort=` op `:::rekentool`) en elk op een eigen pagina, met de uitleg uit het hoofdstuk erbij. `node tools/bouw.mjs --controle` meldt een bestand dat niet meer bij de bron past. Ook het nummer achter `?v=` zet `bouw.mjs` zelf. De tekening van de kringloop staat in `inhoud/html/index-1.html` (de startpagina) en, met de uitleg erbij, in `inhoud/html/basis-1.html` (het boek): pas ze op beide plaatsen aan.
 
 De `{{ site: … | boek: … }}`-varianten en de `:::if site`-stukken in de hoofdstukken zijn alleen nog in de editor te zien; ze mogen later weg.
 

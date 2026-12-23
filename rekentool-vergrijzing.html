@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/belgie-begroting.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoeveel werkenden per gepensioneerde? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Nu, in 2040 en in 2070.">
+<meta property="og:title" content="Hoeveel werkenden per gepensioneerde? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Nu, in 2040 en in 2070.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=445967b4">
+<script src="js/site.js?v=49e5c364" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Belastingen en begroting</p>
+  <h1>Hoeveel werkenden per gepensioneerde?</h1>
+  <p>Nu, in 2040 en in 2070.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Deze uitleg komt uit het hoofdstuk <strong>Belastingen en begroting</strong>, bij "Vergrijzing".</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<div class="demo stapel">
+<div>
+<p>We leven langer, en dat is goed nieuws. Maar er worden weinig kinderen geboren, ongeveer 1,5 per vrouw, en de babyboomers gaan met pensioen. Vandaag zijn er voor elke 100 Belgen op arbeidsleeftijd (18–66) 28 mensen van 67 of ouder. Dat heet de afhankelijkheidsratio. In 2040 worden dat er 37, in 2070 43.</p>
+<p>Pensioenen en zorg worden grotendeels betaald door wie vandaag werkt. In ons omslagstelsel gaan de bijdragen van deze maand meteen naar de pensioenen van deze maand. Hoeveel werkenden er per gepensioneerde zijn, bepaalt dus hoe zwaar de rekening per werkende is.</p>
+<p>Kies hieronder een jaar en kijk wat er verandert als meer mensen werken.</p>
+</div>
+<div class="donker toneel" id="reken-vergrijzing">
+    <svg id="tplank" class="tafereel" role="img" aria-label="Werkenden dragen samen een plank met tien gepensioneerden"></svg>
+    <div class="paneel duo"><div>
+      <div class="yr keuze" role="group" aria-label="Kies een jaar"><button id="y25" aria-pressed="true">2025</button><button id="y40" aria-pressed="false">2040</button><button id="y70" aria-pressed="false">2070</button></div>
+      <label for="wr">Werkzaamheidsgraad <b id="wrv"></b></label><input type="range" id="wr" min="60" max="85" step="1" value="73">
+      </div><div>
+      <p style="margin-top:14px">Werkenden per 67-plusser</p>
+      <div class="big" id="wpo"></div>
+      <p class="small" id="wpt"></p>
+      <p class="small">Ruwe benadering: aantal 18- tot 66-jarigen maal de werkzaamheidsgraad, gedeeld door het aantal 67-plussers. Bron bevolking: Federaal Planbureau.&nbsp;<a class="bron" href="https://www.vrt.be/vrtnws/nl/2025/02/11/vergrijzing-van-de-belgische-bevolking-versnelt-nog-in-de-komend/" title="Federaal Planbureau via VRT NWS: vergrijzing">[bron]</a></p>
+    </div>
+  </div></div>
+</div>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Belastingen en begroting</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-netto.html"><span>Vorige rekentool</span><strong>Wie draagt netto bij?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<a class="volgende" href="rekentool-schuld.html"><span>Volgende rekentool</span><strong>Waar staat de Belgische schuld in 2040?</strong></a>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>

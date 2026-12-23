@@ -36,7 +36,7 @@ Als iets goedkoper wordt, dan kopen mensen er meer van. Als het zwaarder belast 
 
 ## Ruilen en specialiseren {#ruilen-en-specialiseren}
 {.lead}
-Zelfs wie overal beter in is, wint erbij als hij zich specialiseert. Economen noemen dat het "comparatief voordeel". Het verklaart waarom landen, bedrijven en mensen met elkaar handelen.
+Handel is geen nulsomspel, een "zero-sum game" waarin de ene wint wat de andere verliest. Als landen, bedrijven of mensen zich toeleggen op wat ze relatief het best kunnen, en daarna ruilen, dan maken ze met hetzelfde werk samen meer, en kunnen ze er allebei op vooruitgaan. Dat geldt zelfs voor wie overal beter in is. Economen noemen dat het "comparatief voordeel".
 
 De Britse econoom David Ricardo legde het in 1817 uit met Portugal en Engeland, wijn en stof. Stel dat Portugal beide beter kan. Toch loont het om te ruilen, want het gaat om wat je opgeeft. Voor een meter stof geeft Engeland één fles wijn op, en Portugal twee. Stof maken kost Engeland dus minder.
 

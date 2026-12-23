@@ -352,3 +352,17 @@ dt{font:500 21px/1.25 var(--kop);color:var(--rose)}dd{margin:4px 0 0}
 .rekenblok .meer{color:var(--soft);font-size:16px}
 @media(max-width:760px){.boekhero .twee,.waarom .twee{grid-template-columns:minmax(0,1fr)}.boekcover img{max-width:240px}}
 .delen .naknop .knop{color:#fff}
+/* De pagina van één rekentool */
+.deelkop .bovenkop{padding:clamp(32px,5vw,56px) 0 0;margin:0;font-size:16px}
+.deelkop .bovenkop a{color:var(--soft)}
+.deelkop .bovenkop+h1{margin-top:16px;font-size:clamp(40px,7vw,88px);line-height:1.02}
+.toolpagina .inhoud span{padding:10px 0 18px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.toolpagina .inhoud a.knop{justify-content:center;margin-bottom:24px;border-top:0;color:#1a0f1f}
+.toolpagina .meer{margin-top:40px;color:var(--soft)}
+.toolnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:40px 72px;border-top:1px solid var(--line)}
+.toolnav a{display:flex;flex-direction:column;gap:4px;color:var(--ink);text-decoration:none}
+.toolnav a span{font-size:14px;color:var(--soft)}
+.toolnav a strong{font:400 20px/1.25 var(--kop)}
+.toolnav a:hover strong{color:var(--rose)}
+.toolnav .volgende{text-align:right}
+@media(max-width:760px){.toolnav{grid-template-columns:minmax(0,1fr)}.toolnav .volgende{text-align:left}}

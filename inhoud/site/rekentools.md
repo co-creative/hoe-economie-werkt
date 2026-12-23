@@ -10,10 +10,10 @@ sjabloon: site
 # Rekentools
 
 {.lead}
-Elf rekentools uit het boek. Het zijn vereenvoudigingen: ze tonen hoe iets werkt, en voorspellen niet wat er zal gebeuren. Bij elke tool staat het hoofdstuk waar de uitleg staat.
+Elf rekentools uit het boek. Elke tool staat op een eigen pagina, met de uitleg uit het boek erbij. Het zijn vereenvoudigingen: ze tonen hoe iets werkt, en voorspellen niet wat er zal gebeuren.
 :::
 :::
 
-:::main .rekenlijst .wrap
+:::main .wrap
 :::rekentools
 :::

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/basis.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie moet eerst minder CO2 uitstoten? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Vijf regels halen hetzelfde doel, maar de kost verschilt sterk.">
+<meta property="og:title" content="Wie moet eerst minder CO2 uitstoten? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Vijf regels halen hetzelfde doel, maar de kost verschilt sterk.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=445967b4">
+<script src="js/site.js?v=49e5c364" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Basis</p>
+  <h1>Wie moet eerst minder CO2 uitstoten?</h1>
+  <p>Vijf regels halen hetzelfde doel, maar de kost verschilt sterk.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Deze uitleg komt uit het hoofdstuk <strong>Basis</strong>, bij "Wie moet eerst minder CO2 uitstoten? Een rekenvoorbeeld".</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<div class="demo stapel">
+<div>
+<p>Niet elke sector kan even makkelijk zonder CO2. Voor stroom bestaan er al goedkope alternatieven, zoals zon en wind. Cement is moeilijker, omdat er ook CO2 vrijkomt uit de kalksteen zelf. Het lastigst is de luchtvaart: batterijen zijn te zwaar voor lange vluchten, en schone brandstof is nog schaars en erg duur.</p>
+<p>Stel dat een stroomproducent, een cementfabriek en een luchtvaartmaatschappij samen 90.000 ton CO2 uitstoten, en dat de overheid dat wil halveren tot 45.000 ton. Een ton minder uitstoten kost € 50 bij stroom, € 130 bij cement en € 400 in de luchtvaart.</p>
+<p>Hieronder staan vier regels die politici vaak voorstellen, en een prijs per ton. Ze kunnen allemaal het doel halen. Welke is het goedkoopst?</p>
+</div>
+<div class="donker toneel" id="reken-co2">
+      <svg id="tlucht" class="tafereel" role="img" aria-label="Een elektriciteitscentrale, een cementfabriek en een vliegtuig, met rook volgens hun uitstoot"></svg>
+      <div class="paneel duo"><div class="yk keuze" role="group" aria-label="Kies een regel">
+        <button id="yk1" aria-pressed="false">Iedereen max. 15.000 ton</button><button id="yk2" aria-pressed="true">Iedereen de helft</button><button id="yk3" aria-pressed="false">Iedereen 15.000 ton minder</button><button id="yk4" aria-pressed="false">Overheid kiest stroom en cement</button><button id="ykp" aria-pressed="false">Een prijs per ton</button>
+      </div><div>
+      <label for="yp">Prijs per ton CO2 <b id="ypv"></b></label><input type="range" id="yp" min="0" max="500" step="10" value="200">
+      <div class="yout" aria-live="polite">
+        <div><span>Uitstoot na de maatregel, in ton</span><b id="yo1"></b></div>
+        <div><span>Kost om de uitstoot te verlagen</span><b id="yo2"></b></div>
+        <div><span>Opbrengst voor de overheid</span><b id="yo3"></b></div>
+      </div>
+      <p class="small" id="yot"></p>
+      </div><div>
+      <div class="ycmp"><p class="small" style="margin:14px 0 4px">Kost van elke aanpak, bij hetzelfde doel</p><div id="ycmp"></div></div>
+      <p class="small">Vereenvoudigd voorbeeld met verzonnen cijfers, vrij naar een uitleg van econoom Lode Cossaer.&nbsp;<a class="bron" href="https://x.com/LodeCossaer/status/1585927015504367616" title="Lode Cossaer: draad over een prijs op vervuiling (X, 2022)">[bron]</a> Alleen de volgorde van de sectoren komt uit de werkelijkheid. In het echt wordt elke extra ton duurder, maar het principe blijft hetzelfde.</p>
+    </div>
+  </div></div>
+</div>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Basis</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-prijs.html"><span>Vorige rekentool</span><strong>Wat doet een maximumprijs?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<a class="volgende" href="rekentool-lening.html"><span>Volgende rekentool</span><strong>Hoe maakt een bank geld?</strong></a>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>

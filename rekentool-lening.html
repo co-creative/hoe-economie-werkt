@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/geld.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe maakt een bank geld? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Leen € 10.000 en volg het geld tot de lening afgelost is.">
+<meta property="og:title" content="Hoe maakt een bank geld? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Leen € 10.000 en volg het geld tot de lening afgelost is.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=445967b4">
+<script src="js/site.js?v=49e5c364" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Geld</p>
+  <h1>Hoe maakt een bank geld?</h1>
+  <p>Leen € 10.000 en volg het geld tot de lening afgelost is.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Deze uitleg komt uit het hoofdstuk <strong>Geld</strong>, bij "Hoe banken geld "bijmaken"".</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<div class="demo stapel">
+<div>
+<p>Veel mensen denken dat een bank het spaargeld van de ene klant uitleent aan de andere. Zo werkt het meestal niet: het meeste geld ontstaat op het moment dat een bank een lening toestaat. Volgens de Bank of England is ongeveer 80% van al het geld zulk elektronisch bankgeld. Munten en biljetten zijn maar een paar procent.&nbsp;<a class="bron" href="https://www.bankofengland.co.uk/explainers/how-is-money-created" title="Bank of England: How is money created?">[bron]</a></p>
+<p>Stap voor stap gaat dat zo:</p>
+<ol class="steps">
+<li>Je leent bijvoorbeeld 10.000 euro van de bank. De bank haalt dat bedrag nergens vandaan. Ze schrijft gewoon twee regels in haar boeken: 10.000 euro op jouw rekening, en een schuld van 10.000 euro die jij haar moet terugbetalen. Dat geld bestond daarvoor niet.</li>
+<li>Je betaalt er een aannemer mee. Het geld gaat naar zijn rekening en blijft in omloop. Wat op een rekening staat, is eigenlijk een belofte van de bank om je te betalen. Omdat iedereen die belofte aanvaardt, werkt ze als geld.</li>
+<li>Je lost de lening af. De bank schrapt dan beide regels weer, en het geld dat ze bij de lening maakte, verdwijnt.</li>
+<li>De rente betaal je met geld dat al bestond, bijvoorbeeld van je loon. Dat geld verdwijnt niet, maar wordt inkomen van de bank. Die betaalt er lonen, kosten en dividenden mee, en zo komt het terug in de economie.</li>
+</ol>
+<p>Er komt dus alleen geld bij als er samen meer nieuw geleend wordt dan afgelost. In een groeiende economie is dat bijna altijd zo. Als iedereen al zijn leningen zou terugbetalen, dan bleef alleen het geld van de centrale bank over. Van een lening word je trouwens niet rijker. Je hebt meer op je rekening staan, maar je hebt tegelijk een even grote schuld.</p>
+<p>Toch kunnen banken niet eindeloos geld bijmaken. Ze moeten erop vertrouwen dat je terugbetaalt, ze hebben genoeg eigen kapitaal nodig, en de centrale bank (voor ons de ECB in Frankfurt) bepaalt met haar rente hoe duur lenen is. Bij een hoge rente lenen mensen minder, en komt er dus minder nieuw geld bij.</p>
+</div>
+<div class="donker toneel" id="reken-lening">
+    <svg id="tstraat" class="tafereel" role="img" aria-label="Een straat met jouw huis, de bank en anderen, met stapels briefgeld en schuldbriefjes"></svg>
+    <div class="paneel duo"><div>
+      <h3>Leen zelf bij de bank</h3>
+      <div class="sheet" aria-live="polite">
+        <div><span>Jouw rekening</span><b id="acc">€ 0</b></div>
+        <div><span>Rekeningen van anderen (aannemer, bank, werkgever)</span><b id="oth">€ 0</b></div>
+        <div><span>Jouw schuld aan de bank</span><b id="debt">€ 0</b></div>
+        <div><span>Al het geld samen</span><b id="tot">€ 0</b></div>
+        
+      </div>
+      </div><div>
+      <p class="small" id="stp" style="margin:0 0 8px">Begin</p>
+      <div class="row"><button id="next">Leen € 10.000</button><button class="ghost" id="reset">Opnieuw</button></div>
+      <p class="small" style="margin-top:14px">Extra geld door jouw lening</p>
+      <div class="meter"><i id="mm"></i></div>
+      <p id="mtxt" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+      <p class="small">Elk briefje is € 400. Goud is geld dat de bank met de lening maakte, wit met een rode rand is jouw schuld.</p>
+  </div></div>
+</div>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Geld</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-co2.html"><span>Vorige rekentool</span><strong>Wie moet eerst minder CO2 uitstoten?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<a class="volgende" href="rekentool-sparen.html"><span>Volgende rekentool</span><strong>Wat is je spaargeld later waard?</strong></a>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>
