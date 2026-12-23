@@ -9,14 +9,14 @@ De basis van economie in gewone taal, toegepast op België. Het boek is de hoofd
 | `inhoud/site/index.md`, `inhoud/site/rekentools.md` | De twee pagina's van de site. Het adres van het boek op Leanpub staat één keer, als `leanpub:` bovenaan `inhoud/site/index.md` |
 | `inhoud/html/` | Stukken HTML die geen Markdown kunnen zijn: de rekentools, tekeningen en extra scripts in de kop |
 | `index.html`, `rekentools.html` | De site, gemaakt uit `inhoud/site/` |
-| `rekentool-*.html` | Een pagina per rekentool, gemaakt uit de hoofdstukken: de tekst van de titel boven de tool tot de volgende titel, met de tool erin. Links naar andere hoofdstukken worden daar gewone tekst |
+| `inhoud/site/rekentool-*.md`, `rekentool-*.html` | Een pagina per rekentool: korte uitleg en de tool (`:::html bestand=html/reken-….html`). Bovenaan staan de titel (`kop`), de korte zin (`beschrijving`), het hoofdstuk van het boek en de `volgorde` in het overzicht |
 | `basis.html`, `geld.html`, …, `woordenlijst.html`, `inleiding.html` | Doorverwijzingen naar de startpagina, voor oude links |
 | `img/cover.png` | De cover, voor de startpagina. `tools/boek.mjs` schrijft hem opnieuw |
 | `css/site.css` | Alle vormgeving; de kleuren staan bovenaan |
 | `js/site.js` | De rekentools en grafieken |
 | `tools/` | `bouw.mjs` (de site), `boek.mjs` (het boek), de lokale editor en `netto-bijdrage.mjs`, dat de cijfers voor de tool "Wie draagt netto bij?" bij de OESO ophaalt (`node tools/netto-bijdrage.mjs`) |
 
-`node tools/bouw.mjs` maakt de site: `index.html`, `rekentools.html` en de doorverwijzingen. Elk bestand begint met een regel die zegt waar het vandaan komt. Pas je een `.md` aan, draai dan `node tools/bouw.mjs` en zet de `.md` en de HTML samen in Git, want ook een hoofdstuk staat op de site: zijn titel, zijn `beschrijving` en de titels van zijn secties staan op de startpagina (het blok `:::hoofdstukken`), en zijn rekentools op `rekentools.html` (het blok `:::rekentools`, met de zin uit `kort=` op `:::rekentool`) en elk op een eigen pagina, met de uitleg uit het hoofdstuk erbij. `node tools/bouw.mjs --controle` meldt een bestand dat niet meer bij de bron past. Ook het nummer achter `?v=` zet `bouw.mjs` zelf. De tekening van de kringloop staat in `inhoud/html/index-1.html` (de startpagina) en, met de uitleg erbij, in `inhoud/html/basis-1.html` (het boek): pas ze op beide plaatsen aan.
+`node tools/bouw.mjs` maakt de site: `index.html`, `rekentools.html`, de pagina's van de rekentools en de doorverwijzingen. Elk bestand begint met een regel die zegt waar het vandaan komt. Pas je een `.md` aan, draai dan `node tools/bouw.mjs` en zet de `.md` en de HTML samen in Git, want ook een hoofdstuk staat op de site: zijn titel, zijn `beschrijving` en de titels van zijn secties staan op de startpagina (het blok `:::hoofdstukken`). De rekentools staan los van de hoofdstukken: op de site als pagina in `inhoud/site/`, in het boek als figuur (`:::figuur id=reken-… titel="…"`, met het bijschrift erin; de tekening staat in `tools/boek-figuren.mjs`). Pas je de uitleg aan, doe dat dan op beide plaatsen als dat nodig is. `node tools/bouw.mjs --controle` meldt een bestand dat niet meer bij de bron past. Ook het nummer achter `?v=` zet `bouw.mjs` zelf. De tekening van de kringloop staat in `inhoud/html/index-1.html` (de startpagina) en, met de uitleg erbij, in `inhoud/html/basis-1.html` (het boek): pas ze op beide plaatsen aan.
 
 De `{{ site: … | boek: … }}`-varianten en de `:::if site`-stukken in de hoofdstukken zijn alleen nog in de editor te zien; ze mogen later weg.
 
@@ -35,7 +35,7 @@ Elke pagina is een `.md`-bestand in de Markdown van netdocs, met een paar eigen 
 | `:::raster .rijen` met daarin `:::vak` … `:::` | Vakken naast elkaar |
 | `:::naast` met daarin twee keer `:::div` … `:::` | Tekst en een grafiek naast elkaar |
 | `:::staven` met regels `- België \| 42,1% \| 95.7 \| be` | Staafjes: naam, getal, lengte in %, en `be` (België, in kleur) of `goal` (een doel) |
-| `:::rekentool id=reken-lening titel="…"`, met een bijschrift, `:::` | De rekentool uit `inhoud/html/reken-lening.html`. In het boek staat de tekening uit `tools/boek-figuren.mjs`, met de titel en het bijschrift |
+| `:::figuur id=reken-lening titel="…"`, met een bijschrift, `:::` | In een hoofdstuk: de figuur in het boek, de tekening uit `tools/boek-figuren.mjs`, met de titel en het bijschrift |
 | `:::html` … `:::` of `:::html bestand=html/…` | HTML zoals ze is |
 | `:::if site` … `:::` en `:::if boek` … `:::` | Alleen op de site, of alleen in het boek |
 | `{{ site: hieronder \| boek: verderop }}` | Een stukje tekst dat verschilt tussen de site en het boek |
@@ -69,7 +69,6 @@ Open daarna http://localhost:4321. Je ziet de twee pagina's van de site, en onde
 - **Bewerken:** klik in een tekst en typ. Ctrl+S slaat op in het `.md`-bestand en bouwt de site opnieuw. Enter maakt een nieuwe alinea of een nieuw punt, Shift+Enter een nieuwe regel.
 - **Blokken:** kies in de balk het blok rond de cursor en verplaats, dupliceer of verwijder het. Dat wordt meteen opgeslagen. *Terugdraaien* maakt de laatste keer opslaan ongedaan, zolang de editor draait.
 - **Titels:** pas je een titel aan, dan volgen het menu, de inhoudsopgave en 'Volgend deel' vanzelf.
-- **Rekentools:** de pagina van een rekentool wordt gemaakt uit een hoofdstuk. Onderaan staat een knop die naar die plek in het hoofdstuk gaat, waar je de tekst aanpast.
 - **Bekijken:** schakelt het bewerken uit, zodat links en rekentools gewoon werken.
 - **Opmerking:** selecteer tekst, of klik op *Opmerking* en wijs iets aan. Handig voor wat je niet zelf wilt aanpassen.
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gemaakt uit inhoud/belgie-begroting.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<!-- Gemaakt uit inhoud/site/rekentool-netto.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -21,11 +21,11 @@
 </div></header>
 
 <div class="hoofdstuk wrap toolpagina">
-<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Deze uitleg komt uit het hoofdstuk <strong>Belastingen en begroting</strong>, bij "Wie draagt netto bij, wie ontvangt netto?".</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Meer hierover in het hoofdstuk <strong>Belastingen en begroting</strong> van het boek.</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
 <main>
 <section>
 <p class="lead">Tel je alles samen wat een gezin aan de overheid betaalt en alles wat het terugkrijgt, dan dragen de rijkste 40% van de gezinnen netto bij. Het middelste vijfde krijgt iets meer terug dan het betaalt, en de armste 40% ontvangt netto.</p>
-<p>We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.&nbsp;<a class="bron" href="https://www.nbb.be/doc/dq/e/dq3/histo/neya22.pdf" title="Nationale Bank: Distributional national accounts (2025)">[bron]</a>&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EGDNA_INC_INC%40DF_INC_INC&amp;df%5Bag%5D=OECD.SDD.NAD" title="Nationale Bank via OESO: inkomen, belastingen en uitkeringen per vijfde van de gezinnen (2022)">[bron]</a> Btw en accijnzen, de vennootschapsbelasting en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat. Zet hieronder zelf aan of uit wat je wilt meetellen.</p>
+<p>We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.&nbsp;<a class="bron" href="https://www.nbb.be/doc/dq/e/dq3/histo/neya22.pdf" title="Nationale Bank: Distributional national accounts (2025)">[bron]</a>&nbsp;<a class="bron" href="https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EGDNA_INC_INC%40DF_INC_INC&amp;df%5Bag%5D=OECD.SDD.NAD" title="Nationale Bank via OESO: inkomen, belastingen en uitkeringen per vijfde van de gezinnen (2022)">[bron]</a> Btw en accijnzen, de vennootschapsbelasting en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat.Zet hieronder zelf aan of uit wat je wilt meetellen.</p>
 <div class="donker toneel" id="reken-netto">
     <svg id="tnetto" class="tafereel" role="img" aria-label="Per vijfde van de gezinnen: wat een gezin gemiddeld ontvangt, naar boven, en wat het betaalt, naar onder, met het saldo erboven"></svg>
     <div class="legende"><span class="small">Betaalt</span><div class="keuze posten" role="group" aria-label="Wat een gezin betaalt" id="nbetaalt"></div>

@@ -125,7 +125,7 @@ In de jaren negentig had België één gsm-operator, later drie. Kleine abonneme
 [^bipt-prijzen-2024]: [BIPT: vergelijkende internationale prijzenstudie 2024](https://www.bipt.be/consumenten/publicatie/bipt-publiceert-zijn-vergelijkende-internationale-prijzenstudie-voor-2024)
 [^astel-digi]: [Astel: Digi in België, prijs en reacties van Proximus, Telenet en Orange](https://www.astel.be/nl/info/operator-nieuws/digi-in-belgie-prijs-en-reacties-van-proximus-telenet-en-orange_4945)
 
-:::rekentool id=reken-operatoren titel="Hoeveel operatoren telt het land?" kort="Wat een extra concurrent en geheime afspraken met de prijs van een gsm-abonnement doen."
+:::figuur id=reken-operatoren titel="Hoeveel operatoren telt het land?"
 Een abonnement kost de operator € 6 per maand. Eén operator met een monopolie vraagt € 28, en de helft van de klanten neemt het. Met vier operatoren die concurreren, zakt de prijs naar € 14,80 en nemen acht op de tien klanten het. Spreken die vier de prijs af, dan zijn we terug bij € 28, alsof er maar één operator was. Dat is een kartel.
 :::
 

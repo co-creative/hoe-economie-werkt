@@ -1,6 +1,6 @@
 // Figuren voor het boek: SVG op een witte achtergrond, gemaakt om te drukken.
 // boek.mjs zet ze als SVG in de epub en in de pdf (netpdf tekent tekst in SVG sinds 0.1.0-preview.10).
-// Elke rekentool van de site krijgt hier één tekening die het idee uitlegt, met de cijfers uit de tool.
+// Elke rekentool van de site krijgt hier één tekening voor het boek, met de cijfers uit de tool. In de hoofdstukken staat ze als :::figuur id=reken-….
 
 const INKT = '#24152b', GRIJS = '#6f6178', LIJN = '#d9cfe0', ROOS = '#c2365a', PAARS = '#8f7aa8', LICHT = '#e6dcef', GOUD = '#d9a441';
 const W = 1000;

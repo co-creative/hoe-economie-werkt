@@ -1,5 +1,5 @@
 // Maakt de HTML-pagina's van de site uit inhoud/*.md.
-// De site is kort: index.html en rekentools.html (uit inhoud/site/*.md) en een doorverwijzing onder de naam van elk
+// De site is kort: de pagina's uit inhoud/site/*.md (de startpagina, de rekentools) en een doorverwijzing onder de naam van elk
 // hoofdstuk. De hoofdstukken zelf (inhoud/*.md) zijn het boek: tools/boek.mjs en de editor bouwen ze met bouwPagina.
 //   node tools/bouw.mjs             de site schrijven
 //   node tools/bouw.mjs --controle  meldt bestanden die niet meer bij hun .md passen, en schrijft niets
@@ -43,60 +43,17 @@ function siteBlokken(root, data, inl) {
       }
       return groepen.map(g => (g.deel ? `<h3 class="deelnaam">${inl(g.deel)}</h3>\n` : '') + `<ul>\n${g.items.join('\n')}\n</ul>`).join('\n');
     },
-    // een lijst met alle rekentools; elke tool heeft een eigen pagina (rekentoolPagina)
-    rekentools: () => `<div class="delen toollijst"><ul>\n${alleRekentools(root).map(t =>
-      `<li><a href="${t.pagina}"><strong>${inl(t.titel)}</strong><span class="vraag">${inl(t.kort || '')}</span><span class="over">Uit het hoofdstuk ${inl(t.hoofdstuk)}</span></a></li>`).join('\n')}\n</ul></div>`,
+    // een lijst met alle rekentools; elke tool heeft een eigen pagina, inhoud/site/rekentool-*.md
+    rekentools: () => `<div class="delen toollijst"><ul>\n${rekentoolPaginas(root).map(t =>
+      `<li><a href="${t.pagina}"><strong>${inl(t.kop)}</strong><span class="vraag">${inl(t.beschrijving || '')}</span><span class="over">Uit het hoofdstuk ${inl(t.hoofdstuk)}</span></a></li>`).join('\n')}\n</ul></div>`,
   };
 }
 
-// elke rekentool uit het boek, in de volgorde van het boek, met de tekst eromheen: van de titel boven de tool
-// tot de volgende titel. Staat de tool in een blok (zoals :::naast), dan telt dat blok als één stuk.
-export function alleRekentools(root = ROOT) {
-  const uit = [];
-  for (const h of BOEK) {
-    const { meta, boom, noten } = leesHoofdstuk(h.naam, root);
-    const zoek = (n, top) => { for (const k of n.kids || []) { if (k.type === 'blok' && k.naam === 'rekentool') uit.push({ k, top: top ?? k }); else zoek(k, top ?? k); } };
-    zoek(boom);
-    for (const t of uit.filter(t => !t.meta)) {
-      const kids = boom.kids, i = kids.indexOf(t.top);
-      let a = i, b = i;
-      while (a > 0 && kids[a - 1].type !== 'kop') a--;
-      while (b < kids.length - 1 && kids[b + 1].type !== 'kop') b++;
-      let k = a - 1; while (k >= 0 && !(kids[k].type === 'kop' && kids[k].a?.id)) k--; // de dichtste titel met een id, voor de link in de editor
-      Object.assign(t, { meta, noten, naam: h.naam, stuk: kids.slice(a, b + 1), sectie: a > 0 ? kids[a - 1].tekst : '', anker: k >= 0 ? kids[k].a.id : '' });
-    }
-  }
-  return uit.map(({ k, meta, noten, naam, stuk, sectie, anker }) => ({
-    id: k.a.id, titel: k.a.titel, kort: k.a.kort, pagina: `rekentool-${k.a.id.replace(/^reken-/, '')}.html`,
-    hoofdstuk: hoofdstukTitel(meta), naam, noten, stuk, sectie, anker,
-  }));
-}
+// de pagina's van de rekentools (sjabloon: rekentool), in de volgorde van hun front matter
+export const rekentoolPaginas = (root = ROOT) => fs.readdirSync(path.join(root, 'inhoud', 'site')).filter(f => f.endsWith('.md'))
+  .map(f => ({ ...lees(fs.readFileSync(path.join(root, 'inhoud', 'site', f), 'utf8')).meta, pagina: f.replace(/\.md$/, '.html') }))
+  .filter(m => m.sjabloon === 'rekentool').sort((a, b) => a.volgorde - b.volgorde);
 
-// de pagina van één rekentool: de uitleg uit het boek, met de tool erin
-export function rekentoolPagina(t, i, alle, root = ROOT) {
-  const IN = path.join(root, 'inhoud'), data = { ...SITE, leanpub: LEANPUB(root) };
-  const inl = x => inline(x, { data, noten: t.noten, bron: () => '' });
-  // links naar andere hoofdstukken of naar een plek in het hoofdstuk bestaan op de site niet meer: gewone tekst
-  const uitleg = html({ type: 'doc', kids: t.stuk }, { data, noten: t.noten, map: IN })
-    .replace(/<a href="(?!https?:)[^"]*"[^>]*>(.*?)<\/a>/gs, '$1');
-  const m = { titel: `${t.titel} – Rekentool – Hoe economie werkt`, beschrijving: t.kort || t.titel, js: 'ja' };
-  const vorige = alle[i - 1], volgende = alle[i + 1];
-  return [...htmlKop(m, root, IN, `inhoud/${t.naam}.md`), SITEKOP(data),
-    '<header class="deelkop donker"><div class="wrap">',
-    `  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk ${inl(t.hoofdstuk)}</p>`,
-    `  <h1>${inl(t.titel)}</h1>`, ...(t.kort ? [`  <p>${inl(t.kort)}</p>`] : []),
-    '</div></header>', '',
-    '<div class="hoofdstuk wrap toolpagina">',
-    `<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Deze uitleg komt uit het hoofdstuk <strong>${inl(t.hoofdstuk)}</strong>${t.sectie ? `, bij "${inl(t.sectie)}"` : ''}.</span><a class="knop" href="${attr(data.leanpub)}">Lees het boek</a></nav>`,
-    '<main>', '<section>', uitleg,
-    `<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>${inl(t.hoofdstuk)}</b> van <a href="${attr(data.leanpub)}">het boek</a>.</p>`,
-    '</section>', '</main>', '</div>', '',
-    '<nav class="toolnav wrap" aria-label="Andere rekentools">',
-    vorige ? `<a class="vorige" href="${vorige.pagina}"><span>Vorige rekentool</span><strong>${inl(vorige.titel)}</strong></a>` : '<span></span>',
-    `<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>`,
-    volgende ? `<a class="volgende" href="${volgende.pagina}"><span>Volgende rekentool</span><strong>${inl(volgende.titel)}</strong></a>` : '<span></span>',
-    '</nav>', SITEVOET(data), '</body>', '</html>', ''].join('\n');
-}
 const SITEKOP = data => `<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Wat staat erin</a><a href="rekentools.html">Rekentools</a><a href="${attr(data.leanpub)}">Het boek op Leanpub</a></nav></div></header>`;
 const SITEVOET = data => `<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="${attr(data.leanpub)}">Het boek op Leanpub</a></nav></div></footer>`;
 // een oud adres van een hoofdstuk stuurt door naar de startpagina
@@ -134,12 +91,31 @@ export function bouwPagina(naam, opties = {}) {
   const ctx = { data, noten, bron: () => { throw new Error('bron in de kop van de pagina'); } };
   const inl = t => inline(t, ctx);
   const eigen = opties.site ? siteBlokken(root, data, inl) : undefined;
-  const inhoudHtml = html(boom, { data, noten, map: IN, boek: opties.boek, merk: opties.merk, eigen, top: !['start', 'site'].includes(m.sjabloon) });
+  const inhoudHtml = html(boom, { data, noten, map: IN, boek: opties.boek, merk: opties.merk, eigen, top: !['start', 'site', 'rekentool'].includes(m.sjabloon) });
   const M = sleutel => opties.merk ? opties.merk({ type: 'meta', sleutel }, 'tekst', {}) : '';
   const kop = htmlKop(m, root, IN, bestand);
   let lijf;
   if (m.sjabloon === 'start') lijf = [inhoudHtml];
   else if (m.sjabloon === 'site') return [...kop, SITEKOP(data), inhoudHtml, SITEVOET(data), '</body>', '</html>', ''].join('\n');
+  else if (m.sjabloon === 'rekentool') {
+    const alle = rekentoolPaginas(root), i = alle.findIndex(t => t.pagina === naam + '.html'), vorige = alle[i - 1], volgende = alle[i + 1];
+    const boek = attr(data.leanpub);
+    return [...kop, SITEKOP(data),
+      '<header class="deelkop donker"><div class="wrap">',
+      `  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk ${inl(m.hoofdstuk)}</p>`,
+      `  <h1${M('kop')}>${inl(m.kop)}</h1>`, `  <p${M('beschrijving')}>${inl(m.beschrijving)}</p>`,
+      '</div></header>', '',
+      '<div class="hoofdstuk wrap toolpagina">',
+      `<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Meer hierover in het hoofdstuk <strong>${inl(m.hoofdstuk)}</strong> van het boek.</span><a class="knop" href="${boek}">Lees het boek</a></nav>`,
+      '<main>', '<section>', inhoudHtml,
+      `<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>${inl(m.hoofdstuk)}</b> van <a href="${boek}">het boek</a>.</p>`,
+      '</section>', '</main>', '</div>', '',
+      '<nav class="toolnav wrap" aria-label="Andere rekentools">',
+      vorige ? `<a class="vorige" href="${vorige.pagina}"><span>Vorige rekentool</span><strong>${inl(vorige.kop)}</strong></a>` : '<span></span>',
+      `<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>`,
+      volgende ? `<a class="volgende" href="${volgende.pagina}"><span>Volgende rekentool</span><strong>${inl(volgende.kop)}</strong></a>` : '<span></span>',
+      '</nav>', SITEVOET(data), '</body>', '</html>', ''].join('\n');
+  }
   else {
     const menu = MENU.map(([h, t]) => `<a href="${h}"${h === m.menu ? ` aria-current="${m['menu-stand'] || 'page'}"` : ''}>${t}</a>`).join('');
     lijf = [
@@ -167,8 +143,6 @@ const LEANPUB = root => lees(fs.readFileSync(path.join(root, 'inhoud', 'site', '
 export function bouwSite(root = ROOT) {
   const uit = {};
   for (const p of sitePaginas()) uit[p + '.html'] = bouwPagina(p, { site: true, map: root });
-  const tools = alleRekentools(root);
-  tools.forEach((t, i) => { uit[t.pagina] = rekentoolPagina(t, i, tools, root); });
   for (const p of paginas()) if (!uit[p + '.html']) uit[p + '.html'] = doorverwijzing(p);
   return uit;
 }

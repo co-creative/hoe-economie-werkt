@@ -210,7 +210,7 @@ export function html(boom, opties) {
         }
         if (opties.eigen?.[n.naam]) return opties.eigen[n.naam](n, inl); // blokken die de site zelf invult, zoals :::hoofdstukken
         if (BLAD.has(n.naam)) return '';
-        if (n.naam === 'rekentool') {
+        if (n.naam === 'figuur') { // een figuur in het boek: de rekentool, met titel en bijschrift voor tools/boek.mjs
           const h = fs.readFileSync(path.join(opties.map, n.a.bestand || `html/${n.a.id}.html`), 'utf8').replace(/\r\n/g, '\n').replace(/\n$/, '');
           if (!opties.boek) return h;
           const bij = blokken(n.kids, false).replace(/<\/?p>/g, '').trim();

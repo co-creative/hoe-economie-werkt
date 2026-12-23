@@ -50,7 +50,7 @@ Het bbp is een totaal: het zegt dus niet hoe de welvaart verdeeld is.
 {.lead}
 Of een economie 1% of 2% per jaar groeit, merk je van jaar op jaar nauwelijks. Maar groei stapelt zich op, net zoals rente op rente. Over een heel mensenleven maakt dat een enorm verschil.
 
-:::rekentool id=reken-groei titel="1% of 2% groei, maakt dat uit?" kort="Over een paar jaar niet, over een mensenleven wel."
+:::figuur id=reken-groei titel="1% of 2% groei, maakt dat uit?"
 Twee landen beginnen met hetzelfde inkomen van € 100, na inflatie. Na 50 jaar is het inkomen bij 1% groei per jaar € 164 en bij 2% groei € 269: het land dat 2% groeit, is dan 64% rijker. Na 100 jaar is het verschil € 270 tegen € 724.
 :::
 
