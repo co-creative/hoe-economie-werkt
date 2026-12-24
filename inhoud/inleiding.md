@@ -11,7 +11,7 @@ sjabloon: deel
 :::div .wrap
 ## Waar we van vertrekken
 {.lead}
-Acht principes vormen de basis van dit boek. Bij elk voorstel, van links of van rechts, stellen we dezelfde vraag: botst het met een van deze principes?
+Negen principes vormen de basis van dit boek. Bij elk voorstel, van links of van rechts, stellen we dezelfde vraag: botst het met een van deze principes?
 
 - [<strong>Alles is schaars</strong><span>Tijd, geld en grondstoffen zijn beperkt. Kiezen voor het ene is het andere laten.</span>](basis.html#schaarste-en-keuzes)
 - [<strong>Niets is gratis</strong><span>Er is altijd iemand die betaalt, ook als je de rekening niet ziet.</span>](beleid.html#wat-je-ziet-en-wat-je-niet-ziet)
@@ -20,6 +20,7 @@ Acht principes vormen de basis van dit boek. Bij elk voorstel, van links of van 
 - [<strong>Vrijheid</strong><span>Mensen kiezen zelf wat ze kopen, maken en worden, zolang ze anderen niet schaden.</span>](systemen.html)
 - [<strong>Werken en risico nemen moet lonen</strong><span>Wie iets maakt waar anderen iets aan hebben, mag daar beter van worden.</span>](welvaart.html#ongelijkheid)
 - [<strong>Gelijke kansen</strong><span>Waar je wieg stond, mag niet bepalen hoe ver je raakt. De uitkomst mag wel verschillen.</span>](welvaart.html#ongelijkheid)
+- [<strong>Dezelfde regels voor iedereen</strong><span>Wie in dezelfde situatie zit, wordt op dezelfde manier behandeld, bij belastingen en bij steun.</span>](beleid.html#wonen)
 - [<strong>Macht is niet te koop</strong><span>Vermogen mag groeien, maar de regels maken we samen. Eén stem per persoon, niet per euro.</span>](overheid.html#vermogen)
 
 {.wij}
