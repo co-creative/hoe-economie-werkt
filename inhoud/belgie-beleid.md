@@ -30,7 +30,7 @@ Een belastingvoordeel op de woonlening moest kopen betaalbaarder maken. Het voor
 [^rouwendal-damen-mortgage]: [Rouwendal en Damen: Mortgage subsidies and house prices (2024), samenvatting in ESB](https://esb.nu/woonbonus/)
 
 {.altm}
-**Alternatief:** Meer bouwen mogelijk maken, met snellere vergunningen en dichter bouwen. Een lager tarief op de registratierechten maakt bovendien verhuizen goedkoper. Meer aanbod doet de prijs immers dalen, terwijl een subsidie op de vraag hem net doet stijgen.
+**Alternatief:** De overheid kan meer bouwen mogelijk maken, met snellere vergunningen en dichter bouwen. Een lager tarief op de registratierechten maakt bovendien verhuizen goedkoper. Meer aanbod doet de prijs immers dalen, terwijl een subsidie op de vraag hem net doet stijgen. Het nadeel is dat dichter bouwen vaak op verzet stuit van wie er al woont, en dat lagere registratierechten de gewesten inkomsten kosten.
 :::
 
 :::vak
@@ -43,7 +43,7 @@ Ouderen vroeger laten stoppen zou plaats maken voor jongeren. Maar het aantal jo
 [^gruber-wise-social]: [Gruber en Wise: Social Security Programs and Retirement around the World. The Relationship to Youth Employment (2010)](https://www.nber.org/books-and-chapters/social-security-programs-and-retirement-around-world-relationship-youth-employment)
 
 {.altm}
-**Alternatief:** Lagere lasten op lage lonen en meer leren op de werkvloer helpen jongeren aan een job. Ouderen die het zware werk niet meer aankunnen, kunnen deeltijds of in een andere functie verder werken in plaats van helemaal te stoppen.
+**Alternatief:** Lagere lasten op lage lonen en meer leren op de werkvloer helpen jongeren aan een job. Ouderen die het zware werk niet meer aankunnen, kunnen deeltijds of in een andere functie verder werken in plaats van helemaal te stoppen. Het nadeel is dat lagere lasten de overheid inkomsten kosten, en dat de werkgever zo'n andere functie moet hebben of maken.
 :::
 
 :::vak
@@ -56,7 +56,7 @@ Lonen die automatisch stijgen met de jaren belonen trouw. Maar als het loon snel
 [^fod-werkgelegenheid-hinderpalen]: [FOD Werkgelegenheid: hinderpalen bij de aanwerving van oudere werknemers](https://blog.werk.belgie.be/sites/5027.fedimbo.belgium.be/files/attachments/hinderpalen_aanwerving_ouderewerknemers/index.pdf)
 
 {.altm}
-**Alternatief:** Lonen meer laten afhangen van de functie en de vaardigheden dan van het aantal dienstjaren. Dat kan geleidelijk, via nieuwe contracten en sectorakkoorden, zonder bestaande lonen te verlagen.
+**Alternatief:** Werkgevers en vakbonden kunnen de lonen meer laten afhangen van de functie en de vaardigheden dan van het aantal dienstjaren. Dat kan geleidelijk, via nieuwe contracten en sectorakkoorden, zonder bestaande lonen te verlagen. Het nadeel is dat wie vandaag begint, later minder automatische verhogingen krijgt dan zijn oudere collega's kregen, en dat het lang duurt voor de verandering bij iedereen doorwerkt.
 :::
 
 :::vak
@@ -69,7 +69,7 @@ Een auto als deel van het loon wordt lager belast dan gewoon loon. Daardoor rijd
 [^federaal-planbureau-over]: [Federaal Planbureau over de fiscale behandeling van bedrijfswagens, via VRT NWS (2025)](https://www.vrt.be/vrtnws/nl/2025/06/26/overheid-loopt-3-tot-6-miljard-euro-mis-door-fiscale-voordelen-b/)
 
 {.altm}
-**Alternatief:** Alle vormen van loon op dezelfde manier belasten en met de opbrengst de lasten op arbeid voor iedereen verlagen. Wie mobiliteit wil aanbieden, kan een mobiliteitsbudget geven waarmee de werknemer zelf kiest tussen auto, trein of fiets.
+**Alternatief:** De overheid kan alle vormen van loon op dezelfde manier belasten en met de opbrengst de lasten op arbeid voor iedereen verlagen. Een werkgever die mobiliteit wil aanbieden, kan een mobiliteitsbudget geven waarmee de werknemer zelf kiest tussen auto, trein of fiets. Het nadeel is dat wie nu een bedrijfswagen heeft, een deel van zijn nettoloon verliest als de lagere lasten dat niet goedmaken.
 :::
 
 :::vak
@@ -85,7 +85,7 @@ Met goedkope poetshulp wou de overheid zwartwerk witmaken en kwetsbare mensen aa
 [^lens-marx-e]: [Lens, Marx e.a. (UAntwerpen): loopbanen van dienstenchequewerknemers (2020)](https://medialibrary.uantwerpen.be/files/6663/0fdaff2f-92a0-4392-9074-95566b245283.pdf)
 
 {.altm}
-**Alternatief:** De gebruiker een groter deel laten betalen, en de laagste prijs houden voor wie de hulp echt nodig heeft. Vlaanderen zet een stap: in 2027 stijgt de prijs van 10 naar 12 euro.[^vrt-nws-prijs] Met lagere lasten op alle lage lonen wordt poetshulp ook goedkoper, zonder één sector voor te trekken. Het risico is dat een deel weer in het zwart verdwijnt.
+**Alternatief:** De overheid kan de gebruiker een groter deel laten betalen, en de laagste prijs houden voor wie de hulp echt nodig heeft. Vlaanderen zet een stap: in 2027 stijgt de prijs van 10 naar 12 euro.[^vrt-nws-prijs] Met lagere lasten op alle lage lonen wordt poetshulp ook goedkoper, zonder één sector voor te trekken. Het risico is dat een deel weer in het zwart verdwijnt.
 
 [^vrt-nws-prijs]: [VRT NWS: de prijs van dienstencheques in 2027 (2026)](https://www.vrt.be/vrtnws/nl/2026/12/07/dienstencheques-worden-volgend-jaar-niet-opnieuw-duurder-vanaf/)
 :::
@@ -100,7 +100,7 @@ Wie in 2006 zonnepanelen legde, kreeg 20 jaar lang 450 euro per megawattuur, ver
 [^groote-verboven-ku]: [De Groote en Verboven (KU Leuven): steun voor zonnepanelen in Vlaanderen (2016)](https://feb.kuleuven.be/research/economics/ces/documents/DPS/2016/DPS1616.pdf)
 
 {.altm}
-**Alternatief:** Een prijs op CO₂ maakt zonnepanelen vanzelf aantrekkelijker. Als er toch steun nodig is, dan werkt een kleine aankooppremie beter, die daalt naarmate panelen goedkoper worden, betaald uit de begroting in plaats van via de stroomfactuur.
+**Alternatief:** Een prijs op CO₂ maakt zonnepanelen aantrekkelijker zonder subsidie. Als er toch steun nodig is, dan werkt een kleine aankooppremie beter, die daalt naarmate panelen goedkoper worden, betaald uit de begroting in plaats van via de stroomfactuur. Het nadeel is dat een prijs op CO₂ de stroom duurder maakt voor iedereen, ook voor wie geen eigen dak heeft om panelen op te leggen.
 :::
 
 :::vak
@@ -113,7 +113,7 @@ Ze beschermt wie een vaste job heeft, maar omdat ontslaan duur wordt, zijn werkg
 [^scarpetta-oeso-employment]: [Scarpetta (OESO): Employment protection, IZA World of Labor](https://wol.iza.org/articles/employment-protection/long)
 
 {.altm}
-**Alternatief:** Mensen beschermen in plaats van jobs, zoals in Denemarken: ontslaan is er eenvoudiger, maar wie werkloos wordt, krijgt een goede uitkering en stevige begeleiding naar nieuw werk.
+**Alternatief:** De overheid kan mensen beschermen in plaats van jobs, zoals in Denemarken: ontslaan is er eenvoudiger, maar wie werkloos wordt, krijgt een goede uitkering en stevige begeleiding naar nieuw werk. Het nadeel is dat die uitkering en die begeleiding veel geld kosten, en dat wie nu een vaste job heeft, een deel van zijn zekerheid verliest.
 :::
 :::
 
@@ -137,46 +137,46 @@ Waarom sociale woningbouw het tekort niet vanzelf oplost, lees je bij [Sociale w
 ## Waar de meningen uiteenlopen {#meningen}
 Over het doel zijn de meeste partijen het eens: er moeten meer mensen aan het werk, en de sociale zekerheid moet betaalbaar blijven. Over de weg ernaartoe verschillen ze van mening.
 
-{{ site: Hieronder staan bij elk thema twee gangbare standpunten. | boek: Bij elk thema staan eerst twee gangbare standpunten. }} Daarna lees je onze mening: wat er volgens ons uit volgt als je van de [basisprincipes](inleiding.html#principes) vertrekt. Je mag er gerust anders over denken.
+{{ site: Hieronder staan bij elk thema twee gangbare standpunten. | boek: Bij elk thema staan eerst twee gangbare standpunten. }} Daarna lees je onze mening: wat er volgens ons uit volgt als je van de [basisprincipes](inleiding.html#principes) vertrekt. Bij elke mening staat ook het nadeel ervan.
 
 :::div .opts
 :::div .opt
 ### Meer mensen aan het werk
-<small>Sommigen zeggen</small>Werken moet meer lonen dan niet werken: uitkeringen beperken in de tijd, strengere controle, lagere lasten op lage lonen.
+<small>Sommigen zeggen</small>Werken moet meer lonen dan niet werken. Daarom moet de overheid uitkeringen beperken in de tijd, strenger controleren en de lasten op lage lonen verlagen.
 
-<small>Anderen zeggen</small>Investeer in wat mensen tegenhoudt: kinderopvang, opleiding, betere jobs, aangepast werk voor wie ziek was.
+<small>Anderen zeggen</small>De overheid moet investeren in wat mensen tegenhoudt: kinderopvang, opleiding, betere jobs en aangepast werk voor wie ziek was.
 
 {.mix}
-<small>Onze mening</small>Arbeid goedkoper maken en werken laten lonen, maar ook werkgevers mee verantwoordelijk maken: met prikkels of verplichtingen om te investeren in terugkeer na ziekte en in aangepaste jobs voor wie ziek is of een beperking heeft. Nederland koos voor die aanpak met de Wet verbetering poortwachter: daar betaalt de werkgever bij ziekte tot twee jaar loon door en moet hij actief werken aan re-integratie.
+<small>Onze mening</small>We zouden arbeid goedkoper maken en werken meer laten lonen, en daarnaast de werkgevers mee verantwoordelijk maken, met prikkels of verplichtingen om te investeren in terugkeer na ziekte en in aangepaste jobs voor wie ziek is of een beperking heeft. Nederland koos voor die aanpak met de Wet verbetering poortwachter: daar betaalt de werkgever bij ziekte tot twee jaar loon door en moet hij actief werken aan re-integratie. Het nadeel is dat lagere lasten de overheid inkomsten kosten, en dat een werkgever die het risico van ziekte zelf draagt, voorzichtiger kan worden om iemand met een zwakke gezondheid aan te werven.
 :::
 
 :::div .opt
 ### Pensioenen
-<small>Sommigen zeggen</small>Langer werken en een malus voor wie vroeg stopt zijn onvermijdelijk als we langer leven.
+<small>Sommigen zeggen</small>Als we langer leven, dan zijn langer werken en een malus voor wie vroeg stopt onvermijdelijk.
 
-<small>Anderen zeggen</small>Niet iedereen kan tot 67 werken; zware beroepen en korte loopbanen verdienen bescherming.
+<small>Anderen zeggen</small>Niet iedereen kan tot 67 werken. Wie een zwaar beroep of een korte loopbaan heeft, verdient bescherming.
 
 {.mix}
-<small>Onze mening</small>De pensioenleeftijd automatisch laten meebewegen met de levensverwachting, zodat niet elke regering opnieuw moet onderhandelen, en langer werken laten lonen met een hoger pensioen per extra jaar. Daarnaast een uitzondering voor wie echt niet langer kan, vastgesteld op basis van gezondheid en de lengte van de loopbaan, niet per sector of statuut. Een deeltijds pensioen naast deeltijds werk maakt de overgang soepeler. Denemarken koppelt de pensioenleeftijd al sinds 2006 aan de levensverwachting.
+<small>Onze mening</small>We zouden de pensioenleeftijd automatisch laten meebewegen met de levensverwachting, zodat niet elke regering opnieuw moet onderhandelen, en langer werken laten lonen met een hoger pensioen per extra jaar. Daar hoort een uitzondering bij voor wie echt niet langer kan, vastgesteld op basis van gezondheid en de lengte van de loopbaan, en niet per sector of statuut. Een deeltijds pensioen naast deeltijds werk maakt de overgang soepeler. Denemarken koppelt de pensioenleeftijd al sinds 2006 aan de levensverwachting. Het nadeel is dat elke generatie langer moet werken dan de vorige, en dat iemand moet beoordelen wie echt niet langer kan, en dat geeft discussie.
 :::
 
 :::div .opt
 ### Belastingen
-<small>Sommigen zeggen</small>Lasten op arbeid omlaag, betaald door besparingen op de overheid zelf.
+<small>Sommigen zeggen</small>De lasten op arbeid moeten omlaag, en de overheid betaalt dat door op zichzelf te besparen.
 
-<small>Anderen zeggen</small>Lasten op arbeid omlaag, betaald door vermogen en kapitaal zwaarder te belasten.
+<small>Anderen zeggen</small>De lasten op arbeid moeten omlaag, en de overheid betaalt dat door vermogen en kapitaal zwaarder te belasten.
 
 {.mix}
-<small>Onze mening</small>Lasten op arbeid omlaag, betaald door een mix: zuiniger werken bij de overheid zelf, en de belastingbasis verbreden door uitzonderingen en aftrekposten te schrappen. Dat geldt ook voor subsidies. Steun die vooral dient om de hoge loonkost te compenseren, maak je beter overbodig door die loonkost zelf te verlagen. Dat is eenvoudiger, goedkoper en het geldt voor elke job. En brede subsidies die ook terechtkomen bij wie ze niet nodig heeft, schaf je af of beperk je tot de echte doelgroep. Wat dan nog nodig is, haal je bij belastingen die de groei het minst schaden. Volgens de OESO zijn dat eerder belastingen op consumptie, vervuiling en onroerend goed dan op arbeid of bedrijfswinst. Zo dalen de lasten op werk zonder dat het tekort groeit of kapitaal wegtrekt.
+<small>Onze mening</small>We zouden de lasten op arbeid verlagen en dat op twee manieren betalen: de overheid werkt zelf zuiniger, en ze verbreedt de belastingbasis door uitzonderingen en aftrekposten te schrappen. Dat geldt ook voor subsidies. Steun die vooral dient om de hoge loonkost te compenseren, maak je beter overbodig door die loonkost zelf te verlagen. Dat is eenvoudiger, goedkoper en het geldt voor elke job. En brede subsidies die ook terechtkomen bij wie ze niet nodig heeft, schaf je af of beperk je tot de echte doelgroep. Wat dan nog nodig is, haal je bij belastingen die de groei het minst schaden. Volgens de OESO zijn dat eerder belastingen op consumptie, vervuiling en onroerend goed dan op arbeid of bedrijfswinst. Het nadeel is dat elke aftrekpost en elke subsidie een groep heeft die er vandaag op rekent, en dat belastingen op consumptie zwaarder wegen op wie weinig verdient.
 :::
 
 :::div .opt
 ### Zorg
-<small>Sommigen zeggen</small>Eerst efficiënter werken: minder overlapping, meer preventie, meer marktwerking.
+<small>Sommigen zeggen</small>De zorg moet eerst efficiënter werken, met minder overlapping, meer preventie en meer marktwerking.
 
-<small>Anderen zeggen</small>Een vergrijzende bevolking heeft nu eenmaal meer zorg nodig; dat vraagt meer middelen.
+<small>Anderen zeggen</small>Een vergrijzende bevolking heeft nu eenmaal meer zorg nodig, en dat vraagt meer middelen.
 
 {.mix}
-<small>Onze mening</small>Aanvaarden dat de zorg door de vergrijzing duurder wordt, maar elke extra euro koppelen aan wat hij oplevert. Dat kan door minder te betalen per prestatie en meer voor resultaat en kwaliteit, door meer zorg dicht bij huis te organiseren in plaats van in het dure ziekenhuis, en door te investeren in preventie die later kosten bespaart. De groei van het zorgbudget volgt dan de vergrijzing, niet het aantal onderzoeken en behandelingen.
+<small>Onze mening</small>We zouden aanvaarden dat de zorg door de vergrijzing duurder wordt, maar elke extra euro koppelen aan wat hij oplevert. Dat kan door minder te betalen per prestatie en meer voor resultaat en kwaliteit, door meer zorg dicht bij huis te organiseren in plaats van in het dure ziekenhuis, en door te investeren in preventie die later kosten bespaart. De groei van het zorgbudget volgt dan de vergrijzing, en niet het aantal onderzoeken en behandelingen. Het nadeel is dat resultaat en kwaliteit moeilijker te meten zijn dan prestaties, en dat artsen en ziekenhuizen die vandaag per prestatie betaald worden, inkomsten verliezen.
 :::
 :::
