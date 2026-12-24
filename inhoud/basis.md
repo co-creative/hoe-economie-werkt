@@ -103,7 +103,7 @@ Visgronden in open zee zijn van niemand. Elke visser vangt vandaag dus best zove
 :::raster
 :::vak
 ### Een prijs op de schade
-De Britse econoom Arthur Pigou stelde in 1920 voor om schade te belasten. Wie vervuilt, betaalt dan zelf de rekening en gaat vanzelf zuiniger om met wat schade doet. Zo'n heffing heet nog altijd een Pigou-belasting.
+De Britse econoom Arthur Pigou stelde in 1920 voor om schade te belasten. Wie vervuilt, betaalt dan zelf de rekening en gaat daardoor zuiniger om met wat schade doet. Zo'n heffing heet nog altijd een Pigou-belasting.
 
 Ierland voerde in 2002 een heffing in op plastic zakjes in de winkel. Het gebruik zakte in minder dan een jaar van zo'n 328 naar 21 zakjes per persoon per jaar.[^iers-parlement-heffing]
 

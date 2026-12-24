@@ -23,7 +23,7 @@ Een bakker koopt bloem, energie en werkuren en maakt er brood van dat meer waard
 
 :::vak
 ### Ze nemen risico
-Een ondernemer investeert in een idee zonder te weten of het zal werken. Als het lukt, dan is winst de beloning. Als het mislukt, dan draagt hij het verlies. Op die manier worden goede ideeën groot en verdwijnen slechte ideeën eigenlijk vanzelf.
+Een ondernemer investeert in een idee zonder te weten of het zal werken. Als het lukt, dan is winst de beloning. Als het mislukt, dan draagt hij het verlies. Op die manier kunnen goede ideeën groot worden, en verdwijnen slechte ideeën weer.
 
 Ook werknemers lopen risico, want zij kunnen hun job verliezen. Voor hen is er wel een vangnet: een opzegtermijn of ontslagvergoeding, een uitkering, en vaak begeleiding en opleiding naar nieuw werk.[^fod-werkgelegenheid-begeleiding] Een ondernemer die failliet gaat, heeft veel minder om op terug te vallen.
 

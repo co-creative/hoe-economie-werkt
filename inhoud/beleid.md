@@ -91,7 +91,7 @@ In Wenen woont ongeveer de helft van de inwoners in een sociale of gesubsidieerd
 [^orf-voorwaarden-sociale]: [ORF: voorwaarden voor een sociale woning in Wenen](https://wien.orf.at/stories/3303332/)
 
 :::kader kop="Onze conclusie"
-Het echte probleem is dat er te weinig woningen zijn. Maak bouwen dus makkelijker, met snellere vergunningen en minder strenge bestemmingsregels. Zowel Auckland als Wenen toont dat veel bouwen werkt.
+Het probleem is dat er te weinig woningen zijn. Maak bouwen dus makkelijker, met snellere vergunningen en minder strenge bestemmingsregels. Zowel Auckland als Wenen toont dat veel bouwen werkt.
 
 Help wie dan nog te weinig heeft liever met een huurtoelage dan met een goedkope woning. Die krijgt iedereen in dezelfde situatie, en ze verhuist mee. Doe het wel in die volgorde: zonder extra woningen drijft een toelage vooral de huurprijzen op.
 
