@@ -15,31 +15,17 @@ sjabloon: deel
 {.lead}
 Een land is rijk als er veel nuttige dingen geproduceerd worden, niet omdat er veel geld op de bankrekeningen staat. Het grootste deel daarvan komt uit bedrijven.
 
-:::raster
-:::vak
-### Ze scheppen waarde
-Een bakker koopt bloem, energie en werkuren en maakt er brood van dat meer waard is dan de ingrediënten. Dat verschil, de toegevoegde waarde, is waaruit lonen, belastingen en winst betaald worden. Voor heel het land opgeteld heet dat het bbp.
-:::
+Bedrijven scheppen waarde. Een bakker koopt bloem, energie en werkuren en maakt er brood van dat meer waard is dan de ingrediënten. Dat verschil, de toegevoegde waarde, is waaruit lonen, belastingen en winst betaald worden. Voor heel het land opgeteld heet dat het bbp.
 
-:::vak
-### Ze nemen risico
-Een ondernemer investeert in een idee zonder te weten of het zal werken. Als het lukt, dan is winst de beloning. Als het mislukt, dan draagt hij het verlies. Op die manier kunnen goede ideeën groot worden, en verdwijnen slechte ideeën weer.
+Ze nemen ook risico. Een ondernemer investeert in een idee zonder te weten of het zal werken. Als het lukt, dan is winst de beloning. Als het mislukt, dan draagt hij het verlies. Op die manier kunnen goede ideeën groot worden, en verdwijnen slechte ideeën weer.
 
 Ook werknemers lopen risico, want zij kunnen hun job verliezen. Voor hen is er wel een vangnet: een opzegtermijn of ontslagvergoeding, een uitkering, en vaak begeleiding en opleiding naar nieuw werk.[^fod-werkgelegenheid-begeleiding] Een ondernemer die failliet gaat, heeft veel minder om op terug te vallen.
 
 [^fod-werkgelegenheid-begeleiding]: [FOD Werkgelegenheid: begeleiding na ontslag (outplacement)](https://werk.belgie.be/nl/themas/arbeidsovereenkomsten/outplacement/outplacement-algemene-regeling)
-:::
 
-:::vak
-### Concurrentie houdt bedrijven scherp
-Wie klanten wil houden, moet goedkoper, beter of slimmer zijn dan zijn concurrent. Daardoor wordt een computer elk jaar sneller en een vlucht naar Rome betaalbaar.
-:::
+Concurrentie houdt bedrijven bovendien scherp. Wie klanten wil houden, moet goedkoper, beter of slimmer zijn dan zijn concurrent. Daardoor wordt een computer elk jaar sneller en een vlucht naar Rome betaalbaar.
 
-:::vak
-### Ze dragen de belastingbasis
-Lonen, sociale bijdragen, btw en vennootschapsbelasting ontstaan uit wat er geproduceerd en verkocht wordt. Met sterke bedrijven kan een land zich een sterke sociale zekerheid permitteren. Zonder die productie valt er ook niets te herverdelen.
-:::
-:::
+Ten slotte dragen bedrijven de belastingbasis. Lonen, sociale bijdragen, btw en vennootschapsbelasting ontstaan uit wat er geproduceerd en verkocht wordt. Met sterke bedrijven kan een land zich een sterke sociale zekerheid permitteren. Zonder die productie valt er ook niets te herverdelen.
 
 :::naast style=margin-top:48px
 :::div
@@ -109,27 +95,13 @@ Veel hangt af van wat er met de winst in productiviteit gebeurt. Ze kan naar hog
 {.lead}
 Een loon is eigenlijk ook een prijs, namelijk die van een uur werk. Hoe hoog het is, hangt vooral af van wat dat uur oplevert.
 
-:::raster .rijen
-:::vak
-### Wie meer waarde maakt, verdient meer
-Een ingenieur verdient meer dan een student met een vakantiejob. Hij werkt daarom niet per se harder, maar bedrijven betalen meer voor vaardigheden die zeldzaam zijn en veel opbrengen. Investeren in opleiding loont dus sterk, voor mensen en voor een land.
-:::
+Wie meer waarde maakt, verdient meer: een ingenieur krijgt een hoger loon dan een student met een vakantiejob. Hij werkt daarom niet per se harder, maar bedrijven betalen meer voor vaardigheden die zeldzaam zijn en veel opbrengen. Investeren in opleiding loont dus sterk, voor mensen en voor een land.
 
-:::vak
-### Wat het kost en wat je krijgt
-Een werkgever kijkt naar de totale loonkost, inclusief sociale bijdragen, terwijl een werknemer naar het nettoloon kijkt. Het verschil daartussen heet de belastingwig. Hoe groot die in België is, lees je bij [Hoge belastingen](belgie-begroting.html#belastingen).
-:::
+Wat een uur werk kost, is wel meer dan wat de werknemer ervan krijgt. Een werkgever kijkt naar de totale loonkost, inclusief sociale bijdragen, terwijl een werknemer naar het nettoloon kijkt. Het verschil daartussen heet de belastingwig. Hoe groot die in België is, lees je bij [Hoge belastingen](belgie-begroting.html#belastingen).
 
-:::vak
-### Het minimumloon
 Een minimumloon beschermt tegen uitbuiting. Als het te hoog ligt ten opzichte van wat laaggeschoold werk oplevert, dan worden die jobs niet gecreëerd of worden ze vervangen door machines. Over hoe groot dat effect is, zijn economen het niet eens.
-:::
 
-:::vak
-### Wie sterk staat, krijgt meer
-Als er in de streek maar één grote werkgever is, dan kan die minder betalen dan het werk opbrengt. Vakbonden en cao's zijn daar een tegengewicht voor. Toch zijn er grenzen aan wat ze kunnen afdwingen: als een loon hoger ligt dan wat het werk opbrengt, dan verdwijnen er jobs.
-:::
-:::
+Het loon hangt ook af van wie sterk staat. Als er in de streek maar één grote werkgever is, dan kan die minder betalen dan het werk opbrengt. Vakbonden en cao's zijn daar een tegengewicht voor. Toch zijn er grenzen aan wat ze kunnen afdwingen: als een loon hoger ligt dan wat het werk opbrengt, dan verdwijnen er jobs.
 
 ## Handel en invoerheffingen {#handel}
 {.lead}
@@ -221,29 +193,15 @@ De overheid verkleint de inkomensverschillen met belastingen en uitkeringen. Hoe
 ### Is ongelijk vermogen een probleem?
 In elk land is vermogen ongelijk verdeeld. Of dat erg is, hangt vooral af van hoe het er kwam.
 
-:::raster .rijen
-:::vak
-### Waarom het vaak geen probleem is
-Wie een bedrijf uitbouwt, wordt rijk omdat dat bedrijf veel waard is. Een ander wordt daar niet armer van, en het geld zit meestal in machines, gebouwen en voorraden. Ook leeftijd speelt een rol: een koppel van zestig met een afbetaald huis heeft nu eenmaal meer dan een koppel van dertig met een lening.
-:::
+Vaak is het geen probleem. Wie een bedrijf uitbouwt, wordt rijk omdat dat bedrijf veel waard is. Een ander wordt daar niet armer van, en het geld zit meestal in machines, gebouwen en voorraden. Ook leeftijd speelt een rol: een koppel van zestig met een afbetaald huis heeft nu eenmaal meer dan een koppel van dertig met een lening.
 
-:::vak
-### Een sterk vangnet vergroot het verschil
-Wie op een wettelijk pensioen kan rekenen, hoeft zelf minder te sparen. Dat pensioen telt niet mee als vermogen. In Zweden zijn de inkomens daarom vrij gelijk en de vermogens erg ongelijk. Volgens economen Domeij en Klein komt dat grotendeels door het pensioenstelsel.[^domeij-klein-pensioenen]
+Een sterk vangnet vergroot het verschil zelfs. Wie op een wettelijk pensioen kan rekenen, hoeft zelf minder te sparen, en dat pensioen telt niet mee als vermogen. In Zweden zijn de inkomens daarom vrij gelijk en de vermogens erg ongelijk. Volgens economen Domeij en Klein komt dat grotendeels door het pensioenstelsel.[^domeij-klein-pensioenen]
 
 [^domeij-klein-pensioenen]: [Domeij en Klein: pensioenen en vermogensongelijkheid in Zweden (2002)](https://econpapers.repec.org/RePEc:red:issued:v:5:y:2002:i:3:p:503-534)
-:::
 
-:::vak
-### Wanneer het wel een probleem is
-Het wordt een probleem als het vermogen te danken is aan een monopolie of een gunst van de overheid, of als er politieke invloed mee gekocht wordt. Hetzelfde geldt als kinderen zonder rijke ouders geen kans krijgen om te studeren of een zaak te beginnen: dan blijft er talent onbenut, en dat is een verlies voor de hele samenleving.
-:::
+Het wordt wel een probleem als het vermogen te danken is aan een monopolie of een gunst van de overheid, of als er politieke invloed mee gekocht wordt. Hetzelfde geldt als kinderen zonder rijke ouders geen kans krijgen om te studeren of een zaak te beginnen: dan blijft er talent onbenut, en dat is een verlies voor de hele samenleving.
 
-:::vak
-### Wat je eraan kunt doen
-Je pakt best de oorzaak aan: meer concurrentie, regels voor lobbywerk en partijfinanciering, en goed onderwijs voor elk kind. Daarnaast kun je meer mensen helpen om zelf iets op te bouwen, met een eigen woning of een aanvullend pensioen. Elk jaar een deel van het vermogen wegbelasten lijkt eenvoudiger, maar raakt ook het geld waarmee bedrijven investeren. Zie [Vermogensbelasting](overheid.html#vermogen).
-:::
-:::
+Je pakt dan best de oorzaak aan: meer concurrentie, regels voor lobbywerk en partijfinanciering, en goed onderwijs voor elk kind. Daarnaast kun je meer mensen helpen om zelf iets op te bouwen, met een eigen woning of een aanvullend pensioen. Elk jaar een deel van het vermogen wegbelasten lijkt eenvoudiger, maar raakt ook het geld waarmee bedrijven investeren. Zie [Vermogensbelasting](overheid.html#vermogen).
 
 {div .note}
 **Gelijke uitkomsten of gelijke kansen?** Het communisme probeerde gelijke uitkomsten af te dwingen en kreeg vooral gelijke armoede, met een kleine partijtop die het wel beter had. De sociaaldemocratie koos een andere weg: een markteconomie met vakbonden, hogere belastingen en een ruime sociale zekerheid. Dit boek vertrekt van gelijke kansen, met goed onderwijs, eerlijke concurrentie en een vangnet, en van ruimte voor verschillen die verdiend zijn (zie de [basisprincipes](inleiding.html#principes)). Hoeveel herverdeling daarbij hoort, daarover gaat de politieke discussie.

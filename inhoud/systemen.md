@@ -15,22 +15,11 @@ sjabloon: deel
 {.lead}
 Op een vrije markt beslis je zelf wat je koopt, wat je verkoopt en voor welke prijs. Niemand is verplicht om te ruilen, dus beide partijen moeten er beter van worden. "Vrij" betekent niet "zonder regels".
 
-:::raster
-:::vak
-### Vrij om te kiezen
-Als het brood je niet bevalt, dan ga je naar een andere bakker. Die keuze is de macht van de klant. Als er geen alternatief is, dan heb je die macht niet.
-:::
+Je bent er vrij om te kiezen. Als het brood je niet bevalt, dan ga je naar een andere bakker. Die keuze is de macht van de klant. Als er geen alternatief is, dan heb je die macht niet.
 
-:::vak
-### Vrij om te beginnen
-Iedereen mag een betere of goedkopere bakkerij openen. Zolang er nieuwkomers bij kunnen komen, moeten bestaande bedrijven hun best blijven doen. Dat is vrije concurrentie.
-:::
+Je bent er ook vrij om te beginnen. Iedereen mag een betere of goedkopere bakkerij openen. Zolang er nieuwkomers bij kunnen komen, moeten bestaande bedrijven hun best blijven doen. Dat is vrije concurrentie.
 
-:::vak
-### Privé-eigendom
-Bedrijven, machines en grond zijn van mensen, niet van de staat. Wie investeert, krijgt de winst en draagt het verlies. Een economie die daarop steunt, noemen we kapitalisme.
-:::
-:::
+Daar hoort privé-eigendom bij. Bedrijven, machines en grond zijn van mensen, niet van de staat. Wie investeert, krijgt de winst en draagt het verlies. Een economie die daarop steunt, noemen we kapitalisme.
 
 ### Bijna overal een markteconomie {#bijna-overal-een-markteconomie style=margin-top:48px}
 Economische systemen liggen op een schaal. In een planeconomie beslist de staat wat er gemaakt wordt, door wie en tegen welke prijs. In een markteconomie beslissen kopers en verkopers dat zelf. Na de twintigste eeuw is dat nauwelijks nog een debat. Bijna alle landen hebben een economie gestoeld op principes van het kapitalisme, met een vrije markt en privé-eigendom. Succesvolle "planeconomieën" zoals China en Vietnam zijn de voorbije decennia sterk in die richting opgeschoven. De verschillen gaan vandaag over hoeveel overheid er bij die markt hoort.
@@ -141,24 +130,7 @@ Dat klonk aantrekkelijk: geen uitbuiting meer, geen werkloosheid, geen crisissen
 :::
 
 :::div
-Overal kwam het recept op ongeveer hetzelfde neer.
-
-:::raster .rijen
-:::vak
-### Staat bezit de bedrijven
-Fabrieken, landbouwgrond en winkels worden collectief eigendom.
-:::
-
-:::vak
-### Een plan vervangt de markt
-Een planbureau beslist wat er gemaakt wordt, in welke hoeveelheden en tegen welke prijs.
-:::
-
-:::vak
-### Eén partij beslist
-Om het plan door te voeren krijgt de partij de controle over economie én politiek.
-:::
-:::
+Overal kwam het recept op ongeveer hetzelfde neer. De staat bezit de bedrijven: fabrieken, landbouwgrond en winkels worden collectief eigendom. Een plan vervangt de markt: een planbureau beslist wat er gemaakt wordt, in welke hoeveelheden en tegen welke prijs. En één partij beslist, want om het plan door te voeren krijgt de partij de controle over economie én politiek.
 :::
 :::
 
@@ -262,32 +234,11 @@ Bron: Wereldbank.[^wereldbank-800-miljoen]
 {.lead}
 Het antwoord op ontspoord kapitalisme was dus niet de markt afschaffen. Landen die het goed deden, hielden de markt en gaven haar een scheidsrechter. Die speelt niet mee, maar bewaakt de regels.
 
-:::raster .rijen
-:::vak
-### Concurrentie bewaken
-Kartels zijn verboden, net als misbruik van een machtspositie. Grote fusies kunnen tegengehouden worden. In Europa doet de Europese Commissie dat, samen met een eigen waakhond in elk land.
-:::
+De scheidsrechter bewaakt de concurrentie. Kartels zijn verboden, net als misbruik van een machtspositie, en grote fusies kunnen tegengehouden worden. In Europa doet de Europese Commissie dat, samen met een eigen waakhond in elk land.
 
-:::vak
-### Wie zwak staat beschermen
-Arbeidsrecht, vakbonden en sociale zekerheid zorgen ervoor dat iemand een slecht aanbod kan weigeren.
-:::
+Hij beschermt ook wie zwak staat: arbeidsrecht, vakbonden en sociale zekerheid zorgen ervoor dat iemand een slecht aanbod kan weigeren. Hij geeft vervuiling een prijs, zodat wie schade veroorzaakt ervoor betaalt en het loont om schoner te werken. En hij legt het risico terug waar het hoort: banken moeten sinds de crisis meer eigen geld aanhouden, zodat hun aandeelhouders als eersten verliezen en niet de belastingbetaler.
 
-:::vak
-### Vervuiling een prijs geven
-Wie schade veroorzaakt, betaalt ervoor, zodat het loont om schoner te werken.
-:::
-
-:::vak
-### Risico terugleggen waar het hoort
-Banken moeten sinds de crisis meer eigen geld aanhouden, zodat hun aandeelhouders als eersten verliezen en niet de belastingbetaler.
-:::
-
-:::vak
-### Ook de scheidsrechter kan fouten maken
-Te veel regels beschermen net de grote bedrijven, want die kunnen de juristen betalen. En soms maakt de overheid zelf een monopolie, met vergunningen of een staatsbedrijf. Zie [overheidsfalen](beleid.html#overheidsfalen).
-:::
-:::
+Ook de scheidsrechter kan fouten maken. Te veel regels beschermen net de grote bedrijven, want die kunnen de juristen betalen. En soms maakt de overheid zelf een monopolie, met vergunningen of een staatsbedrijf. Zie [overheidsfalen](beleid.html#overheidsfalen).
 
 {div .note}
 **Waar de discussie over gaat** Krijgen grote bedrijven te veel macht? De Belgische economen Jan De Loecker en Jan Eeckhout berekenden met Gabriel Unger dat Amerikaanse bedrijven in 1980 gemiddeld 21% boven hun extra kost per product verkochten, en recent 61%. Bij het doorsnee bedrijf veranderde er niets: de stijging zit bij een kleine groep aan de top.[^loecker-eeckhout-unger] Over de meting en de oorzaak is er discussie. Een bedrijf kan groot zijn omdat het de deur dichthoudt, maar ook omdat het gewoon beter is. Een groot bedrijf is dus niet per definitie een probleem: de vraag is of een nieuwkomer nog een kans krijgt.
