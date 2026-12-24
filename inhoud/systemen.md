@@ -246,4 +246,4 @@ Ook de scheidsrechter kan fouten maken. Te veel regels beschermen net de grote b
 [^loecker-eeckhout-unger]: [De Loecker, Eeckhout en Unger: The rise of market power (2020)](https://academic.oup.com/qje/article-abstract/135/2/561/5714769)
 
 ### Waar het debat vandaag over gaat
-In westerse democratieën gaat het debat dus over de invulling: hoe hoog de belastingen moeten zijn, hoe groot de sociale zekerheid, en hoeveel regels er nodig zijn. Daarover kun je redelijk van mening verschillen. De volgende delen gaan over die keuzes.
+In westerse democratieën staat de markteconomie zelf nauwelijks ter discussie. Het debat gaat over de invulling: hoe hoog de belastingen moeten zijn, hoe groot de sociale zekerheid, en hoeveel regels er nodig zijn. Daarover kun je redelijk van mening verschillen. De volgende delen gaan over die keuzes.

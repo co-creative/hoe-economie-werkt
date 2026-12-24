@@ -115,7 +115,7 @@ Een invoerheffing is een belasting op producten die een land binnenkomen. De imp
 
 Toch treft een heffing ook de exporteur. Zijn product wordt duurder voor buitenlandse klanten, waardoor hij minder verkoopt, of een deel van zijn marge moet opgeven om klanten te houden. In 2025 legden de Verenigde Staten een heffing van 15% op de meeste Europese goederen. Sindsdien zijn de Amerikaanse regels nog een paar keer veranderd.
 
-Economen zijn bijna unaniem tegen handelsoorlogen, omdat beide kanten er armer van worden. Toen de universiteit van Chicago in 2018 aan een panel van vooraanstaande economen vroeg of nieuwe Amerikaanse heffingen op staal en aluminium de Amerikanen beter zouden maken, antwoordde geen enkele van hen ja.[^chicago-booth-heffingen] Tegenheffingen kunnen helpen als drukmiddel in onderhandelingen, maar ze maken ook de eigen aankopen duurder.
+Economen zijn bijna unaniem tegen handelsoorlogen, omdat beide kanten er armer van worden. Toen de universiteit van Chicago in 2018 aan een panel van vooraanstaande economen vroeg of nieuwe Amerikaanse heffingen op staal en aluminium de Amerikanen welvarender zouden maken, antwoordde geen enkele van hen ja.[^chicago-booth-heffingen] Tegenheffingen kunnen helpen als drukmiddel in onderhandelingen, maar ze maken ook de eigen aankopen duurder.
 
 [^chicago-booth-heffingen]: [Chicago Booth Review: Will Americans Benefit from New Tariffs on Steel and Aluminum? (2018)](https://www.chicagobooth.edu/review/will-americans-benefit-new-tariffs-steel-and-aluminum)
 :::
