@@ -208,7 +208,9 @@ Neem het model van Peter Victor voor Canada. In zijn ontgroeiscenario wordt het 
 [^victor-growth-degrowth]: [Victor: Growth, degrowth and climate change. A scenario analysis (2012)](https://www.sciencedirect.com/science/article/abs/pii/S0921800911001662)
 
 {div .note}
-**Onze conclusie** Ontgroei is geen serieuze piste. Ze is ook niet nodig, want de mechanismen bestaan al. Vervuiling is een [externaliteit](basis.html#externaliteiten): schade die niet in de prijs zit. Als je die schade een prijs geeft, dan krimpt vanzelf wat vervuilt, zoals steenkool, en gaan het geld en de mensen naar iets schoners. Niemand hoeft daarvoor te beslissen welke sectoren nodig zijn. Het moeilijke is om die prijs overal in te voeren. De meeste economen kiezen daarom voor een hogere prijs op vervuiling en meer onderzoek naar schone techniek.
+**Onze conclusie** Ontgroei is geen serieuze piste. Ze is ook niet nodig, want de mechanismen bestaan al. Vervuiling is een [externaliteit](basis.html#externaliteiten): schade die niet in de prijs zit. Als je die schade een prijs geeft, dan krimpt wat vervuilt, zoals steenkool, en gaan het geld en de mensen naar iets schoners. Niemand hoeft daarvoor te beslissen welke sectoren nodig zijn. Economen staan daar breed achter: een oproep voor een belasting op CO2, in 2019 gelanceerd door onder meer 27 Nobelprijswinnaars, kreeg de handtekening van meer dan 3.500 economen.[^richmond-fed-oproep] Het moeilijke is om die prijs overal in te voeren, en daarnaast blijft onderzoek naar schone techniek nodig.
+
+[^richmond-fed-oproep]: [Federal Reserve Bank of Richmond: Taxing Away the Problem, over de oproep van economen voor een CO2-belasting (2019)](https://www.richmondfed.org/publications/research/econ_focus/2019/q2-3/feature1_sidebar)
 
 ## Eén prijs voor CO2, wereldwijd {#afspraken kort="Eén prijs voor CO2"}
 {.lead}

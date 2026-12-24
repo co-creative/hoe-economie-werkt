@@ -363,3 +363,5 @@ Zelfregulering
 - [Clean Air Task Force: wat CO2-opslag kost in Europa (2023)](https://www.catf.us/2023/02/mapping-cost-carbon-capture-storage-europe/)
 - [CCarbon: kosten om de uitstoot te verlagen in de Europese markt voor emissierechten](https://www.ccarbon.info/article/abatement-costs-for-the-eu-ets-pathways-to-deep-decarbonization/)
 - [ESMA: rapport over de koolstofmarkten (2026)](https://www.esma.europa.eu/sites/default/files/2026-07/ESMA50-481369926-34622_Carbon_markets_report_2026.pdf)
+- [Chicago Booth Review: Will Americans Benefit from New Tariffs on Steel and Aluminum? (2018)](https://www.chicagobooth.edu/review/will-americans-benefit-new-tariffs-steel-and-aluminum)
+- [Federal Reserve Bank of Richmond: Taxing Away the Problem, over de oproep van economen voor een CO2-belasting (2019)](https://www.richmondfed.org/publications/research/econ_focus/2019/q2-3/feature1_sidebar)

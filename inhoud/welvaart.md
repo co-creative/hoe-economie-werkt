@@ -68,7 +68,7 @@ Verzonnen voorbeeld met ronde cijfers, om het principe te tonen. Elke sector hee
 :::
 
 {div .note}
-**Wat economen erbij zeggen** Bedrijven staan niet op zichzelf: ze hebben wegen, rechtbanken, opgeleide werknemers en eerlijke spelregels nodig, en soms falen markten, bijvoorbeeld bij vervuiling, monopolies of financiële crisissen. De meeste economen zien markt en overheid daarom als partners. De discussie gaat vooral over hoeveel ruimte elk krijgt.
+**Bedrijven staan niet op zichzelf** Ze hebben wegen, rechtbanken, opgeleide werknemers en eerlijke spelregels nodig, en soms falen markten, bijvoorbeeld bij vervuiling, monopolies of financiële crisissen. Markt en overheid hebben elkaar dus nodig. Hoeveel ruimte elk krijgt, lees je bij [Vrije markt](systemen.html#de-scheidsrechter) en [Overheid](overheid.html#vier-taken-van-de-overheid).
 
 ## Productiviteit {#productiviteit}
 :::naast
@@ -143,7 +143,9 @@ Een invoerheffing is een belasting op producten die een land binnenkomen. De imp
 
 Toch treft een heffing ook de exporteur. Zijn product wordt duurder voor buitenlandse klanten, waardoor hij minder verkoopt, of een deel van zijn marge moet opgeven om klanten te houden. In 2025 legden de Verenigde Staten een heffing van 15% op de meeste Europese goederen. Sindsdien zijn de Amerikaanse regels nog een paar keer veranderd.
 
-Economen zijn bijna unaniem tegen handelsoorlogen, omdat beide kanten er armer van worden. Tegenheffingen kunnen helpen als drukmiddel in onderhandelingen, maar ze maken ook de eigen aankopen duurder.
+Economen zijn bijna unaniem tegen handelsoorlogen, omdat beide kanten er armer van worden. Toen de universiteit van Chicago in 2018 aan een panel van vooraanstaande economen vroeg of nieuwe Amerikaanse heffingen op staal en aluminium de Amerikanen beter zouden maken, antwoordde geen enkele van hen ja.[^chicago-booth-heffingen] Tegenheffingen kunnen helpen als drukmiddel in onderhandelingen, maar ze maken ook de eigen aankopen duurder.
+
+[^chicago-booth-heffingen]: [Chicago Booth Review: Will Americans Benefit from New Tariffs on Steel and Aluminum? (2018)](https://www.chicagobooth.edu/review/will-americans-benefit-new-tariffs-steel-and-aluminum)
 :::
 
 :::div
@@ -244,4 +246,4 @@ Je pakt best de oorzaak aan: meer concurrentie, regels voor lobbywerk en partijf
 :::
 
 {div .note}
-**Gelijke uitkomsten of gelijke kansen?** Het communisme probeerde gelijke uitkomsten af te dwingen en kreeg vooral gelijke armoede, met een kleine partijtop die het wel beter had. De sociaaldemocratie koos een andere weg: een markteconomie met vakbonden, hogere belastingen en een ruime sociale zekerheid. De meeste economen pleiten eerder voor gelijke kansen, met goed onderwijs, eerlijke concurrentie en een vangnet, en voor ruimte voor verschillen die verdiend zijn. Hoeveel herverdeling daarbij hoort, daarover gaat de politieke discussie.
+**Gelijke uitkomsten of gelijke kansen?** Het communisme probeerde gelijke uitkomsten af te dwingen en kreeg vooral gelijke armoede, met een kleine partijtop die het wel beter had. De sociaaldemocratie koos een andere weg: een markteconomie met vakbonden, hogere belastingen en een ruime sociale zekerheid. Dit boek vertrekt van gelijke kansen, met goed onderwijs, eerlijke concurrentie en een vangnet, en van ruimte voor verschillen die verdiend zijn (zie de [basisprincipes](inleiding.html#principes)). Hoeveel herverdeling daarbij hoort, daarover gaat de politieke discussie.
