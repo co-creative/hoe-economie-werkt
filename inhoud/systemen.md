@@ -33,7 +33,7 @@ Bedrijven, machines en grond zijn van mensen, niet van de staat. Wie investeert,
 :::
 
 ### Bijna overal een markteconomie {#bijna-overal-een-markteconomie style=margin-top:48px}
-Economische systemen liggen op een schaal. In een planeconomie beslist de staat wat er gemaakt wordt, door wie en tegen welke prijs. In een markteconomie beslissen kopers en verkopers dat zelf. Na de twintigste eeuw is dat nauwelijks nog een debat. Bijna alle landen hebben een economie gestoeld op principes van het kapitalisme, met een vrije markt en privé-eigendom. Succesvolle "planeconomieën" zoals China en Vietnam zijn de voorbije decennia sterk in die richting opgeschoven. De verschillen gaan vandaag over hoeveel overheid er bij die markt hoort.
+Economische systemen liggen op een schaal. In een planeconomie beslist de staat wat er gemaakt wordt, door wie en tegen welke prijs. In een markteconomie beslissen kopers en verkopers dat zelf. Welk systeem het beste werkt is na de twintigste eeuw nauwelijks nog een debat: bijna alle landen hebben een economie gestoeld op principes van het kapitalisme, met een vrije markt en privé-eigendom. Succesvolle "planeconomieën" van vandaag zoals China en Vietnam zijn de voorbije decennia sterk in die richting opgeschoven. Het debat gaat vandaag vooral over hoeveel overheid er bij die markt hoort.
 
 :::div .spec aria-label="Schaal van planeconomie naar vrije markt. Bijna alle landen zitten in de rechterhelft, de markteconomieën. Uiterst links staan Noord-Korea en de vroegere Sovjet-Unie, Rusland net rechts van het midden. China schuift sinds 1978 naar rechts."
 :::div .dots
@@ -205,8 +205,9 @@ Bron: schatting van de Bank of Korea.[^bank-korea-via] [^keia-inkomenskloof-noor
 Productiviteit in de industrie, West-Duitsland = 100
 
 :::staven
-- 1936, één land | 91 | 91
-- 1987, na 40 jaar plan | 29 | 28.6 | be
+- West-Duitsland | 100 | 100
+- Oost in 1936, één land | 91 | 91
+- Oost in 1987, na 40 jaar plan | 29 | 28.6 | be
 :::
 
 {style=margin-top:12px}
@@ -252,7 +253,7 @@ Hij beschermt ook wie zwak staat: arbeidsrecht, vakbonden en sociale zekerheid z
 Ook de scheidsrechter kan fouten maken. Te veel regels beschermen net de grote bedrijven, want die kunnen de juristen betalen. En soms maakt de overheid zelf een monopolie, met vergunningen of een staatsbedrijf. Zie [overheidsfalen](beleid.html#overheidsfalen).
 
 {div .note}
-**Waar de discussie over gaat** Krijgen grote bedrijven te veel macht? De Belgische economen Jan De Loecker en Jan Eeckhout berekenden met Gabriel Unger dat Amerikaanse bedrijven in 1980 gemiddeld 21% boven hun extra kost per product verkochten, en recent 61%. Bij het doorsnee bedrijf veranderde er niets: de stijging zit bij een kleine groep aan de top.[^loecker-eeckhout-unger] Over de meting en de oorzaak is er discussie. Een bedrijf kan groot zijn omdat het de deur dichthoudt, maar ook omdat het gewoon beter is. Een groot bedrijf is dus niet per definitie een probleem: de vraag is of een nieuwkomer nog een kans krijgt.
+**Krijgen grote bedrijven te veel macht?** Economen berekenden dat Amerikaanse bedrijven in 1980 gemiddeld 21% boven hun extra kost per product verkochten, en recent 61%. Bij het doorsnee bedrijf veranderde er niets: de stijging zit bij een kleine groep aan de top.[^loecker-eeckhout-unger] Over de meting en de oorzaak is er discussie. Een bedrijf kan groot zijn omdat het de deur dichthoudt, maar ook omdat het gewoon beter is. Een groot bedrijf is dus niet per definitie een probleem: de vraag is of een nieuwkomer nog een kans krijgt.
 
 [^loecker-eeckhout-unger]: [De Loecker, Eeckhout en Unger: The rise of market power (2020)](https://academic.oup.com/qje/article-abstract/135/2/561/5714769)
 

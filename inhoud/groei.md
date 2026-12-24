@@ -21,7 +21,9 @@ Daarbij telt alleen de toegevoegde waarde mee, want anders tel je dubbel. Als ee
 
 Als alleen de prijzen stijgen, dan is er eigenlijk niets extra gemaakt. Economen halen de inflatie er daarom uit en spreken van reële groei. En om landen of generaties te vergelijken, deel je door het aantal inwoners.
 
-Het bbp is een maat voor productie, niet voor geluk. Maar in landen met een hoog bbp per inwoner leven mensen meestal wel langer, gaan ze langer naar school en krijgen ze betere zorg.
+Het bbp is een maat voor productie, niet voor geluk. Maar in landen met een hoog bbp per inwoner leven mensen meestal wel langer, gaan ze langer naar school en krijgen ze betere zorg. Ze zijn gemiddeld ook meer tevreden met hun leven.[^our-world-data-tevredenheid]
+
+[^our-world-data-tevredenheid]: [Our World in Data: geluk en tevredenheid met het leven](https://ourworldindata.org/happiness-and-life-satisfaction)
 :::
 
 :::div
@@ -81,7 +83,7 @@ Een schuld weegt minder als het inkomen groeit. Als de economie stilstaat, dan m
 
 :::vak
 ### Armoede verslaan
-Honderden miljoenen mensen leven nog in extreme armoede. Herverdelen helpt, maar geen enkel land raakte ooit uit massale armoede zonder te groeien.
+Honderden miljoenen mensen leven wereldwijd nog in extreme armoede. Herverdelen helpt, maar geen enkel land raakte ooit uit massale armoede zonder te groeien.
 :::
 :::
 
@@ -124,7 +126,10 @@ Een smartphone vervangt een camera, een gps, een radio en een stapel kaarten. Ee
 ### Wie het zich kan permitteren, ruimt op
 De uitstoot van zwaveldioxide, de stof achter zure regen, daalde in Europa tussen 1990 en 2022 met ongeveer 80%, terwijl de economie groeide.[^our-world-data] Filters, zuivere brandstof en strenge regels kosten immers geld, en een rijk land kan dat makkelijker betalen.
 
+Bij plastic zie je hetzelfde. Het plastic dat in zee belandt, komt vooral uit landen met een middeninkomen, waar mensen al veel plastic gebruiken maar het afval nog niet overal wordt opgehaald en verwerkt.[^our-world-data-plastic] Rijke landen gebruiken per persoon meer plastic, maar kunnen een degelijke afvalverwerking betalen.
+
 [^our-world-data]: [Our World in Data: uitstoot van zwaveldioxide](https://ourworldindata.org/grapher/so-emissions-by-world-region-in-million-tonnes)
+[^our-world-data-plastic]: [Our World in Data: waar komt het plastic in de oceanen vandaan?](https://ourworldindata.org/ocean-plastics)
 :::
 
 :::vak
@@ -148,16 +153,16 @@ De Britse econome Kate Raworth tekent de economie als een donut. De binnenste ri
 
 [^doughnut-economics-action]: [Doughnut Economics Action Lab: wat is de donut?](https://doughnuteconomics.org/about-doughnut-economics)
 
-Maar de donut zegt niet hoe je er komt, of hoe je kiest als de twee ringen botsen. Mag een fabriek er komen die mensen uit de armoede haalt, maar ook vervuilt? Bij die afweging helpt een prijs op vervuiling wel, en de tekening niet. In een studie uit 2018 zat geen enkel van de ruim 150 onderzochte landen in de donut.[^o-neill-e]
+Maar de donut zegt niet hoe je er komt, hoe zeker de grenzen van de buitenste ring zijn, of hoe je kiest als de twee ringen botsen. Mag een fabriek er komen die mensen uit de armoede haalt, maar ook vervuilt? Bij die afweging helpt een prijs op vervuiling wel, en de tekening niet. In een studie uit 2018 zat geen enkel van de ruim 150 onderzochte landen in de donut.[^o-neill-e]
 
 [^o-neill-e]: [O'Neill e.a.: A good life for all within planetary boundaries (2018)](https://www.nature.com/articles/s41893-018-0021-4)
 
-Ook over groei blijft ze vaag. Volgens econoom Branko Milanovic moet de wereldeconomie verdrievoudigen om iedereen het middeninkomen van de rijke landen te geven, en gaat Raworth die rekensom uit de weg.[^branko-milanovic-recensie] De Leuvense econoom Erik Schokkaert deelt haar bezorgdheid, maar vindt dat ze een karikatuur van de economie bestrijdt.[^erik-schokkaert-ku]
+Ook over groei blijft ze vaag. Om iedereen het middeninkomen van de rijke landen te geven, moet de wereldeconomie verdrievoudigen, en die rekensom gaat Raworth uit de weg.[^branko-milanovic-recensie] Ook economen die haar bezorgdheid delen, vinden dat ze een karikatuur van de economie bestrijdt.[^erik-schokkaert-ku]
 
 [^branko-milanovic-recensie]: [Branko Milanovic: recensie van Doughnut Economics (2018)](https://www.globalpolicyjournal.com/blog/12/07/2018/book-review-doughnut-economics-seven-ways-think-21st-century-economist)
 [^erik-schokkaert-ku]: [Erik Schokkaert (KU Leuven): recensie van Doughnut Economics (2019)](https://www.ejpe.org/journal/article/view/412)
 
-Voorstanders antwoorden dat de donut een kompas is en geen model. **Onze mening:** het blijft een vaag concept dat weinig houvast biedt. Bijna iedereen is het eens met het doel, maar wie een beslissing moet nemen, weet na de donut nog altijd niet wat te doen.
+Voorstanders antwoorden dat de donut een kompas is en geen model. Naar onze mening blijft het een vaag concept dat weinig houvast biedt. Bijna iedereen is het eens met het doel, maar wie een beslissing moet nemen, weet na de donut nog altijd niet wat te doen.
 :::
 
 ## Waar het nog niet lukt {#waar-het-nog-niet-lukt}
@@ -185,6 +190,15 @@ De wereld haalt drie keer zo veel grondstoffen uit de grond als vijftig jaar gel
 :::
 :::
 
+### Raken grondstoffen op? {#grondstoffen}
+Al lang wordt voorspeld dat de grondstoffen opraken, en die voorspellingen kwamen zelden uit. In 1980 wedde de bioloog Paul Ehrlich met de econoom Julian Simon dat vijf metalen in tien jaar duurder zouden worden. Ze werden alle vijf goedkoper.[^our-world-data-weddenschap] Als een grondstof schaars wordt, dan stijgt de prijs, en dan gaan mensen er zuiniger mee om, zoeken ze een vervanger en boren ze nieuwe voorraden aan.
+
+[^our-world-data-weddenschap]: [Our World in Data: de weddenschap tussen Simon en Ehrlich](https://ourworldindata.org/simon-ehrlich-bet)
+
+Bij vervuiling ligt het anders. De klimaatmodellen van 1970 tot 2007 voorspelden de opwarming vrij goed: in een studie uit 2020 klopten 14 van de 17 onderzochte voorspellingen met de metingen, als je rekening houdt met hoeveel er echt is uitgestoten.[^hausfather-klimaatmodellen] Voor de atmosfeer bestaat er immers geen prijs die vanzelf stijgt als ze vol raakt. Die prijs komt er pas als iemand hem invoert (zie [externaliteiten](basis.html#externaliteiten)).
+
+[^hausfather-klimaatmodellen]: [Hausfather e.a.: Evaluating the performance of past climate model projections (2020)](https://doi.org/10.1029/2019GL085378)
+
 ## Is krimpen de oplossing? {#krimpen}
 {.lead}
 Sommigen vinden dat rijke landen bewust minder moeten produceren. Dat heet ontgroei. Het botst met verschillende [basisprincipes](inleiding.html#principes): vrijheid, en werken dat moet lonen.
@@ -195,7 +209,7 @@ Hickel en zijn medestanders willen sectoren afbouwen die ze minder nodig vinden,
 
 Ook als je het verder doordenkt, werkt krimp eigenlijk tegen zichzelf. Als de economie krimpt, dan dalen de inkomens en de belastingontvangsten, terwijl schulden en pensioenen blijven. Er is dan minder geld voor schone techniek, en kiezers haken af. Als alleen de rijke landen krimpen, dan verhuist een deel van de productie bovendien naar landen met minder strenge regels.
 
-Het wetenschappelijke bewijs is ook dun. De milieueconomen Savin en van den Bergh bekeken 561 studies met het woord "ontgroei" of "postgroei" in de titel. Bijna 90% bevatte geen eigen gegevens of rekenmodel, en was volgens hen eerder een mening dan een analyse.[^savin-den-bergh]
+Het wetenschappelijke bewijs is ook dun. Twee milieueconomen bekeken 561 studies met het woord "ontgroei" of "postgroei" in de titel. Bijna 90% bevatte geen eigen gegevens of rekenmodel, en was volgens hen eerder een mening dan een analyse.[^savin-den-bergh]
 
 [^savin-den-bergh]: [Savin en van den Bergh: No solid scientific basis for degrowth (2024)](https://cepr.org/voxeu/columns/no-solid-scientific-basis-degrowth)
 

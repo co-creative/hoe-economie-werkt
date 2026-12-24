@@ -1,6 +1,6 @@
 ---
 titel: Basis – Hoe economie werkt
-beschrijving: De basisprincipes van economie zijn eigenlijk eenvoudig. Zo goed als alles volgt uit drie principes: niets is gratis, handel maakt beide partijen rijker, en een prijs drukt uit wat schaars is.
+beschrijving: De basisprincipes van economie zijn eigenlijk eenvoudig. Zo goed als alles volgt uit drie principes: niets is gratis, handel maakt beide partijen rijker, en een prijs drukt uit wat schaars is. Effecten op anderen die niet in de prijs zitten, zoals milieuschade, noemen we "externaliteiten", en ook daarop heeft de economie een antwoord.
 js: ja
 kop: Basis
 menu: basis.html
@@ -142,10 +142,10 @@ Stel dat een stroomproducent 15.000 ton CO2 uitstoot, een cementfabriek 30.000 t
 De overheid kan dat doel op verschillende manieren halen:
 
 - **Iedereen maximaal 15.000 ton:** elk bedrijf mag nog hoogstens 15.000 ton uitstoten. De stroomproducent hoeft dan niets te doen, de cementfabriek moet 15.000 ton minder uitstoten en de luchtvaart 30.000 ton. Het meeste werk valt dus waar het het duurst is.
-- **Iedereen de helft:** elk bedrijf halveert zijn uitstoot: 7.500 ton minder bij stroom, 15.000 ton bij cement en 22.500 ton in de luchtvaart.
-- **Iedereen 15.000 ton minder:** elk bedrijf stoot 15.000 ton minder uit, hoe groot of klein het ook is. De stroomproducent stoot dan niets meer uit.
-- **De overheid kiest:** de overheid wijst zelf aan wie moet verminderen. Hier kiest ze de stroomproducent, die helemaal stopt met uitstoten, en de luchtvaart, die 30.000 ton minder uitstoot.
-- **Een prijs per ton:** wie uitstoot, betaalt per ton. Elk bedrijf kiest dan zelf of het minder uitstoot of de prijs betaalt.
+- **Iedereen moet zijn uitstoot halveren:** 7.500 ton minder bij stroom, 15.000 ton bij cement en 22.500 ton in de luchtvaart.
+- **Iedereen 15.000 ton minder:** elk bedrijf stoot 15.000 ton minder uit. De stroomproducent stoot dan niets meer uit.
+- **De overheid kiest:** de overheid wijst zelf aan wie hoeveel moet verminderen. In ons voorbeeld kiest ze de stroomproducent (15.000 ton minder) en de luchtvaart (30.000 ton minder).
+- **Een prijs per ton uitstoot:** wie uitstoot, betaalt per ton. Elk bedrijf kiest dan zelf of het minder uitstoot of de prijs betaalt.
 
 Ze halen allemaal het doel, maar de kost verschilt sterk.
 :::
@@ -176,7 +176,7 @@ Dat betekent niet dat de luchtvaart niets moet doen: ze betaalt mee, al geldt de
 [^europese-commissie-duurzame]: [Europese Commissie: duurzame vliegtuigbrandstof (ReFuelEU)](https://transport.ec.europa.eu/transport-modes/air/environment/refueleu-aviation_en)
 
 {div .note}
-**Waar de discussie over gaat** Veel economen, van links tot rechts, verkiezen een prijs op CO2 boven honderden aparte regels en subsidies, omdat de uitstoot dan daalt waar dat het goedkoopst is. Critici wijzen erop dat zo'n prijs zwaar weegt op lage inkomens en dat vervuilende productie naar landen zonder heffing kan verhuizen. Daarom geeft de EU de opbrengst deels terug en heft ze sinds 2026 ook een CO2-prijs aan de grens op onder meer staal en cement.[^europese-commissie-co2] Ook de overheid kan het trouwens mis hebben: de schade is moeilijk te meten en lobbygroepen proberen heffingen en subsidies in hun richting te duwen.
+**Is een prijs op CO2 beter dan regels?** Veel economen, van links tot rechts, verkiezen een prijs op CO2 boven honderden aparte regels en subsidies, omdat de uitstoot dan daalt waar dat het goedkoopst is. Critici wijzen erop dat zo'n prijs zwaar weegt op lage inkomens en dat vervuilende productie naar landen zonder heffing kan verhuizen. Daarom geeft de EU de opbrengst deels terug en heft ze sinds 2026 ook een CO2-prijs aan de grens op onder meer staal en cement.[^europese-commissie-co2] Ook de overheid kan het trouwens mis hebben: de schade is moeilijk te meten en lobbygroepen proberen heffingen en subsidies in hun richting te duwen.
 
 [^europese-commissie-co2]: [Europese Commissie: CO2-heffing aan de grens (CBAM)](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en)
 
@@ -221,7 +221,7 @@ Banken bewaren spaargeld en geven leningen. Op de tekening lijkt het alsof ze he
 :::
 :::
 
-### Waarom niet alles op de tekening staat
+### Niet alles staat op de tekening
 Als we elke geldstroom zouden tekenen, dan zag je door de pijlen de kringloop niet meer. We tonen dus alleen enkele grote stromen, genoeg om het idee te begrijpen. De andere bestaan natuurlijk ook, en sommige zijn even belangrijk. Dit staat er bijvoorbeeld niet op:
 
 - De overheid betaalt ook lonen, onder meer aan leerkrachten en politieagenten, en ze koopt bij bedrijven. Als ze meer uitgeeft dan ze binnenkrijgt, dan leent ze het verschil.

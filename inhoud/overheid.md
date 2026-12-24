@@ -46,7 +46,7 @@ De markt ging open omdat een monopolie geen klanten verliest als het duur of tra
 
 De meeste Europese regels splitsen daarom het net van de dienst. De kabels en de sporen blijven een monopolie, met een toezichthouder die de prijs bewaakt. Wie er stroom over verkoopt of treinen op laat rijden, kan wel concurreren.
 
-Sommige diensten levert de markt ook dan niet. Een bus naar een klein dorp brengt nooit genoeg op. Als je die toch wilt, dan moet de overheid ervoor betalen. Ze kan dat zelf doen, of de rit uitbesteden aan wie hem het best en het goedkoopst rijdt.
+Sommige diensten levert de markt ook dan niet. Een bus naar een klein dorp brengt nooit genoeg op. Als je die toch wilt, dan moet de overheid (en bijgevolg iedereen die belastingen betaalt) ervoor betalen. Ze kan dat zelf doen, of de rit uitbesteden aan wie hem het best en het goedkoopst rijdt.
 
 ### Het verschilt per sector
 :::raster .rijen
@@ -72,7 +72,11 @@ Je kunt je leverancier kiezen, maar een groot deel van je factuur bestaat uit ne
 
 :::vak
 ### Post: de markt veranderde zelf
-Er worden steeds minder brieven en steeds meer pakjes verstuurd. Bij pakjes is er veel concurrentie. Een brief bezorgen op een afgelegen adres blijft duur, dus daarvoor legt de overheid een minimumdienst op.
+Er worden steeds minder brieven en steeds meer pakjes verstuurd. Bij pakjes is er veel concurrentie. Een brief bezorgen op een afgelegen adres blijft duur, dus daarvoor legt de overheid een minimumdienst op. Daar heeft elk postbedrijf last van, wie ook de eigenaar is. Een aandeel van bpost, dat voor meer dan de helft van de Belgische staat is, kostte 14,50 euro bij de beursgang in 2013[^bpost-beursgang] en eind 2026 nog ongeveer 1 euro.[^trivano-koers-bpost] Het private PostNL vroeg de Nederlandse overheid in 2025 om 68 miljoen euro steun, omdat het brieven bezorgen er verlies maakt.[^cbb-postnl-steun]
+
+[^bpost-beursgang]: [bpost: prijs en resultaat van de beursgang (2013)](https://press.bpost.be/final-price-and-results-of-the-ipo)
+[^trivano-koers-bpost]: [Trivano: koers van het aandeel bpost](https://www.trivano.com/aandeel/bpost.16566.koers)
+[^cbb-postnl-steun]: [College van Beroep voor het bedrijfsleven: PostNL krijgt geen voorschot voor kosten postbezorging (2025)](https://www.rechtspraak.nl/organisatie-en-contact/organisatie/college-van-beroep-voor-het-bedrijfsleven/nieuws/2025/09/postnl-krijgt-geen-voorschot-voor-kosten-postbezorging)
 :::
 
 :::vak
@@ -83,8 +87,14 @@ In een groot Frans experiment hielp de publieke dienst per begeleide werkzoekend
 :::
 :::
 
-:::kader kop="Waar de discussie over gaat"
-Voorstanders wijzen op lagere prijzen en nieuwe diensten. Critici zeggen dat private bedrijven de winstgevende stukken nemen en de rest aan de belastingbetaler laten. Beide komen voor. Wie eigenaar is, telt vaak minder dan de vraag of er echte concurrentie is, en een sterke toezichthouder.
+:::kader kop="Wat moet de overheid zelf doen?"
+Als een markt echt vrij is, dan heeft de overheid daar geen eigen bedrijf nodig: bedrijven concurreren om klanten, en de markt levert al wat mensen willen, tegen de laagste kost (zie [Wat is een vrije markt?](systemen.html#wat-is-een-vrije-markt)). Een overheidsbedrijf heeft er zelfs een nadeel, omdat de belastingbetaler het verlies bijpast en omdat de staat tegelijk eigenaar is en de regels maakt.
+
+Wat de markt niet levert, is een andere vraag. Een bus naar een klein dorp brengt nooit genoeg op, wie hem ook rijdt. Critici zeggen dat private bedrijven de winstgevende stukken nemen en de rest aan de belastingbetaler laten. Dat klopt, en het is ook expliciet de bedoeling.
+
+Of die bus er dan toch moet komen, is vervolgens een keuze: hoeveel is hij ons waard, en wat kunnen we met dat geld dan niet meer doen? Een vaste bus is ook niet de enige manier. De overheid kan een belbus laten rijden die alleen komt als iemand hem vraagt, de inwoners (afhankelijk van hun inkomen) zelf een bedrag geven voor hun verplaatsingen, of het aantrekkelijker maken om dichter bij de stad te wonen. En als de bus er dan toch komt, dan hoeft de overheid hem nog niet zelf te rijden: ze kan de rit ook kopen bij wie hem het goedkoopst rijdt.
+
+Een eigen overheidsbedrijf blijft vooral zinvol waar concurrentie niet kan, zoals bij het spoornet of het hoogspanningsnet.
 
 Hoe het in België ging, lees je bij [Overheidsbedrijven in België](belgie.html#overheidsbedrijven).
 :::
@@ -164,14 +174,12 @@ Iemand moet elk jaar schatten wat een bedrijf, een schilderij of een stuk grond 
 :::raster .rijen
 :::vak
 ### Dezelfde regels voor iedereen
-De allerrijksten kunnen hun winst in een holding laten staan, een vennootschap die hun aandelen bezit. Zo betalen ze in verhouding soms minder dan een gewone werknemer. Econoom Gabriel Zucman stelt daarom een minimumbelasting van 2% per jaar voor op vermogens boven 100 miljoen euro, of boven een miljard dollar wereldwijd.[^gabriel-zucman-minimumbelasting]
-
-[^gabriel-zucman-minimumbelasting]: [Gabriel Zucman: minimumbelasting voor miljardairs](https://gabriel-zucman.eu/files/report-g20.pdf)
+De allerrijksten laten hun winst vaak in een holding staan, een vennootschap die hun aandelen bezit. Daar is op zich niets mis mee: het geld blijft geïnvesteerd, en wie het er voor zichzelf uithaalt, betaalt er alsnog belasting op. Het wordt een achterpoortje als iemand van dat geld leeft zonder het ooit uit te keren, bijvoorbeeld door de vennootschap zijn privé-uitgaven te laten betalen of door te lenen met de aandelen als onderpand. Dan betaalt hij in verhouding minder dan een gewone werknemer.
 :::
 
 :::vak
 ### Macht is niet te koop
-Met een heel groot vermogen kun je media kopen, partijen steunen en lobbyisten betalen. Dat iemand rijk wordt, is geen probleem, maar het wordt er wel een als hij daarmee de regels naar zijn hand zet.
+Met een heel groot vermogen kun je media kopen, politieke partijen steunen en lobbyisten betalen. Dat iemand rijk wordt, is geen probleem, maar het wordt er wel een als hij daarmee de regels naar zijn hand zet.
 :::
 
 :::vak
@@ -188,14 +196,21 @@ Toen Noorwegen zijn vermogensbelasting in 2022 optrok tot 1,1%, verhuisden in da
 
 Zwitserland heft zelf al sinds 1840 een vermogensbelasting, en is een van de rijkste landen ter wereld. Daar staat tegenover dat het de winst op aandelen van particulieren nauwelijks belast. Het gaat dus om de som van alle belastingen op vermogen.
 
-Ook de opbrengst is onzeker. Saez en Zucman voorspelden voor de Verenigde Staten een grote opbrengst, maar Larry Summers en Natasha Sarin rekenden voor dat die door ontwijking veel kleiner zou zijn.[^summers-sarin-wealth]
+Ook de opbrengst is onzeker. Voorstanders voorspelden voor de Verenigde Staten een grote opbrengst, maar andere economen rekenden voor dat die door ontwijking veel kleiner zou zijn.[^summers-sarin-wealth]
 
 [^summers-sarin-wealth]: [Summers en Sarin: A wealth tax presents a revenue estimation puzzle (2019)](https://www.hks.harvard.edu/centers/mrcbg/programs/growthpolicy/wealth-tax-presents-revenue-estimation-puzzle)
 
 :::kader kop="Onze conclusie"
 Twee problemen zijn echt: achterpoortjes voor de allerrijksten, en geld dat macht koopt. Een jaarlijkse belasting op alle vermogen lost ze niet gericht op, en raakt ook wie spaart, onderneemt en risico neemt.
 
-Pak daarom de oorzaak aan. Belast inkomen dat in een holding blijft staan zoals ander inkomen. En bescherm de democratie rechtstreeks, met strenge regels voor partijfinanciering, lobbywerk en mediabezit.
+Pak daarom de oorzaak aan. Winst die in een holding geïnvesteerd blijft, hoeft niet belast te worden zoals loon, maar wie ervan leeft, moet erop betalen. Daarvoor volstaan duidelijke regels over wat een uitgave van het bedrijf is en wat een privé-uitgave.
+
+Veel achterpoortjes bestaan ook omdat kapitaal makkelijk naar een ander land verhuist en de regels overal anders zijn. Eén land kan daar alleen weinig aan veranderen, en afspraken tussen landen wel: meer dan honderd landen wisselen al automatisch gegevens over bankrekeningen uit,[^oeso-uitwisseling-bankgegevens] en in de EU betalen grote multinationals sinds 2024 minstens 15% belasting op hun winst.[^europese-commissie-minimumbelasting]
+
+[^oeso-uitwisseling-bankgegevens]: [OESO: automatische uitwisseling van gegevens over bankrekeningen, stand van zaken (2025)](https://www.oecd.org/en/publications/peer-review-of-the-automatic-exchange-of-financial-account-information-2025-update_bbf150e4-en.html)
+[^europese-commissie-minimumbelasting]: [Europese Commissie: minimumbelasting voor grote bedrijven](https://taxation-customs.ec.europa.eu/taxation/business-taxation/minimum-corporate-taxation_en)
+
+Bescherm daarnaast de democratie rechtstreeks, met strenge regels voor partijfinanciering, lobbywerk en mediabezit.
 
 Als er toch een vermogensbelasting komt, dan beperken een hoge drempel, weinig uitzonderingen en afspraken tussen landen de schade.
 :::
@@ -237,4 +252,4 @@ Ook de overheid kan meer uitgeven. De Britse econoom John Maynard Keynes pleitte
 Niet elke crisis is dezelfde. Als mensen te weinig kopen, dan helpt extra geld. Maar als er te weinig gemaakt wordt, bijvoorbeeld omdat energie schaars en duur is, dan jaagt extra geld vooral de prijzen op.
 
 {div .note}
-**Waar de discussie over gaat** Dat de overheid in een zware crisis mag lenen, betwist bijna niemand. De discussie gaat over hoeveel, en over wat er daarna gebeurt. Critici wijzen erop dat steun vaak te laat komt en moeilijk weer verdwijnt, zodat de schuld na elke crisis een stap hoger ligt. Voorstanders antwoorden dat te vroeg besparen een recessie langer maakt, en dat ook dat de schuld doet stijgen.
+**Hoeveel mag de overheid lenen in een crisis?** Dat de overheid in een zware crisis mag lenen, betwist bijna niemand. De discussie gaat over hoeveel, en over wat er daarna gebeurt. Critici wijzen erop dat steun vaak te laat komt en moeilijk weer verdwijnt, zodat de schuld na elke crisis een stap hoger ligt. Voorstanders antwoorden dat te vroeg besparen een recessie langer maakt, en dat ook dat de schuld doet stijgen.

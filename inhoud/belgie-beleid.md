@@ -1,6 +1,6 @@
 ---
 titel: België: beleid en keuzes – Hoe economie werkt
-beschrijving: Zeven Belgische maatregelen met een goede bedoeling en een neveneffect, en de keuzes die België nog moet maken.
+beschrijving: Acht Belgische maatregelen met een goede bedoeling en een neveneffect, de keuzes die België nog moet maken, en hoe de belastingen omlaag kunnen.
 js: ja
 kop-html: html/belgie-beleid-kop.html
 kop-html-na-js: ja
@@ -15,7 +15,7 @@ volgend-tekst: Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
 sjabloon: deel
 ---
 
-## Zeven voorbeelden van beleid {#voorbeelden kort="Zeven voorbeelden"}
+## Acht voorbeelden van beleid {#voorbeelden kort="Acht voorbeelden"}
 {.lead}
 Elk van deze maatregelen had een goede bedoeling, maar ook een neveneffect. Telkens zie je met welk [basisprincipe](inleiding.html#principes) ze botst, en wat volgens ons een beter alternatief is. Ook dat heeft nadelen.
 
@@ -105,6 +105,22 @@ Wie in 2006 zonnepanelen legde, kreeg 20 jaar lang 450 euro per megawattuur, ver
 :::
 
 :::vak
+### Premies voor elektrische wagens en koelkasten
+{.botst}
+Botst met: Niets is gratis
+
+In 2024 gaf Vlaanderen 5.000 euro aan wie een nieuwe elektrische wagen van minder dan 40.000 euro kocht. Er was 26 miljoen euro voorzien, maar de rekening liep op tot 72,8 miljoen, en in november 2024 werd de premie vroeger dan gepland stopgezet.[^vrt-nws-einde-premie] [^ev-olution-premie] In 2025 kreeg een op de drie Vlaamse gezinnen recht op een kortingsbon van 250 euro voor een zuinige koelkast, wasmachine of droogkast, de "frigobon".[^vrt-nws-kortingsbon] Daarvoor was 4 miljoen euro voorzien, in oktober stond de teller al op 12,5 miljoen, en ook die bon werd afgeschaft.[^vrt-nws-frigobon] Zo'n premie gaat ook naar wie de wagen of de koelkast toch al zou kopen, en niemand weet vooraf hoeveel mensen ze aanvragen.
+
+[^vrt-nws-einde-premie]: [VRT NWS: na vandaag geen premie meer voor een elektrische auto in Vlaanderen (2024)](https://www.vrt.be/vrtnws/nl/2024/11/22/einde-premie-elektrische-auto/)
+[^ev-olution-premie]: [EV-olution: de Vlaamse premie voor elektrische wagens kostte 72,8 miljoen euro (2025)](https://www.ev-olution.be/2025/02/21/vlaamse-ev-premie-kost-met-e-728-miljoen-bijna-3x-meer-dan-begroot/)
+[^vrt-nws-kortingsbon]: [VRT NWS: een op de drie Vlaamse huishoudens heeft recht op een kortingsbon van 250 euro (2024)](https://www.vrt.be/vrtnws/nl/2024/12/23/kortingsbon-energiezuinige-toestellen-melissa-depraetere/)
+[^vrt-nws-frigobon]: [VRT NWS: de "frigobon" kost drie keer meer dan gepland (2025)](https://www.vrt.be/vrtnws/nl/2025/10/28/frigobon-kostte-dit-jaar-al-12-5-miljoen-euro/)
+
+{.altm}
+**Alternatief:** Een prijs op CO₂ maakt een zuinige wagen of koelkast vanzelf aantrekkelijker, zonder dat de overheid moet raden hoeveel mensen een premie aanvragen. Wie het moeilijk heeft, help je beter met geld dan met een bon voor één soort aankoop. Als er toch een premie komt, dan hoort daar een vast budget bij dat niet overschreden wordt. Een prijs op CO₂ maakt rijden en verwarmen wel duurder voor wie niet meteen kan overschakelen.
+:::
+
+:::vak
 ### Strenge ontslagbescherming
 {.botst}
 Botst met: Gelijke kansen
@@ -186,3 +202,82 @@ Over het doel zijn de meeste partijen het eens: er moeten meer mensen aan het we
 <small>Onze mening</small>We zouden aanvaarden dat de zorg door de vergrijzing duurder wordt, maar elke extra euro koppelen aan wat hij oplevert. Dat kan door minder te betalen per prestatie en meer voor resultaat en kwaliteit, door meer zorg dicht bij huis te organiseren in plaats van in het dure ziekenhuis, en door te investeren in preventie die later kosten bespaart. De groei van het zorgbudget volgt dan de vergrijzing, en niet het aantal onderzoeken en behandelingen. Het nadeel is dat resultaat en kwaliteit moeilijker te meten zijn dan prestaties, dat een ziekenhuis met minder zieke patiënten makkelijker goede cijfers haalt, en dat artsen en ziekenhuizen die vandaag per prestatie betaald worden, inkomsten verliezen.
 :::
 :::
+
+## De vicieuze cirkel doorbreken {#cirkel-doorbreken kort="De cirkel doorbreken"}
+{.lead}
+Hoge lasten op arbeid houden mensen aan de kant, en omdat er te weinig mensen werken, blijven de lasten hoog. Dat is de [vicieuze cirkel](belgie.html#cirkel) uit het begin van dit deel. Wie de belastingen wil verlagen, moet die cirkel ergens doorbreken.
+
+### Eerst de rekensom
+België int 42,1% van het bbp aan belastingen en bijdragen, en geeft 54% uit. Na de andere inkomsten van de overheid blijft er een [tekort](belgie-begroting.html#tekort-en-schuld) van 5,2% over. De eerste besparingen dienen dus om minder te lenen, en nog niet om de belastingen te verlagen.
+
+Intussen stijgen twee rekeningen vanzelf. De rente op de schuld gaat van 14 miljard euro in 2025 naar 27,5 miljard in 2031, en de sociale uitgaven stijgen door de vergrijzing van 25,7% van het bbp naar 27,2% in 2050 (zie [Het sneeuwbaleffect](belgie-begroting.html#schuld) en [Pensioenen en zorg](belgie-begroting.html#pensioenen-en-zorg)).
+
+De totale belastingdruk kan dus alleen blijvend dalen als de overheid minder uitgeeft of als er meer mensen werken. Belastingen verschuiven, van arbeid naar iets anders, verlaagt de last op werk, maar niet het totaal.
+
+### Wat we zouden doen
+Hieronder staat wat er volgens ons uit de [basisprincipes](inleiding.html#principes) volgt.
+
+:::raster .rijen
+:::vak
+### De arbeidsmarkt
+Van de 20- tot 64-jarigen werkt 72,8%, tegenover 76,1% gemiddeld in de EU. Elke extra werkende betaalt bijdragen en heeft geen uitkering nodig, zodat de rekening aan twee kanten verbetert. Daarvoor moet werken meer opleveren dan een uitkering, moet eenvoudig werk goedkoper worden voor de werkgever, en moeten langdurig zieken sneller weer aan de slag kunnen (zie [Te weinig mensen aan het werk](belgie.html#te-weinig-mensen-aan-het-werk)).
+:::
+
+:::vak
+### Een fiscale hervorming
+Elke aftrekpost en elke uitzondering maakt het tarief voor alle anderen hoger. Als je ze schrapt, dan kan het tarief op arbeid omlaag zonder dat de overheid minder ontvangt. De OESO raadt België aan om de lasten verder van arbeid weg te schuiven en uitzonderingen te schrappen die hun doel niet bereiken.[^oeso-economic-survey] Dat verlaagt de totale druk niet, maar het doorbreekt de cirkel wel op de plaats waar hij begint. Het volgt ook uit het principe van dezelfde regels voor iedereen: wie evenveel verdient, betaalt evenveel belasting, of dat loon nu in geld komt of in een [bedrijfswagen](#voorbeelden).
+:::
+
+:::vak
+### Kerntaken en subsidies
+De overheid hoeft niet alles zelf te doen of te betalen (zie [Wat moet de overheid zelf doen?](overheid.html#overheidsbedrijven)). De Nationale Bank vraagt meer voorrang voor de kerntaken, en noemt drie posten om eerst te bekijken: de subsidies, het aantal mensen dat voor de overheid werkt, en de gezondheidszorg.[^nationale-bank-verslag-2025] De subsidies aan ondernemingen liggen in België opvallend hoger dan in de buurlanden, en zijn in verhouding tot het bbp meer dan verdubbeld sinds 2000. Een deel gaat naar overheidsbedrijven, en een ander deel compenseert de hoge lasten op arbeid. Als die lasten zelf dalen, dan is dat deel niet meer nodig.
+
+Voor verenigingen en vzw's die subsidies krijgen, geldt dezelfde vraag: is dit een taak voor de overheid, en levert het geld op wat ervan verwacht werd? Volgens de Nationale Bank worden subsidies meestal gewoon verlengd, en is een brede evaluatie nodig. Niets is gratis: elke subsidie wordt betaald door iemand die ze niet krijgt. Daarom hoort elke subsidie een einddatum te hebben, en wordt ze alleen verlengd als is aangetoond dat ze werkt.
+:::
+
+:::vak
+### De staatsstructuur
+De federale overheid, de gewesten en de gemeenschappen geven elk geld uit, maar de gewesten en gemeenschappen krijgen een groot deel van hun middelen als dotatie van de federale overheid. Wie geld uitgeeft dat een ander moet innen, heeft minder reden om zuinig te zijn. De OESO vraagt daarom een akkoord met een bindend plafond voor de uitgaven van elke overheid.[^oeso-economic-survey]
+
+Een model met eigen fiscale verantwoordelijkheid gaat verder: elke deelstaat int dan zelf belastingen voor wat hij uitgeeft, en de kiezers zien wat het beleid van hun eigen regering kost. Wie beslist, draagt dan ook de rekening. Een gewest dat vandaag meer ontvangt dan het bijdraagt, krijgt zo de verantwoordelijkheid voor zijn eigen beleid en ook de opbrengst ervan: als er meer mensen werken, dan blijft dat geld in het gewest. Bevoegdheden verschuiven bespaart op zich niets. De winst komt van overheden die zuiniger worden omdat ze hun eigen rekening betalen.
+:::
+:::
+
+[^oeso-economic-survey]: [OESO: Economic Survey België 2026](https://www.oecd.org/en/publications/2026/11/oecd-economic-surveys-belgium-2026_3844d138.html)
+[^nationale-bank-verslag-2025]: [Nationale Bank van België: Verslag 2025](https://www.nbb.be/doc/ts/publications/nbbreport/2025/nl/t1/verslag2025_ti_volledig.pdf)
+
+### Pensioenen: zelf sparen, met een vangnet
+Ruim de helft van alle overheidsuitgaven gaat naar sociale bescherming en gezondheidszorg, en de pensioenen alleen kosten 11,3% van het bbp. Wie wil besparen zonder daaraan te raken, heeft nog maar de helft van de begroting om in te zoeken. Binnen het bestaande systeem zijn er maar twee mogelijkheden: mensen werken langer, of ze krijgen een lager pensioen (zie onze mening bij [Pensioenen](#meningen)).
+
+Naar onze mening is er een grondiger weg, namelijk stap voor stap overschakelen van [omslag naar kapitalisatie](belgie-begroting.html#omslag-of-kapitalisatie). Iedereen die werkt, spaart dan verplicht een deel van zijn loon op een eigen pensioenrekening. Pensioenfondsen concurreren om dat geld te beheren, maar binnen regels: ze moeten iedereen aanvaarden, hun kosten zijn begrensd, en wie niet kiest, komt in een goedkoop standaardfonds terecht. Voor wie echt niet genoeg kan sparen, door ziekte, een handicap of een loopbaan met lage lonen, blijft er een minimumpensioen dat uit belastingen betaald wordt.
+
+Zweden werkt al zo voor een deel van het pensioen. Van de pensioenbijdrage van 18,5% gaat 2,5 procentpunt naar een eigen rekening, die je belegt in fondsen naar keuze. Wie niet kiest, komt in het fonds van de staat terecht.[^zweedse-regering-pensioen]
+
+Het sparen kan ook al in de kindertijd beginnen. Een deel van de kinderbijslag kan tot 18 jaar naar een pensioenrekening op naam van het kind gaan, zodat het geld tientallen jaren kan aangroeien. Duitsland bereidt iets gelijkaardigs voor: de overheid wil daar voor elk schoolgaand kind van 6 tot 18 jaar 10 euro per maand op een pensioenrekening storten.[^duitsland-fruehstart-rente] In België is de kinderbijslag een bevoegdheid van de gemeenschappen, zodat de federale regering dat niet alleen kan beslissen.
+
+Dit helpt de cirkel meteen op één punt: een bijdrage die op je eigen rekening komt, is loon dat je later krijgt, en weegt dus minder op de keuze om te werken dan een belasting. Het past ook bij het principe van vrijheid, want het geld is van jou en je kiest zelf hoe het belegd wordt. Niets is gratis, en dit dus ook niet: tijdens de overstap betaalt één generatie de pensioenen van vandaag en spaart ze tegelijk voor zichzelf (zie [Waarom niet gewoon overstappen?](belgie-begroting.html#omslag-of-kapitalisatie)). Daarom begin je best vroeg en met een klein deel van de bijdrage, dat elk jaar groeit.
+
+[^zweedse-regering-pensioen]: [Zweedse regering: The Swedish pension system in brief (2026)](https://government.se/contentassets/c40b1026b5f64cba929445d37d0b3f12/the-swedish-pension-system-in-brief-May-2026.pdf)
+[^duitsland-fruehstart-rente]: [Duits ministerie van Financiën: vragen en antwoorden over de Frühstart-Rente](https://www.bundesfinanzministerium.de/Content/DE/FAQ/fruehstart-rente.html)
+
+:::kader kop="Een maatregel waar links en rechts achter kunnen staan"
+Sommige maatregelen verlagen de uitgaven en helpen tegelijk de mensen om wie het gaat. Langdurig zieken en mensen met een beperking weer aan het werk helpen is daar een voorbeeld van.
+
+Er is veel ruimte: in 2024 werkte 45% van de Belgen met een handicap, tegenover 78% van de anderen. Dat verschil van 33 procentpunten is groter dan het Europese gemiddelde van 24, en groter dan in Frankrijk, Nederland en Duitsland.[^statbel-werk-handicap]
+
+Het werkt alleen als iedereen er belang bij heeft:
+
+- **De werkgever** investeert in aangepast werk en in een goede terugkeer na ziekte, en krijgt daarvoor een korting op de sociale bijdragen. Wie het niet doet, betaalt mee aan de uitkering. In Nederland betaalt de werkgever het loon bij ziekte tot twee jaar door. België zette in 2026 een eerste stap: grotere werkgevers betalen 30% van de uitkering in de tweede en derde maand van de ziekte.[^securex-solidariteitsbijdrage]
+- **Bedrijven** maken plaats voor mensen die blind of doof zijn of een rolstoel gebruiken, met steun voor de aanpassingen die daarvoor nodig zijn.
+- **Wie ziek is of een beperking heeft**, krijgt dezelfde begeleiding, dezelfde kansen en dezelfde plichten als elke andere werkzoekende, met een gewone job als doel waar dat kan.
+
+Een werkgever die alleen het risico draagt, wordt voorzichtiger om iemand met een zwakke gezondheid aan te nemen. Daarom horen de korting en de steun er vanaf het begin bij. Zo krijgt iedereen een gelijke kans op een job, en loont het voor de werknemer en voor de werkgever om die kans te grijpen.
+
+Wie rechts stemt, ziet zieken die sneller weer aan het werk zijn, met minder uitkeringen en meer bijdragen. Wie links stemt, ziet mensen die een kans krijgen, weer een inkomen en collega's hebben, en werkgevers die voor hun verantwoordelijkheid geplaatst worden.
+
+[^statbel-werk-handicap]: [Statbel: werk en handicap, cijfers bij de Internationale Dag van Personen met een Handicap](https://statbel.fgov.be/en/news/3-december-international-day-persons-disabilities)
+[^securex-solidariteitsbijdrage]: [Securex: de werkgever betaalt een solidariteitsbijdrage voor langdurig arbeidsongeschikte werknemers](https://www.securex.be/nl/lex4you/werkgever/nieuws/werkgever-betaalt-solidariteitsbijdrage-voor-langdurig-arbeidsongeschikte-werknemers)
+:::
+
+### In welke volgorde?
+De maatregelen hebben elkaar nodig. Als je alleen de lasten verlaagt, dan stijgt het tekort. Als je alleen bespaart, dan blijft werk te duur en blijven mensen aan de kant. Als je beide tegelijk doet, dan werkt de cirkel in de andere richting: meer mensen werken, er zijn minder uitkeringen en meer bijdragen, en de lasten kunnen verder omlaag. Dat duurt jaren, en hoe later we beginnen, hoe zwaarder de rekening van de rente en de vergrijzing intussen wordt.

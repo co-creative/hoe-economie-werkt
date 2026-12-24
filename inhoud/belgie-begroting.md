@@ -9,7 +9,7 @@ tabs: ja
 volgend: belgie-beleid.html
 volgend-titel: Beleid en keuzes
 volgend-label: Verder over België
-volgend-tekst: Zeven Belgische maatregelen met een goede bedoeling en een neveneffect, en de keuzes die België nog moet maken.
+volgend-tekst: Acht Belgische maatregelen met een goede bedoeling en een neveneffect, de keuzes die België nog moet maken, en hoe de belastingen omlaag kunnen.
 sjabloon: deel
 ---
 

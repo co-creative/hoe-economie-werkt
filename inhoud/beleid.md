@@ -33,7 +33,7 @@ Bij beleid gebeurt dat voortdurend. Een subsidie die een fabriek openhoudt, redt
 :::
 
 {style=margin-top:32px}
-Hoe dat in de praktijk uitpakt, zie je bij [zeven Belgische voorbeelden](belgie-beleid.html#voorbeelden), van de woonbonus tot de dienstencheques.
+Hoe dat in de praktijk uitpakt, zie je bij [acht Belgische voorbeelden](belgie-beleid.html#voorbeelden), van de woonbonus tot de dienstencheques.
 
 Beleid kan ook goed uitpakken. De strenge regels tegen zure regen pakten de schade zelf aan, en het resultaat was te meten: de uitstoot daalde in Europa sinds 1990 met ongeveer 80% (zie [Groei en de planeet](groei.html#groei-en-de-planeet)).[^our-world-data]
 
@@ -52,7 +52,7 @@ Stel dat 100 gezinnen een woning zoeken en er 90 woningen zijn. Als je 20 van di
 
 :::vak
 ### Niets is gratis
-Een dak of een ketel kost evenveel bij een lage huur, dus iemand anders betaalt mee. Goedkope publieke woningen kunnen ook private bouw verdringen. In een Amerikaanse studie van Sinai en Waldfogel kwamen drie gesubsidieerde woningen in de plaats van ongeveer twee private, zodat er per drie nieuwe woningen maar één bijkwam. Waar de vraag naar zulke woningen groot was, was dat minder.[^sinai-waldfogel-verdringen]
+Een dak of een ketel kost evenveel bij een lage huur, dus iemand anders betaalt mee. Goedkope publieke woningen kunnen ook private bouw verdringen. In een Amerikaanse studie kwamen drie gesubsidieerde woningen in de plaats van ongeveer twee private, zodat er per drie nieuwe woningen maar één bijkwam. Waar de vraag naar zulke woningen groot was, was dat minder.[^sinai-waldfogel-verdringen]
 
 [^sinai-waldfogel-verdringen]: [Sinai en Waldfogel: verdringen sociale woningen private woningen? (2002)](https://www.nber.org/papers/w8709)
 :::
@@ -175,10 +175,23 @@ Zonder regels voor veiligheid, gezondheid en milieu draait de samenleving op voo
 {.lead}
 Markten falen soms, en dan kan de overheid ingrijpen. Maar ook politici en ambtenaren zijn mensen met eigen belangen. Economen noemen de studie daarvan public choice. James Buchanan kreeg er in 1986 de Nobelprijs voor.
 
+### Waarom markten falen
+Een markt faalt meestal om een van vier redenen, en bij elke reden hoort een andere ingreep.
+
+- **Er is te weinig concurrentie.** Eén bedrijf of een kartel bepaalt de prijs. Dan helpt een toezichthouder die de markt weer openmaakt (zie [Ongeremd kapitalisme](systemen.html#ongeremd-kapitalisme)).
+- **De prijs is onvolledig.** De schade voor anderen zit er niet in, en dus wordt er te veel van gemaakt. Dan helpt het om die schade een prijs te geven (zie [externaliteiten](basis.html#externaliteiten)).
+- **Je kunt niemand uitsluiten.** Van een dijk of van defensie geniet ook wie er niet voor betaalt, en dus biedt geen bedrijf ze aan. Dan betaalt de overheid ze met belastingen (zie [Vier taken van de overheid](overheid.html#vier-taken-van-de-overheid)).
+- **De koper weet minder dan de verkoper.** Bij een tweedehandswagen, een lening of een medische behandeling kun je de kwaliteit moeilijk zelf beoordelen. Dan helpen regels over informatie, waarborg en erkenning.
+
+In de eerste twee gevallen is de markt eigenlijk niet echt vrij, of is niet vastgelegd wie voor de schade betaalt. De overheid grijpt dus best in bij de oorzaak, en laat de markt verder haar werk doen: ze herstelt de markt in plaats van haar te vervangen.
+
+### Waarom de overheid faalt
+De overheid die ingrijpt, heeft ook haar eigen zwakke punten.
+
 :::raster
 :::vak
 ### Kleine groepen winnen van grote
-Een subsidie van 50 miljoen euro voor een sector met duizend bedrijven levert elk bedrijf 50.000 euro op. Elke inwoner betaalt er ongeveer 4 euro voor. De bedrijven hebben alle reden om te lobbyen, de inwoners merken het nauwelijks. De Amerikaanse econoom Mancur Olson beschreef dat in 1965.
+Stel dat België 50 miljoen euro subsidie geeft aan een sector met duizend bedrijven. Elk bedrijf krijgt dan 50.000 euro, en elk van de bijna 12 miljoen inwoners betaalt er ongeveer 4 euro voor. De bedrijven hebben alle reden om te lobbyen, de inwoners merken het nauwelijks. De Amerikaanse econoom Mancur Olson beschreef dat in 1965 in zijn boek "The Logic of Collective Action".
 :::
 
 :::vak
@@ -198,7 +211,7 @@ Een overheidsdienst heeft geen winst of verlies die toont of hij goed werkt. Een
 :::
 
 ### Wat helpt
-Het helpt om instellingen te hebben die niet van verkiezingen afhangen, zoals een onafhankelijke centrale bank, een rekenkamer of een planbureau. Ook een einddatum helpt, zodat een subsidie niet vanzelf blijft bestaan. En ten slotte moet het duidelijk zijn wie wat krijgt, en wie erom gevraagd heeft.
+Het helpt in de eerste plaats om niet te snel in te grijpen. Een subsidie of een nieuwe regel is alleen zinvol als de markt echt faalt, en als de ingreep meer oplevert dan hij kost. Het helpt ook om instellingen te hebben die niet van verkiezingen afhangen, zoals een onafhankelijke centrale bank, een rekenkamer of een planbureau. Ook een einddatum helpt, zodat een subsidie niet vanzelf blijft bestaan. En ten slotte moet het duidelijk zijn wie wat krijgt, en wie erom gevraagd heeft.
 
 {div .note}
 **Markt of overheid?** Het is verleidelijk om een perfecte overheid te vergelijken met een gebrekkige markt, of omgekeerd. In werkelijkheid zijn het allebei onvolmaakte oplossingen, en welke het beter doet, verschilt van geval tot geval.

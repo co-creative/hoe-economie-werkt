@@ -20,7 +20,7 @@ Veel Belgische problemen hangen samen. Economen beschrijven ze als een vicieuze 
 
 :::html bestand=html/belgie-1.html
 
-## Rijk en vrij gelijk {#welvaart}
+## Rijk, en veel herverdeling {#welvaart}
 {.lead}
 Het bbp per inwoner is in België vandaag bijna vijf keer zo hoog als in 1950. Dat is gemiddeld 2,2% per jaar.[^maddison-project-via]
 
@@ -29,7 +29,9 @@ Het bbp per inwoner is in België vandaag bijna vijf keer zo hoog als in 1950. D
 :::naast
 :::div
 ### Inkomen en kansen
-Na belastingen en uitkeringen behoren de inkomensverschillen in België tot de kleinste van Europa. Dat komt vooral door de [herverdeling](belgie-begroting.html#herverdeling).
+Na belastingen en uitkeringen behoren de inkomensverschillen in België tot de kleinste van Europa. Economen meten dat met de [Gini-coëfficiënt](welvaart.html#ongelijkheid), en in 2024 hadden in de EU alleen Slovakije, Tsjechië en Slovenië een lagere.[^statistiek-vlaanderen-gini] Dat komt vooral door [herverdeling](belgie-begroting.html#herverdeling).
+
+[^statistiek-vlaanderen-gini]: [Statistiek Vlaanderen: gini-index, België en EU](https://www.vlaanderen.be/statistiek-vlaanderen/inkomen-en-armoede/inkomensongelijkheid-gini-index)
 
 Het zwakke punt zit eerder bij de kansen. Volgens de PISA-onderzoeken hangen schoolresultaten in België sterker dan gemiddeld af van de achtergrond van de ouders.[^oeso-pisa-2022]
 
@@ -99,6 +101,10 @@ Bronnen: Statbel; Statistiek Vlaanderen; Hoge Raad voor de Werkgelegenheid; Euro
 :::
 
 {style=margin-top:24px}
+Bij de langdurig zieken valt België ook op naast andere landen: in 2021 had het van alle EU-landen het grootste deel van de 20- tot 64-jarigen dat niet werkt door ziekte of een handicap.[^iza-arbeidsmarkt-belgie]
+
+[^iza-arbeidsmarkt-belgie]: [IZA World of Labor: The labour market in Belgium, 2000–2025](https://research.dial.uclouvain.be/server/api/core/bitstreams/5333e10a-385f-4e4b-b514-6090a3e88477/content)
+
 Werkloosheidsuitkeringen waren in België lange tijd onbeperkt in de tijd. Dat is net veranderd: voortaan krijg je ze nog maximaal twee jaar, afhankelijk van je arbeidsverleden.
 
 ### Stress op het werk {#werkstress}
@@ -231,7 +237,7 @@ Om te vermijden dat de lonen uit de pas lopen met die in de buurlanden, bestaat 
 
 [^fod-werkgelegenheid-loonnorm]: [FOD Werkgelegenheid: loonnorm](https://werk.belgie.be/nl/themas/verloning/loonnorm)
 
-### Waar de discussie over gaat
+### Moet de indexering blijven zoals ze is?
 Werkgevers vinden dat de indexering de concurrentiekracht ondermijnt. Vakbonden zien de indexering als een verworvenheid en vinden dat de loonnorm vrije loononderhandelingen onmogelijk maakt. Er bestaan ook tussenvormen, zoals indexeren zonder de energieprijzen, of met een vast bedrag in plaats van een percentage, zodat lage lonen relatief meer stijgen. Bij een indexering van 2% krijgt iemand met 2.500 euro bruto er 50 euro bij, en iemand met 5.000 euro bruto 100 euro. Als ze allebei 75 euro krijgen, dan betaalt de werkgever samen evenveel, maar stijgt het ene loon met 3% en het andere met 1,5%. En als de energieprijzen uit de index gaan, dan draagt de werknemer een groter deel van de rekening van een energiecrisis.
 :::
 :::
@@ -309,12 +315,12 @@ Bestaande kerncentrales langer openhouden is een van de goedkoopste manieren om 
 :::
 
 :::vak
-### Nieuwe bouwen is riskant
-De nieuwe centrales van Flamanville en Hinkley Point liepen jaren vertraging op en gingen ver over hun budget. Voorstanders wijten dat deels aan veiligheidsregels die steeds veranderen en aan bouwervaring die verloren ging, maar wie nieuw bouwt, moet met die risico's rekening houden. Toch blijft kernenergie een pijler: in het scenario van het Internationaal Energieagentschap voor netto nul verdubbelt de capaciteit tegen 2050.[^internationaal-energieagentschap-nuclear]
+### Nieuwe centrales bouwen is riskant
+De nieuwe centrales van Flamanville en Hinkley Point liepen jaren vertraging op en gingen ver over hun budget. Deels is dat te wijten aan veiligheidsregels die steeds veranderen en aan bouwervaring die verloren ging, maar wie nieuwe centrales bouwt, moet met die risico's rekening houden. Toch blijft kernenergie een pijler: in het scenario van het Internationaal Energieagentschap voor netto nul verdubbelt de capaciteit tegen 2050.[^internationaal-energieagentschap-nuclear]
 :::
 
 :::vak
-### Kernenergie is veiliger dan ze lijkt
+### Kernenergie is veilig
 Per kilowattuur veroorzaakt ze ongeveer evenveel doden als zon en wind, en honderden keren minder dan steenkool.[^our-world-data]
 
 [^our-world-data]: [Our World in Data: What are the safest and cleanest sources of energy?](https://ourworldindata.org/safest-sources-of-energy)
@@ -410,14 +416,14 @@ Een vrije markt heeft een [scheidsrechter](systemen.html#de-scheidsrechter) nodi
 
 :::raster .rijen
 :::vak
-### Een kartel in de bewaking
+### Kartelvorming
 De bewakingssector kreeg in 2024 meer dan 47 miljoen euro boete voor afspraken over prijzen en aanbestedingen.[^vrt-nws-kartel]
 
 [^vrt-nws-kartel]: [VRT NWS: kartel in de bewakingssector (2024)](https://www.vrt.be/vrtnws/nl/2024/07/03/drie-grote-bewakingsfirmas-krijgen-voor-meer-dan-47-miljoen-euro/)
 :::
 
 :::vak
-### De banken gered
+### Bankencrisis
 België gaf tussen 2008 en 2012 ruim 26 miljard euro uit om de financiële sector te redden.[^rekenhof-via-rtbf] Uiteindelijk hield de staat daar volgens Eurostat zelfs geld aan over, onder meer dankzij dividenden en vergoedingen voor waarborgen.[^eurostat-overheidssteun-aan] Maar dat wist niemand vooraf: het risico lag dus wel bij de belastingbetaler.
 
 [^rekenhof-via-rtbf]: [Rekenhof via RTBF: de kost van de bankencrisis (2013)](https://www.rtbf.be/article/cinq-ans-apres-lehman-brothers-la-facture-de-la-crise-pour-la-belgique-8085877)
@@ -425,7 +431,7 @@ België gaf tussen 2008 en 2012 ruim 26 miljard euro uit om de financiële secto
 :::
 
 :::vak
-### Kinderen in de fabriek
+### Kinderarbeid
 Pas in 1889 verbood België fabriekswerk voor kinderen onder de twaalf.[^jan-dhondt-geschiedenis]
 
 [^jan-dhondt-geschiedenis]: [Jan Dhondt: geschiedenis van de sociale wetgeving in België (1960)](https://www.marxists.org/nederlands/dhondt/1960/geschiedenis/13.htm)

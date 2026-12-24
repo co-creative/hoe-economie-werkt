@@ -15,7 +15,7 @@ sjabloon: deel
 {.lead}
 Een land is rijk als er veel nuttige dingen geproduceerd worden, niet omdat er veel geld op de bankrekeningen staat. Het grootste deel daarvan komt uit bedrijven.
 
-Bedrijven scheppen waarde. Een bakker koopt bloem, energie en werkuren en maakt er brood van dat meer waard is dan de ingrediënten. Dat verschil, de toegevoegde waarde, is waaruit lonen, belastingen en winst betaald worden. Voor heel het land opgeteld heet dat het bbp.
+Bedrijven scheppen waarde. Een bakker koopt bloem, energie en werkuren en maakt er brood van dat meer waard is dan de ingrediënten. Dat verschil, de toegevoegde waarde, is waaruit lonen, belastingen en winst betaald worden. Voor heel het land opgeteld heet dat het bruto binnenlands product, of kortweg het bbp.
 
 Ze nemen ook risico. Een ondernemer investeert in een idee zonder te weten of het zal werken. Als het lukt, dan is winst de beloning. Als het mislukt, dan draagt hij het verlies. Op die manier kunnen goede ideeën groot worden, en verdwijnen slechte ideeën weer.
 
@@ -105,7 +105,7 @@ Het loon hangt ook af van wie sterk staat. Als er in de streek maar één grote 
 
 ## Handel en invoerheffingen {#handel}
 {.lead}
-Een klein land verdient een groot deel van zijn welvaart met wat het aan het buitenland verkoopt, en dus raakt het meteen als een ander land zijn grens dichter zet.
+Een klein land verdient een groot deel van zijn welvaart met wat het aan het buitenland verkoopt, en dus raakt het meteen als een ander land invoerheffingen oplegt. Zulke drempels kosten een land meestal meer dan ze opbrengen.
 
 :::naast
 :::div
@@ -167,7 +167,7 @@ Als een slim kind uit een arm gezin niet kan doorstuderen, verliest het hele lan
 
 :::vak
 ### Rijk worden zonder waarde te maken
-Winst uit een beter product stuwt de economie. Winst uit een monopolie, een gunstige regel of een lobby verschuift alleen geld van de ene naar de andere. Economen maken daarom een groot verschil tussen verdiende en afgeschermde rijkdom.
+Winst uit een beter product stuwt de economie. Winst die er alleen is omdat concurrenten worden tegengehouden, bijvoorbeeld door een afgeschermd monopolie of regels die na lobbywerk op maat van één bedrijf geschreven zijn, maakt niets nieuws: ze verschuift geld van klanten naar dat bedrijf, en de economie wordt er als geheel kleiner van. Economen maken daarom een groot verschil tussen verdiende en afgeschermde rijkdom.
 :::
 
 :::vak
@@ -195,7 +195,7 @@ In elk land is vermogen ongelijk verdeeld. Of dat erg is, hangt vooral af van ho
 
 Vaak is het geen probleem. Wie een bedrijf uitbouwt, wordt rijk omdat dat bedrijf veel waard is. Een ander wordt daar niet armer van, en het geld zit meestal in machines, gebouwen en voorraden. Ook leeftijd speelt een rol: een koppel van zestig met een afbetaald huis heeft nu eenmaal meer dan een koppel van dertig met een lening.
 
-Een sterk vangnet vergroot het verschil zelfs. Wie op een wettelijk pensioen kan rekenen, hoeft zelf minder te sparen, en dat pensioen telt niet mee als vermogen. In Zweden zijn de inkomens daarom vrij gelijk en de vermogens erg ongelijk. Volgens economen Domeij en Klein komt dat grotendeels door het pensioenstelsel.[^domeij-klein-pensioenen]
+Een sterk vangnet vergroot het verschil zelfs. Wie op een wettelijk pensioen kan rekenen, hoeft zelf minder te sparen, en dat pensioen telt niet mee als vermogen. In Zweden zijn de inkomens vrij gelijk en de vermogens erg ongelijk, en dat komt wellicht grotendeels door het pensioenstelsel: veel Zweedse gezinnen hebben geen of bijna geen eigen vermogen, omdat ze voor hun oude dag op het wettelijk pensioen rekenen.[^domeij-klein-pensioenen]
 
 [^domeij-klein-pensioenen]: [Domeij en Klein: pensioenen en vermogensongelijkheid in Zweden (2002)](https://econpapers.repec.org/RePEc:red:issued:v:5:y:2002:i:3:p:503-534)
 
