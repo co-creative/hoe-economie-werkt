@@ -86,7 +86,7 @@ Honderden miljoenen mensen leven nog in extreme armoede. Herverdelen helpt, maar
 :::
 
 {style=margin-top:32px}
-Waar komt groei vandaan? Harder werken helpt maar één keer. Blijvende groei komt van betere ideeën, betere machines en een betere opleiding, zodat je in hetzelfde uur meer kunt produceren. Dat is [productiviteit](welvaart.html#productiviteit).
+Harder werken doet de economie maar één keer groeien. Blijvende groei komt van betere ideeën, betere machines en een betere opleiding, zodat je in hetzelfde uur meer kunt produceren. Dat is [productiviteit](welvaart.html#productiviteit).
 
 ## Groei en de planeet {#groei-en-de-planeet}
 {.lead}
@@ -148,7 +148,7 @@ De Britse econome Kate Raworth tekent de economie als een donut. De binnenste ri
 
 [^doughnut-economics-action]: [Doughnut Economics Action Lab: wat is de donut?](https://doughnuteconomics.org/about-doughnut-economics)
 
-Maar de donut zegt niet hoe je er komt, of hoe je kiest als de twee ringen botsen. Mag een fabriek er komen die mensen uit de armoede haalt, maar ook vervuilt? Een prijs op vervuiling helpt bij die afweging, een tekening niet. In een studie uit 2018 zat geen enkel van de ruim 150 onderzochte landen in de donut.[^o-neill-e]
+Maar de donut zegt niet hoe je er komt, of hoe je kiest als de twee ringen botsen. Mag een fabriek er komen die mensen uit de armoede haalt, maar ook vervuilt? Bij die afweging helpt een prijs op vervuiling wel, en de tekening niet. In een studie uit 2018 zat geen enkel van de ruim 150 onderzochte landen in de donut.[^o-neill-e]
 
 [^o-neill-e]: [O'Neill e.a.: A good life for all within planetary boundaries (2018)](https://www.nature.com/articles/s41893-018-0021-4)
 
@@ -189,7 +189,7 @@ De wereld haalt drie keer zo veel grondstoffen uit de grond als vijftig jaar gel
 {.lead}
 Sommigen vinden dat rijke landen bewust minder moeten produceren. Dat heet ontgroei. Het botst met verschillende [basisprincipes](inleiding.html#principes): vrijheid, en werken dat moet lonen.
 
-Hickel en zijn medestanders willen sectoren afbouwen die ze minder nodig vinden, zoals vlees en zuivel, auto's, luchtvaart, mode en reclame. De koopkracht van de rijken moet omlaag, en de overheid garandeert iedereen een job.[^hickel-e-degrowth] Maar wie beslist dan wat nodig is? Als de overheid dat doet, dan kom je al snel uit bij de problemen van de [planeconomie](systemen.html#waarom-planeconomiee-n-vastliepen).
+Hickel en zijn medestanders willen sectoren afbouwen die ze minder nodig vinden, zoals vlees en zuivel, auto's, luchtvaart, mode en reclame. De koopkracht van de rijken moet omlaag, en de overheid garandeert iedereen een job.[^hickel-e-degrowth] Dan moet wel iemand beslissen wat nodig is, en als de overheid dat doet, dan kom je al snel uit bij de problemen van de [planeconomie](systemen.html#waarom-planeconomiee-n-vastliepen).
 
 [^hickel-e-degrowth]: [Hickel e.a.: Degrowth can work (2022)](https://jasonhickel.org/s/Hickel-et-al-Degrowth-can-work-heres-how-science-can-help.pdf)
 
@@ -199,7 +199,7 @@ Het wetenschappelijke bewijs is ook dun. Twee milieueconomen bekeken 561 studies
 
 [^savin-den-bergh]: [Savin en van den Bergh: No solid scientific basis for degrowth (2024)](https://cepr.org/voxeu/columns/no-solid-scientific-basis-degrowth)
 
-En de rest? Dat zijn ongeveer 70 studies. De meeste gaan over kleine, lokale gevallen, vaak met hoogstens enkele tientallen interviews. Zulke studies kunnen leerzaam zijn, maar ze zeggen weinig over een heel land. Slechts 17 studies werken met een model, en niet allemaal bekijken die de hele economie. Meerdere daarvan zijn eerder pessimistisch. Zo bleek uit één model dat een verschuiving naar diensten met veel handwerk maar weinig energie bespaart. Van de weinige studies over het draagvlak besloot de meerderheid dat ontgroei politiek niet haalbaar is.[^savin-den-bergh-2]
+De overige ongeveer 70 studies gaan meestal over kleine, lokale gevallen, vaak met hoogstens enkele tientallen interviews. Zulke studies kunnen leerzaam zijn, maar ze zeggen weinig over een heel land. Slechts 17 studies werken met een model, en niet allemaal bekijken die de hele economie. Meerdere daarvan zijn eerder pessimistisch. Zo bleek uit één model dat een verschuiving naar diensten met veel handwerk maar weinig energie bespaart. Van de weinige studies over het draagvlak besloot de meerderheid dat ontgroei politiek niet haalbaar is.[^savin-den-bergh-2]
 
 [^savin-den-bergh-2]: [Savin en van den Bergh: Reviewing studies of degrowth, volledige studie (2024)](https://ddd.uab.cat/pub/artpub/2024/e988345165ff/Reviewing_studies_of_degrowth.pdf)
 
@@ -208,7 +208,7 @@ Neem het model van Peter Victor voor Canada. In zijn ontgroeiscenario wordt het 
 [^victor-growth-degrowth]: [Victor: Growth, degrowth and climate change. A scenario analysis (2012)](https://www.sciencedirect.com/science/article/abs/pii/S0921800911001662)
 
 {div .note}
-**Onze conclusie** Ontgroei is geen serieuze piste. Ze is ook niet nodig, want de mechanismen bestaan al. Vervuiling is een [externaliteit](basis.html#externaliteiten): schade die niet in de prijs zit. Geef je die schade een prijs, dan krimpt vanzelf wat vervuilt, zoals steenkool, en gaan het geld en de mensen naar iets schoners. Niemand hoeft daarvoor te beslissen welke sectoren nodig zijn. Het moeilijke is om die prijs overal in te voeren. De meeste economen kiezen daarom voor een hogere prijs op vervuiling en meer onderzoek naar schone techniek.
+**Onze conclusie** Ontgroei is geen serieuze piste. Ze is ook niet nodig, want de mechanismen bestaan al. Vervuiling is een [externaliteit](basis.html#externaliteiten): schade die niet in de prijs zit. Als je die schade een prijs geeft, dan krimpt vanzelf wat vervuilt, zoals steenkool, en gaan het geld en de mensen naar iets schoners. Niemand hoeft daarvoor te beslissen welke sectoren nodig zijn. Het moeilijke is om die prijs overal in te voeren. De meeste economen kiezen daarom voor een hogere prijs op vervuiling en meer onderzoek naar schone techniek.
 
 ## Eén prijs voor CO2, wereldwijd {#afspraken kort="Eén prijs voor CO2"}
 {.lead}
@@ -218,7 +218,7 @@ CO2 stopt niet aan de grens. Een land dat zijn uitstoot verlaagt, betaalt de kos
 
 [^wereldbank-state-trends]: [Wereldbank: State and Trends of Carbon Pricing (2026)](https://www.worldbank.org/en/news/press-release/2026/05/19/direct-carbon-pricing-covers-nearly-one-third-of-global-emissions)
 
-Mooie beloftes volstaan dus niet: meedoen moet voordeliger zijn dan wegblijven. Nobelprijswinnaar William Nordhaus stelde daarom een klimaatclub voor. Landen in de club spreken een CO2-prijs af, en wie niet meedoet, betaalt een kleine heffing op zijn uitvoer naar de club. Volgens zijn model blijft zonder zo'n straf alleen een groep over die weinig doet.[^nordhaus-climate-clubs]
+Een belofte alleen volstaat dus niet: een land moet er meer bij winnen als het meedoet dan als het wegblijft. Nobelprijswinnaar William Nordhaus stelde daarom een klimaatclub voor. Landen in de club spreken een CO2-prijs af, en wie niet meedoet, betaalt een kleine heffing op zijn uitvoer naar de club. Volgens zijn model blijft zonder zo'n straf alleen een groep over die weinig doet.[^nordhaus-climate-clubs]
 
 [^nordhaus-climate-clubs]: [Nordhaus: Climate clubs (2015)](https://ideas.repec.org/a/aea/aecrev/v105y2015i4p1339-70.html)
 

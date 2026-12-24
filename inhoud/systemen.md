@@ -109,7 +109,7 @@ Een fabriek die de rivier vervuilt, betaalt daar uit zichzelf niet voor. De prij
 :::
 
 :::vak
-### Winst voor mij, risico voor ons
+### Te groot om failliet te gaan
 Banken namen voor 2008 onverantwoorde risico's, uit hebzucht en omdat er te weinig regels en toezicht waren. Omdat ze te groot waren om failliet te laten gaan, moesten overheden bijspringen. Ook als dat geld later terugkomt, zoals in sommige landen, lag het risico intussen wel bij de belastingbetaler.
 :::
 
@@ -126,7 +126,7 @@ In de jaren negentig had België één gsm-operator, later drie. Kleine abonneme
 [^astel-digi]: [Astel: Digi in België, prijs en reacties van Proximus, Telenet en Orange](https://www.astel.be/nl/info/operator-nieuws/digi-in-belgie-prijs-en-reacties-van-proximus-telenet-en-orange_4945)
 
 :::figuur id=reken-operatoren titel="Hoeveel operatoren telt het land?"
-Een abonnement kost de operator € 6 per maand. Eén operator met een monopolie vraagt € 28, en de helft van de klanten neemt het. Met vier operatoren die concurreren, zakt de prijs naar € 14,80 en nemen acht op de tien klanten het. Spreken die vier de prijs af, dan zijn we terug bij € 28, alsof er maar één operator was. Dat is een kartel.
+Een abonnement kost de operator € 6 per maand. Eén operator met een monopolie vraagt € 28, en de helft van de klanten neemt het. Met vier operatoren die concurreren, zakt de prijs naar € 14,80 en nemen acht op de tien klanten het. Als die vier de prijs afspreken, dan zijn we terug bij € 28, alsof er maar één operator was. Dat is een kartel.
 :::
 
 {div .note}
@@ -173,7 +173,7 @@ Hoeveel schoenen in maat 38 heeft Gent volgende maand nodig? In een markt hoeft 
 :::
 
 :::vak
-### Planners vliegen blind
+### Zonder prijzen kun je niet rekenen
 Een fabriek maakt tractoren uit staal, stroom en werkuren. In een markt zie je meteen of dat zinvol is: als de tractoren meer opbrengen dan wat het kost om ze te maken, dan maakt de fabriek winst. Als ze minder opbrengen, dan sluit de investeerder de fabriek of bouwt hij iets anders. Maar als de staat al het staal, alle machines en alle grond bezit, dan worden die nooit echt verkocht en hebben ze geen prijs. Niemand kan dan uitrekenen of dat staal beter tractoren wordt of spoorlijnen. Ludwig von Mises wees daar al in 1920 op.
 :::
 
@@ -230,7 +230,7 @@ Productiviteit in de industrie, West-Duitsland = 100
 Voor de oorlog was het oosten even productief als het westen. Na veertig jaar planeconomie maakte een Oost-Duitse fabrieksarbeider per uur nog geen derde van zijn West-Duitse collega.
 
 {.small}
-Bronnen: Rijksuniversiteit Groningen; CEPR. Verschillende metingen, dus vergelijk de richting, niet de decimalen.[^cepr-productiviteit-oost]
+Bronnen: Rijksuniversiteit Groningen; CEPR. Het zijn verschillende metingen, dus alleen de grootteorde is te vergelijken.[^cepr-productiviteit-oost]
 
 [^cepr-productiviteit-oost]: [CEPR: productiviteit Oost- en West-Duitsland](https://cepr.org/publications/DP895)
 :::

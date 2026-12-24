@@ -173,7 +173,7 @@ Een leerkracht of een verpleegkundige maakt ook waarde, en bedrijven kunnen niet
 
 :::naast
 :::div
-### Hangt af van hoe je telt
+### Het hangt af van hoe je telt
 Als je alleen de overheid zelf telt, dan werkt in België ongeveer 18% van de werkenden voor de overheid. Dat is net het OESO-gemiddelde, terwijl het in Scandinavië bijna een derde is.[^oeso-government-at]
 
 [^oeso-government-at]: [OESO: Government at a Glance, België](https://www.oecd.org/en/publications/government-at-a-glance-2023_c4200b14-en/belgium_054f6923-en.html)
@@ -262,7 +262,7 @@ Energie moet betaalbaar zijn, er moet altijd genoeg van zijn, en ze moet zo wein
 :::raster .egrid
 :::vak
 ### Kernenergie
-Weinig CO2 en een stabiele productie, dag en nacht. In 2025 schrapte het parlement de wet op de kernuitstap van 2003.[^s-p-global] Doel 4 en Tihange 3 blijven tien jaar langer open, in een onderneming die de staat en Engie samen bezitten. Engie betaalt daarvoor 15 miljard euro, en de overheid neemt de zorg voor het kernafval over.[^federale-regering-akkoord] [^engie-afronding-akkoord] Nieuwe centrales zijn duur en duren lang om te bouwen.
+Kerncentrales stoten weinig CO2 uit en produceren dag en nacht. In 2025 schrapte het parlement de wet op de kernuitstap van 2003.[^s-p-global] Doel 4 en Tihange 3 blijven tien jaar langer open, in een onderneming die de staat en Engie samen bezitten. Engie betaalt daarvoor 15 miljard euro, en de overheid neemt de zorg voor het kernafval over.[^federale-regering-akkoord] [^engie-afronding-akkoord] Nieuwe centrales zijn duur en duren lang om te bouwen.
 
 [^s-p-global]: [S&amp;P Global: Belgisch parlement schrapt kernuitstap (2025)](https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/052025-belgian-parliament-approves-new-nuclear-capacity-life-extensions)
 [^federale-regering-akkoord]: [Federale regering: akkoord met Engie over Doel 4, Tihange 3 en kernafval (2023)](https://news.belgium.be/nl/node/33928/pdf)
@@ -271,12 +271,12 @@ Weinig CO2 en een stabiele productie, dag en nacht. In 2025 schrapte het parleme
 
 :::vak
 ### Zon en wind
-Per kilowattuur vaak de goedkoopste nieuwe stroom, maar niet altijd beschikbaar en moeilijk regelbaar. Op een windstille winteravond moet er iets anders klaarstaan, en ook die reserve kost geld.
+Zon en wind leveren per kilowattuur vaak de goedkoopste nieuwe stroom, maar ze zijn niet altijd beschikbaar en moeilijk te regelen. Op een windstille winteravond moet er iets anders klaarstaan, en ook die reserve kost geld.
 :::
 
 :::vak
 ### Gas
-Flexibel en snel op te starten, maar het stoot CO2 uit en moet ingevoerd worden. De energiecrisis van 2022 toonde hoe duur die afhankelijkheid kan uitvallen.
+Een gascentrale is flexibel en snel op te starten, maar ze stoot CO2 uit, en het gas moet ingevoerd worden. De energiecrisis van 2022 toonde hoe duur die afhankelijkheid kan uitvallen.
 :::
 
 :::vak

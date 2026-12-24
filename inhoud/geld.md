@@ -13,7 +13,7 @@ sjabloon: deel
 
 ## Wat is geld? {#wat-is-geld}
 {.lead}
-Een briefje van 20 euro is gewoon bedrukt papier. Het heeft enkel waarde omdat je erop rekent dat de bakker, je werkgever en de fiscus het morgen ook nog aanvaarden. Geld draait dus om vertrouwen: het werkt zolang iedereen erop rekent dat het morgen nog iets waard is.
+Een briefje van 20 euro is gewoon bedrukt papier. Het heeft enkel waarde omdat je erop rekent dat de bakker, je werkgever en de fiscus het morgen ook nog aanvaarden. Geld werkt dus alleen zolang dat vertrouwen er is.
 
 :::raster .rijen
 :::vak

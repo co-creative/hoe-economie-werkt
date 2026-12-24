@@ -25,7 +25,7 @@ Een avond Netflix kost je geen geld, maar je had die avond ook kunnen sporten, s
 
 :::vak
 ### "Gratis" betaalt iemand anders
-Gratis openbaar vervoer of gratis onderwijs kan een goede maatschappelijke keuze zijn. Alleen betekent 'gratis voor de gebruiker' niet dat het niets kost. Bussen en schoolgebouwen moeten gekocht en onderhouden worden, en chauffeurs en leerkrachten betaald. Dat geld komt uit belastingen, en gaat niet meer naar zorg, wegen of pensioenen. Het kost dus altijd iets. De vraag is wie betaalt en wat we ervoor laten liggen.
+Gratis openbaar vervoer of gratis onderwijs kan een goede maatschappelijke keuze zijn. Alleen betekent 'gratis voor de gebruiker' niet dat het niets kost. Bussen en schoolgebouwen moeten gekocht en onderhouden worden, en chauffeurs en leerkrachten betaald. Dat geld komt uit belastingen, en gaat niet meer naar zorg, wegen of pensioenen. Het kost dus altijd iets, en de vraag is dan wie betaalt en wat we ervoor laten liggen.
 :::
 
 :::vak
@@ -55,7 +55,7 @@ Als koffie duurder wordt, dan gaan kopers er zuiniger mee om en planten boeren m
 
 Waar vraag en aanbod elkaar kruisen, ligt de evenwichtsprijs. Bij die prijs wordt er ongeveer evenveel geproduceerd als mensen willen kopen. Als de vraag stijgt, bijvoorbeeld naar ventilatoren tijdens een hittegolf, dan stijgt ook de prijs, en dat trekt meer aanbod aan.
 
-Een maximumprijs onder het evenwicht lijkt sociaal. In de praktijk maken producenten dan minder, terwijl kopers net meer willen. Dat creëert een onevenwicht, in de vorm van lege rekken, wachtlijsten of een zwarte markt.
+Een maximumprijs onder het evenwicht lijkt sociaal. In de praktijk maken producenten dan minder, terwijl kopers net meer willen. Dan ontstaan er lege rekken, wachtlijsten of een zwarte markt.
 
 Een minimumprijs werkt omgekeerd: als hij boven het evenwicht ligt, dan willen bedrijven meer verkopen dan mensen willen kopen, en blijft er een overschot over. Zo garandeerde Europa zijn boeren vanaf de jaren zestig een minimumprijs voor boter, en in de jaren zeventig ontstond er een boterberg in de koelhuizen.[^wikipedia-boterberg] Ook een minimumloon is eigenlijk een vorm van minimumprijs, namelijk voor arbeid. Het overschot heet dan werkloosheid, al zijn economen het niet eens over hoe groot dat effect is (zie [Werk en lonen](welvaart.html#werk-en-lonen)).
 
@@ -169,7 +169,7 @@ In het echt zie je hetzelfde patroon. In de Europese markt voor emissierechten h
 
 [^europees-milieuagentschap-uitstoot]: [Europees Milieuagentschap: uitstoot in de Europese markt voor emissierechten](https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emissions-under-the.1)
 
-Moet de luchtvaart dan niets doen? Toch wel: ze betaalt mee, al geldt de Europese CO2-prijs vooral voor vluchten binnen Europa. En om op nul uit te komen, moet ook vliegen ooit schoon worden. Nieuwe techniek heeft tijd nodig, dus wachten tot de rest klaar is, is te laat. Daarom moet in de EU sinds 2025 minstens 2% van de vliegtuigbrandstof duurzaam zijn, en 70% tegen 2050.[^europese-commissie-duurzame]
+Dat betekent niet dat de luchtvaart niets moet doen: ze betaalt mee, al geldt de Europese CO2-prijs vooral voor vluchten binnen Europa. En om op nul uit te komen, moet ook vliegen ooit schoon worden. Nieuwe techniek heeft tijd nodig, dus wachten tot de rest klaar is, is te laat. Daarom moet in de EU sinds 2025 minstens 2% van de vliegtuigbrandstof duurzaam zijn, en 70% tegen 2050.[^europese-commissie-duurzame]
 
 [^europese-commissie-duurzame]: [Europese Commissie: duurzame vliegtuigbrandstof (ReFuelEU)](https://transport.ec.europa.eu/transport-modes/air/environment/refueleu-aviation_en)
 

@@ -18,7 +18,7 @@ export const BOEK = [{ naam: 'inleiding' }, { naam: 'basis', deel: 'Hoe economie
   { naam: 'overheid' }, { naam: 'beleid' }, { naam: 'belgie', deel: 'België' }, { naam: 'belgie-begroting' }, { naam: 'belgie-beleid' }, { naam: 'woordenlijst', deel: 'Bijlage' }];
 const MENU = [['basis.html', 'Basis'], ['geld.html', 'Geld'], ['welvaart.html', 'Welvaart'], ['groei.html', 'Groei'], ['systemen.html', 'Vrije markt'], ['overheid.html', 'Overheid'], ['beleid.html', 'Beleid'], ['belgie.html', 'België'], ['woordenlijst.html', 'Woordenlijst']];
 const TABS = [['belgie.html', 'Werk en welvaart'], ['belgie-begroting.html', 'Belastingen en begroting'], ['belgie-beleid.html', 'Beleid en keuzes']];
-const VOET = '<footer class="voet donker"><div class="wrap"><span>De basis van economie in gewone taal, toegepast op België.</span><nav aria-label="Onderaan"><a href="index.html#principes">Waar we van vertrekken</a><a href="index.html#mythes">Mythes</a><a href="woordenlijst.html">Woordenlijst</a><a href="woordenlijst.html#bronnen">Bronnen</a></nav></div></footer>';
+const VOET = '<footer class="voet donker"><div class="wrap"><span>De basis van economie, toegepast op België.</span><nav aria-label="Onderaan"><a href="index.html#principes">Waar we van vertrekken</a><a href="index.html#mythes">Mythes</a><a href="woordenlijst.html">Woordenlijst</a><a href="woordenlijst.html#bronnen">Bronnen</a></nav></div></footer>';
 const versie = (f, root = ROOT) => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 
 const extraKop = (m, IN) => fs.readFileSync(path.join(IN, m['kop-html']), 'utf8').replace(/\r\n/g, '\n').trimEnd();

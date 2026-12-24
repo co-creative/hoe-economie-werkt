@@ -2,7 +2,7 @@
 titel: Inleiding – Hoe economie werkt
 beschrijving: Over economie heeft iedereen een mening, maar niet iedereen kreeg ooit de basis uitgelegd. Waar we van vertrekken, en vijf hardnekkige mythes.
 kop: Inleiding
-intro: Over economie heeft iedereen een mening, maar niet iedereen kreeg ooit de basis uitgelegd. Dit boek legt die basis uit, in gewone taal. Je kunt bij elk hoofdstuk beginnen.
+intro: Over economie heeft iedereen een mening, maar niet iedereen kreeg ooit de basis uitgelegd. Dit boek legt die basis uit, en je kunt bij elk hoofdstuk beginnen.
 js: ja
 sjabloon: deel
 ---
@@ -23,7 +23,7 @@ Acht principes vormen de basis van dit boek. Bij elk voorstel, van links of van 
 - [<strong>Macht is niet te koop</strong><span>Vermogen mag groeien, maar de regels maken we samen. Eén stem per persoon, niet per euro.</span>](overheid.html#vermogen)
 
 {.wij}
-**Wie is "wij"?** De auteurs van dit boek. We vinden dat iedereen de basis van economie moet kunnen begrijpen. Trekken we zelf een conclusie, dan staat dat erbij. Je mag het er vanzelfsprekend altijd mee oneens zijn.
+**Wie is "wij"?** De auteurs van dit boek. We vinden dat iedereen de basis van economie moet kunnen begrijpen. Als we zelf een conclusie trekken, dan staat dat erbij. Je mag het er vanzelfsprekend altijd mee oneens zijn.
 :::
 :::
 
@@ -40,7 +40,7 @@ Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
 "De economie is een taart van vaste grootte."
 
 :::div
-<small>Waarom het niet klopt</small>Als de ene rijker wordt, moet de andere armer worden? Nee: handel, uitvindingen en een hogere productiviteit maken de taart groter. De wereld is vandaag veel rijker dan in 1990, met miljarden mensen meer. Verschillen in beloning zijn trouwens een deel van de reden waarom de taart groeit (zie [Ongelijkheid](welvaart.html#ongelijkheid)).
+<small>Waarom het niet klopt</small>Dan zou de ene alleen rijker kunnen worden als de andere armer wordt. Maar handel, uitvindingen en een hogere productiviteit maken de taart groter. De wereld is vandaag veel rijker dan in 1990, met miljarden mensen meer. Verschillen in beloning zijn trouwens een deel van de reden waarom de taart groeit (zie [Ongelijkheid](welvaart.html#ongelijkheid)).
 
 {.ok}
 <small>Wat er wel van klopt</small>Hoe de extra taart verdeeld wordt, is een echte vraag. Niet iedereen wint evenveel, en sommige groepen gaan er een tijd op achteruit.

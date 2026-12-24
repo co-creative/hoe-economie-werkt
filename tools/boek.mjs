@@ -27,7 +27,7 @@ const WERK = join(BOEK, 'werk');            // tussenbestanden: afbeeldingen en 
 const BEELD = join(WERK, 'images');
 const SITE = 'https://www.hoe-economie-werkt.be/';
 const TITEL = 'Hoe economie werkt';
-const ONDERTITEL = 'De basis van economie in gewone taal, toegepast op België';
+const ONDERTITEL = 'De basis van economie, toegepast op België';
 const AUTEUR = 'Jeroen Haegebaert';
 // de lettertypes van de pdf, ook voor de test of netpdf tekst in SVG tekent
 const LETTERS = `fonts:
@@ -43,9 +43,30 @@ const LETTERS = `fonts:
     regular: ${join(ROOT, 'fonts', 'inter-tight-latin-500-normal.woff2').replace(/\\/g, '/')}
     bold: ${join(ROOT, 'fonts', 'inter-tight-latin-700-normal.woff2').replace(/\\/g, '/')}
 `;
+// delen die op één pagina moeten passen: de titel en alles tot de volgende titel
+const EEN_PAGINA = ['Woord vooraf'];
+// leest het lay-outverslag van netpdf en meldt een deel uit EEN_PAGINA dat over meer dan één pagina loopt
+function controleerPaginas(verslag, uit) {
+  const r = JSON.parse(readFileSync(verslag, 'utf8').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' '));
+  const blokken = r.pages.flatMap(p => p.blocks.filter(b => b.kind !== 'header' && b.kind !== 'footer').map(b => ({ ...b, pagina: p.number })));
+  let goed = true;
+  for (const titel of EEN_PAGINA) {
+    const i = blokken.findIndex(b => b.kind === 'heading' && b.text.trim() === titel);
+    if (i < 0) continue; // niet in deze pdf
+    let j = i + 1; while (j < blokken.length && blokken[j].kind !== 'heading') j++;
+    const paginas = [...new Set(blokken.slice(i, j).map(b => b.pagina))];
+    if (paginas.length > 1) {
+      goed = false;
+      const over = blokken.slice(i, j).filter(b => b.pagina !== paginas[0]).map(b => b.text.trim().slice(0, 60)).join(' | ');
+      console.error(`FOUT in ${uit}: "${titel}" past niet op één pagina (pagina's ${paginas.join(', ')}). Op de volgende pagina: ${over}`);
+    }
+  }
+  return goed;
+}
 function maakPdf(bron = 'boek.md', uit = 'hoe-economie-werkt.pdf') {
-  const pdf = join(BOEK, uit);
-  const netpdf = spawnSync('netpdf', ['template', 'render', '--template', join(WERK, bron), '--data', join(WERK, 'data.json'), '--output', pdf, '--force'], { encoding: 'utf8', shell: true });
+  const pdf = join(BOEK, uit), verslag = join(WERK, uit.replace(/\.pdf$/, '.layout.json'));
+  const netpdf = spawnSync('netpdf', ['template', 'render', '--template', join(WERK, bron), '--data', join(WERK, 'data.json'), '--output', pdf, '--force', '--report', verslag], { encoding: 'utf8', shell: true });
+  if (netpdf.status === 0 && !controleerPaginas(verslag, uit)) process.exitCode = 1;
   // de cover ervoor (gemaakt in stap 6)
   if (netpdf.status === 0 && existsSync(join(WERK, 'cover.pdf'))) {
     const binnen = join(WERK, 'binnenwerk.pdf');
@@ -56,7 +77,7 @@ function maakPdf(bron = 'boek.md', uit = 'hoe-economie-werkt.pdf') {
   if (netpdf.status === 0) console.error(`Klaar: ${pdf}`);
   else console.error(`De pdf is niet gelukt:\n${netpdf.stderr || netpdf.stdout || netpdf.error}`);
 }
-if (process.argv[2] === '--pdf') { maakPdf(); process.exit(0); }
+if (process.argv[2] === '--pdf') { maakPdf(); process.exit(process.exitCode ?? 0); }
 // Tekent netpdf tekst in een SVG (netdocs #4, punt 11)? Dan gaan de eigen tekeningen als SVG in de pdf, zonder browser.
 // Zo niet, dan fotografeert de browser ze, zoals de grafieken van de site.
 function svgTekstInPdf() {
@@ -511,7 +532,7 @@ function naarMarkdown(alleen, slot = []) { // alleen: de namen van de delen die 
     if (typeof k === 'string') return k.trim() ? [ontsnap(k).trim(), ''] : [];
     const kop = n => { const id = k.attr.id && !geplaatst.has(k.attr.id) ? k.attr.id : ''; if (id) geplaatst.add(id); return [`${'#'.repeat(n)} ${alinea(k)}${id ? ` {#${id}}` : ''}`, '']; };
     switch (k.tag) {
-      case 'h1': return [':::pageBreak side=right', ':::', '', ':::page header=false', ':::', '', ':::spacer spacingCm=2.5', ':::', '', ...kop(2)]; // een hoofdstuk begint rechts, zonder kop
+      case 'h1': return [':::pageBreak side=right', ':::', '', ':::page header=false', ':::', '', `:::spacer spacingCm=${hoofdstuk === 'woord-vooraf' ? 1 : 2.5}`, ':::', '', ...kop(2)]; // een hoofdstuk begint rechts, zonder kop; het woord vooraf iets hoger, zodat het op één pagina past
       case 'h2': return kop(3);
       // een tussenkop in een kader is ook een kop (niveau 5), zodat de alinea erna niet inspringt
       case 'h3': return vak ? [`##### ${alinea(k)}`, ''] : kop(4);
@@ -601,4 +622,4 @@ ${AUTEUR}
 `;
   return kop + regels.join('\n').replace(/\n{3,}/g, '\n\n').replace(/\](?=\[\^)/g, '],') + '\n'; // twee noten na elkaar: 19,20
 }
-process.exit(0);
+process.exit(process.exitCode ?? 0);

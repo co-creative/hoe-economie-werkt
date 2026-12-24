@@ -1,6 +1,6 @@
 # Hoe economie werkt
 
-De basis van economie in gewone taal, toegepast op België. Het boek is de hoofdzaak: het staat op [Leanpub](https://leanpub.com/hoe-economie-werkt). De site is kort: een startpagina die het boek voorstelt, een pagina met de elf rekentools, en onder de oude adressen van de hoofdstukken een doorverwijzing naar de startpagina. De pagina's gebruiken lokaal gehoste lettertypes (Inter en Inter Tight, SIL Open Font License), zonder externe scripts of trackers.
+De basis van economie, toegepast op België. Het boek is de hoofdzaak: het staat op [Leanpub](https://leanpub.com/hoe-economie-werkt). De site is kort: een startpagina die het boek voorstelt, een pagina met de elf rekentools, en onder de oude adressen van de hoofdstukken een doorverwijzing naar de startpagina. De pagina's gebruiken lokaal gehoste lettertypes (Inter en Inter Tight, SIL Open Font License), zonder externe scripts of trackers.
 
 | Bestand | Inhoud |
 |---|---|

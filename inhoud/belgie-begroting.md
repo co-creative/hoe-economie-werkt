@@ -164,8 +164,8 @@ Bij een overlijden betalen de erfgenamen erfbelasting, en bij een schenking vaak
 
 :::naast style=margin-top:48px
 :::div
-### Is dat veel?
-Ja, als je kijkt naar wat het opbrengt. Belastingen op bezit en op de overdracht ervan brachten in 2024 3,2% van het bbp op, bijna dubbel zo veel als gemiddeld in de OESO. Alleen het Verenigd Koninkrijk, Frankrijk, Canada en Luxemburg halen er meer uit. De roerende voorheffing en de meerwaardebelasting zitten daar nog niet in, want die tellen als belasting op inkomen.[^oeso-belastingontvangsten-soort]
+### Hoeveel het opbrengt
+Belastingen op bezit en op de overdracht ervan brachten in 2024 3,2% van het bbp op, bijna dubbel zo veel als gemiddeld in de OESO. Alleen het Verenigd Koninkrijk, Frankrijk, Canada en Luxemburg halen er meer uit. De roerende voorheffing en de meerwaardebelasting zitten daar nog niet in, want die tellen als belasting op inkomen.[^oeso-belastingontvangsten-soort]
 
 Bij erf- en schenkbelasting staat België met 0,6% van het bbp zelfs tweede, na Frankrijk.[^oeso-belastingontvangsten-soort]
 :::
@@ -199,11 +199,11 @@ Beide kloppen: België haalt veel uit vermogen, maar niet elk soort vermogen dra
 
 ## Herverdeling {#herverdeling}
 {.lead}
-De overheid neemt meer bij wie veel verdient en geeft meer aan wie weinig heeft, met belastingen, bijdragen en uitkeringen. Weinig mensen weten dat België dat sterker doet dan elk ander rijk land.
+De overheid neemt meer bij wie veel verdient en geeft meer aan wie weinig heeft, met belastingen, bijdragen en uitkeringen. België doet dat sterker dan elk ander rijk land.
 
 :::naast
 :::div
-Bij mensen op arbeidsleeftijd maken belastingen en uitkeringen de inkomensongelijkheid 38% kleiner. Dat is het meest van alle 35 OESO-landen met cijfers.[^oeso-inkomensverdeling-na] Tel je de gepensioneerden mee, dan is het zelfs 49%, en ook dan staat België bovenaan.
+Bij mensen op arbeidsleeftijd maken belastingen en uitkeringen de inkomensongelijkheid 38% kleiner. Dat is het meest van alle 35 OESO-landen met cijfers.[^oeso-inkomensverdeling-na] Als je de gepensioneerden meetelt, dan is het zelfs 49%, en ook dan staat België bovenaan.
 
 [^oeso-inkomensverdeling-na]: [OESO: inkomensverdeling voor en na belastingen en uitkeringen](https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_WISE_IDD%40DF_IDD&amp;df%5Bag%5D=OECD.WISE.INE)
 
@@ -253,7 +253,7 @@ Het gaat over inkomen, niet over vermogen. Gratis of goedkoop onderwijs en zorg 
 
 ## Wie draagt netto bij, wie ontvangt netto? {#netto-bijdrage kort="Wie draagt netto bij?"}
 {.lead}
-Tel je alles samen wat een gezin aan de overheid betaalt en alles wat het terugkrijgt, dan dragen de rijkste 40% van de gezinnen netto bij. Het middelste vijfde krijgt iets meer terug dan het betaalt, en de armste 40% ontvangt netto.
+Als je alles samentelt wat een gezin aan de overheid betaalt en alles wat het terugkrijgt, dan dragen de rijkste 40% van de gezinnen netto bij. Het middelste vijfde krijgt iets meer terug dan het betaalt, en de armste 40% ontvangt netto.
 
 We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.[^nationale-bank-distributional][^nationale-bank-via-2] Btw en accijnzen, de vennootschapsbelasting en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat.{{ site:  Zet hieronder zelf aan of uit wat je wilt meetellen. | boek:  }}
 

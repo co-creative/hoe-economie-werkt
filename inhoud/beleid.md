@@ -41,13 +41,13 @@ Beleid kan ook goed uitpakken. De uitstoot die zure regen veroorzaakt, daalde in
 
 ## Sociale woningbouw {#wonen}
 {.lead}
-Als woningen duur zijn, lijkt sociale woningbouw het logische antwoord: de overheid verhuurt woningen onder de marktprijs aan wie weinig verdient. Leg je dat naast de [basisprincipes](inleiding.html#principes), dan zie je waar het wringt, en ook waar de markt zelf tekortschiet.
+Als woningen duur zijn, lijkt sociale woningbouw het logische antwoord: de overheid verhuurt woningen onder de marktprijs aan wie weinig verdient. Als je dat naast de [basisprincipes](inleiding.html#principes) legt, dan zie je waar het wringt, en ook waar de markt zelf tekortschiet.
 
 ### Waar botst het met de basisprincipes?
 :::raster .rijen
 :::vak
 ### Alles is schaars
-Stel dat 100 gezinnen een woning zoeken en er 90 woningen zijn. Verhuur je 20 van die 90 als sociale woning, dan vallen er nog altijd 10 gezinnen uit de boot. De overheid kiest alleen mee wie. Net als bij een [maximumprijs](basis.html#reken-prijs) verdwijnt het tekort niet: het heet nu een wachtlijst. Pas als er woningen bijkomen, wordt het kleiner.
+Stel dat 100 gezinnen een woning zoeken en er 90 woningen zijn. Als je 20 van die 90 als sociale woning verhuurt, dan vallen er nog altijd 10 gezinnen uit de boot. De overheid kiest alleen mee wie. Net als bij een [maximumprijs](basis.html#reken-prijs) verdwijnt het tekort niet: het heet nu een wachtlijst. Pas als er woningen bijkomen, wordt het kleiner.
 :::
 
 :::vak

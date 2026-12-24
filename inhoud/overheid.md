@@ -58,11 +58,11 @@ De kabels en de sporen blijven een monopolie, met een toezichthouder die de prij
 
 :::vak
 ### Wat de markt niet vanzelf doet
-Een bus naar een klein dorp brengt nooit genoeg op. Wil je die toch, dan moet de overheid ervoor betalen. Ze kan dat zelf doen, of de rit uitbesteden aan wie hem het best en het goedkoopst rijdt.
+Een bus naar een klein dorp brengt nooit genoeg op. Als je die toch wilt, dan moet de overheid ervoor betalen. Ze kan dat zelf doen, of de rit uitbesteden aan wie hem het best en het goedkoopst rijdt.
 :::
 :::
 
-### Werkt het? Dat verschilt per sector
+### Het verschilt per sector
 :::raster .rijen
 :::vak
 ### Telefonie: ja
@@ -86,12 +86,12 @@ Je kunt je leverancier kiezen, maar een groot deel van je factuur bestaat uit ne
 
 :::vak
 ### Post: de markt veranderde zelf
-Brieven verdwijnen, pakjes groeien. Bij pakjes is er veel concurrentie. Een brief bezorgen op een afgelegen adres blijft duur, dus daarvoor legt de overheid een minimumdienst op.
+Er worden steeds minder brieven en steeds meer pakjes verstuurd. Bij pakjes is er veel concurrentie. Een brief bezorgen op een afgelegen adres blijft duur, dus daarvoor legt de overheid een minimumdienst op.
 :::
 
 :::vak
 ### Werk zoeken: het hangt af van het contract
-In een groot Frans experiment hielp de publieke dienst per begeleide werkzoekende twee keer zo goed als private bureaus.[^behaghel-crepon-gurgand] Volgens de onderzoekers schreven de bureaus zo veel mogelijk mensen in, maar deden ze voor sommigen weinig moeite. Je krijgt dus waar je voor betaalt.
+In een groot Frans experiment hielp de publieke dienst per begeleide werkzoekende twee keer zo goed als private bureaus.[^behaghel-crepon-gurgand] Volgens de onderzoekers schreven de bureaus zo veel mogelijk mensen in, maar deden ze voor sommigen weinig moeite. Hoe het contract de bureaus betaalt, bepaalt dus wat ze doen.
 
 [^behaghel-crepon-gurgand]: [Behaghel, Crépon en Gurgand: publieke en private begeleiding van werkzoekenden (2014)](https://ideas.repec.org/p/hal/pseptp/halshs-01067926.html)
 :::
@@ -185,7 +185,7 @@ De allerrijksten kunnen hun winst in een holding laten staan, een vennootschap d
 
 :::vak
 ### Macht is niet te koop
-Met een heel groot vermogen kun je media kopen, partijen steunen en lobbyisten betalen. Dat iemand rijk wordt, is geen probleem. Dat iemand daarmee de regels naar zijn hand zet, wel.
+Met een heel groot vermogen kun je media kopen, partijen steunen en lobbyisten betalen. Dat iemand rijk wordt, is geen probleem, maar het wordt er wel een als hij daarmee de regels naar zijn hand zet.
 :::
 
 :::vak
@@ -211,7 +211,7 @@ Twee problemen zijn echt: achterpoortjes voor de allerrijksten, en geld dat mach
 
 Pak daarom de oorzaak aan. Belast inkomen dat in een holding blijft staan zoals ander inkomen. En bescherm de democratie rechtstreeks, met strenge regels voor partijfinanciering, lobbywerk en mediabezit.
 
-Komt er toch een vermogensbelasting, dan beperken een hoge drempel, weinig uitzonderingen en afspraken tussen landen de schade.
+Als er toch een vermogensbelasting komt, dan beperken een hoge drempel, weinig uitzonderingen en afspraken tussen landen de schade.
 :::
 
 ## Tekort en schuld {#tekort-en-schuld}

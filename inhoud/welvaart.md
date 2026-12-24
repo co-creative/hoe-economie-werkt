@@ -133,7 +133,7 @@ Als er in de streek maar één grote werkgever is, dan kan die minder betalen da
 
 ## Handel en invoerheffingen {#handel}
 {.lead}
-Een klein land verdient een groot deel van zijn welvaart met wat het aan het buitenland verkoopt. Wat gebeurt er als een ander land zijn grens dichter zet?
+Een klein land verdient een groot deel van zijn welvaart met wat het aan het buitenland verkoopt, en dus raakt het meteen als een ander land zijn grens dichter zet.
 
 :::naast
 :::div

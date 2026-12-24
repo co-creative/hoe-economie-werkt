@@ -1,7 +1,7 @@
 ---
 titel: Hoe economie werkt – een boek van Jeroen Haegebaert
-beschrijving: De basis van economie in gewone taal, toegepast op België. Wat geld is, waarom bedrijven de motor van de economie zijn, wat de overheid doet en hoe België ervoor staat.
-og-beschrijving: Een boek over de basis van economie in gewone taal, toegepast op België.
+beschrijving: De basis van economie, toegepast op België. Wat geld is, waarom bedrijven de motor van de economie zijn, wat de overheid doet en hoe België ervoor staat.
+og-beschrijving: Een boek over de basis van economie, toegepast op België.
 leanpub: https://leanpub.com/hoe-economie-werkt
 js: ja
 sjabloon: site
@@ -14,7 +14,7 @@ sjabloon: site
 # Hoe economie werkt
 
 {.lead}
-De basis van economie in gewone taal, toegepast op België. Wat geld is, waarom bedrijven de motor van de economie zijn, wat de overheid doet, en waarom een rijk land met hoge belastingen toch elk jaar een tekort heeft.
+De basis van economie, toegepast op België. Wat geld is, waarom bedrijven de motor van de economie zijn, wat de overheid doet, en waarom een rijk land met hoge belastingen toch elk jaar een tekort heeft.
 
 {.auteur}
 Een boek van Jeroen Haegebaert
@@ -40,7 +40,7 @@ Als pdf en als e-boek. Op Leanpub kun je eerst een gratis voorbeeld lezen.
 ## Waarom dit boek
 Wie de krant leest, het nieuws volgt of op sociale media meepraat, krijgt elke dag uitspraken over de economie te verwerken. Of zo'n uitspraak klopt, kun je pas beoordelen als je weet hoe een economie werkt: wie betaalt, wie krijgt, en wat mensen anders doen als een regel verandert.
 
-Dit boek legt die basis uit, in gewone taal en met voorbeelden uit België. Als je het gelezen hebt, dan kun je een voorstel, van links of van rechts, zelf toetsen.
+Dit boek legt die basis uit, met voorbeelden uit België. Als je het gelezen hebt, dan kun je een voorstel, van links of van rechts, zelf toetsen.
 :::
 
 :::div .kringvak .donker
