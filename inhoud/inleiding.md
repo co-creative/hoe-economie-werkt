@@ -24,7 +24,7 @@ Negen principes vormen de basis van dit boek. Bij elk voorstel, van links of van
 - [<strong>Macht is niet te koop</strong><span>Vermogen mag groeien, maar de regels maken we samen. Iedereen heeft één stem, hoe groot zijn vermogen ook is.</span>](overheid.html#vermogen)
 
 {.wij}
-**Wie is "wij"?** Dit boek heeft één auteur. Toch schrijf ik "we", en vaak bedoel ik daar ook jou als lezer mee. Waar "Onze mening" of "Onze conclusie" staat, is het mijn eigen oordeel, en dat staat er dan bij. Je mag het er vanzelfsprekend altijd mee oneens zijn.
+**Wie is "wij"?** Dit boek heeft één auteur, Jeroen Haegebaert. Ik vind dat iedereen de basis van economie moet kunnen begrijpen. Ik schrijf "we", en vaak bedoel ik daar ook jou als lezer mee. Waar "Onze mening" of "Onze conclusie" staat, is het mijn eigen oordeel, en dat staat er dan bij. Je mag het er vanzelfsprekend altijd mee oneens zijn.
 :::
 :::
 

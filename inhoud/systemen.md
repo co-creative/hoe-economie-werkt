@@ -15,11 +15,22 @@ sjabloon: deel
 {.lead}
 Op een vrije markt beslis je zelf wat je koopt, wat je verkoopt en voor welke prijs. Niemand is verplicht om te ruilen, dus beide partijen moeten er beter van worden. "Vrij" betekent niet "zonder regels".
 
-Je bent er vrij om te kiezen. Als het brood je niet bevalt, dan ga je naar een andere bakker. Die keuze is de macht van de klant. Als er geen alternatief is, dan heb je die macht niet.
+:::raster
+:::vak
+### Vrij om te kiezen
+Als het brood je niet bevalt, dan ga je naar een andere bakker. Die keuze is de macht van de klant. Als er geen alternatief is, dan heb je die macht niet.
+:::
 
-Je bent er ook vrij om te beginnen. Iedereen mag een betere of goedkopere bakkerij openen. Zolang er nieuwkomers bij kunnen komen, moeten bestaande bedrijven hun best blijven doen. Dat is vrije concurrentie.
+:::vak
+### Vrij om te beginnen
+Iedereen mag een betere of goedkopere bakkerij openen. Zolang er nieuwkomers bij kunnen komen, moeten bestaande bedrijven hun best blijven doen. Dat is vrije concurrentie.
+:::
 
-Daar hoort privé-eigendom bij. Bedrijven, machines en grond zijn van mensen, niet van de staat. Wie investeert, krijgt de winst en draagt het verlies. Een economie die daarop steunt, noemen we kapitalisme.
+:::vak
+### Privé-eigendom
+Bedrijven, machines en grond zijn van mensen, niet van de staat. Wie investeert, krijgt de winst en draagt het verlies. Een economie die daarop steunt, noemen we kapitalisme.
+:::
+:::
 
 ### Bijna overal een markteconomie {#bijna-overal-een-markteconomie style=margin-top:48px}
 Economische systemen liggen op een schaal. In een planeconomie beslist de staat wat er gemaakt wordt, door wie en tegen welke prijs. In een markteconomie beslissen kopers en verkopers dat zelf. Na de twintigste eeuw is dat nauwelijks nog een debat. Bijna alle landen hebben een economie gestoeld op principes van het kapitalisme, met een vrije markt en privé-eigendom. Succesvolle "planeconomieën" zoals China en Vietnam zijn de voorbije decennia sterk in die richting opgeschoven. De verschillen gaan vandaag over hoeveel overheid er bij die markt hoort.

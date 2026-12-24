@@ -163,7 +163,7 @@ Bron: Statbel, via VRT NWS (2026).[^vrt-nws-werkzaamheid] [^igvm-tewerkstelling-
 Een deel komt door scholing en taal. Een deel door het soort migratie: wie komt om te werken, heeft meestal meteen een job, wie komt voor gezinshereniging of als vluchteling vaak niet. Buitenlandse diploma's worden moeilijk erkend, zodat een verpleegkundige uit Syrië soms jaren niet als verpleegkundige mag werken. Ook discriminatie bij aanwerving speelt mee. En voor wie weinig kan verdienen, levert werken soms nauwelijks meer op dan een uitkering, zoals in de [vicieuze cirkel](#cirkel).
 
 ### Wat daaruit volgt
-Elke oorzaak vraagt een eigen antwoord: snellere taaltrajecten, een vlottere erkenning van buitenlandse diploma's, discriminatie bij aanwerving aanpakken, en ervoor zorgen dat werken meer oplevert dan een uitkering. Die maatregelen sluiten elkaar niet uit, en ze helpen wie al in België woont. Daarnaast kan België gericht mensen aantrekken voor beroepen met tekorten, want wie komt om te werken, heeft meestal meteen een job. Over de voorwaarden voor gezinshereniging en asiel zeggen deze cijfers weinig, omdat daar ook andere overwegingen spelen dan werk.
+Elke oorzaak vraagt een eigen antwoord: snellere taaltrajecten, een vlottere erkenning van buitenlandse diploma's, discriminatie bij aanwerving aanpakken, en ervoor zorgen dat werken meer oplevert dan een uitkering. Die maatregelen sluiten elkaar niet uit, en ze helpen wie al in België woont. Daarnaast kan België gericht mensen aantrekken voor beroepen met tekorten, want wie komt om te werken, heeft meestal meteen een job. Of de voorwaarden voor gezinshereniging en asiel strenger moeten, volgt niet uit deze cijfers alleen, omdat daar ook andere overwegingen spelen dan werk.
 :::
 :::
 

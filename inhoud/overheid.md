@@ -12,15 +12,27 @@ sjabloon: deel
 ---
 
 ## Vier taken van de overheid {#vier-taken-van-de-overheid}
-De overheid heeft in de economie vier taken.
+:::raster
+:::vak
+### Spelregels
+De overheid zorgt voor eigendomsrecht, contracten die je kunt afdwingen, eerlijke concurrentie en consumentenbescherming. Zonder zulke regels durft niemand te investeren.
+:::
 
-De eerste taak is zorgen voor **spelregels**: eigendomsrecht, contracten die je kunt afdwingen, eerlijke concurrentie en consumentenbescherming. Zonder zulke regels durft niemand te investeren.
+:::vak
+### Publieke goederen
+Denk aan defensie, dijken, straatverlichting en basisonderzoek. Ook wie er niet voor betaalt, profiteert ervan: een dijk beschermt ook de buurman die niets bijdroeg. Het gevolg is dat iedereen wacht tot een ander betaalt, en dat bedrijven er te weinig van maken. Daarom betaalt de overheid ze met belastingen.
+:::
 
-De tweede taak is zorgen voor **publieke goederen**, zoals defensie, dijken, straatverlichting en basisonderzoek. Ook wie er niet voor betaalt, profiteert ervan: een dijk beschermt ook de buurman die niets bijdroeg. Het gevolg is dat iedereen wacht tot een ander betaalt, en dat bedrijven er te weinig van maken. Daarom betaalt de overheid ze met belastingen.
+:::vak
+### Herverdeling
+De overheid betaalt pensioenen, werkloosheidsuitkeringen, kinderbijslag en gezondheidszorg. Dat is eigenlijk een verzekering tegen pech, betaald met belastingen en sociale bijdragen. Hoe sterk België herverdeelt, lees je bij [Herverdeling](belgie-begroting.html#herverdeling).
+:::
 
-De derde taak is **herverdeling**. De overheid betaalt pensioenen, werkloosheidsuitkeringen, kinderbijslag en gezondheidszorg. Dat is eigenlijk een verzekering tegen pech, betaald met belastingen en sociale bijdragen. Hoe sterk België herverdeelt, lees je bij [Herverdeling](belgie-begroting.html#herverdeling).
-
-De vierde taak is **stabilisatie**. In een crisis geeft de overheid meer uit dan ze ontvangt om de klap op te vangen. In goede tijden zou ze dat tekort moeten terugverdienen, maar dat lukt zelden. Zie [Goede en slechte tijden](#conjunctuur).
+:::vak
+### Stabilisatie
+In een crisis geeft de overheid meer uit dan ze ontvangt om de klap op te vangen. In goede tijden zou ze dat tekort moeten terugverdienen, maar dat lukt zelden. Zie [Goede en slechte tijden](#conjunctuur).
+:::
+:::
 
 ## Overheidsbedrijven en liberalisering {#overheidsbedrijven kort="Overheidsbedrijven"}
 {.lead}
@@ -28,7 +40,7 @@ Stroom, telefoon, post en treinen kwamen in Europa lang van één bedrijf, meest
 
 Twee woorden worden vaak verward. **Liberaliseren** is concurrentie toelaten: klanten mogen kiezen. **Privatiseren** is een staatsbedrijf verkopen. Het ene kan zonder het andere: een staatsbedrijf kan concurrenten krijgen, en een verkocht bedrijf kan een monopolie blijven.
 
-De staat deed het vroeger zelf omdat één net het goedkoopst is. Een tweede spoorlijn of een tweede waterleiding naast de eerste is geldverspilling. Economen noemen dat een natuurlijk monopolie. Omdat een privébedrijf daar misbruik van kan maken, nam de overheid het vaak zelf in handen.
+De staat leverde die diensten vroeger zelf. Een tweede spoorlijn of een tweede waterleiding naast de eerste is geldverspilling. Eén net is dan het goedkoopst. Economen noemen dat een natuurlijk monopolie. Omdat een privébedrijf daar misbruik van kan maken, nam de overheid het vaak zelf in handen.
 
 De markt ging open omdat een monopolie geen klanten verliest als het duur of traag is. Een staatsbedrijf krijgt bovendien soms opdrachten om politieke redenen, zoals een halte of een kantoor openhouden. Concurrentie moest zorgen voor lagere prijzen en betere service.
 
@@ -222,7 +234,7 @@ Daarnaast kan de centrale bank de rente verlagen. Lenen wordt dan goedkoper, zod
 
 Ook de overheid kan meer uitgeven. De Britse econoom John Maynard Keynes pleitte daarvoor in de jaren dertig: als niemand nog durft uit te geven, dan moet de overheid het doen. Dat werkt het best als de steun snel komt, tijdelijk is en terechtkomt bij wie ze ook uitgeeft.
 
-Niet elke crisis is wel dezelfde. Als mensen te weinig kopen, dan helpt extra geld. Maar als er te weinig gemaakt wordt, bijvoorbeeld omdat energie schaars en duur is, dan jaagt extra geld vooral de prijzen op.
+Niet elke crisis is dezelfde. Als mensen te weinig kopen, dan helpt extra geld. Maar als er te weinig gemaakt wordt, bijvoorbeeld omdat energie schaars en duur is, dan jaagt extra geld vooral de prijzen op.
 
 {div .note}
 **Waar de discussie over gaat** Dat de overheid in een zware crisis mag lenen, betwist bijna niemand. De discussie gaat over hoeveel, en over wat er daarna gebeurt. Critici wijzen erop dat steun vaak te laat komt en moeilijk weer verdwijnt, zodat de schuld na elke crisis een stap hoger ligt. Voorstanders antwoorden dat te vroeg besparen een recessie langer maakt, en dat ook dat de schuld doet stijgen.

@@ -30,7 +30,7 @@ Een belastingvoordeel op de woonlening moest kopen betaalbaarder maken. Het voor
 [^rouwendal-damen-mortgage]: [Rouwendal en Damen: Mortgage subsidies and house prices (2024), samenvatting in ESB](https://esb.nu/woonbonus/)
 
 {.altm}
-**Alternatief:** De overheid kan meer bouwen mogelijk maken, met snellere vergunningen en dichter bouwen. Een lager tarief op de registratierechten maakt bovendien verhuizen goedkoper. Meer aanbod doet de prijs immers dalen, terwijl een subsidie op de vraag hem net doet stijgen. Het nadeel is dat dichter bouwen vaak op verzet stuit van wie er al woont, en dat lagere registratierechten de gewesten inkomsten kosten.
+**Alternatief:** De overheid kan meer bouwen mogelijk maken, met snellere vergunningen en dichter bouwen. Een lager tarief op de registratierechten maakt bovendien verhuizen goedkoper. Meer aanbod doet de prijs immers dalen, terwijl een subsidie op de vraag hem net doet stijgen. Dichter bouwen stuit wel vaak op verzet van wie er al woont, en lagere registratierechten kosten de gewesten inkomsten.
 :::
 
 :::vak
@@ -43,7 +43,7 @@ Ouderen vroeger laten stoppen zou plaats maken voor jongeren. Maar het aantal jo
 [^gruber-wise-social]: [Gruber en Wise: Social Security Programs and Retirement around the World. The Relationship to Youth Employment (2010)](https://www.nber.org/books-and-chapters/social-security-programs-and-retirement-around-world-relationship-youth-employment)
 
 {.altm}
-**Alternatief:** Lagere lasten op lage lonen en meer leren op de werkvloer helpen jongeren aan een job. Ouderen die het zware werk niet meer aankunnen, kunnen deeltijds of in een andere functie verder werken in plaats van helemaal te stoppen. Het nadeel is dat lagere lasten de overheid inkomsten kosten, en dat de werkgever zo'n andere functie moet hebben of maken.
+**Alternatief:** Lagere lasten op lage lonen en meer leren op de werkvloer helpen jongeren aan een job. Ouderen die het zware werk niet meer aankunnen, kunnen deeltijds of in een andere functie verder werken in plaats van helemaal te stoppen. Daar staat tegenover dat lagere lasten de overheid inkomsten kosten, en dat de werkgever zo'n andere functie moet hebben of maken.
 :::
 
 :::vak
@@ -56,7 +56,7 @@ Lonen die automatisch stijgen met de jaren belonen trouw. Maar als het loon snel
 [^fod-werkgelegenheid-hinderpalen]: [FOD Werkgelegenheid: hinderpalen bij de aanwerving van oudere werknemers](https://blog.werk.belgie.be/sites/5027.fedimbo.belgium.be/files/attachments/hinderpalen_aanwerving_ouderewerknemers/index.pdf)
 
 {.altm}
-**Alternatief:** Werkgevers en vakbonden kunnen de lonen meer laten afhangen van de functie en de vaardigheden dan van het aantal dienstjaren. Dat kan geleidelijk, via nieuwe contracten en sectorakkoorden, zonder bestaande lonen te verlagen. Het nadeel is dat wie vandaag begint, later minder automatische verhogingen krijgt dan zijn oudere collega's kregen, en dat het lang duurt voor de verandering bij iedereen doorwerkt.
+**Alternatief:** Werkgevers en vakbonden kunnen de lonen meer laten afhangen van de functie en de vaardigheden dan van het aantal dienstjaren. Dat kan geleidelijk, via nieuwe contracten en sectorakkoorden, zonder bestaande lonen te verlagen. Wie vandaag begint, krijgt later dan minder automatische verhogingen dan zijn oudere collega's kregen, en het duurt lang voor de verandering bij iedereen doorwerkt.
 :::
 
 :::vak
@@ -69,7 +69,7 @@ Een auto als deel van het loon wordt lager belast dan gewoon loon. Daardoor rijd
 [^federaal-planbureau-over]: [Federaal Planbureau over de fiscale behandeling van bedrijfswagens, via VRT NWS (2025)](https://www.vrt.be/vrtnws/nl/2025/06/26/overheid-loopt-3-tot-6-miljard-euro-mis-door-fiscale-voordelen-b/)
 
 {.altm}
-**Alternatief:** De overheid kan alle vormen van loon op dezelfde manier belasten en met de opbrengst de lasten op arbeid voor iedereen verlagen. Een werkgever die mobiliteit wil aanbieden, kan een mobiliteitsbudget geven waarmee de werknemer zelf kiest tussen auto, trein of fiets. Het nadeel is dat wie nu een bedrijfswagen heeft, een deel van zijn nettoloon verliest als de lagere lasten dat niet goedmaken.
+**Alternatief:** De overheid kan alle vormen van loon op dezelfde manier belasten en met de opbrengst de lasten op arbeid voor iedereen verlagen. Een werkgever die mobiliteit wil aanbieden, kan een mobiliteitsbudget geven waarmee de werknemer zelf kiest tussen auto, trein of fiets. Wie nu een bedrijfswagen heeft, verliest wel een deel van zijn nettoloon als de lagere lasten dat niet goedmaken.
 :::
 
 :::vak
@@ -100,7 +100,7 @@ Wie in 2006 zonnepanelen legde, kreeg 20 jaar lang 450 euro per megawattuur, ver
 [^groote-verboven-ku]: [De Groote en Verboven (KU Leuven): steun voor zonnepanelen in Vlaanderen (2016)](https://feb.kuleuven.be/research/economics/ces/documents/DPS/2016/DPS1616.pdf)
 
 {.altm}
-**Alternatief:** Een prijs op CO₂ maakt zonnepanelen aantrekkelijker zonder subsidie. Als er toch steun nodig is, dan werkt een kleine aankooppremie beter, die daalt naarmate panelen goedkoper worden, betaald uit de begroting in plaats van via de stroomfactuur. Het nadeel is dat een prijs op CO₂ de stroom duurder maakt voor iedereen, ook voor wie geen eigen dak heeft om panelen op te leggen.
+**Alternatief:** Een prijs op CO₂ maakt zonnepanelen aantrekkelijker zonder subsidie. Als er toch steun nodig is, dan werkt een kleine aankooppremie beter, die daalt naarmate panelen goedkoper worden, betaald uit de begroting in plaats van via de stroomfactuur. Een prijs op CO₂ maakt de stroom wel duurder voor iedereen, ook voor wie geen eigen dak heeft om panelen op te leggen.
 :::
 
 :::vak
@@ -113,7 +113,7 @@ Ze beschermt wie een vaste job heeft, maar omdat ontslaan duur wordt, zijn werkg
 [^scarpetta-oeso-employment]: [Scarpetta (OESO): Employment protection, IZA World of Labor](https://wol.iza.org/articles/employment-protection/long)
 
 {.altm}
-**Alternatief:** De overheid kan mensen beschermen in plaats van jobs, zoals in Denemarken: ontslaan is er eenvoudiger, maar wie werkloos wordt, krijgt een goede uitkering en stevige begeleiding naar nieuw werk. Het nadeel is dat die uitkering en die begeleiding veel geld kosten, en dat wie nu een vaste job heeft, een deel van zijn zekerheid verliest.
+**Alternatief:** De overheid kan mensen beschermen in plaats van jobs, zoals in Denemarken: ontslaan is er eenvoudiger, maar wie werkloos wordt, krijgt een goede uitkering en stevige begeleiding naar nieuw werk. Die uitkering en die begeleiding kosten veel geld, en wie nu een vaste job heeft, verliest een deel van zijn zekerheid.
 :::
 :::
 
@@ -137,7 +137,7 @@ Waarom sociale woningbouw het tekort niet vanzelf oplost, lees je bij [Sociale w
 ## Waar de meningen uiteenlopen {#meningen}
 Over het doel zijn de meeste partijen het eens: er moeten meer mensen aan het werk, en de sociale zekerheid moet betaalbaar blijven. Over de weg ernaartoe verschillen ze van mening.
 
-{{ site: Hieronder staan bij elk thema twee gangbare standpunten. | boek: Bij elk thema staan eerst twee gangbare standpunten. }} Daarna lees je onze mening: wat er volgens ons uit volgt als je van de [basisprincipes](inleiding.html#principes) vertrekt. Bij elke mening staat ook het nadeel ervan.
+{{ site: Hieronder staan bij elk thema twee gangbare standpunten. | boek: Bij elk thema staan eerst twee gangbare standpunten. }} Daarna lees je onze mening: wat er volgens ons uit volgt als je van de [basisprincipes](inleiding.html#principes) vertrekt. Bij onze mening staat ook wat ze kost en wie erbij verliest.
 
 :::div .opts
 :::div .opt
@@ -157,7 +157,7 @@ Over het doel zijn de meeste partijen het eens: er moeten meer mensen aan het we
 <small>Anderen zeggen</small>Niet iedereen kan tot 67 werken. Wie een zwaar beroep of een korte loopbaan heeft, verdient bescherming.
 
 {.mix}
-<small>Onze mening</small>We zouden de pensioenleeftijd automatisch laten meebewegen met de levensverwachting, zodat niet elke regering opnieuw moet onderhandelen, en langer werken laten lonen met een hoger pensioen per extra jaar. Daar hoort een uitzondering bij voor wie echt niet langer kan, vastgesteld op basis van gezondheid en de lengte van de loopbaan, en niet per sector of statuut. Een deeltijds pensioen naast deeltijds werk maakt de overgang soepeler. Denemarken koppelt de pensioenleeftijd al sinds 2006 aan de levensverwachting. Het nadeel is dat elke generatie langer moet werken dan de vorige, en dat iemand moet beoordelen wie echt niet langer kan, en dat geeft discussie.
+<small>Onze mening</small>We zouden de pensioenleeftijd automatisch laten meebewegen met de levensverwachting, zodat niet elke regering opnieuw moet onderhandelen, en langer werken laten lonen met een hoger pensioen per extra jaar. Daar hoort een uitzondering bij voor wie echt niet langer kan, vastgesteld op basis van gezondheid en de lengte van de loopbaan, en niet per sector of statuut. Een deeltijds pensioen naast deeltijds werk maakt de overgang soepeler. Denemarken koppelt de pensioenleeftijd al sinds 2006 aan de levensverwachting. Elke generatie moet dan wel langer werken dan de vorige. Bovendien moet iemand beoordelen wie echt niet langer kan, en dat geeft discussie.
 :::
 
 :::div .opt
@@ -167,7 +167,7 @@ Over het doel zijn de meeste partijen het eens: er moeten meer mensen aan het we
 <small>Anderen zeggen</small>De lasten op arbeid moeten omlaag, en de overheid betaalt dat door vermogen en kapitaal zwaarder te belasten.
 
 {.mix}
-<small>Onze mening</small>We zouden de lasten op arbeid verlagen en dat op twee manieren betalen: de overheid werkt zelf zuiniger, en ze verbreedt de belastingbasis door uitzonderingen en aftrekposten te schrappen. Dat geldt ook voor subsidies. Steun die vooral dient om de hoge loonkost te compenseren, maak je beter overbodig door die loonkost zelf te verlagen. Dat is eenvoudiger, goedkoper en het geldt voor elke job. En brede subsidies die ook terechtkomen bij wie ze niet nodig heeft, schaf je af of beperk je tot de echte doelgroep. Wat dan nog nodig is, haal je bij belastingen die de groei het minst schaden. Volgens de OESO zijn dat eerder belastingen op consumptie, vervuiling en onroerend goed dan op arbeid of bedrijfswinst. Het nadeel is dat elke aftrekpost en elke subsidie een groep heeft die er vandaag op rekent, en dat belastingen op consumptie zwaarder wegen op wie weinig verdient.
+<small>Onze mening</small>We zouden de lasten op arbeid verlagen en dat op twee manieren betalen: de overheid werkt zelf zuiniger, en ze verbreedt de belastingbasis door uitzonderingen en aftrekposten te schrappen. Dat geldt ook voor subsidies. Steun die vooral dient om de hoge loonkost te compenseren, maak je beter overbodig door die loonkost zelf te verlagen. Dat is eenvoudiger, goedkoper en het geldt voor elke job. En brede subsidies die ook terechtkomen bij wie ze niet nodig heeft, schaf je af of beperk je tot de echte doelgroep. Wat dan nog nodig is, haal je bij belastingen die de groei het minst schaden. Volgens de OESO zijn dat eerder belastingen op consumptie, vervuiling en onroerend goed dan op arbeid of bedrijfswinst. Dat is moeilijk, omdat elke aftrekpost en elke subsidie een groep heeft die er vandaag op rekent. Belastingen op consumptie wegen bovendien zwaarder op wie weinig verdient.
 :::
 
 :::div .opt
