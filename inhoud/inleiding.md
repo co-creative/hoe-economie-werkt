@@ -24,7 +24,7 @@ Negen principes vormen de basis van dit boek. Bij elk voorstel, van links of van
 - [<strong>Macht is niet te koop</strong><span>Vermogen mag groeien, maar de regels maken we samen. Eén stem per persoon, niet per euro.</span>](overheid.html#vermogen)
 
 {.wij}
-**Wie is "wij"?** Dit boek heeft één auteur. Toch schrijf ik "we", zoals dat in een leerboek de gewoonte is, en vaak bedoel ik daar ook jou als lezer mee. Waar "Onze mening" of "Onze conclusie" staat, is het mijn eigen oordeel, en dat staat er dan bij. Je mag het er vanzelfsprekend altijd mee oneens zijn.
+**Wie is "wij"?** Dit boek heeft één auteur. Toch schrijf ik "we", en vaak bedoel ik daar ook jou als lezer mee. Waar "Onze mening" of "Onze conclusie" staat, is het mijn eigen oordeel, en dat staat er dan bij. Je mag het er vanzelfsprekend altijd mee oneens zijn.
 :::
 :::
 
