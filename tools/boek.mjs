@@ -17,7 +17,7 @@ import { deflateRawSync, crc32 } from 'node:zlib';
 import { TEKENINGEN, staven, verdeling } from './boek-figuren.mjs';
 import { bouwPagina, BOEK as HOOFDSTUKKEN } from './bouw.mjs';
 import { lees, html } from './md.mjs';
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 
 const BOEKDATA = { medium: 'boek', site: false, boek: true };
 
@@ -67,13 +67,6 @@ function maakPdf(bron = 'boek.md', uit = 'hoe-economie-werkt.pdf') {
   const pdf = join(BOEK, uit), verslag = join(WERK, uit.replace(/\.pdf$/, '.layout.json'));
   const netpdf = spawnSync('netpdf', ['template', 'render', '--template', join(WERK, bron), '--data', join(WERK, 'data.json'), '--output', pdf, '--force', '--report', verslag], { encoding: 'utf8', shell: true });
   if (netpdf.status === 0 && !controleerPaginas(verslag, uit)) process.exitCode = 1;
-  // de cover ervoor (gemaakt in stap 6)
-  if (netpdf.status === 0 && existsSync(join(WERK, 'cover.pdf'))) {
-    const binnen = join(WERK, 'binnenwerk.pdf');
-    renameSync(pdf, binnen);
-    const samen = spawnSync('netpdf', ['merge', join(WERK, 'cover.pdf'), binnen, '--output', pdf, '--force'], { encoding: 'utf8', shell: true });
-    if (samen.status !== 0) { renameSync(binnen, pdf); console.error(`De cover kon niet voor de pdf: ${samen.stderr || samen.stdout}`); }
-  }
   if (netpdf.status === 0) console.error(`Klaar: ${pdf}`);
   else console.error(`De pdf is niet gelukt:\n${netpdf.stderr || netpdf.stdout || netpdf.error}`);
 }
@@ -396,12 +389,6 @@ const cover = await maakCover(1800, 2700);
 await writeFile(join(BOEK, 'cover.png'), cover);
 await writeFile(join(BOEK, 'leanpub-cover.png'), await maakCover(2100, 3000));
 await writeFile(join(ROOT, 'img', 'cover.png'), await maakCover(800, 1200)); // de site toont de cover ook
-// de cover als eerste blad van de pdf, met een leeg blad erachter, zodat de titelpagina rechts blijft
-await writeFile(join(WERK, 'coverpdf.html'), `<!DOCTYPE html><html><head><style>@page{size:6in 9in;margin:0}html,body{margin:0}img{display:block;width:6in;height:9in}div{height:9in;break-before:page}</style></head><body><img src="/boek/cover.png"><div></div></body></html>`);
-await open(BASIS + 'boek/werk/coverpdf.html');
-await evalueer('Promise.all([...document.images].map(i => i.decode())).then(() => 1)');
-await writeFile(join(WERK, 'cover.pdf'), Buffer.from((await pagina('Page.printToPDF', { preferCSSPageSize: true, printBackground: true, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 })).data, 'base64'));
-
 // 7. de epub (EPUB 3, met een toc.ncx voor oudere lezers)
 const xhtml = (titel, body) => `<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="nl" xml:lang="nl"><head><meta charset="utf-8"/><title>${titel}</title><link rel="stylesheet" href="stijl.css"/></head><body>\n${body}\n</body></html>`;
 // een eigen tekening staat als SVG in de tekst, zodat ze de lettertypes van de epub gebruikt (een <img> kan dat niet)
@@ -599,7 +586,16 @@ markdown:
   breaks: false
   blankLines: collapse
 ---
+${existsSync(join(BOEK, 'cover.png')) ? `
+:::page header=false footer=false pageNumber=false
+:::
 
+:::image path="../cover.png" left=0 top=0 width=15.24 height=22.86 keepAspectRatio=false alt="Cover: ${TITEL}"
+:::
+
+:::pageBreak side=right
+:::
+` : ''}
 :::page header=false footer=false
 :::
 

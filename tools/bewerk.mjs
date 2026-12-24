@@ -190,7 +190,8 @@ export function deel(src, dynamisch, paren, zelfde) {
 /* ---- server ---- */
 export function start({ map, poort }) {
   const token = crypto.randomBytes(16).toString('hex'), terug = [];
-  const lees = f => fs.readFileSync(path.join(map, f), 'utf8');
+  // altijd met LF: Git kan de bestanden met CRLF neerzetten (core.autocrlf), en de plaats van een tekststuk wordt in LF geteld
+  const lees = f => fs.readFileSync(path.join(map, f), 'utf8').replace(/\r\n/g, '\n');
   const paginas = () => fs.readdirSync(map).filter(f => /^[\w-]+\.html$/.test(f));
   const dyn = () => new Set([...lees('js/site.js').matchAll(/\$\('([\w-]+)'\)/g)].map(m => m[1]));
   const SOORT = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon' };
