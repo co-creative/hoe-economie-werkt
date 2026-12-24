@@ -21,7 +21,7 @@ Negen principes vormen de basis van dit boek. Bij elk voorstel, van links of van
 - [<strong>Werken en risico nemen moet lonen</strong><span>Wie iets maakt waar anderen iets aan hebben, mag daar beter van worden.</span>](welvaart.html#ongelijkheid)
 - [<strong>Gelijke kansen</strong><span>Waar je wieg stond, mag niet bepalen hoe ver je raakt. De uitkomst mag wel verschillen.</span>](welvaart.html#ongelijkheid)
 - [<strong>Dezelfde regels voor iedereen</strong><span>Wie in dezelfde situatie zit, wordt op dezelfde manier behandeld, bij belastingen en bij steun.</span>](beleid.html#wonen)
-- [<strong>Macht is niet te koop</strong><span>Vermogen mag groeien, maar de regels maken we samen. Eén stem per persoon, niet per euro.</span>](overheid.html#vermogen)
+- [<strong>Macht is niet te koop</strong><span>Vermogen mag groeien, maar de regels maken we samen. Iedereen heeft één stem, hoe groot zijn vermogen ook is.</span>](overheid.html#vermogen)
 
 {.wij}
 **Wie is "wij"?** Dit boek heeft één auteur. Toch schrijf ik "we", en vaak bedoel ik daar ook jou als lezer mee. Waar "Onze mening" of "Onze conclusie" staat, is het mijn eigen oordeel, en dat staat er dan bij. Je mag het er vanzelfsprekend altijd mee oneens zijn.

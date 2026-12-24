@@ -35,7 +35,7 @@ Bij beleid gebeurt dat voortdurend. Een subsidie die een fabriek openhoudt, redt
 {style=margin-top:32px}
 Hoe dat in de praktijk uitpakt, zie je bij [zeven Belgische voorbeelden](belgie-beleid.html#voorbeelden), van de woonbonus tot de dienstencheques.
 
-Beleid kan ook goed uitpakken. De strenge regels tegen zure regen pakten de schade zelf aan, en het resultaat was te meten: de uitstoot daalde in Europa met ongeveer 80% (zie [Groei en de planeet](groei.html#groei-en-de-planeet)).[^our-world-data]
+Beleid kan ook goed uitpakken. De strenge regels tegen zure regen pakten de schade zelf aan, en het resultaat was te meten: de uitstoot daalde in Europa sinds 1990 met ongeveer 80% (zie [Groei en de planeet](groei.html#groei-en-de-planeet)).[^our-world-data]
 
 [^our-world-data]: [Our World in Data: uitstoot van zwaveldioxide](https://ourworldindata.org/grapher/so-emissions-by-world-region-in-million-tonnes)
 

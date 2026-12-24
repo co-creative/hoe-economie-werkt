@@ -80,7 +80,7 @@ Belastingwig op de loonkost, alleenstaande zonder kinderen met een gemiddeld loo
 
 :::div
 ### Is dat erg?
-Dat hangt af van wat je ervoor terugkrijgt. Denemarken heeft nog hogere belastingen, maar daar werken veel meer mensen, zodat de last over meer schouders verdeeld is. In België houden de hoge lasten op werk net mensen aan de kant, omdat eenvoudig werk te duur wordt. Dat zie je in de [vicieuze cirkel](belgie.html#cirkel).
+Dat hangt af van wat je ervoor terugkrijgt. Denemarken heeft nog hogere belastingen, maar daar werken veel meer mensen, zodat de last over meer schouders verdeeld is. In België houden de hoge lasten op werk net mensen aan de kant. Hoe dat gaat, zie je in de [vicieuze cirkel](belgie.html#cirkel).
 
 En ondanks die hoge belastingen geeft de overheid nog altijd meer uit dan ze ontvangt: in 2025 was er een [tekort](#tekort-en-schuld) van 5,2% van het bbp. Hoe belastingen in het algemeen werken, lees je bij [Overheid](overheid.html#belastingen).
 :::
@@ -518,7 +518,7 @@ Wegen, spoorlijnen en schoolgebouwen maken een land op lange termijn rijker. Bel
 
 :::naast
 :::div
-Tijdens de besparingen van de jaren tachtig werden de investeringen fors teruggeschroefd, en ze zijn nooit helemaal hersteld. Waarom ze bij besparingen vaak eerst sneuvelen, lees je bij [Investeren of consumeren](beleid.html#investeren-of-consumeren).[^kbc-belgium-needs] België behoort tot de EU-landen die het minst investeren.[^kbc-belgium-needs]
+Tijdens de besparingen van de jaren tachtig werden de investeringen fors teruggeschroefd, en ze zijn nooit helemaal hersteld.[^kbc-belgium-needs] België behoort tot de EU-landen die het minst investeren.[^kbc-belgium-needs] Waarom investeringen bij besparingen vaak eerst sneuvelen, lees je bij [Investeren of consumeren](beleid.html#investeren-of-consumeren).
 
 [^kbc-belgium-needs]: [KBC: Belgium needs major public investment wave](https://www.kbc.com/en/economics/publications/belgium-needs-major-public-investment-wave.html)
 
