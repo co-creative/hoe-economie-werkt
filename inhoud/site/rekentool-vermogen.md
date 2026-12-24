@@ -8,7 +8,7 @@ js: ja
 sjabloon: rekentool
 ---
 
-Vergelijk de twee. Een vermogensbelasting neemt elk jaar een stukje van wat je bezit, ook als het niets opbracht. Een meerwaardebelasting, of vermogenswinstbelasting, neemt een deel van de winst, en als er geen winst is, betaal je niets. België heeft sinds 2026 een meerwaardebelasting van 10%, maar geen algemene vermogensbelasting.
+Vergelijk de twee. Een vermogensbelasting neemt elk jaar een stukje van wat je bezit, ook als het niets opbracht. Een meerwaardebelasting, of vermogenswinstbelasting, neemt een deel van de winst, en als er geen winst is, betaal je niets. België heeft sinds 2026 een meerwaardebelasting op financiële activa, zoals aandelen, met een standaardtarief van 10%, maar geen algemene vermogensbelasting.
 
 :::html bestand=html/reken-vermogen.html
 

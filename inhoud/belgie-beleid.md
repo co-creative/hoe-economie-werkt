@@ -36,20 +36,20 @@ Een belastingvoordeel op de woonlening moest kopen betaalbaarder maken. Het voor
 :::vak
 ### Brugpensioen
 {.botst}
-Botst met: Werken moet lonen
+Botst met: Werken en risico nemen moet lonen
 
 Ouderen vroeger laten stoppen zou plaats maken voor jongeren. Maar het aantal jobs ligt niet vast: landen met veel vervroegd pensioen hadden geen lagere jeugdwerkloosheid.[^gruber-wise-social] Wel bleef de werkzaamheid van 55-plussers lang laag.
 
 [^gruber-wise-social]: [Gruber en Wise: Social Security Programs and Retirement around the World. The Relationship to Youth Employment (2010)](https://www.nber.org/books-and-chapters/social-security-programs-and-retirement-around-world-relationship-youth-employment)
 
 {.altm}
-**Alternatief:** Lagere lasten op lage lonen en meer leren op de werkvloer helpen jongeren aan een job. Ouderen die het zware werk niet meer aankunnen, kunnen deeltijds of in een andere functie verder werken in plaats van helemaal te stoppen. Daar staat tegenover dat lagere lasten de overheid inkomsten kosten, en dat de werkgever zo'n andere functie moet hebben of maken.
+**Alternatief:** Lagere lasten op lage lonen en meer leren op de werkvloer helpen jongeren aan een job. Ouderen die het zware werk niet meer aankunnen, kunnen deeltijds of in een andere functie verder werken in plaats van helemaal te stoppen. Daar staat tegenover dat lagere lasten de overheid inkomsten kosten, en dat er in een kleine onderneming niet altijd lichter werk is. Wie minder uren werkt, levert bovendien meestal loon in.
 :::
 
 :::vak
 ### Loon volgens anciënniteit
 {.botst}
-Botst met: Werken moet lonen
+Botst met: Werken en risico nemen moet lonen
 
 Lonen die automatisch stijgen met de jaren belonen trouw. Maar als het loon sneller stijgt dan wat iemand opbrengt, wordt een oudere werknemer te duur, en krijgt die minder kans op een nieuwe job. Dat speelt vooral bij bedienden, veel minder bij arbeiders.[^fod-werkgelegenheid-hinderpalen]
 
@@ -77,7 +77,7 @@ Een auto als deel van het loon wordt lager belast dan gewoon loon. Daardoor rijd
 {.botst}
 Botst met: Niets is gratis
 
-Met goedkope poetshulp wou de overheid zwartwerk witmaken en kwetsbare mensen aan een job helpen. Het eerste lukte deels: het zwartwerk in huis halveerde ongeveer.[^adriaenssens-e-dienstencheques] Maar volgens de bevoegde minister kosten ze Vlaanderen 1,6 miljard euro subsidies per jaar.[^vrt-nws-minister] Een deel daarvan komt terug via belastingen en minder uitkeringen. De gebruikers zijn vooral gezinnen met twee inkomens, al is ongeveer 30% ouder dan 65.[^vlaamse-overheid-wat] Voor een flink deel van de poetshulpen was het een uitweg uit een moeilijke positie. Maar velen hadden vooraf al vast werk, en weinigen stromen door naar een job zonder subsidie.[^lens-marx-e]
+Met goedkope poetshulp wou de overheid zwartwerk witmaken en kwetsbare mensen aan een job helpen. Het eerste lukte deels: het zwartwerk in huis halveerde ongeveer.[^adriaenssens-e-dienstencheques] Maar volgens minister Demir kosten ze Vlaanderen 1,6 miljard euro subsidies per jaar.[^vrt-nws-minister] Een deel daarvan komt terug via belastingen en minder uitkeringen. De gebruikers zijn vooral gezinnen met twee inkomens, al is ongeveer 30% ouder dan 65.[^vlaamse-overheid-wat] Voor een flink deel van de poetshulpen was het een uitweg uit een moeilijke positie. Maar velen hadden vooraf al vast werk, en weinigen stromen door naar een job zonder subsidie.[^lens-marx-e]
 
 [^adriaenssens-e-dienstencheques]: [Adriaenssens e.a.: dienstencheques en zwartwerk (2021)](https://www.cambridge.org/core/journals/journal-of-social-policy/article/subsidized-household-services-and-informal-employment-the-belgian-service-voucher-policy/67579909DDA7043D7ECC32BE6A1E2463)
 [^vrt-nws-minister]: [VRT NWS: minister Demir over de subsidies voor dienstencheques (2025)](https://www.vrt.be/vrtnws/nl/2025/12/03/demir-vlaams-parlement-dienstencheques/)
@@ -85,8 +85,9 @@ Met goedkope poetshulp wou de overheid zwartwerk witmaken en kwetsbare mensen aa
 [^lens-marx-e]: [Lens, Marx e.a. (UAntwerpen): loopbanen van dienstenchequewerknemers (2020)](https://medialibrary.uantwerpen.be/files/6663/0fdaff2f-92a0-4392-9074-95566b245283.pdf)
 
 {.altm}
-**Alternatief:** De overheid kan de gebruiker een groter deel laten betalen, en de laagste prijs houden voor wie de hulp echt nodig heeft. Vlaanderen zet een stap: in 2027 stijgt de prijs van 10 naar 12 euro.[^vrt-nws-prijs] Met lagere lasten op alle lage lonen wordt poetshulp ook goedkoper, zonder één sector voor te trekken. Het risico is dat een deel weer in het zwart verdwijnt.
+**Alternatief:** De overheid kan de gebruiker een groter deel laten betalen, en de laagste prijs houden voor wie de hulp echt nodig heeft. Vlaanderen zet een stap: in 2027 stijgt de prijs van 10 naar 12 euro voor de eerste 175 cheques per jaar, en naar 13 euro voor de volgende 125.[^vrt-nws-prijs] [^vlaanderen-cheque] Met lagere lasten op alle lage lonen wordt poetshulp ook goedkoper, zonder één sector voor te trekken. Het risico is dat een deel weer in het zwart verdwijnt.
 
+[^vlaanderen-cheque]: [Vlaamse overheid: tarieven en aankooplimieten voor dienstencheques vanaf 2027](https://dienstencheques.vlaanderen.be/gebruikers/nieuws/maatregelen-2027)
 [^vrt-nws-prijs]: [VRT NWS: de prijs van dienstencheques in 2027 (2026)](https://www.vrt.be/vrtnws/nl/2026/12/07/dienstencheques-worden-volgend-jaar-niet-opnieuw-duurder-vanaf/)
 :::
 
@@ -100,7 +101,7 @@ Wie in 2006 zonnepanelen legde, kreeg 20 jaar lang 450 euro per megawattuur, ver
 [^groote-verboven-ku]: [De Groote en Verboven (KU Leuven): steun voor zonnepanelen in Vlaanderen (2016)](https://feb.kuleuven.be/research/economics/ces/documents/DPS/2016/DPS1616.pdf)
 
 {.altm}
-**Alternatief:** Een prijs op CO₂ maakt zonnepanelen aantrekkelijker zonder subsidie. Als er toch steun nodig is, dan werkt een kleine aankooppremie beter, die daalt naarmate panelen goedkoper worden, betaald uit de begroting in plaats van via de stroomfactuur. Een prijs op CO₂ maakt de stroom wel duurder voor iedereen, ook voor wie geen eigen dak heeft om panelen op te leggen.
+**Alternatief:** Een prijs op CO₂ maakt zonnepanelen aantrekkelijker zonder subsidie. Als er toch steun nodig is, dan werkt een kleine aankooppremie beter, die daalt naarmate panelen goedkoper worden, betaald uit de begroting in plaats van via de stroomfactuur. Een prijs op CO₂ maakt de stroom wel duurder voor iedereen, en aan een premie uit de begroting betaalt ook de huurder mee die op zijn dak geen panelen mag leggen.
 :::
 
 :::vak
@@ -113,7 +114,9 @@ Ze beschermt wie een vaste job heeft, maar omdat ontslaan duur wordt, zijn werkg
 [^scarpetta-oeso-employment]: [Scarpetta (OESO): Employment protection, IZA World of Labor](https://wol.iza.org/articles/employment-protection/long)
 
 {.altm}
-**Alternatief:** De overheid kan mensen beschermen in plaats van jobs, zoals in Denemarken: ontslaan is er eenvoudiger, maar wie werkloos wordt, krijgt een goede uitkering en stevige begeleiding naar nieuw werk. Die uitkering en die begeleiding kosten veel geld, en wie nu een vaste job heeft, verliest een deel van zijn zekerheid.
+**Alternatief:** De overheid kan mensen beschermen in plaats van jobs, zoals in Denemarken: ontslaan is er eenvoudiger, maar wie werkloos wordt, krijgt stevige begeleiding naar nieuw werk en, als hij zich verzekerd heeft, een goede uitkering.[^deense-arbeidsmarkt] Die uitkering en die begeleiding kosten veel geld, en wie nu een vaste job heeft, verliest een deel van zijn zekerheid.
+
+[^deense-arbeidsmarkt]: [Deense overheid: The Danish labour market](https://denmark.dk/society-and-business/the-danish-labour-market)
 :::
 :::
 
@@ -147,7 +150,10 @@ Over het doel zijn de meeste partijen het eens: er moeten meer mensen aan het we
 <small>Anderen zeggen</small>De overheid moet investeren in wat mensen tegenhoudt: kinderopvang, opleiding, betere jobs en aangepast werk voor wie ziek was.
 
 {.mix}
-<small>Onze mening</small>We zouden arbeid goedkoper maken en werken meer laten lonen, en daarnaast de werkgevers mee verantwoordelijk maken, met prikkels of verplichtingen om te investeren in terugkeer na ziekte en in aangepaste jobs voor wie ziek is of een beperking heeft. Nederland koos voor die aanpak met de Wet verbetering poortwachter: daar betaalt de werkgever bij ziekte tot twee jaar loon door en moet hij actief werken aan re-integratie. Het nadeel is dat lagere lasten de overheid inkomsten kosten, en dat een werkgever die het risico van ziekte zelf draagt, voorzichtiger kan worden om iemand met een zwakke gezondheid aan te werven.
+<small>Onze mening</small>We zouden arbeid goedkoper maken en werken meer laten lonen, en daarnaast de werkgevers mee verantwoordelijk maken, met prikkels of verplichtingen om te investeren in terugkeer na ziekte en in aangepaste jobs voor wie ziek is of een beperking heeft. Nederland koos voor die aanpak met de Wet verbetering poortwachter: daar betaalt de werkgever bij ziekte tot twee jaar loon door en moet hij samen met de werknemer werken aan re-integratie.[^rijksoverheid-loon] [^rijksoverheid-ziekte] Het nadeel is dat lagere lasten de overheid inkomsten kosten, en dat een werkgever die het risico van ziekte zelf draagt, voorzichtiger kan worden om iemand met een zwakke gezondheid aan te werven.
+
+[^rijksoverheid-loon]: [Rijksoverheid: loondoorbetaling bij ziekte](https://www.rijksoverheid.nl/themas/werk/arbeidsovereenkomst-en-cao/vraag-en-antwoord/ziekteverzuim-van-het-werk/hoe-lang-krijg-ik-loon-doorbetaald-als-ik-ziek-ben)
+[^rijksoverheid-ziekte]: [Rijksoverheid: regels bij ziekte voor werkgevers en werknemers](https://www.rijksoverheid.nl/themas/werk/ziekteverzuim-van-het-werk/regels-en-verplichtingen-bij-ziekte)
 :::
 
 :::div .opt
@@ -177,6 +183,6 @@ Over het doel zijn de meeste partijen het eens: er moeten meer mensen aan het we
 <small>Anderen zeggen</small>Een vergrijzende bevolking heeft nu eenmaal meer zorg nodig, en dat vraagt meer middelen.
 
 {.mix}
-<small>Onze mening</small>We zouden aanvaarden dat de zorg door de vergrijzing duurder wordt, maar elke extra euro koppelen aan wat hij oplevert. Dat kan door minder te betalen per prestatie en meer voor resultaat en kwaliteit, door meer zorg dicht bij huis te organiseren in plaats van in het dure ziekenhuis, en door te investeren in preventie die later kosten bespaart. De groei van het zorgbudget volgt dan de vergrijzing, en niet het aantal onderzoeken en behandelingen. Het nadeel is dat resultaat en kwaliteit moeilijker te meten zijn dan prestaties, en dat artsen en ziekenhuizen die vandaag per prestatie betaald worden, inkomsten verliezen.
+<small>Onze mening</small>We zouden aanvaarden dat de zorg door de vergrijzing duurder wordt, maar elke extra euro koppelen aan wat hij oplevert. Dat kan door minder te betalen per prestatie en meer voor resultaat en kwaliteit, door meer zorg dicht bij huis te organiseren in plaats van in het dure ziekenhuis, en door te investeren in preventie die later kosten bespaart. De groei van het zorgbudget volgt dan de vergrijzing, en niet het aantal onderzoeken en behandelingen. Het nadeel is dat resultaat en kwaliteit moeilijker te meten zijn dan prestaties, dat een ziekenhuis met minder zieke patiënten makkelijker goede cijfers haalt, en dat artsen en ziekenhuizen die vandaag per prestatie betaald worden, inkomsten verliezen.
 :::
 :::

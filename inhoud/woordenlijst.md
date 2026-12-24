@@ -161,7 +161,7 @@ Schaarste
 : Er is altijd minder tijd, geld en grondstoffen dan er wensen zijn.
 
 Sneeuwbaleffect
-: De schuld groeit vanzelf omdat de rente hoger ligt dan de groei van de economie.
+: De schuld groeit door de rente op eerder geleend geld. Als de rente hoger is dan de groei van de economie, dan kan de schuld ook als deel van het bbp blijven stijgen.
 
 Staatsschuld
 : De optelsom van alle tekorten uit het verleden, nog niet terugbetaald.
@@ -363,5 +363,10 @@ Zelfregulering
 - [Clean Air Task Force: wat CO2-opslag kost in Europa (2023)](https://www.catf.us/2023/02/mapping-cost-carbon-capture-storage-europe/)
 - [CCarbon: kosten om de uitstoot te verlagen in de Europese markt voor emissierechten](https://www.ccarbon.info/article/abatement-costs-for-the-eu-ets-pathways-to-deep-decarbonization/)
 - [ESMA: rapport over de koolstofmarkten (2026)](https://www.esma.europa.eu/sites/default/files/2026-07/ESMA50-481369926-34622_Carbon_markets_report_2026.pdf)
-- [Chicago Booth Review: Will Americans Benefit from New Tariffs on Steel and Aluminum? (2018)](https://www.chicagobooth.edu/review/will-americans-benefit-new-tariffs-steel-and-aluminum)
+- [Universiteit van Chicago, Clark Center: Steel and Aluminum Tariffs (2018)](https://kentclarkcenter.org/surveys/steel-and-aluminum-tariffs/)
+- [Climate Leadership Council: Economists' Statement on Carbon Dividends (2019)](https://clcouncil.org/economists-statement/)
+- [Vlaamse overheid: tarieven en aankooplimieten voor dienstencheques vanaf 2027](https://dienstencheques.vlaanderen.be/gebruikers/nieuws/maatregelen-2027)
+- [Deense overheid: The Danish labour market](https://denmark.dk/society-and-business/the-danish-labour-market)
+- [Rijksoverheid: loondoorbetaling bij ziekte](https://www.rijksoverheid.nl/themas/werk/arbeidsovereenkomst-en-cao/vraag-en-antwoord/ziekteverzuim-van-het-werk/hoe-lang-krijg-ik-loon-doorbetaald-als-ik-ziek-ben)
+- [Rijksoverheid: regels bij ziekte voor werkgevers en werknemers](https://www.rijksoverheid.nl/themas/werk/ziekteverzuim-van-het-werk/regels-en-verplichtingen-bij-ziekte)
 - [Federal Reserve Bank of Richmond: Taxing Away the Problem, over de oproep van economen voor een CO2-belasting (2019)](https://www.richmondfed.org/publications/research/econ_focus/2019/q2-3/feature1_sidebar)

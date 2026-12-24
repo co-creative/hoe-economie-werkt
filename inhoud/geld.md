@@ -35,7 +35,7 @@ Je kunt kiezen om geld dat je vandaag verdient volgend jaar uit te geven. Dat lu
 ## Hoe banken geld "bijmaken" {#hoe-banken-geld-maken}
 :::naast .stapel
 :::div
-Veel mensen denken dat een bank het spaargeld van de ene klant uitleent aan de andere. Zo werkt het meestal niet: het meeste geld ontstaat op het moment dat een bank een lening toestaat. Volgens de Bank of England is ongeveer 80% van al het geld zulk elektronisch bankgeld. Munten en biljetten zijn maar een paar procent.[^bank-england-how]
+Veel mensen denken dat een bank het spaargeld van de ene klant uitleent aan de andere. Zo werkt het meestal niet: het meeste geld ontstaat op het moment dat een bank een lening toestaat. Volgens de Bank of England is in het Verenigd Koninkrijk ongeveer 80% van al het geld zulk elektronisch bankgeld. Munten en biljetten zijn maar ongeveer 3%.[^bank-england-how]
 
 [^bank-england-how]: [Bank of England: How is money created?](https://www.bankofengland.co.uk/explainers/how-is-money-created)
 
@@ -62,7 +62,7 @@ Prijzen stijgen als er meer geld rondgaat dan er extra goederen en diensten word
 
 Dat is een vuistregel en geen voorspelling. Ze klopt alleen als mensen hun geld even snel blijven uitgeven, en dat doen ze niet altijd. In de praktijk spelen ook verwachtingen, energieprijzen en lonen mee.
 
-De ECB mikt op ongeveer 2% inflatie per jaar.[^ecb-doelstelling-2] Zo blijft de economie soepel draaien, zonder dat spaargeld al te snel zijn waarde verliest. Wie veel cash spaart, verliest door inflatie. Wie schulden heeft, wint er eigenlijk bij, want die schuld is in verhouding steeds minder waard.
+De ECB mikt op 2% inflatie per jaar op middellange termijn.[^ecb-doelstelling-2] Zo blijft de economie soepel draaien, zonder dat spaargeld al te snel zijn waarde verliest. Wie veel cash spaart, verliest door inflatie. Wie schulden heeft, wint er eigenlijk bij, want die schuld is in verhouding steeds minder waard.
 
 [^ecb-doelstelling-2]: [ECB: de doelstelling van 2% inflatie](https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.en.html)
 

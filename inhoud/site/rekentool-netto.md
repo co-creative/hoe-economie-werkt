@@ -11,7 +11,7 @@ sjabloon: rekentool
 {.lead}
 Als je alles samentelt wat een gezin aan de overheid betaalt en alles wat het terugkrijgt, dan dragen de rijkste 40% van de gezinnen netto bij. Het middelste vijfde krijgt iets meer terug dan het betaalt, en de armste 40% ontvangt netto.
 
-We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.[^nationale-bank-distributional][^nationale-bank-via-2] Btw en accijnzen, de vennootschapsbelasting en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat.Zet hieronder zelf aan of uit wat je wilt meetellen.
+We verdelen de gezinnen in vijf even grote groepen volgens hun inkomen, waarbij we rekening houden met hoeveel mensen er in het gezin wonen. De cijfers gaan over 2022 en komen van de Nationale Bank, die ze ook aan de OESO levert.[^nationale-bank-distributional][^nationale-bank-via-2] Btw en accijnzen, de vennootschapsbelasting en een deel van de belastingen op bezit staan niet in die cijfers, en die hebben we zelf geschat. Zet hieronder zelf aan of uit wat je wilt meetellen.
 
 [^nationale-bank-distributional]: [Nationale Bank: Distributional national accounts (2025)](https://www.nbb.be/doc/dq/e/dq3/histo/neya22.pdf)
 [^nationale-bank-via-2]: [Nationale Bank via OESO: inkomen, belastingen en uitkeringen per vijfde van de gezinnen (2022)](https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_EGDNA_INC_INC%40DF_INC_INC&amp;df%5Bag%5D=OECD.SDD.NAD)

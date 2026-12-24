@@ -52,13 +52,13 @@ Stel dat 100 gezinnen een woning zoeken en er 90 woningen zijn. Als je 20 van di
 
 :::vak
 ### Niets is gratis
-Een dak of een ketel kost evenveel bij een lage huur, dus iemand anders betaalt mee. Goedkope publieke woningen kunnen ook private bouw verdringen. In een Amerikaanse studie kwamen drie gesubsidieerde woningen in de plaats van ongeveer twee private. Waar de vraag naar zulke woningen groot was, was dat minder.[^sinai-waldfogel-verdringen]
+Een dak of een ketel kost evenveel bij een lage huur, dus iemand anders betaalt mee. Goedkope publieke woningen kunnen ook private bouw verdringen. In een Amerikaanse studie van Sinai en Waldfogel kwamen drie gesubsidieerde woningen in de plaats van ongeveer twee private, zodat er per drie nieuwe woningen maar één bijkwam. Waar de vraag naar zulke woningen groot was, was dat minder.[^sinai-waldfogel-verdringen]
 
 [^sinai-waldfogel-verdringen]: [Sinai en Waldfogel: verdringen sociale woningen private woningen? (2002)](https://www.nber.org/papers/w8709)
 :::
 
 :::vak
-### Werken moet lonen
+### Werken en risico nemen moet lonen
 De huur stijgt mee met het inkomen. Wie meer gaat werken, houdt daar dus minder van over, en verliest op termijn misschien zijn woning.
 :::
 

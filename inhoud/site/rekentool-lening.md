@@ -10,7 +10,7 @@ sjabloon: rekentool
 
 :::naast .stapel
 :::div
-Veel mensen denken dat een bank het spaargeld van de ene klant uitleent aan de andere. Zo werkt het meestal niet: het meeste geld ontstaat op het moment dat een bank een lening toestaat. Volgens de Bank of England is ongeveer 80% van al het geld zulk elektronisch bankgeld. Munten en biljetten zijn maar een paar procent.[^bank-england-how]
+Veel mensen denken dat een bank het spaargeld van de ene klant uitleent aan de andere. Zo werkt het meestal niet: het meeste geld ontstaat op het moment dat een bank een lening toestaat. Volgens de Bank of England is in het Verenigd Koninkrijk ongeveer 80% van al het geld zulk elektronisch bankgeld. Munten en biljetten zijn maar ongeveer 3%.[^bank-england-how]
 
 [^bank-england-how]: [Bank of England: How is money created?](https://www.bankofengland.co.uk/explainers/how-is-money-created)
 

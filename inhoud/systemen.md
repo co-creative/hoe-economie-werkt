@@ -130,7 +130,7 @@ Een abonnement kost de operator € 6 per maand. Eén operator met een monopolie
 :::
 
 {div .note}
-**Monopolies zijn zelden eeuwig** Toen Standard Oil in 1911 opgesplitst werd, was zijn aandeel al gezakt tot ongeveer 64%, omdat nieuwe olievelden en nieuwe bedrijven opdoken.[^wikipedia-standard-oil] Critici vinden de splitsing daarom overbodig, maar voorstanders antwoorden dat klanten er toen al dertig jaar op wachtten.
+**Monopolies zijn zelden eeuwig** Toen Standard Oil in 1911 opgesplitst werd, was zijn aandeel al gezakt van ongeveer 90% tot ongeveer 64%, omdat nieuwe olievelden en nieuwe bedrijven opdoken.[^wikipedia-standard-oil] Critici vinden de splitsing daarom overbodig, maar voorstanders antwoorden dat klanten er toen al dertig jaar op wachtten.
 
 ## Wat het communisme beloofde {#wat-het-communisme-beloofde}
 :::naast

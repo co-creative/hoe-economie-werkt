@@ -195,7 +195,7 @@ Hickel en zijn medestanders willen sectoren afbouwen die ze minder nodig vinden,
 
 Ook als je het verder doordenkt, werkt krimp eigenlijk tegen zichzelf. Als de economie krimpt, dan dalen de inkomens en de belastingontvangsten, terwijl schulden en pensioenen blijven. Er is dan minder geld voor schone techniek, en kiezers haken af. Als alleen de rijke landen krimpen, dan verhuist een deel van de productie bovendien naar landen met minder strenge regels.
 
-Het wetenschappelijke bewijs is ook dun. Twee milieueconomen bekeken 561 studies met het woord "ontgroei" of "postgroei" in de titel. Bijna 90% bevatte geen eigen gegevens of rekenmodel, en was volgens hen eerder een mening dan een analyse.[^savin-den-bergh]
+Het wetenschappelijke bewijs is ook dun. De milieueconomen Savin en van den Bergh bekeken 561 studies met het woord "ontgroei" of "postgroei" in de titel. Bijna 90% bevatte geen eigen gegevens of rekenmodel, en was volgens hen eerder een mening dan een analyse.[^savin-den-bergh]
 
 [^savin-den-bergh]: [Savin en van den Bergh: No solid scientific basis for degrowth (2024)](https://cepr.org/voxeu/columns/no-solid-scientific-basis-degrowth)
 
@@ -208,8 +208,9 @@ Neem het model van Peter Victor voor Canada. In zijn ontgroeiscenario wordt het 
 [^victor-growth-degrowth]: [Victor: Growth, degrowth and climate change. A scenario analysis (2012)](https://www.sciencedirect.com/science/article/abs/pii/S0921800911001662)
 
 {div .note}
-**Onze conclusie** Ontgroei is geen serieuze piste. Ze is ook niet nodig, want de mechanismen bestaan al. Vervuiling is een [externaliteit](basis.html#externaliteiten): schade die niet in de prijs zit. Als je die schade een prijs geeft, dan krimpt wat vervuilt, zoals steenkool, en gaan het geld en de mensen naar iets schoners. Niemand hoeft daarvoor te beslissen welke sectoren nodig zijn. Economen staan breed achter zo'n prijs: een Amerikaanse oproep voor een belasting op CO2, in 2019 gelanceerd door onder meer 27 Nobelprijswinnaars, kreeg de handtekening van meer dan 3.500 economen.[^richmond-fed-oproep] Het moeilijke is om die prijs overal in te voeren, en daarnaast blijft onderzoek naar schone techniek nodig.
+**Onze conclusie** Ontgroei is geen serieuze piste. Ze is ook niet nodig, want de mechanismen bestaan al. Vervuiling is een [externaliteit](basis.html#externaliteiten): schade die niet in de prijs zit. Als je die schade een prijs geeft, dan krimpt wat vervuilt, zoals steenkool, en gaan het geld en de mensen naar iets schoners. Niemand hoeft daarvoor te beslissen welke sectoren nodig zijn. Economen staan breed achter zo'n prijs: een Amerikaanse oproep voor een belasting op CO2, in 2019 gelanceerd door onder meer 27 Nobelprijswinnaars, kreeg de handtekening van meer dan 3.500 economen.[^richmond-fed-oproep] Volgens die oproep is een belasting op CO2 de goedkoopste manier om de uitstoot snel genoeg te verlagen, en gaat de opbrengst best in gelijke bedragen terug naar de burgers.[^clc-oproep] Het moeilijke is om die prijs overal in te voeren, en daarnaast blijft onderzoek naar schone techniek nodig.
 
+[^clc-oproep]: [Climate Leadership Council: Economists' Statement on Carbon Dividends (2019)](https://clcouncil.org/economists-statement/)
 [^richmond-fed-oproep]: [Federal Reserve Bank of Richmond: Taxing Away the Problem, over de oproep van economen voor een CO2-belasting (2019)](https://www.richmondfed.org/publications/research/econ_focus/2019/q2-3/feature1_sidebar)
 
 ## Eén prijs voor CO2, wereldwijd {#afspraken kort="Eén prijs voor CO2"}
@@ -234,7 +235,7 @@ De EU zet nu een stap in die richting. Sinds 2026 geldt er een CO2-heffing aan d
 [^europese-commissie-co2]: [Europese Commissie: CO2-heffing aan de grens (CBAM)](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en)
 [^icap-hoe-co2]: [ICAP: hoe een CO2-prijs in het buitenland meetelt voor de EU-heffing (2026)](https://icapcarbonaction.com/en/news/eu-sets-method-crediting-carbon-prices-paid-abroad-under-cbam)
 
-Het kan ook eenvoudiger. Op klimaatconferenties belooft elk land nu zijn eigen doel, en die doelen kun je moeilijk vergelijken. Vier onderzoekers stelden in 2015 voor om over één getal te onderhandelen: een minimumprijs voor CO2. Elk land belooft die prijs, op voorwaarde dat de andere dat ook doen.[^mackay-cramton-ockenfels] Medewerkers van het IMF werkten een versie uit voor een kleine groep grote vervuilers, met een lagere prijs voor armere landen.[^imf-voorstel-internationale] De opbrengst kan in eigen land blijven, bijvoorbeeld om andere belastingen te verlagen.
+Het kan ook eenvoudiger. Op klimaatconferenties belooft elk land nu zijn eigen doel, en die doelen kun je moeilijk vergelijken. MacKay, Cramton, Ockenfels en Stoft stelden in 2015 voor om over één getal te onderhandelen: een minimumprijs voor CO2. Elk land belooft die prijs, op voorwaarde dat de andere dat ook doen.[^mackay-cramton-ockenfels] Medewerkers van het IMF werkten een versie uit voor een kleine groep grote vervuilers, met een lagere prijs voor armere landen.[^imf-voorstel-internationale] De opbrengst kan in eigen land blijven, bijvoorbeeld om andere belastingen te verlagen.
 
 [^mackay-cramton-ockenfels]: [MacKay, Cramton, Ockenfels en Stoft: Price carbon, I will if you will (2015)](https://www.nature.com/articles/526315a)
 [^imf-voorstel-internationale]: [IMF: voorstel voor een internationale minimumprijs voor CO2 (2021)](https://www.imf.org/en/publications/staff-climate-notes/issues/2021/06/15/proposal-for-an-international-carbon-price-floor-among-large-emitters-460468)

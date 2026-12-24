@@ -137,7 +137,7 @@ Een vermogensbelasting gaat over wat je bezit, los van wat je verdient. Je betaa
 Dat is iets anders dan een belasting op wat je vermogen opbrengt, zoals een meerwaardebelasting, die alleen de winst belast als je verkoopt. Het is ook iets anders dan een belasting op een huis dat je koopt of erft. Zulke belastingen bestaan bijna overal. Wie een vermogensbelasting wil, moet dus ook zeggen of die er bovenop komt, of iets anders vervangt. Wat België vandaag al heft, lees je bij [Belasting op vermogen](belgie-begroting.html#vermogen-vandaag).
 
 ### Wat blijft er over van je opbrengst?
-Vergelijk de twee. Een vermogensbelasting neemt elk jaar een stukje van wat je bezit, ook als het niets opbracht. Een meerwaardebelasting, of vermogenswinstbelasting, neemt een deel van de winst, en als er geen winst is, betaal je niets. België heeft sinds 2026 een meerwaardebelasting van 10%, maar geen algemene vermogensbelasting.
+Vergelijk de twee. Een vermogensbelasting neemt elk jaar een stukje van wat je bezit, ook als het niets opbracht. Een meerwaardebelasting, of vermogenswinstbelasting, neemt een deel van de winst, en als er geen winst is, betaal je niets. België heeft sinds 2026 een meerwaardebelasting op financiële activa, zoals aandelen, met een standaardtarief van 10%, maar geen algemene vermogensbelasting.
 
 :::figuur id=reken-vermogen titel="Vermogensbelasting of meerwaardebelasting?"
 Een vermogen van € 100 brengt 4% op, maar 2% inflatie neemt de helft van die opbrengst weg. Een vermogensbelasting van 1% neemt € 1, de helft van de echte opbrengst. Een meerwaardebelasting van 10% neemt € 0,40, wat 20% van de echte opbrengst is, omdat ook de winst die alleen de inflatie goedmaakt belast wordt.
@@ -181,7 +181,7 @@ Wie veel erft, begint met een voorsprong waar hij zelf niets voor deed. Tegelijk
 :::
 
 ### Wat weten we uit de praktijk?
-Toen Noorwegen zijn vermogensbelasting in 2022 optrok tot 1,1%, verhuisden in dat jaar minstens dertig miljardairs en multimiljonairs naar Zwitserland.[^swissinfo-rijke-noren] Sommige studies vinden dat het vertrek toch beperkt bleef en dat de opbrengst steeg.[^ara-noorse-vlucht] Wat het op lange termijn doet met investeringen, is nog niet duidelijk.
+Toen Noorwegen zijn vermogensbelasting in 2022 optrok tot 1,1%, verhuisden in dat jaar minstens dertig miljardairs en multimiljonairs naar Zwitserland.[^swissinfo-rijke-noren] Volgens cijfers die de krant Ara aanhaalt, bleef het vertrek toch beperkt en steeg de opbrengst.[^ara-noorse-vlucht] Wat het op lange termijn doet met investeringen, is nog niet duidelijk.
 
 [^swissinfo-rijke-noren]: [Swissinfo: rijke Noren naar Zwitserland](https://www.swissinfo.ch/eng/business/rich-norwegians-flee-to-low-tax-switzerland-as-wealth-levy-bites)
 [^ara-noorse-vlucht]: [Ara: de Noorse vlucht valt mee](https://en.ara.cat/economy/the-wealth-tax-in-norway-the-millionaires-do-not-flee-as-much-as-they-say_1_5718813.html)

@@ -232,7 +232,7 @@ Om te vermijden dat de lonen uit de pas lopen met die in de buurlanden, bestaat 
 [^fod-werkgelegenheid-loonnorm]: [FOD Werkgelegenheid: loonnorm](https://werk.belgie.be/nl/themas/verloning/loonnorm)
 
 ### Waar de discussie over gaat
-Werkgevers vinden dat de indexering de concurrentiekracht ondermijnt. Vakbonden zien de indexering als een verworvenheid en vinden dat de loonnorm vrije loononderhandelingen onmogelijk maakt. Er bestaan ook tussenvormen, zoals indexeren zonder de energieprijzen, of met een vast bedrag in plaats van een percentage, zodat lage lonen relatief meer stijgen.
+Werkgevers vinden dat de indexering de concurrentiekracht ondermijnt. Vakbonden zien de indexering als een verworvenheid en vinden dat de loonnorm vrije loononderhandelingen onmogelijk maakt. Er bestaan ook tussenvormen, zoals indexeren zonder de energieprijzen, of met een vast bedrag in plaats van een percentage, zodat lage lonen relatief meer stijgen. Bij een indexering van 2% krijgt iemand met 2.500 euro bruto er 50 euro bij, en iemand met 5.000 euro bruto 100 euro. Als ze allebei 75 euro krijgen, dan betaalt de werkgever samen evenveel, maar stijgt het ene loon met 3% en het andere met 1,5%. En als de energieprijzen uit de index gaan, dan draagt de werknemer een groter deel van de rekening van een energiecrisis.
 :::
 :::
 
@@ -310,7 +310,7 @@ Bestaande kerncentrales langer openhouden is een van de goedkoopste manieren om 
 
 :::vak
 ### Nieuwe bouwen is riskant
-De nieuwe centrales van Flamanville en Hinkley Point liepen jaren vertraging op en gingen ver over hun budget. Voorstanders wijten dat deels aan veiligheidsregels die steeds veranderen en aan bouwervaring die verloren ging, maar wie nieuw bouwt, moet met die risico's rekening houden. Toch blijft kernenergie een pijler: in het bekendste scenario voor netto nul verdubbelt de capaciteit tegen 2050.[^internationaal-energieagentschap-nuclear]
+De nieuwe centrales van Flamanville en Hinkley Point liepen jaren vertraging op en gingen ver over hun budget. Voorstanders wijten dat deels aan veiligheidsregels die steeds veranderen en aan bouwervaring die verloren ging, maar wie nieuw bouwt, moet met die risico's rekening houden. Toch blijft kernenergie een pijler: in het scenario van het Internationaal Energieagentschap voor netto nul verdubbelt de capaciteit tegen 2050.[^internationaal-energieagentschap-nuclear]
 :::
 
 :::vak
