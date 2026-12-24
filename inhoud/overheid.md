@@ -249,7 +249,7 @@ Als de economie twee kwartalen na elkaar krimpt, dan spreek je meestal van een r
 
 [^nos-wanneer-spreek]: [NOS: wanneer spreek je van een recessie? (2021)](https://nos.nl/artikel/2381228-nederlandse-economie-in-lichte-recessie)
 
-Maar wat de ene uitgeeft, is het inkomen van de andere. Winkels verkopen minder, bedrijven schrappen jobs, en wie zijn job verliest, geeft nog minder uit. Zo versterkt een recessie zichzelf.
+Maar wat de ene uitgeeft, is het inkomen van de andere, zoals in de [kringloop](basis.html#kringloop). Winkels verkopen minder, bedrijven schrappen jobs, en wie zijn job verliest, geeft nog minder uit. Zo versterkt een recessie zichzelf.
 
 ### Wat je eraan kunt doen
 :::raster

@@ -33,7 +33,7 @@ Bedrijven, machines en grond zijn van mensen, niet van de staat. Wie investeert,
 :::
 
 ### Bijna overal een markteconomie {#bijna-overal-een-markteconomie style=margin-top:48px}
-Economische systemen liggen op een schaal. In een planeconomie beslist de staat wat er gemaakt wordt, door wie en tegen welke prijs. In een markteconomie beslissen kopers en verkopers dat zelf. Na de twintigste eeuw is dat nauwelijks nog een debat. Bijna alle landen hebben een economie gestoeld op principes van het kapitalisme, met een vrije markt en privé-eigendom. Succesvolle "planeconomieën" zoals China en Vietnam zijn de voorbije decennia sterk in die richting opgeschoven. De echte verschillen gaan over hoeveel overheid er bij die markt hoort.
+Economische systemen liggen op een schaal. In een planeconomie beslist de staat wat er gemaakt wordt, door wie en tegen welke prijs. In een markteconomie beslissen kopers en verkopers dat zelf. Na de twintigste eeuw is dat nauwelijks nog een debat. Bijna alle landen hebben een economie gestoeld op principes van het kapitalisme, met een vrije markt en privé-eigendom. Succesvolle "planeconomieën" zoals China en Vietnam zijn de voorbije decennia sterk in die richting opgeschoven. De verschillen gaan vandaag over hoeveel overheid er bij die markt hoort.
 
 :::div .spec aria-label="Schaal van planeconomie naar vrije markt. Bijna alle landen zitten in de rechterhelft, de markteconomieën. Uiterst links staan Noord-Korea en de vroegere Sovjet-Unie, Rusland net rechts van het midden. China schuift sinds 1978 naar rechts."
 :::div .dots
@@ -294,5 +294,5 @@ Te veel regels beschermen net de grote bedrijven, want die kunnen de juristen be
 
 [^loecker-eeckhout-unger]: [De Loecker, Eeckhout en Unger: The rise of market power (2020)](https://academic.oup.com/qje/article-abstract/135/2/561/5714769)
 
-### Het echte debat
-In westerse democratieën staat de markteconomie zelf nauwelijks ter discussie. Het debat gaat over de invulling: hoe hoog de belastingen moeten zijn, hoe groot de sociale zekerheid, en hoeveel regels er nodig zijn. Daarover kun je redelijk van mening verschillen. De volgende delen gaan over die keuzes.
+### Waar het debat vandaag over gaat
+In westerse democratieën gaat het debat dus over de invulling: hoe hoog de belastingen moeten zijn, hoe groot de sociale zekerheid, en hoeveel regels er nodig zijn. Daarover kun je redelijk van mening verschillen. De volgende delen gaan over die keuzes.

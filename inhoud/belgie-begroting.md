@@ -480,7 +480,7 @@ België 2025 tegenover de Europese norm
 :::
 
 {style=margin-top:16px}
-Het tekort is wat de overheid in één jaar meer uitgeeft dan ze binnenkrijgt. De schuld is de optelsom van alle tekorten (zie [Overheid](overheid.html#tekort-en-schuld)). Op die schuld betaal je rente, en dat geld kan niet meer naar scholen of zorg.
+Het tekort is wat de overheid in één jaar meer uitgeeft dan ze binnenkrijgt. De schuld is de optelsom van alle tekorten. Wanneer lenen zinvol is en wanneer het een probleem wordt, lees je bij [Overheid](overheid.html#tekort-en-schuld).
 
 {.small}
 Bron: OESO, Economic Survey België 2026; Europese begrotingsregels.[^oeso-economic-survey] [^nationale-bank-belgie]
@@ -518,7 +518,7 @@ Wegen, spoorlijnen en schoolgebouwen maken een land op lange termijn rijker. Bel
 
 :::naast
 :::div
-Wie moet besparen, schrapt vaak eerst de [investeringen](beleid.html#investeren-of-consumeren), want dat merkt niemand meteen. Tijdens de besparingen van de jaren tachtig werden de investeringen fors teruggeschroefd, en ze zijn nooit helemaal hersteld.[^kbc-belgium-needs] België behoort tot de EU-landen die het minst investeren.[^kbc-belgium-needs]
+Tijdens de besparingen van de jaren tachtig werden de investeringen fors teruggeschroefd, en ze zijn nooit helemaal hersteld. Waarom ze bij besparingen vaak eerst sneuvelen, lees je bij [Investeren of consumeren](beleid.html#investeren-of-consumeren).[^kbc-belgium-needs] België behoort tot de EU-landen die het minst investeren.[^kbc-belgium-needs]
 
 [^kbc-belgium-needs]: [KBC: Belgium needs major public investment wave](https://www.kbc.com/en/economics/publications/belgium-needs-major-public-investment-wave.html)
 
