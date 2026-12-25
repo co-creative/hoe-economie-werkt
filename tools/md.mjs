@@ -16,7 +16,7 @@ import path from 'node:path';
 import { dom, attrLijst } from './html.mjs';
 
 // blokken die niet gesloten worden, en blokken waarvan de inhoud letterlijk blijft staan
-export const BLAD = new Set(['toc', 'pageBreak', 'spacer', 'hoofdstukken', 'rekentools']);
+export const BLAD = new Set(['toc', 'pageBreak', 'spacer', 'hoofdstukken', 'rekentools', 'cartoon']);
 export const RUW = new Set(['html', 'staven']);
 // korte namen voor wat vaak voorkomt
 export const ALIAS = { vak: ['div', 'box'], raster: ['div', 'grid'], kader: ['div', 'note'], naast: ['div', 'demo'], dl: ['dl', ''] };
@@ -170,7 +170,7 @@ export const htmlAttrs = a => {
 export function html(boom, opties) {
   const ctx = {
     data: opties.data, noten: opties.noten,
-    bron: (n, plakt) => `${plakt ? '&nbsp;' : ''}<a class="bron" href="${n.url}" title="${n.titel}">[bron]</a>`,
+    bron: (n, plakt) => `${plakt ? '&nbsp;' : ''}<a class="bron" href="${n.url}" title="${n.titel.replace(/"/g, '&quot;')}">[bron]</a>`,
   };
   const inl = t => inline(t, ctx);
   let inIf = 0;
@@ -209,6 +209,11 @@ export function html(boom, opties) {
           inIf++; const h = blokken(n.kids, false); inIf--; return h;
         }
         if (opties.eigen?.[n.naam]) return opties.eigen[n.naam](n, inl); // blokken die de site zelf invult, zoals :::hoofdstukken
+        if (n.naam === 'cartoon') { // een getekende grap in het boek: inhoud/cartoons/<id>.svg
+          const f = path.join(opties.map || '', 'cartoons', `${n.a.id}.svg`);
+          if (!fs.existsSync(f)) throw new MdFout(`Geen tekening ${n.a.id}.svg in inhoud/cartoons (regel ${n.van + 1})`);
+          return `<div class="cartoon" data-cartoon="${n.a.id}" aria-label="${(n.a.alt || '').replace(/"/g, '&quot;')}"${M(n, 'blok')}>${fs.readFileSync(f, 'utf8').trim()}</div>`;
+        }
         if (BLAD.has(n.naam)) return '';
         if (n.naam === 'figuur') { // een figuur in het boek: de rekentool, met titel en bijschrift voor tools/boek.mjs
           const h = fs.readFileSync(path.join(opties.map, n.a.bestand || `html/${n.a.id}.html`), 'utf8').replace(/\r\n/g, '\n').replace(/\n$/, '');
@@ -256,7 +261,7 @@ export function naarMd(kids, src, label, Fout) {
     if (!k.tag) { uit += escMd(k.tekst); continue; }
     const a = attrsObj(k), i = src.slice(k.openEnd, k.closeStart);
     if (k.tag === 'a' && a.klassen.join(' ') === 'bron' && i === '[bron]' && a.href && a.title !== undefined && Object.keys(a).length === 3) {
-      const l = label(a.title, a.href);
+      const l = label(a.title.replace(/&quot;/g, '"'), a.href);
       if (l && (uit.endsWith('&nbsp;') || uit.endsWith('\u00a0') || / $/.test(uit) || uit === '' || nee('bron zonder spatie ervoor'))) {
         uit = uit.replace(/(&nbsp;|\u00a0)$/, '');
         uit += `[^${l}]`; continue;

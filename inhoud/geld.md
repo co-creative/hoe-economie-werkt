@@ -44,8 +44,8 @@ Stap voor stap gaat dat zo:
 {.steps}
 1. Je leent bijvoorbeeld 10.000 euro van de bank. De bank haalt dat bedrag nergens vandaan. Ze schrijft gewoon twee regels in haar boeken: 10.000 euro op jouw rekening, en een schuld van 10.000 euro die jij haar moet terugbetalen. Dat geld bestond daarvoor niet.
 2. Je betaalt er een aannemer mee. Het geld gaat naar zijn rekening en blijft in omloop. Wat op een rekening staat, is eigenlijk een belofte van de bank om je te betalen. Omdat iedereen die belofte aanvaardt, werkt ze als geld.
-3. Je lost de lening af. De bank schrapt dan beide regels weer, en het geld dat ze bij de lening maakte, verdwijnt.
-4. De rente betaal je met geld dat al bestond, bijvoorbeeld van je loon. Dat geld verdwijnt niet, maar wordt inkomen van de bank. Die betaalt er lonen, kosten en dividenden mee, en zo komt het terug in de economie.
+3. Je verdient het geld in de jaren daarna terug, bijvoorbeeld met je loon, en je lost de lening af. De bank schrapt dan beide regels weer, en het geld dat ze bij de lening maakte, verdwijnt.
+4. De rente betaal je met geld dat al bestond, net als de rest van je uitgaven. Dat geld verdwijnt niet, maar wordt inkomen van de bank. Die betaalt er lonen, kosten en dividenden mee, en zo komt het terug in de economie.
 
 Er komt dus alleen geld bij als er samen meer nieuw geleend wordt dan afgelost. In een groeiende economie is dat bijna altijd zo. Als iedereen al zijn leningen zou terugbetalen, dan bleef alleen het geld van de centrale bank over. Van een lening word je trouwens niet rijker. Je hebt meer op je rekening staan, maar je hebt tegelijk een even grote schuld.
 
@@ -53,7 +53,7 @@ Toch kunnen banken niet eindeloos geld bijmaken. Ze moeten erop vertrouwen dat j
 :::
 
 :::figuur id=reken-lening titel="Hoe maakt een bank geld?"
-Je hebt € 2.000 gespaard en leent € 10.000. De bank zet dat bedrag op je rekening en noteert een even grote schuld: er is € 10.000 geld bij, gemaakt met één boeking. Dat geld gaat rond, naar de aannemer en via je loon terug naar jou. Als je de lening aflost, dan schrapt de bank je schuld en het geld dat ze bij de lening maakte. Er is weer € 2.000, net als bij het begin.
+Je leent € 10.000. De bank haalt dat geld nergens vandaan: ze schrijft het op je rekening, en noteert dat je evenveel schuld hebt. Je betaalt er de aannemer mee. Het geld is dan van iemand anders, maar het is er nog. In de jaren daarna verdien je het terug en los je de lening af. De bank schrapt dan je schuld, en het geld verdwijnt weer. De rente staat niet op de tekening.
 :::
 :::
 
@@ -65,6 +65,8 @@ Dat is een vuistregel en geen voorspelling. Ze klopt alleen als mensen hun geld 
 De ECB mikt op 2% inflatie per jaar op middellange termijn.[^ecb-doelstelling-2] Zo blijft de economie soepel draaien, zonder dat spaargeld al te snel zijn waarde verliest. Wie veel cash spaart, verliest door inflatie. Wie schulden heeft, wint er eigenlijk bij, want die schuld is in verhouding steeds minder waard.
 
 [^ecb-doelstelling-2]: [ECB: de doelstelling van 2% inflatie](https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.en.html)
+
+:::cartoon id=matras alt="Geld onder de matras. Dit geld ligt hier al veilig sinds 1990, alles is er nog! De biljetten wel."
 
 Wat inflatie met je spaargeld doet, bespreken we bij [Rente](#reken-sparen).
 

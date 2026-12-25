@@ -36,9 +36,11 @@ Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
 :::
 
 :::div .lijst
-:::details open=""
+:::details .mythe open=""
 {summary}
 "De economie is een taart van vaste grootte."
+
+:::cartoon id=mythe-taart alt="Iemand klaagt: als jij een stuk neemt, heb ik minder. De bakker antwoordt: of we bakken er nog een paar."
 
 :::div
 <small>Waarom het niet klopt</small>Dan zou de ene alleen rijker kunnen worden als de andere armer wordt. Maar handel, uitvindingen en een hogere productiviteit maken de taart groter. De wereld is vandaag veel rijker dan in 1990, met miljarden mensen meer. Verschillen in beloning zijn trouwens een deel van de reden waarom de taart groeit (zie [Ongelijkheid](welvaart.html#ongelijkheid)).
@@ -48,9 +50,11 @@ Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
 :::
 :::
 
-:::details
+:::details .mythe
 {summary}
 "De overheid kan gewoon geld bijdrukken."
+
+:::cartoon id=mythe-geld alt="Aan een uitverkochte kassa. Geen probleem, we drukken tickets bij. En stoelen?"
 
 :::div
 <small>Waarom het niet klopt</small>Als er meer geld komt zonder dat er meer gemaakt wordt, dan stijgen de prijzen. Zimbabwe en Venezuela drukten massaal geld bij en kregen hyperinflatie: prijzen die per maand verdubbelden.
@@ -60,9 +64,11 @@ Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
 :::
 :::
 
-:::details
+:::details .mythe
 {summary}
 "Een prijsplafond maakt dingen betaalbaar."
+
+:::cartoon id=mythe-plafond alt="Een leeg rek met brood voor 1 euro. Wat een goede prijs, ik neem er twee. Er is geen brood meer, maar het is wel goedkoop."
 
 :::div
 <small>Waarom het niet klopt</small>Een maximumprijs onder het evenwicht maakt een product op papier goedkoop, maar in de praktijk is er dan te weinig van: producenten maken minder, terwijl kopers er net meer van willen. Huurplafonds leiden op lange termijn vaak tot minder en slechter onderhouden woningen.
@@ -72,9 +78,11 @@ Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
 :::
 :::
 
-:::details
+:::details .mythe
 {summary}
 "Winst gaat altijd ten koste van iemand."
+
+:::cartoon id=mythe-winst alt="Een klant en een bakker ruilen brood voor geld en bedanken elkaar. Wacht, wie van ons is nu bestolen?"
 
 :::div
 <small>Waarom het niet klopt</small>Winst is de beloning voor wie risico neemt en iets maakt waarvoor mensen vrijwillig betalen. Bedrijven zonder winst verdwijnen, en hun mensen en middelen gaan naar iets nuttigers.
@@ -84,9 +92,11 @@ Uitspraken die je vaak hoort, en wat er wel en niet van klopt.
 :::
 :::
 
-:::details
+:::details .mythe
 {summary}
 "Staatsschuld is net als de schuld van een gezin."
+
+:::cartoon id=mythe-schuld alt="België staat aan het loket voor leningen. En wanneer gaat u met pensioen? Nooit, ik ben een land."
 
 :::div
 <small>Waarom het niet klopt</small>De vergelijking gaat niet helemaal op: een staat gaat niet met pensioen en kan oude leningen vervangen door nieuwe, en intussen groeit de economie mee. Een schuld van 100% van het bbp is dus niet hetzelfde als een gezin dat een jaarloon schuldig is.

@@ -13,22 +13,22 @@ sjabloon: deel
 
 ## Wat is een vrije markt? {#wat-is-een-vrije-markt}
 {.lead}
-Op een vrije markt beslis je zelf wat je koopt, wat je verkoopt en voor welke prijs. Niemand is verplicht om te ruilen, dus beide partijen moeten er beter van worden. "Vrij" betekent niet "zonder regels".
+In een vrije markt beslis je zelf wat je koopt, wat je verkoopt en voor welke prijs. Niemand is verplicht om te ruilen, dus beide partijen moeten er beter van worden. "Vrij" betekent niet "zonder regels".
 
 :::raster
 :::vak
-### Vrij om te kiezen
+### Vrije keuze
 Als het brood je niet bevalt, dan ga je naar een andere bakker. Die keuze is de macht van de klant. Als er geen alternatief is, dan heb je die macht niet.
 :::
 
 :::vak
-### Vrij om te beginnen
+### Vrije concurrentie
 Iedereen mag een betere of goedkopere bakkerij openen. Zolang er nieuwkomers bij kunnen komen, moeten bestaande bedrijven hun best blijven doen. Dat is vrije concurrentie.
 :::
 
 :::vak
 ### Privé-eigendom
-Bedrijven, machines en grond zijn van mensen, niet van de staat. Wie investeert, krijgt de winst en draagt het verlies. Een economie die daarop steunt, noemen we kapitalisme.
+Bedrijven, machines en grond zijn van mensen, niet van de staat. Wie investeert, krijgt de winst of draagt het verlies. Een economie die daarop steunt, noemen we kapitalisme.
 :::
 :::
 
@@ -82,6 +82,8 @@ Ruwe indeling ter illustratie. Elk land is op sommige punten vrijer en op andere
 {.lead}
 Concurrentie levert winnaars op, en die hebben weinig zin in nieuwe concurrentie. Als je een markt helemaal loslaat, dan kan de concurrentie dus vanzelf verdwijnen. Adam Smith, de vader van de economie, waarschuwde al in 1776 voor ondernemers die onderling afspraken maken om de prijs op te drijven.
 
+:::cartoon id=monopolie alt="Een klant is boos op de enige telefoonwinkel in de straat. Dan ga ik naar de concurrent! Doe ze onze groeten. Op de plek van de concurrentie staat niets."
+
 :::raster
 :::vak
 ### Monopolie: één bedrijf heeft alles
@@ -119,7 +121,9 @@ Grote bedrijven kunnen lobbyen voor subsidies of voor regels die nieuwkomers bui
 :::
 :::
 
-### Hoeveel operatoren telt het land? {style=margin-top:48px}
+:::cartoon id=kartel alt="Vier winkels verhogen hun prijs van 2,49 naar 2,79 euro. Allemaal dertig cent duurder? Toeval."
+
+### Telecomoperatoren {style=margin-top:48px}
 In de jaren negentig had België één gsm-operator, later drie. Kleine abonnementen bleven hier duurder dan in de buurlanden.[^bipt-prijzen-2024] In december 2024 kwam Digi erbij als vierde operator, met een abonnement van € 5 per maand voor 15 GB. De andere operatoren verlaagden daarop de prijzen van hun goedkope merken.[^astel-digi] {{ site: Kijk in het vereenvoudigde model wat er met de prijs gebeurt als er operatoren bijkomen, en wat er gebeurt als ze samen de prijs afspreken. | boek: De figuur toont, in een vereenvoudigd model, wat er met de prijs gebeurt als er operatoren bijkomen, en wat er gebeurt als ze samen de prijs afspreken. }}
 
 [^bipt-prijzen-2024]: [BIPT: vergelijkende internationale prijzenstudie 2024](https://www.bipt.be/consumenten/publicatie/bipt-publiceert-zijn-vergelijkende-internationale-prijzenstudie-voor-2024)
@@ -171,8 +175,12 @@ Wie elke job, elke woning en elke krant controleert, kan fouten verbergen in pla
 :::
 :::
 
+:::cartoon id=maat-38 alt="Een schoenwinkel met alleen maat 38. Hebt u ook maat 43? Het plan zegt dat u maat 38 hebt."
+
 {div .note}
 Overal zag je dezelfde gevolgen. Lange wachtrijen voor gewone spullen, jaren wachten op een auto of een woning, fabrieken die produceerden wat niemand wilde, en een zwarte markt voor wat wél gevraagd werd. Het is het tekort uit de grafiek bij [Vraag, aanbod en prijzen](basis.html#reken-prijs), maar dan voor een hele economie.
+
+:::cartoon id=wachtrij alt="Een rij voor een winkel. Waarvoor staan we aan? Geen idee. Maar er staat een rij, dus er is iets."
 
 ## Drie experimenten uit de geschiedenis {#drie-experimenten-uit-de-geschiedenis}
 {.lead}
@@ -221,19 +229,15 @@ Bronnen: Rijksuniversiteit Groningen; CEPR. Het zijn verschillende metingen, dus
 
 :::div
 ### China vóór en na 1978
-{.small}
-Mensen uit extreme armoede sinds de hervormingen
-
-{div .big style="margin:8px 0 6px"}
-800 miljoen
+:::cartoon id=china alt="Percentage van de Chinese bevolking in extreme armoede: 97% in 1981, 83% in 1990, 48% in 2002, 21% in 2010 en 0% sinds 2019. Langs de lijn: winst maken mag, maar noem het geen kapitalisme. Hoe noemen we het dan? Socialisme, maar dan met winkels."
 
 {style=margin-top:12px}
-Onder Mao bleef China straatarm. Vanaf 1978 liet het boeren hun eigen oogst verkopen, bedrijven winst maken en buitenlandse investeerders binnen. De economie groeide decennialang met bijna 10% per jaar. De partij bleef aan de macht, maar het economische recept werd grotendeels een markt.
+Onder Mao bleef China straatarm: bij de eerste meting, in 1981, leefde nog 97% van de bevolking in extreme armoede, of zo'n 960 miljoen mensen. Vanaf 1978 liet het land boeren hun eigen oogst verkopen, bedrijven winst maken en buitenlandse investeerders binnen. De economie groeide decennialang met bijna 10% per jaar. De partij bleef aan de macht, maar het economische recept werd grotendeels een markt. Sinds 2019 leeft er bijna niemand meer in extreme armoede.
 
 {.small}
-Bron: Wereldbank.[^wereldbank-800-miljoen]
+Minder dan $ 3 per dag (koopkracht 2021). Tot 1987 gemeten op basis van inkomen, daarna van verbruik. Bron: Wereldbank.[^wereldbank-armoede-china]
 
-[^wereldbank-800-miljoen]: [Wereldbank: 800 miljoen Chinezen uit armoede](https://www.worldbank.org/en/news/press-release/2022/04/01/lifting-800-million-people-out-of-poverty-new-report-looks-at-lessons-from-china-s-experience)
+[^wereldbank-armoede-china]: [Wereldbank: aandeel van de bevolking in extreme armoede, China 1981–2022](https://data.worldbank.org/indicator/SI.POV.DDAY?locations=CN)
 :::
 :::
 
@@ -244,13 +248,15 @@ Bron: Wereldbank.[^wereldbank-800-miljoen]
 
 ## De scheidsrechter {#de-scheidsrechter}
 {.lead}
-Het antwoord op ontspoord kapitalisme was dus niet de markt afschaffen. Landen die het goed deden, hielden de markt en gaven haar een scheidsrechter. Die speelt niet mee, maar bewaakt de regels.
+Het antwoord op ontspoord kapitalisme is dus niet "de markt afschaffen". Landen die het goed deden, behielden de markt en gaven haar een betere scheidsrechter. Die speelt niet mee, maar bewaakt de regels.
 
-De scheidsrechter bewaakt de concurrentie. Kartels zijn verboden, net als misbruik van een machtspositie, en grote fusies kunnen tegengehouden worden. In Europa doet de Europese Commissie dat, samen met een eigen waakhond in elk land.
+De scheidsrechter bewaakt de concurrentie: kartels zijn verboden, net als misbruik van een machtspositie, en grote fusies kunnen tegengehouden worden. In Europa doet de Europese Commissie dat, samen met een eigen waakhond in elk land.
 
 Hij beschermt ook wie zwak staat: arbeidsrecht, vakbonden en sociale zekerheid zorgen ervoor dat iemand een slecht aanbod kan weigeren. Hij geeft vervuiling een prijs, zodat wie schade veroorzaakt ervoor betaalt en het loont om schoner te werken. En hij legt het risico terug waar het hoort: banken moeten sinds de crisis meer eigen geld aanhouden, zodat hun aandeelhouders als eersten verliezen en niet de belastingbetaler.
 
-Ook de scheidsrechter kan fouten maken. Te veel regels beschermen net de grote bedrijven, want die kunnen de juristen betalen. En soms maakt de overheid zelf een monopolie, met vergunningen of een staatsbedrijf. Zie [overheidsfalen](beleid.html#overheidsfalen).
+Ook de scheidsrechter kan fouten maken. Te veel regels beschermen net de grote bedrijven, want die kunnen de juristen betalen om ermee om te gaan. En soms maakt de overheid zelf een monopolie, met vergunningen of een staatsbedrijf. Zie [overheidsfalen](beleid.html#overheidsfalen).
+
+:::cartoon id=scheidsrechter alt="Een speler van ploeg A geeft de scheidsrechter een omslag met geld. Nieuwe regel, voor iedereen gelijk: het rechtse doel wordt breder. Wij staan rechts, zegt ploeg B. Toevallig."
 
 {div .note}
 **Krijgen grote bedrijven te veel macht?** Economen berekenden dat Amerikaanse bedrijven in 1980 gemiddeld 21% boven hun extra kost per product verkochten, en recent 61%. Bij het doorsnee bedrijf veranderde er niets: de stijging zit bij een kleine groep aan de top.[^loecker-eeckhout-unger] Over de meting en de oorzaak is er discussie. Een bedrijf kan groot zijn omdat het de deur dichthoudt, maar ook omdat het gewoon beter is. Een groot bedrijf is dus niet per definitie een probleem: de vraag is of een nieuwkomer nog een kans krijgt.
@@ -258,4 +264,4 @@ Ook de scheidsrechter kan fouten maken. Te veel regels beschermen net de grote b
 [^loecker-eeckhout-unger]: [De Loecker, Eeckhout en Unger: The rise of market power (2020)](https://academic.oup.com/qje/article-abstract/135/2/561/5714769)
 
 ### Waar het debat vandaag over gaat
-In westerse democratieën staat de markteconomie zelf nauwelijks ter discussie. Het debat gaat over de invulling: hoe hoog de belastingen moeten zijn, hoe groot de sociale zekerheid, en hoeveel regels er nodig zijn. Daarover kun je redelijk van mening verschillen. De volgende delen gaan over die keuzes.
+In westerse democratieën staat de markteconomie zelf nauwelijks ter discussie. Het debat gaat over de invulling: hoe hoog de belastingen moeten zijn, hoe groot de sociale zekerheid, en hoeveel regels er nodig zijn. Daarover kun je redelijk van mening verschillen, maar als je vertrekt vanuit de economische basisprincipes (niets is gratis, een prijs drukt uit wat schaars is, handel maakt beide partijen rijker, en externaliteiten moet je een correcte prijs geven), dan kom je al een heel eind. De volgende delen gaan over die keuzes.

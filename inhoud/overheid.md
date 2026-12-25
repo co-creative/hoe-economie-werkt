@@ -137,7 +137,7 @@ Om landen te vergelijken, tel je alle belastingen en sociale bijdragen samen en 
 Hoge belastingen zijn niet vanzelf slecht. Het hangt af van wat je ervoor terugkrijgt, en van hoe sterk ze werken en ondernemen afremmen. België zit een stuk boven het gemiddelde: zie [Hoge belastingen](belgie-begroting.html#belastingen).
 :::
 
-:::html bestand=html/overheid-1.html
+:::cartoon id=laffer alt="Schets van de Laffercurve. Bij een tarief van 0% werkt iedereen en is de schatkist leeg. Bij 100% werkt niemand nog en is de schatkist ook leeg."
 :::
 
 ## Vermogensbelasting {#vermogen}

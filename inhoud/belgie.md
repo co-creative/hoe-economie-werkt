@@ -137,6 +137,8 @@ In Vlaanderen blijven veel vacatures openstaan, terwijl in Brussel en Wallonië 
 :::
 :::
 
+:::cartoon id=vacature alt="1996: te weinig ervaring, kom terug als u dertig jaar ervaring hebt. Goed. 2026: ik ben terug. Te oud."
+
 ## Migratie en werk {#migratie}
 {.lead}
 Migratie wordt vaak voorgesteld als antwoord op de vergrijzing en op de krapte op de arbeidsmarkt. Economisch klopt dat alleen als nieuwkomers ook werk vinden.

@@ -342,6 +342,8 @@ Als 73% van de mensen tussen 20 en 64 jaar werkt, zoals vandaag, dan dragen in 2
 :::
 :::
 
+:::cartoon id=sofa alt="Vroeger droegen vier mensen een sofa met één gepensioneerde. Straks dragen twee mensen een sofa met vier gepensioneerden. Zit iedereen goed?"
+
 ## Pensioenen en zorg {#pensioenen-en-zorg}
 :::raster
 :::vak

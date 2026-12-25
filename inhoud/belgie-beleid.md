@@ -68,6 +68,8 @@ Een auto als deel van het loon wordt lager belast dan gewoon loon. Daardoor rijd
 
 [^federaal-planbureau-over]: [Federaal Planbureau over de fiscale behandeling van bedrijfswagens, via VRT NWS (2025)](https://www.vrt.be/vrtnws/nl/2025/06/26/overheid-loopt-3-tot-6-miljard-euro-mis-door-fiscale-voordelen-b/)
 
+:::cartoon id=bedrijfswagen alt="Iemand neemt de auto naar de bakker. De bakker is hiernaast! Te voet krijg ik geen tankkaart."
+
 {.altm}
 **Alternatief:** De overheid kan alle vormen van loon op dezelfde manier belasten en met de opbrengst de lasten op arbeid voor iedereen verlagen. Een werkgever die mobiliteit wil aanbieden, kan een mobiliteitsbudget geven waarmee de werknemer zelf kiest tussen auto, trein of fiets. Wie nu een bedrijfswagen heeft, verliest wel een deel van zijn nettoloon als de lagere lasten dat niet goedmaken.
 :::

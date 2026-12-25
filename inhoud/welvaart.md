@@ -40,7 +40,7 @@ Daarover onderhandelen vakbonden en werkgevers. Hoeveel er naar lonen gaat, vers
 :::
 
 :::div .bake .donker .paneel
-### Waar gaat € 100 omzet van een bakkerij naartoe?
+### Waar gaat € 100 van een bedrijf naartoe?
 :::html
 <div class="bar" id="bakebar"></div>
 :::
@@ -50,7 +50,9 @@ Daarover onderhandelen vakbonden en werkgevers. Hoeveel er naar lonen gaat, vers
 :::
 
 {.small style=margin-top:10px}
-Verzonnen voorbeeld met ronde cijfers, om het principe te tonen. Elke sector heeft een andere verdeling.
+De € 100 is wat een bedrijf overhoudt van zijn omzet en subsidies nadat het zijn aankopen betaald heeft, zoals grondstoffen en energie. Machines en gebouwen verslijten, dus een deel dient om ze te vervangen. Met wat er op het einde overblijft, betaalt het bedrijf rente en dividenden, of het groeit ermee. Cijfers van 2025 voor alle Belgische vennootschappen samen, zonder banken en verzekeraars.[^eurostat-vennootschappen] Elke sector heeft een andere verdeling.
+
+[^eurostat-vennootschappen]: [Eurostat: rekeningen van de niet-financiële vennootschappen in België, 2025](https://ec.europa.eu/eurostat/databrowser/view/nasa_10_nf_tr/default/table)
 :::
 
 {div .note}
@@ -61,25 +63,19 @@ Verzonnen voorbeeld met ronde cijfers, om het principe te tonen. Elke sector hee
 :::div
 Een werknemer werkt vandaag minder uren dan zijn grootvader, maar verdient per uur veel meer. Machines, software, betere opleiding en slimmere organisatie zorgen ervoor dat één uur werk meer oplevert: dat noemen we productiviteit. Op lange termijn kunnen lonen alleen daardoor echt stijgen, al gebeurt dat niet vanzelf.
 
-Wereldwijd ging het de voorbije decennia nog sneller. In 1990 leefde ongeveer 38% van de wereldbevolking in extreme armoede. In 2024 was dat zo'n 8,5%, ondanks bijna drie miljard mensen meer.[^wereldbank-extreme-armoede] Het grootste deel van die daling kwam uit Azië, waar landen hun economie openden voor markten, handel en investeringen.
+Wereldwijd ging het de voorbije decennia nog sneller. In 1990 leefde ongeveer 43% van de wereldbevolking in extreme armoede. In 2024 was dat zo'n 10%, ondanks bijna drie miljard mensen meer.[^wereldbank-extreme-armoede] Het grootste deel van die daling kwam uit Azië, waar landen hun economie openden voor markten, handel en investeringen.
 
-[^wereldbank-extreme-armoede]: [Wereldbank: extreme armoede 1990–2024](https://blogs.worldbank.org/en/opendata/getting-to-zero--focusing-on-ida-countries-for-ending-poverty)
+[^wereldbank-extreme-armoede]: [Wereldbank: aandeel van de wereldbevolking in extreme armoede, 1981–2024](https://data.worldbank.org/indicator/SI.POV.DDAY?locations=1W)
 
 Toch is extreme armoede niet verdwenen. In Afrika ten zuiden van de Sahara daalde het aandeel extreem armen wel, maar door de snelle bevolkingsgroei steeg hun aantal. Daar woont nu de grote meerderheid van hen.
 :::
 
 :::div
 ### Aandeel van de wereld in extreme armoede
-:::div .pov
-{div}
-**38%**<i style="height:85%"></i><span>1990</span>
-
-{div}
-**8,5%**<i style="height:19%"></i><span>2024</span>
-:::
+:::html bestand=html/welvaart-1.html
 
 {.small}
-Minder dan $ 2,15 per dag (koopkracht 2017). Bron: Wereldbank.[^wereldbank-extreme-armoede]
+Minder dan $ 3 per dag (koopkracht 2021). Bron: Wereldbank.[^wereldbank-extreme-armoede]
 :::
 :::
 
@@ -90,6 +86,8 @@ Stress op het werk is wel een echt probleem. Voor Vlaanderen vind je cijfers bij
 
 Veel hangt af van wat er met de winst in productiviteit gebeurt. Ze kan naar hogere lonen gaan, naar kortere werkdagen of naar de eigenaars. Vakbonden en werkgevers onderhandelen daarover.
 :::
+
+:::cartoon id=heftruck alt="Dragers zeggen tegen de bestuurder van een heftruck: wij werken veel harder dan jij! Klopt."
 
 ## Werk en lonen {#werk-en-lonen}
 {.lead}

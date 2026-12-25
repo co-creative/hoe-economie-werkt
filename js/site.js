@@ -235,9 +235,9 @@ $('jspeel').addEventListener('click',()=>{const b=++potloop,y=+$('sj').value;kij
 toneel(po,bouwPot);
 }
 
-/* bakkerij */
+/* waar het geld van een bedrijf naartoe gaat: Eurostat nasa_10_nf_tr, België, S11, 2025; in % van B1G + D39 */
 if($('bakebar')){
-const bake=[['Grondstoffen en energie',38,'#8f7aa8'],['Lonen',30,'#f3e8f5'],['Belastingen en bijdragen',17,'#ff8fa3'],['Investeringen',8,'#d9c7de'],['Winst',7,'#c9a3d6']];
+const bake=[['Lonen',44,'#8f7aa8'],['Sociale bijdragen',13,'#f3e8f5'],['Machines en gebouwen vervangen',20,'#ff8fa3'],['Belastingen',7,'#d9c7de'],['Rente, dividenden en groei',16,'#c9a3d6']];
 $('bakebar').innerHTML=bake.map(([t,v,c])=>`<div style="width:${v}%;background:${c}" title="${t}">${v>=8?'€ '+v:''}</div>`).join('');
 $('bakekeys').innerHTML=bake.map(([t,v,c])=>`<span style="--c:${c}">${t}: € ${v}</span>`).join('');
 }

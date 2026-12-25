@@ -34,6 +34,8 @@ Als iets goedkoper wordt, dan kopen mensen er meer van. Als het zwaarder belast 
 :::
 :::
 
+:::cartoon id=tankbeurt alt="Ik heb een euro uitgespaard aan benzine! Hoe ver moest je rijden? Veertig kilometer."
+
 ## Handel en specialisatie {#ruilen-en-specialiseren}
 {.lead}
 Handel is geen nulsomspel, een "zero-sum game" waarin de ene wint wat de andere verliest. Als landen, bedrijven of mensen zich toeleggen op wat ze relatief het best kunnen, en daarna handel drijven, dan maken ze met hetzelfde werk samen meer, en kunnen ze er allebei op vooruitgaan. Dat geldt zelfs voor wie overal beter in is. Economen noemen dat het "comparatief voordeel".

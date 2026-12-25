@@ -171,6 +171,8 @@ Zonder regels voor veiligheid, gezondheid en milieu draait de samenleving op voo
 :::
 :::
 
+:::cartoon id=vogelhuisje alt="Een vogelhuisje. Bouwen: één uur. Vergunning: drie jaar. En de vogels? Verhuisd."
+
 ## Overheidsfalen {#overheidsfalen}
 {.lead}
 Markten falen soms, en dan kan de overheid ingrijpen. Maar ook politici en ambtenaren zijn mensen met eigen belangen. Economen noemen de studie daarvan public choice. James Buchanan kreeg er in 1986 de Nobelprijs voor.

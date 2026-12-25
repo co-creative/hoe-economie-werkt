@@ -1,7 +1,7 @@
 ---
 titel: Woordenlijst – Hoe economie werkt
 beschrijving: Economische begrippen en de bronnen van dit boek.
-intro: Economische begrippen en {{ site: de bronnen van deze site | boek: de bronnen van dit boek }}.
+intro: {{ site: Economische begrippen en de bronnen van deze site. | boek: Economische begrippen, kort uitgelegd. }}
 js: nee
 kop: Woordenlijst
 menu: woordenlijst.html
@@ -201,8 +201,8 @@ Zelfregulering
 ## Bronnen {#bronnen}
 {.bronnen}
 - [Bank of England: How is money created?](https://www.bankofengland.co.uk/explainers/how-is-money-created)
-- [Wereldbank: extreme armoede 1990–2024](https://blogs.worldbank.org/en/opendata/getting-to-zero--focusing-on-ida-countries-for-ending-poverty)
-- [Wereldbank: 800 miljoen Chinezen uit armoede](https://www.worldbank.org/en/news/press-release/2022/04/01/lifting-800-million-people-out-of-poverty-new-report-looks-at-lessons-from-china-s-experience)
+- [Wereldbank: aandeel van de wereldbevolking in extreme armoede, 1981–2024](https://data.worldbank.org/indicator/SI.POV.DDAY?locations=1W)
+- [Wereldbank: aandeel van de bevolking in extreme armoede, China 1981–2022](https://data.worldbank.org/indicator/SI.POV.DDAY?locations=CN)
 - [OESO: Taxing Wages 2026](https://oecd.org/en/about/news/press-releases/2026/04/taxes-on-labour-continue-to-rise-across-oecd-countries.html)
 - [Europese Commissie: emissiehandel (EU ETS)](https://climate.ec.europa.eu/eu-action/carbon-markets/about-eu-ets_en)
 - [Europese Commissie: CO2-heffing aan de grens (CBAM)](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en)
