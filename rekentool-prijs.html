@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/site/rekentool-prijs.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wat doet een maximumprijs? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Leg zelf een prijs vast en zie het tekort of het overschot.">
+<meta property="og:title" content="Wat doet een maximumprijs? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Leg zelf een prijs vast en zie het tekort of het overschot.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=4f54b00c">
+<script src="js/site.js?v=32ba90c8" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Inhoud</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Basis</p>
+  <h1>Wat doet een maximumprijs?</h1>
+  <p>Leg zelf een prijs vast en zie het tekort of het overschot.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Meer hierover in het hoofdstuk <strong>Basis</strong> van het boek.</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<p>In een vrije markt schuift de prijs naar het punt waar er evenveel gemaakt wordt als mensen willen kopen. Wat gebeurt er als de overheid zelf een prijs oplegt?</p>
+<p>Kies een maximumprijs of een minimumprijs, en kijk wat er in de winkel overblijft of tekortkomt.</p>
+<div class="donker toneel" id="reken-prijs">
+      <svg id="twinkel" class="tafereel" role="img" aria-label="Een winkel met ventilatoren op het rek en klanten die er een willen kopen"></svg>
+      <div class="paneel duo"><div class="keuze" role="group" aria-label="Kies een soort prijsregel">
+        <button type="button" id="pm1" aria-pressed="true">Maximumprijs</button><button type="button" id="pm2" aria-pressed="false">Minimumprijs</button>
+      </div><div>
+      <svg id="sd" role="img" aria-label="Grafiek van vraag en aanbod met een instelbare maximum- of minimumprijs"></svg>
+      </div><div>
+      <label for="dq">Hoe graag willen mensen het? <b id="dqv"></b></label><input type="range" id="dq" min="60" max="140" step="5" value="100">
+      <label for="pc"><span id="pcn">Maximumprijs</span> van de overheid <b id="pcv"></b></label><input type="range" id="pc" min="10" max="100" step="5" value="30">
+      <div id="sdt" aria-live="polite"></div>
+    </div>
+      <p class="small">Een winkel met ventilatoren. Elk toestel en elk poppetje staat voor vijf stuks. Grijze klanten gaan met lege handen naar huis, grijze toestellen raken niet verkocht.</p>
+  </div></div>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Basis</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-handel.html"><span>Vorige rekentool</span><strong>Waarom drijven landen handel?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<a class="volgende" href="rekentool-co2.html"><span>Volgende rekentool</span><strong>Wie moet eerst minder CO₂ uitstoten?</strong></a>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>

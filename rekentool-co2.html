@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/site/rekentool-co2.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie moet eerst minder CO₂ uitstoten? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Vijf regels halen hetzelfde doel, maar de kost verschilt sterk.">
+<meta property="og:title" content="Wie moet eerst minder CO₂ uitstoten? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Vijf regels halen hetzelfde doel, maar de kost verschilt sterk.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=4f54b00c">
+<script src="js/site.js?v=32ba90c8" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Inhoud</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Basis</p>
+  <h1>Wie moet eerst minder CO₂ uitstoten?</h1>
+  <p>Vijf regels halen hetzelfde doel, maar de kost verschilt sterk.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Meer hierover in het hoofdstuk <strong>Basis</strong> van het boek.</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<p>Een stroomproducent, een cementfabriek en een luchtvaartmaatschappij stoten samen 90.000 ton CO₂ uit. De overheid wil dat halveren. Een ton minder kost € 50 bij stroom, € 130 bij cement en € 400 in de luchtvaart.</p>
+<p>Kies een regel of een prijs per ton, en vergelijk wat het kost om het doel te halen.</p>
+<div class="donker toneel" id="reken-co2">
+      <svg id="tlucht" class="tafereel" role="img" aria-label="Een elektriciteitscentrale, een cementfabriek en een vliegtuig, met rook volgens hun uitstoot"></svg>
+      <div class="paneel duo"><div class="yk keuze" role="group" aria-label="Kies een regel">
+        <button id="yk1" aria-pressed="false">Iedereen max. 15.000 ton</button><button id="yk2" aria-pressed="true">Iedereen de helft</button><button id="yk3" aria-pressed="false">Iedereen 15.000 ton minder</button><button id="yk4" aria-pressed="false">Overheid kiest stroom en luchtvaart</button><button id="ykp" aria-pressed="false">Een prijs per ton</button>
+      </div><div>
+      <label for="yp">Prijs per ton CO₂ <b id="ypv"></b></label><input type="range" id="yp" min="0" max="500" step="10" value="200">
+      <div class="yout" aria-live="polite">
+        <div><span>Uitstoot na de maatregel, in ton</span><b id="yo1"></b></div>
+        <div><span>Kost om de uitstoot te verlagen</span><b id="yo2"></b></div>
+        <div><span>Opbrengst voor de overheid</span><b id="yo3"></b></div>
+      </div>
+      <p class="small" id="yot"></p>
+      </div><div>
+      <div class="ycmp"><p class="small" style="margin:14px 0 4px">Kost van elke aanpak, bij hetzelfde doel</p><div id="ycmp"></div></div>
+      <p class="small">Vereenvoudigd voorbeeld, vrij naar een uitleg van econoom Lode Cossaer.&nbsp;<a class="bron" href="https://x.com/LodeCossaer/status/1585927015504367616" title="Lode Cossaer: draad over een prijs op vervuiling (X, 2022)">[bron]</a> De bedragen liggen in de buurt van wat studies schatten. Ter vergelijking: in de Europese markt voor emissierechten kostte een ton CO₂ in 2025 gemiddeld ongeveer €&nbsp;74.&nbsp;<a class="bron" href="https://www.esma.europa.eu/sites/default/files/2026-07/ESMA50-481369926-34622_Carbon_markets_report_2026.pdf" title="ESMA: rapport over de koolstofmarkten (2026)">[bron]</a> In het echt wordt elke extra ton duurder, maar het principe blijft hetzelfde.</p>
+    </div>
+  </div></div>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Basis</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-prijs.html"><span>Vorige rekentool</span><strong>Wat doet een maximumprijs?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<a class="volgende" href="rekentool-lening.html"><span>Volgende rekentool</span><strong>Hoe maakt een bank geld?</strong></a>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>

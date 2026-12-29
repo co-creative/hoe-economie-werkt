@@ -1,0 +1,6 @@
+# alleen de gebouwde site hoort in deze publieke repository
+/boek/
+/inhoud/
+/tools/
+/*.md
+!/README.md

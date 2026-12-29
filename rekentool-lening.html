@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Gemaakt uit inhoud/site/rekentool-lening.md: pas dat bestand aan en draai daarna node tools/bouw.mjs -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe maakt een bank geld? – Rekentool – Hoe economie werkt</title>
+<meta name="description" content="Leen € 10.000 en volg het geld tot de lening afgelost is.">
+<meta property="og:title" content="Hoe maakt een bank geld? – Rekentool – Hoe economie werkt">
+<meta property="og:description" content="Leen € 10.000 en volg het geld tot de lening afgelost is.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/site.css?v=4f54b00c">
+<script src="js/site.js?v=32ba90c8" defer></script>
+</head>
+<body>
+<header class="donker"><div class="wrap balk"><a class="merk" href="index.html">Hoe economie werkt</a><nav aria-label="Hoofdmenu"><a href="index.html#inhoud">Inhoud</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></header>
+<header class="deelkop donker"><div class="wrap">
+  <p class="bovenkop"><a href="rekentools.html">Rekentools</a> · uit het hoofdstuk Geld</p>
+  <h1>Hoe maakt een bank geld?</h1>
+  <p>Leen € 10.000 en volg het geld tot de lening afgelost is.</p>
+</div></header>
+
+<div class="hoofdstuk wrap toolpagina">
+<nav class="inhoud" aria-label="Over deze rekentool"><b>Uit het boek</b><span>Meer hierover in het hoofdstuk <strong>Geld</strong> van het boek.</span><a class="knop" href="https://leanpub.com/hoe-economie-werkt">Lees het boek</a></nav>
+<main>
+<section>
+<p>Een bank leent meestal niet het spaargeld van een ander aan je uit. Ze maakt nieuw geld op het moment dat ze je de lening geeft, en dat verdwijnt weer als je aflost.&nbsp;<a class="bron" href="https://www.bankofengland.co.uk/explainers/how-is-money-created" title="Bank of England: How is money created?">[bron]</a></p>
+<p>Leen 10.000 euro, en volg stap voor stap waar het geld en de schuld naartoe gaan.</p>
+<div class="donker toneel" id="reken-lening">
+    <svg id="tstraat" class="tafereel" role="img" aria-label="Een straat met jouw huis, de bank en anderen, met stapels briefgeld en schuldbriefjes"></svg>
+    <div class="paneel duo"><div>
+      <h3>Leen zelf bij de bank</h3>
+      <div class="sheet" aria-live="polite">
+        <div><span>Jouw rekening</span><b id="acc">€ 0</b></div>
+        <div><span>Rekeningen van anderen (aannemer, bank, werkgever)</span><b id="oth">€ 0</b></div>
+        <div><span>Jouw schuld aan de bank</span><b id="debt">€ 0</b></div>
+        <div><span>Al het geld samen</span><b id="tot">€ 0</b></div>
+        
+      </div>
+      </div><div>
+      <p class="small" id="stp" style="margin:0 0 8px">Begin</p>
+      <div class="row"><button id="next">Leen € 10.000</button><button class="ghost" id="reset">Opnieuw</button></div>
+      <p class="small" style="margin-top:14px">Extra geld door jouw lening</p>
+      <div class="meter"><i id="mm"></i></div>
+      <p id="mtxt" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+      <p class="small">Elk briefje is € 400. Goud is geld dat de bank met de lening maakte, wit met een rode rand is jouw schuld.</p>
+  </div></div>
+<p class="meer">Meer hierover, en over wat er bij deze vereenvoudiging wegvalt, lees je in het hoofdstuk <b>Geld</b> van <a href="https://leanpub.com/hoe-economie-werkt">het boek</a>.</p>
+</section>
+</main>
+</div>
+
+<nav class="toolnav wrap" aria-label="Andere rekentools">
+<a class="vorige" href="rekentool-co2.html"><span>Vorige rekentool</span><strong>Wie moet eerst minder CO₂ uitstoten?</strong></a>
+<a href="rekentools.html"><span>Overzicht</span><strong>Alle rekentools</strong></a>
+<a class="volgende" href="rekentool-sparen.html"><span>Volgende rekentool</span><strong>Wat is je spaargeld later waard?</strong></a>
+</nav>
+<footer class="voet donker"><div class="wrap"><span>Hoe economie werkt, een boek van Jeroen Haegebaert.</span><nav aria-label="Onderaan"><a href="index.html">Start</a><a href="rekentools.html">Rekentools</a><a href="https://leanpub.com/hoe-economie-werkt">Het boek op Leanpub</a></nav></div></footer>
+</body>
+</html>
